@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 231;
+var APP_VERSION = 232;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
@@ -190,7 +190,10 @@ header.top #chatOpen{flex-shrink:0;min-height:36px;padding:5px 8px;border:1px so
 .chatBubble{align-self:flex-start;max-width:88%;padding:8px 11px;border:1px solid var(--line);border-radius:13px 13px 13px 4px;background:var(--card)}
 .chatBubble.own{align-self:flex-end;border-radius:13px 13px 4px 13px;background:var(--bg)}
 .chatBubble p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.4}
-.chatBubble time{display:block;margin-top:3px;text-align:right;color:var(--mute);font-size:11px}
+.chatMeta{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:3px;color:var(--mute);font-size:11px}
+.chatTicks{font-size:14px;line-height:1;font-weight:700;letter-spacing:-2px;padding-right:2px}
+.chatTicks.read{color:#045d9a}
+:root[data-theme="dark"] .chatTicks.read{color:#7bc7ff}
 .chatThread{display:grid;gap:3px;width:100%;min-width:0;padding:10px 12px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .chatThread small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}
 .chatThread b{overflow-wrap:anywhere}
@@ -825,7 +828,18 @@ function streakInfo(a){
 }
 // ---------- Supabase (bulut) ----------
 function sbOn(){return !!(SB_URL&&SB_KEY)}
-function chk(r){return r.json().catch(function(){return {}}).then(function(j){ if(!r.ok){var m=j.msg||j.error_description||j.message||j.error||'Xato'; if(/invalid login/i.test(m))m='Email yoki parol noto‘g‘ri.'; else if(/already registered/i.test(m))m='Bu email allaqachon ro‘yxatdan o‘tgan. “Kirish” ni tanlang.'; else if(/password/i.test(m)&&/6/.test(m))m='Parol kamida 6 belgidan iborat bo‘lsin.'; throw new Error(m)} return j})}
+function chk(r){
+  return r.json().catch(function(){return {}}).then(function(j){
+    if(r.ok)return j;
+    var m=j.msg||j.error_description||j.message||j.error||'Xato';
+    if(j.code==='email_not_confirmed'||/email not confirmed/i.test(m))m='Avval e-mailingizga kelgan tasdiqlash havolasini bosing, keyin qayta kiring.';
+    else if(j.code==='over_email_send_rate_limit'||/email rate limit/i.test(m))m='Tasdiqlash xatlarini yuborish limiti to‘lgan. Birozdan keyin qayta urinib ko‘ring.';
+    else if(/invalid login/i.test(m))m='Email yoki parol noto‘g‘ri.';
+    else if(/already registered/i.test(m))m='Bu email allaqachon ro‘yxatdan o‘tgan. “Kirish” ni tanlang.';
+    else if(/password/i.test(m)&&/6/.test(m))m='Parol kamida 6 belgidan iborat bo‘lsin.';
+    throw new Error(m);
+  });
+}
 function saveSess(d){store.set('sb',{at:d.access_token,rt:d.refresh_token,exp:Date.now()+(d.expires_in||3600)*1000,uid:d.user&&d.user.id,email:d.user&&d.user.email})}
 function sbAuth(path,body){return fetch(SB_URL+path,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(chk)}
 function sbSignup(u,e,pw){return sbAuth('/auth/v1/signup',{email:e,password:pw,data:{username:u}}).then(function(d){ if(!d.access_token)throw new Error('Emailingizga tasdiqlash xati yuborildi. Tasdiqlab, keyin “Kirish” ni bosing.'); saveSess(d); return d})}
@@ -2456,6 +2470,7 @@ new MutationObserver(function(muts){
   var title=$("#chatTitle"), back=$("#chatBack"), refresh=$("#chatRefresh"), more=$("#chatMore");
   var form=$("#chatCompose"), input=$("#chatText"), send=$("#chatSend");
   var view;
+  var deliveryAccount, deliveryAt=0, receiptRetryAt=0;
   var clock=new Intl.DateTimeFormat('uz',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 
   function active(v){return dialog.open&&view===v&&user===v.account}
@@ -2471,6 +2486,34 @@ new MutationObserver(function(muts){
     if(cls)node.className=cls;
     if(text!=null)node.textContent=text;
     return node;
+  }
+  function canSendReceipts(){
+    return isCloud()&&navigator.onLine&&document.visibilityState==='visible'&&Date.now()>=receiptRetryAt;
+  }
+  function receiptFailure(error){
+    if(/schema cache|could not find|does not exist/i.test(error.message))receiptRetryAt=Date.now()+60000;
+  }
+  function checkDelivery(){
+    if(!canSendReceipts()||(deliveryAccount===user&&Date.now()-deliveryAt<10000))return;
+    deliveryAccount=user;
+    deliveryAt=Date.now();
+    api('/rest/v1/rpc/chat_receipts','POST',{p_read_ids:null}).catch(receiptFailure);
+  }
+  function readVisible(v){
+    if(!active(v)||v.inbox||v.reading||!canSendReceipts())return;
+    var viewport=scroll.getBoundingClientRect(), seen=[];
+    rows.querySelectorAll('[data-unread]').forEach(function(bubble){
+      var id=Number(bubble.dataset.unread);
+      if(v.seen.has(id))return;
+      var bounds=bubble.getBoundingClientRect();
+      var visible=Math.min(bounds.bottom,viewport.bottom)-Math.max(bounds.top,viewport.top);
+      if(visible>=Math.min(32,bounds.height)&&visible>0)seen.push(id);
+    });
+    if(!seen.length)return;
+    v.reading=true;
+    api('/rest/v1/rpc/chat_receipts','POST',{p_read_ids:seen}).then(function(){
+      seen.forEach(function(id){v.seen.add(id)});
+    }).catch(receiptFailure).finally(function(){v.reading=false});
   }
   function render(v){
     var focus=document.activeElement.dataset.thread;
@@ -2493,17 +2536,27 @@ new MutationObserver(function(muts){
       var own=row.from_admin===v.admin;
       var bubble=element('div','chatBubble'+(own?' own':''));
       var message=element('p','',row.body), time=element('time','',clock.format(new Date(row.created_at)));
+      var meta=element('div','chatMeta');
       message.translate=false;
       bubble.setAttribute('aria-label',own?'Siz':v.admin?'Foydalanuvchi':'Admin');
       time.dateTime=row.created_at;
-      bubble.append(message,time);
+      meta.append(time);
+      if(own){
+        var label=row.read_at?'O‘qildi':row.delivered_at?'Yetib bordi':'Yuborildi';
+        var ticks=element('span','chatTicks'+(row.read_at?' read':''),row.delivered_at||row.read_at?'✓✓':'✓');
+        ticks.setAttribute('role','img');
+        ticks.setAttribute('aria-label',label);
+        ticks.title=label;
+        meta.append(ticks);
+      } else if(!row.read_at)bubble.dataset.unread=row.id;
+      bubble.append(message,meta);
       rows.append(bubble);
     });
     if(nextFocus)nextFocus.focus({preventScroll:true});
   }
   function request(v,before){
     if(v.inbox)return api('/rest/v1/rpc/chat_inbox','POST',{p_before:before});
-    return api('/rest/v1/chat_messages?select=id,body,from_admin,created_at&user_id=eq.'+
+    return api('/rest/v1/chat_messages?user_id=eq.'+
       encodeURIComponent(v.thread)+'&order=id.desc&limit=50'+(before?'&id=lt.'+before:''));
   }
   function load(v,older){
@@ -2528,15 +2581,17 @@ new MutationObserver(function(muts){
       var items=Array.from(byKey.values()).sort(function(a,b){return b.id-a.id});
       var changed=items.length!==v.items.length||items.some(function(row,i){
         var prev=v.items[i];
-        return row.id!==prev.id||row.username!==prev.username;
+        return row.id!==prev.id||row.username!==prev.username||
+          row.delivered_at!==prev.delivered_at||row.read_at!==prev.read_at;
       });
       v.items=items;
       v.loaded=true;
-      more.hidden=!v.hasMore;
       if(changed)render(v);
+      more.hidden=!v.hasMore;
       if(!v.inbox){
         if(older)scroll.scrollTop=top+scroll.scrollHeight-height;
         else if(bottom||v.scrollToEnd)scroll.scrollTop=scroll.scrollHeight;
+        readVisible(v);
       }
       v.scrollToEnd=false;
       showStatus(v,items.length?'':v.inbox?'Hozircha suhbatlar yo‘q.':'Hozircha xabarlar yo‘q. Adminga yozing.');
@@ -2554,7 +2609,7 @@ new MutationObserver(function(muts){
   }
   function openView(row){
     var cloud=isCloud()&&!!user.uid, admin=cloud&&isAdmin();
-    var v=view={account:user,admin:admin,inbox:admin&&!row,thread:row?row.user_id:cloud?user.uid:null,items:[]};
+    var v=view={account:user,admin:admin,inbox:admin&&!row,thread:row?row.user_id:cloud?user.uid:null,items:[],seen:new Set()};
     title.replaceChildren();
     var heading=element('span','',row?nameOf(row):admin?'Suhbatlar':'Admin bilan chat');
     if(row)heading.translate=false;
@@ -2569,7 +2624,7 @@ new MutationObserver(function(muts){
     input.readOnly=false;
     send.disabled=false;
     showStatus(v,cloud?'Yuklanmoqda…':'Adminga yozish uchun e-mail hisobingiz bilan kiring.');
-    if(cloud)load(v,false);
+    if(cloud){checkDelivery();load(v,false)}
   }
 
   $("#chatOpen").onclick=function(){
@@ -2584,6 +2639,7 @@ new MutationObserver(function(muts){
   back.onclick=function(){openView();$("#chatClose").focus()};
   refresh.onclick=function(){if(view){view.sendError='';load(view,false)}};
   more.onclick=function(){if(view)load(view,true)};
+  scroll.addEventListener('scroll',function(){if(view)readVisible(view)},{passive:true});
   form.onsubmit=function(e){
     e.preventDefault();
     var v=view, body=input.value.trim();
@@ -2611,9 +2667,13 @@ new MutationObserver(function(muts){
       if(active(v)){v.sending=false;send.disabled=false;input.readOnly=false}
     });
   };
-  setInterval(function(){
+  function refreshChat(){
+    checkDelivery();
     if(view&&isCloud()&&navigator.onLine&&document.visibilityState==='visible')load(view,false);
-  },5000);
+  }
+  setInterval(refreshChat,5000);
+  document.addEventListener('visibilitychange',refreshChat);
+  window.addEventListener('online',refreshChat);
 })();
 
 // Ekran turi: ilova (ui) yoki dars (lesson) — alifbo shunga qarab tanlanadi

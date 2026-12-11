@@ -1,4 +1,4 @@
--- Deutschbek admin chati. Supabase SQL Editor’da bir marta ishga tushiring.
+-- Deutschbek admin chati. Bu faylni Supabase SQL Editor’da qayta ishlatish mumkin.
 begin;
 
 create table if not exists public.chat_messages (
@@ -12,6 +12,14 @@ create table if not exists public.chat_messages (
 
 create index if not exists chat_messages_thread_idx
   on public.chat_messages (user_id, id desc);
+
+alter table public.chat_messages
+  add column if not exists delivered_at timestamptz,
+  add column if not exists read_at timestamptz;
+
+create index if not exists chat_messages_pending_delivery_idx
+  on public.chat_messages (from_admin, user_id)
+  where delivered_at is null;
 
 alter table public.chat_messages enable row level security;
 revoke all on public.chat_messages from public, anon, authenticated;
@@ -67,6 +75,40 @@ as $$
 $$;
 revoke all on function public.chat_inbox(bigint) from public, anon;
 grant execute on function public.chat_inbox(bigint) to authenticated;
+
+-- Faqat xabarni oluvchi yetib kelganini yoki o‘qilganini tasdiqlaydi.
+create or replace function public.chat_receipts(p_read_ids bigint[] default null)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  recipient uuid := auth.uid();
+  administrator boolean := public.chat_is_admin();
+begin
+  if recipient is null then
+    raise insufficient_privilege;
+  end if;
+
+  if p_read_ids is null then
+    update public.chat_messages m
+    set delivered_at = now()
+    where m.delivered_at is null
+      and m.from_admin <> administrator
+      and ((administrator and m.user_id <> recipient) or (not administrator and m.user_id = recipient));
+  else
+    update public.chat_messages m
+    set delivered_at = coalesce(m.delivered_at, now()), read_at = greatest(m.delivered_at, now())
+    where m.id = any(p_read_ids)
+      and m.read_at is null
+      and m.from_admin <> administrator
+      and ((administrator and m.user_id <> recipient) or (not administrator and m.user_id = recipient));
+  end if;
+end;
+$$;
+revoke all on function public.chat_receipts(bigint[]) from public, anon;
+grant execute on function public.chat_receipts(bigint[]) to authenticated;
 
 notify pgrst, 'reload schema';
 commit;
