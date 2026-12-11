@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 233;
+var APP_VERSION = 234;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
@@ -814,7 +814,11 @@ var WD=['Du','Se','Ch','Pa','Ju','Sh','Ya'], MO=['Yanvar','Fevral','Mart','Aprel
 function dstr(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function actLoad(){var a=store.get('act'); if(!a||!a.d)a={d:{},xp:0,s:dstr()}; return a}
 function actAdd(q,c,x){var a=actLoad(),t=dstr(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0}); r.q+=q; r.c+=c; a.xp=Math.max(0,a.xp+x); store.set('act',a); tokUpd(); if(x>0)pendAdd('p',x); else if(x<0)pendAdd('m',-x)}
-function tokUpd(){var e=$("#tk"); if(e)e.textContent='🪙 '+actLoad().xp}
+function tokUpd(){
+  var tokens=actLoad().xp, header=$("#tk"), marketBalance=$("#marketTokens");
+  if(header)header.textContent='🪙 '+tokens;
+  if(marketBalance)marketBalance.textContent=tokens;
+}
 function isAct(r){return !!r&&(r.t||0)>=300}
 function totalSecs(a){return Object.keys(a.d).reduce(function(s,k){return s+(a.d[k].t||0)},0)}
 function streakInfo(a){
@@ -933,7 +937,7 @@ function doSync(account){
     if(!connected())return;
     var empty={p_secs:0,p_plus:0,p_minus:0};
     if(!batch)return api('/rest/v1/rpc/sync_state','POST',empty).then(function(result){
-      if(connected())applySrv(result);
+      if(connected())return applySrv(result);
     });
     return api('/rest/v1/rpc/sync_marra_batch','POST',{
       p_batch_id:batch.id,p_days:batch.days,p_legacy_secs:batch.s,p_plus:batch.p,p_minus:batch.m
@@ -945,7 +949,7 @@ function doSync(account){
     }).then(function(result){
       return pendingFor(account,function(pending){
         if(pending.batch&&pending.batch.id===batch.id)delete pending.batch;
-      }).then(function(){if(connected())applySrv(result)});
+      }).then(function(){if(connected())return applySrv(result)});
     });
   }).catch(function(){ /* Tasdiqlanmagan vaqt keyingi ulanishda qayta yuboriladi. */ });
 }
@@ -1023,8 +1027,8 @@ function syncLessons(force){
 function cloudInit(){
   syncRemoteContent(); syncLessons(true);
   if(!(sbOn()&&user&&user.type=='cloud'&&navigator.onLine))return;
-  sync();
-  sbProfile().then(function(pr){ if(!pr)return; user.plan=pr.plan; user.plan_until=pr.plan_until||null; user.name=pr.username||user.name; store.set('user',user); $("#who").textContent=user.name; syncAvatarFromProfile(pr); mergeFrom(pr); gmLoad(); applyOrders()}).catch(function(){});
+  applyOrders();
+  sbProfile().then(function(pr){ if(!pr)return; user.plan=pr.plan; user.plan_until=pr.plan_until||null; user.name=pr.username||user.name; store.set('user',user); $("#who").textContent=user.name; syncAvatarFromProfile(pr); mergeFrom(pr); gmLoad()}).catch(function(){});
 }
 var IDLE=Date.now();
 ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,function(){IDLE=Date.now()},{passive:true})});
@@ -1037,9 +1041,13 @@ function startTimer(){
     if(got){tokUpd(); toast('Bugungi 5 daqiqa bajarildi! Marra +1 va +5 token 🎉'); sync()}
   },5000);
   setInterval(sync,60000);
-  document.addEventListener('visibilitychange',sync);
+  setInterval(function(){if(document.visibilityState==='visible')applyOrders()},30000);
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible')applyOrders();
+    else sync();
+  });
   window.addEventListener('online',function(){
-    sync().then(function(){var select=$("#lbSort"); if(select)loadLb(select.value)});
+    applyOrders().then(function(){var select=$("#lbSort"); if(select)loadLb(select.value)});
   });
 }
 // ---------- kirish (bulut) ----------
@@ -1058,7 +1066,7 @@ function startTimer(){
     $("#cgo").disabled=true; er.textContent='Kuting…';
     (mode=='up'?sbSignup(u,e,pw):sbLogin(e,pw)).then(function(){return sbProfile()}).then(function(pr){
       mergeFrom(pr); er.textContent='';
-      enter({name:(pr&&pr.username)||u||e.split('@')[0],email:e,type:'cloud',uid:store.get('sb').uid,plan:(pr&&pr.plan)||'free',plan_until:(pr&&pr.plan_until)||null}); syncAvatarFromProfile(pr); sync(); applyOrders();
+      enter({name:(pr&&pr.username)||u||e.split('@')[0],email:e,type:'cloud',uid:store.get('sb').uid,plan:(pr&&pr.plan)||'free',plan_until:(pr&&pr.plan_until)||null}); syncAvatarFromProfile(pr); applyOrders();
     }).catch(function(x){var m=(x&&x.message)||'Xato'; if(/failed to fetch|networkerror|load failed/i.test(m))m='Serverga ulanib bo‘lmadi. Ilovani fayl sifatida emas, GitHub Pages havolasi orqali brauzerda oching va internetni tekshiring.'; er.textContent=m}).then(function(){$("#cgo").disabled=false});
   };
 })();
@@ -1525,7 +1533,7 @@ function market(){
       '<p class="m" style="margin:0 0 6px">Oddiy: 1 dars = 2 💎 · Pro Plus: 1 dars = 1 💎</p>'+
       GEM_PACKS.map(function(p){ return '<button class="btn alt gp" data-n="'+p.n+'"><span>💎 '+p.n+' olmos</span><b>'+fm(p.p)+' so‘m</b></button>'; }).join('')+
       '<button class="btn" id="gx" style="margin-top:12px">🪙 '+GEM_TOKENS+' token → 1 💎</button>'+
-      '<small style="display:block;color:var(--mute);margin-top:6px">Tokeningiz: '+actLoad().xp+' 🪙</small></div>'+
+      '<small style="display:block;color:var(--mute);margin-top:6px">Tokeningiz: <span id="marketTokens">'+actLoad().xp+'</span> 🪙</small></div>'+
     '<div class="mk pro"><span class="pro">💎 Pro Plus</span><h3 style="margin-top:8px">Pro Plus · 1 oy</h3>'+
       '<div class="pr">'+fm(PRICE_PRO)+' <small>so‘m / oyiga</small></div>'+
       '<p class="m" style="margin:0 0 12px">'+PRO_DAYS+' kun davomida Pro Plus: A1 dagi 1–'+FREE_A1+'-darslar bepul, qolgan darslar 1 💎 dan (oddiyda 2 💎). Muddat tugagach, qayta sotib olishingiz mumkin.'+
@@ -1589,16 +1597,53 @@ function showReceipt(src){
   d.innerHTML='<img alt="" style="max-width:100%;max-height:100%;border-radius:8px">'; d.firstChild.src=src;
   d.onclick=function(){ d.remove(); }; document.body.appendChild(d);
 }
-function applyOrders(){
-  if(!(isCloud()&&navigator.onLine)) return;
-  api('/rest/v1/orders?select=id,kind,amount&user_id=eq.'+user.uid+'&status=eq.approved').then(function(rows){
-    (rows||[]).forEach(function(o){
-      srvCall('apply_order',{p_id:o.id}).then(function(){
-        if(o.kind==='tokens') toast('+'+o.amount+' token hisobingizga qo‘shildi 🪙');
-        else if(o.kind==='gems') toast('+'+o.amount+' 💎 olmos hisobingizga qo‘shildi');
-      }).catch(function(){});
+var rewardCheck;
+function sameCloudAccount(account){return isCloud()&&user.uid===account}
+function refreshRewardBalances(account){
+  return sync().then(function(state){
+    if(!sameCloudAccount(account)||(state&&typeof state.tokens==='number'))return;
+    return api('/rest/v1/profiles?select=tokens,gems,unlocked&id=eq.'+encodeURIComponent(account)).then(function(rows){
+      var profile=rows&&rows[0];
+      if(!profile||!sameCloudAccount(account))return;
+      return pendingFor(account,function(pending){
+        if(!sameCloudAccount(account))return;
+        var batch=pending.batch||{};
+        var a=actLoad();
+        if(typeof profile.tokens==='number')a.xp=Math.max(0,profile.tokens+(pending.p||0)-(pending.m||0)+(batch.p||0)-(batch.m||0));
+        store.set('act',a);
+        gmMerge(profile);
+        tokUpd();
+        refreshMarra();
+      });
     });
-  }).catch(function(){});
+  });
+}
+function applyOrders(){
+  if(!(isCloud()&&user.uid&&navigator.onLine))return Promise.resolve();
+  var account=user.uid;
+  if(rewardCheck&&rewardCheck.account===account)return rewardCheck.promise;
+  var check={account:account};
+  rewardCheck=check;
+  check.promise=api('/rest/v1/orders?select=id,kind,amount&user_id=eq.'+encodeURIComponent(account)+'&status=eq.approved&kind=in.(tokens,gems)').then(function(rows){
+    return (rows||[]).reduce(function(previous,order){
+      return previous.then(function(){
+        if(!sameCloudAccount(account))return;
+        var args={p_id:order.id};
+        return api('/rest/v1/rpc/redeem_reward_order','POST',args).catch(function(error){
+          if(error.code!=='PGRST202'||!sameCloudAccount(account))throw error;
+          return api('/rest/v1/rpc/apply_order','POST',args);
+        }).then(function(applied){
+          if(applied===false||!sameCloudAccount(account))return;
+          toast('+'+order.amount+(order.kind==='tokens'?' token 🪙':' olmos 💎')+' hisobingizga qo‘shildi');
+        }).catch(function(error){console.warn('Buyurtma hisobga qo‘shilmadi:',error.message)});
+      });
+    },Promise.resolve());
+  }).catch(function(){}).then(function(){
+    if(sameCloudAccount(account))return refreshRewardBalances(account);
+  }).catch(function(){}).finally(function(){
+    if(rewardCheck===check)rewardCheck=null;
+  });
+  return check.promise;
 }
 
 // ===== ADMIN PANEL =====
@@ -2220,9 +2265,21 @@ function admUsersDraw(){
     var p;
     if(a==='pro') p=grantPro(u.id,1);
     else if(a==='rm') p=admPatch('/rest/v1/profiles?id=eq.'+u.id,{plan:'free',plan_until:null});
-    else if(a==='gm') p=api('/rest/v1/orders','POST',{user_id:u.id,username:u.username,kind:'gems',amount:+b.dataset.n,price:0,status:'approved'},'return=minimal');
-    else p=api('/rest/v1/orders','POST',{user_id:u.id,username:u.username,kind:'tokens',amount:TOKENS_PACK,price:0,status:'approved'},'return=minimal');
-    p.then(function(){ toast(a==='tk'?'Tokenlar yuborildi (foydalanuvchi ilovani ochganda qo‘shiladi).':a==='gm'?'+'+b.dataset.n+' 💎 yuborildi (foydalanuvchi ilovani ochganda qo‘shiladi).':'Bajarildi ✓'); admUsers(); }).catch(function(x){ b.disabled=false; admErr(x); });
+    else {
+      var kind=a==='gm'?'gems':'tokens', amount=a==='gm'?+b.dataset.n:TOKENS_PACK;
+      b.dataset.requestId=b.dataset.requestId||crypto.randomUUID();
+      p=api('/rest/v1/rpc/send_admin_reward','POST',{
+        p_user_id:u.id,p_kind:kind,p_amount:amount,p_request_id:b.dataset.requestId
+      }).then(function(){
+        toast('+'+amount+(kind==='gems'?' 💎 olmos':' 🪙 token')+' hisobga qo‘shildi ✓');
+      }).catch(function(error){
+        if(error.code!=='PGRST202')throw error;
+        return api('/rest/v1/orders','POST',{
+          user_id:u.id,username:u.username,kind:kind,amount:amount,price:0,status:'approved'
+        },'return=minimal').then(function(){toast('Sovg‘a navbatga yozildi. Supabase sozlangach hisobga qo‘shiladi.')});
+      });
+    }
+    p.then(function(){ if(a==='pro'||a==='rm')toast('Bajarildi ✓'); admUsers(); }).catch(function(x){ b.disabled=false; admErr(x); });
   }; });
 }
 function anyDone(id,i){return ['v0','v1','v2','x'].some(function(k){return store.get('done:'+id+':'+i+k)!=null})}
