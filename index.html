@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 234;
+var APP_VERSION = 235;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
@@ -387,12 +387,49 @@ function speak(t, queue, force){
     toast('Ovozni ijro etishda xato yuz berdi.');
   }
 }
+function isProgressKey(k){return /^(?:done:|exdone:|att:)/.test(k)}
+function isAccountKey(k){return k==='act'||k==='srv'||isProgressKey(k)}
+function accountPrefix(){return user&&user.type==='cloud'&&user.uid?'account:'+user.uid+':':''}
+function scopedKey(k){return isAccountKey(k)?accountPrefix()+k:k}
+function readLocal(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 var store = {
-  get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
-  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
-  del:function(k){try{localStorage.removeItem(k)}catch(e){}}
+  get:function(k){
+    var value=readLocal(scopedKey(k));
+    if(isProgressKey(k)&&accountPrefix()){
+      var cached=readLocal(scopedKey('srv')), score=cached&&cached.results&&cached.results[k];
+      if(typeof score==='number')return value==null?score:Math.max(score,value);
+    }
+    return value;
+  },
+  set:function(k,v){
+    try{
+      var key=scopedKey(k), old=isProgressKey(k)&&accountPrefix()?readLocal(key):null;
+      localStorage.setItem(key,JSON.stringify(old==null?v:Math.max(old,v)));
+    }catch(e){}
+  },
+  del:function(k){try{localStorage.removeItem(scopedKey(k))}catch(e){}}
 };
 var user = store.get("user");
+function migrateAccountData(){
+  var prefix=accountPrefix();
+  if(!prefix)return;
+  try{
+    Object.keys(localStorage).filter(isAccountKey).forEach(function(k){
+      if(localStorage.getItem(prefix+k)===null)localStorage.setItem(prefix+k,localStorage.getItem(k));
+      localStorage.removeItem(k);
+    });
+  }catch(e){}
+}
+function accountSnapshot(batch){
+  var prefix=accountPrefix(), results={}, device=store.get('accountDevice');
+  if(!device){device=crypto.randomUUID();store.set('accountDevice',device)}
+  Object.keys(localStorage).filter(function(k){return k.indexOf(prefix)===0}).forEach(function(k){
+    var key=k.slice(prefix.length);
+    if(isProgressKey(key))results[key]=readLocal(k);
+  });
+  return {p_device:device,p_day:dstr(),p_days:actLoad().d,p_results:results,
+    p_batch:batch?batch.id:null,p_batch_days:batch?batch.days:{},p_plus:batch?batch.p:0,p_minus:batch?batch.m:0};
+}
 var content = store.get("content"); // yangilanishdan keladigan darslar
 var customLessons = store.get("custom_lessons") || {}; // admindan qo'shilgan darslar (eski, shu qurilmada)
 var remoteLessons = store.get("remote_lessons") || {}; // Supabase'dan keladigan darslar (Word fayldan yuklangan)
@@ -813,6 +850,16 @@ function matchGame(id,i,t,mode){
 var WD=['Du','Se','Ch','Pa','Ju','Sh','Ya'], MO=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'], MS=[3,7,14,30,60,100,180,365];
 function dstr(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function actLoad(){var a=store.get('act'); if(!a||!a.d)a={d:{},xp:0,s:dstr()}; return a}
+function sharedActivity(){
+  var a=actLoad(), state=store.get('srv')||{}, other=state.other_days||{};
+  Object.keys(other).forEach(function(day){
+    var ours=a.d[day]||(a.d[day]={q:0,c:0,t:0}), remote=other[day];
+    ['q','c','t'].forEach(function(k){ours[k]=(ours[k]||0)+(remote[k]||0)});
+    if(day<a.s)a.s=day;
+  });
+  (state.frozen||[]).forEach(function(day){(a.d[day]||(a.d[day]={q:0,c:0,t:0})).fz=1});
+  return a;
+}
 function actAdd(q,c,x){var a=actLoad(),t=dstr(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0}); r.q+=q; r.c+=c; a.xp=Math.max(0,a.xp+x); store.set('act',a); tokUpd(); if(x>0)pendAdd('p',x); else if(x<0)pendAdd('m',-x)}
 function tokUpd(){
   var tokens=actLoad().xp, header=$("#tk"), marketBalance=$("#marketTokens");
@@ -823,7 +870,10 @@ function isAct(r){return !!r&&(r.t||0)>=300}
 function totalSecs(a){return Object.keys(a.d).reduce(function(s,k){return s+(a.d[k].t||0)},0)}
 function streakInfo(a){
   var cur=0,d=new Date(); if(!isAct(a.d[dstr(d)]))d.setDate(d.getDate()-1);
-  while(isAct(a.d[dstr(d)])){cur++;d.setDate(d.getDate()-1)}
+  while(isAct(a.d[dstr(d)])||(a.d[dstr(d)]&&a.d[dstr(d)].fz)){
+    if(isAct(a.d[dstr(d)]))cur++;
+    d.setDate(d.getDate()-1);
+  }
   var keys=Object.keys(a.d).filter(function(k){return isAct(a.d[k])}).sort(), best=0, run=0, prev=null;
   keys.forEach(function(k){var t=new Date(k+'T00:00:00'); if(prev&&Math.round((t-prev)/864e5)==1)run++; else run=1; if(run>best)best=run; prev=t});
   var o={cur:cur,best:best,days:keys.length,ice:0,burned:false,lost:0}, sv=isCloud()&&store.get('srv');
@@ -935,21 +985,21 @@ function doSync(account){
     return pending.batch;
   }).then(function(batch){
     if(!connected())return;
-    var empty={p_secs:0,p_plus:0,p_minus:0};
-    if(!batch)return api('/rest/v1/rpc/sync_state','POST',empty).then(function(result){
-      if(connected())return applySrv(result);
-    });
-    return api('/rest/v1/rpc/sync_marra_batch','POST',{
-      p_batch_id:batch.id,p_days:batch.days,p_legacy_secs:batch.s,p_plus:batch.p,p_minus:batch.m
-    }).catch(function(error){
+    return api('/rest/v1/rpc/sync_account_progress','POST',accountSnapshot(batch)).catch(function(error){
       if(error.code!=='PGRST202'||!connected())throw error;
-      // SQL yangilanmaguncha eski sinxronlash usuli ishlashda davom etadi.
-      var seconds=Object.values(batch.days).reduce(function(total,n){return total+n},batch.s);
-      return api('/rest/v1/rpc/sync_state','POST',{p_secs:seconds,p_plus:batch.p,p_minus:batch.m});
+      if(!batch)return api('/rest/v1/rpc/sync_state','POST',{p_secs:0,p_plus:0,p_minus:0});
+      return api('/rest/v1/rpc/sync_marra_batch','POST',{
+        p_batch_id:batch.id,p_days:batch.days,p_legacy_secs:batch.s,p_plus:batch.p,p_minus:batch.m
+      }).catch(function(error){
+        if(error.code!=='PGRST202'||!connected())throw error;
+        var seconds=Object.values(batch.days).reduce(function(total,n){return total+n},batch.s);
+        return api('/rest/v1/rpc/sync_state','POST',{p_secs:seconds,p_plus:batch.p,p_minus:batch.m});
+      });
     }).then(function(result){
       return pendingFor(account,function(pending){
-        if(pending.batch&&pending.batch.id===batch.id)delete pending.batch;
-      }).then(function(){if(connected())return applySrv(result)});
+        if(batch&&pending.batch&&pending.batch.id===batch.id)delete pending.batch;
+        if(connected())return applySrv(result,(pending.p||0)-(pending.m||0));
+      });
     });
   }).catch(function(){ /* Tasdiqlanmagan vaqt keyingi ulanishda qayta yuboriladi. */ });
 }
@@ -962,15 +1012,28 @@ function sync(){
   SYNCP=SYNCP.then(run,run);
   return SYNCP;
 }
-function srvCall(fn,args){ return sync().then(function(){ return api('/rest/v1/rpc/'+fn,'POST',args||{}) }).then(applySrv); }
-function applySrv(r){
+function srvCall(fn,args){
+  var account=user&&user.uid, walletArgs;
+  args=args||{};
+  if(fn==='buy_ice')walletArgs={p_action:'ice',p_amount:args.p_n};
+  else if(fn==='buy_gem')walletArgs={p_action:'gem',p_amount:1};
+  else if(fn==='unlock_lesson')walletArgs={p_action:'lesson',p_amount:1,p_lesson:args.p_key};
+  return sync().then(function(){
+    if(!sameCloudAccount(account))throw new Error('Kirish kerak.');
+    if(!walletArgs)return api('/rest/v1/rpc/'+fn,'POST',args);
+    return api('/rest/v1/rpc/use_account_wallet','POST',walletArgs).catch(function(error){
+      if(error.code!=='PGRST202'||!sameCloudAccount(account))throw error;
+      return api('/rest/v1/rpc/'+fn,'POST',args);
+    });
+  }).then(function(result){if(sameCloudAccount(account))return applySrv(result);return result});
+}
+function applySrv(r,pendingTokens){
   if(!r||typeof r.tokens!=='number') return r;
-  var a=actLoad(); a.xp=r.tokens;
-  (r.frozen||[]).forEach(function(k){ var d=a.d[k]||(a.d[k]={q:0,c:0,t:0}); d.fz=1 });
+  var a=actLoad(); a.xp=Math.max(0,r.tokens+(pendingTokens||0));
   store.set('act',a); store.set(gmK('gb'),r.gems||0);
-  if(r.unlocked){ var u=gmUnl(); r.unlocked.split(',').forEach(function(k){ if(k&&u.indexOf(k)<0)u.push(k) }); store.set(gmK('ul'),u) }
-  store.set('srv',r); tokUpd(); gmUpd(); iceUpd(); refreshMarra();
-  if(r.gift) toast('🎁 Sovg‘a: +300 🪙 token, +2 💎 olmos, +2 ❄️ muz!');
+  if(typeof r.unlocked==='string')store.set(gmK('ul'),r.unlocked.split(',').filter(Boolean));
+  store.set('srv',Object.assign({},store.get('srv'),r)); tokUpd(); gmUpd(); iceUpd(); refreshMarra();
+  if(r.welcome)toast('🎁 Xush kelibsiz! +300 🪙 token, +2 💎 olmos, +1 ❄️ muz!');
   return r;
 }
 function iceUpd(){ var e=$("#icen"); var r=store.get('srv'); if(e&&r) e.textContent=r.ice||0 }
@@ -1027,8 +1090,9 @@ function syncLessons(force){
 function cloudInit(){
   syncRemoteContent(); syncLessons(true);
   if(!(sbOn()&&user&&user.type=='cloud'&&navigator.onLine))return;
+  var account=user.uid;
   applyOrders();
-  sbProfile().then(function(pr){ if(!pr)return; user.plan=pr.plan; user.plan_until=pr.plan_until||null; user.name=pr.username||user.name; store.set('user',user); $("#who").textContent=user.name; syncAvatarFromProfile(pr); mergeFrom(pr); gmLoad()}).catch(function(){});
+  sbProfile().then(function(pr){ if(!pr||!sameCloudAccount(account))return; user.plan=pr.plan; user.plan_until=pr.plan_until||null; user.name=pr.username||user.name; store.set('user',user); $("#who").textContent=user.name; syncAvatarFromProfile(pr); mergeFrom(pr); gmLoad()}).catch(function(){});
 }
 var IDLE=Date.now();
 ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,function(){IDLE=Date.now()},{passive:true})});
@@ -1036,9 +1100,9 @@ function startTimer(){
   setInterval(function(){
     if(!user||document.visibilityState!=='visible'||Date.now()-IDLE>60000)return;
     var a=actLoad(),t=dstr(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0}), b=r.t||0; r.t=b+5; pendAdd('s',5,t);
-    var got=(b<300&&r.t>=300); if(got)a.xp+=5;
+    var got=(b<300&&r.t>=300); if(got&&!isCloud())a.xp+=5;
     store.set('act',a); refreshMarra();
-    if(got){tokUpd(); toast('Bugungi 5 daqiqa bajarildi! Marra +1 va +5 token 🎉'); sync()}
+    if(got){tokUpd(); toast('Bugungi 5 daqiqa bajarildi! 🎉'); sync()}
   },5000);
   setInterval(sync,60000);
   setInterval(function(){if(document.visibilityState==='visible')applyOrders()},30000);
@@ -1162,7 +1226,7 @@ function fmt(x){return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2)}
 function refreshMarra(){
   var progress=$("#marraProgress"), history=$("#marraHistory");
   if(!progress||!history)return;
-  var a=actLoad(), si=streakInfo(a), t=a.d[dstr()]||{q:0,c:0,t:0}, sec=t.t||0, done=sec>=300, p=Math.min(1,sec/300);
+  var a=sharedActivity(), si=streakInfo(a), t=a.d[dstr()]||{q:0,c:0,t:0}, sec=t.t||0, done=sec>=300, p=Math.min(1,sec/300);
   var nx=MS.filter(function(m){return m>si.cur})[0]||si.cur, now=new Date(), wd=(now.getDay()+6)%7, wk='';
   for(var i=0;i<7;i++){var d=new Date(now); d.setDate(now.getDate()-wd+i); var k=dstr(d); wk+='<div class="wd"><span class="dot'+(isAct(a.d[k])?' on':(a.d[k]&&a.d[k].fz?' fz':''))+(k==dstr()?' td':'')+'">'+d.getDate()+'</span><small>'+WD[i]+'</small></div>'}
   var pm=new Date(now.getFullYear(),now.getMonth()-1,1);
@@ -1392,7 +1456,7 @@ function proBadge(){
 }
 function profil(){
   piEdit=null; VK='ui';
-  var a=actLoad(), si=streakInfo(a), lv=Math.floor(a.xp/100)+1, pr=a.xp%100,
+  var a=sharedActivity(), si=streakInfo(a), lv=Math.floor(a.xp/100)+1, pr=a.xp%100,
       nq=Object.keys(a.d).reduce(function(s,k){return s+(a.d[k].q||0)},0),
       mins=Math.round(totalSecs(a)/60),
       pp=isProPlus(), adm=isAdmin(), bd=proBadge(),
@@ -1500,7 +1564,7 @@ function settings(){
     '<div class="mc"><div class="mh"><b>Ko‘rinish va hisob</b></div>'+
       '<button class="btn alt" id="th" style="margin-top:0;margin-bottom:8px">Mavzu: '+(light?'Yorug‘ → Qora':'Qora → Yorug‘')+'</button>'+
       '<button class="btn alt" id="lo" style="margin-bottom:8px">Chiqish</button>'+
-      '<button class="btn alt" id="rs" style="color:var(--red);margin-bottom:0">Natijalarni tozalash</button>'+
+      '<button class="btn alt" id="rs" style="margin-bottom:0">'+(isCloud()?'Natijalarni sinxronlash':'Natijalarni tozalash')+'</button>'+
       '<p class="m" id="rm" style="text-align:center;margin:8px 0 0"></p>'+
     '</div>';
   $("#view").innerHTML=h;
@@ -1516,6 +1580,14 @@ function settings(){
   $("#lo").onclick=function(){store.del("user"); store.del("sb"); user=null; show()};
   var sure=false;
   $("#rs").onclick=function(){
+    if(isCloud()){
+      var button=this, message=$("#rm");
+      button.disabled=true;
+      sync().then(function(r){
+        message.textContent=r&&r.results?'Natijalar yangilandi.':'Hozircha sinxronlab bo‘lmadi.';
+      }).finally(function(){button.disabled=false});
+      return;
+    }
     if(!sure){sure=true; $("#rm").textContent="Ishonchingiz komilmi? Natijalar, marra va tokenlar o‘chadi. Tasdiqlash uchun yana bosing."; return}
     try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i); if(k&&(k.indexOf('done:')==0||k.indexOf('att:')==0||k=='act'))localStorage.removeItem(k)}}catch(e){}
     tokUpd(); settings(); toast('Natijalar tozalandi.');
@@ -2806,6 +2878,7 @@ new MutationObserver(function(muts){
 ['home','level','marra','profil','updates','market','settings','adminPanel','buy'].forEach(function(nm){ var f=window[nm]; window[nm]=function(){ VK='ui'; return f.apply(this,arguments); }; });
 ['lesson','quiz','menu','read','cards','matchGame','menuV','doc','menu7','wview','wtest','finalIntro','examHome','examLevels','examSkills','examTopics','examStart','examRun'].forEach(function(nm){ var f=window[nm]; window[nm]=function(){ VK='lesson'; return f.apply(this,arguments); }; });
 cyrStatic();
+migrateAccountData();
 migratePending();
 
 show();
