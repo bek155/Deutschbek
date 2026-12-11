@@ -1,6 +1,6 @@
 // Deutschbek service worker.
 // Har yangi versiyada VERSION raqamini o'zgartiring (masalan "214").
-const VERSION = "236";
+const VERSION = "237";
 const CACHE = "deutschbek-" + VERSION;
 const SHELL = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
@@ -43,6 +43,9 @@ self.addEventListener("fetch", e => {
 
   // API va content.json doim tarmoqdan
   if (url.hostname.endsWith("supabase.co") || url.pathname.endsWith("content.json")) return;
+
+  // Ilova ochiq bo‘lsa, versiya tekshiruvi tarmoqdagi index.html ni o‘qiydi.
+  if (url.origin === self.location.origin && url.pathname === new URL("index.html", self.location).pathname && url.searchParams.has("release-check")) return;
 
   // Qolgan (shriftlar, ikonlar): keshdan, bo'lmasa tarmoqdan
   e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {

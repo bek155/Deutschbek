@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 236;
+var APP_VERSION = 237;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
+</script>
+<!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
+<script id="releaseNotes" type="application/json">
+[
+  {"version":237,"notes":["Yuqori paneldagi qo‘ng‘iroqda yangi versiyalar va ulardagi o‘zgarishlarni ko‘rish mumkin.","Yangi versiya chiqsa, ilova avtomatik xabar beradi.","Bozorda olmos yoki token tanlanganda admin bilan chat ochiladi va xarid matni tayyorlanadi."]},
+  {"version":236,"notes":["Pro va Plus tariflari ajratildi. Pro testdagi to‘g‘ri javoblar uchun ikki baravar token beradi, Plus esa A1 mavzularini ochadi.","Admin panelidan Pro va Plus tariflarini berish yoki olib tashlash mumkin."]}
+]
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deutschbek</title>
@@ -206,7 +213,16 @@ header.top #chatOpen{flex-shrink:0;min-height:36px;padding:5px 8px;border:1px so
 .chatCompose[hidden]{display:none}
 .chatCompose textarea{flex:1;min-width:0;resize:vertical;max-height:100px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
 .chatCompose button{width:auto;min-height:44px;padding:8px 11px}
-@media(max-width:360px){header.top{padding-inline:10px;gap:6px}header.top .tk{margin-right:0}}
+header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:0;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:17px}
+#updatesDot{position:absolute;top:4px;right:4px;width:9px;height:9px;border:1px solid var(--card);border-radius:50%;background:#e51b3e;pointer-events:none}
+#updatesDialog{width:calc(100% - 24px);max-width:450px;max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}
+#updatesDialog::backdrop{background:rgba(0,0,0,.5)}
+#updatesList article+article{border-top:1px solid var(--line);padding-top:12px}
+#updatesList h3{margin:0;font-size:16px}
+#updatesList ul{padding-inline-start:20px;margin:8px 0 14px;line-height:1.45;overflow-wrap:anywhere}
+#updatesList .releaseSource{color:var(--ink)}
+#updatesReload{margin-bottom:12px}
+@media(max-width:400px){header.top{padding-inline:10px;gap:6px}header.top .tk{margin-right:0}}
 </style>
 </head>
 <body>
@@ -230,7 +246,7 @@ header.top #chatOpen{flex-shrink:0;min-height:36px;padding:5px 8px;border:1px so
 </section>
 
 <section id="app" class="hide">
-  <header class="top"><span class="stripe"></span><b id="who" translate="no">Deutschbek</b><span id="tk" class="tk"></span><button id="vz" aria-label="Ovoz" hidden>🔊</button><button id="chatOpen" type="button" aria-haspopup="dialog">💬 Chat</button><button id="out">Chiqish</button></header>
+  <header class="top"><span class="stripe"></span><b id="who" translate="no">Deutschbek</b><span id="tk" class="tk"></span><button id="vz" aria-label="Ovoz" hidden>🔊</button><button id="updatesOpen" type="button" aria-label="Yangilanishlar" aria-haspopup="dialog" aria-controls="updatesDialog"><span aria-hidden="true">🔔</span><span id="updatesDot" aria-hidden="true" hidden></span></button><button id="chatOpen" type="button" aria-haspopup="dialog">💬 Chat</button><button id="out">Chiqish</button></header>
   <main id="view"></main>
   <nav class="tabs"><button id="t1" aria-current="true">Darajalar</button><button id="t3">Marra</button><button id="t4">Profil</button><button id="t2">Yangilanish</button></nav>
 </section>
@@ -255,6 +271,19 @@ header.top #chatOpen{flex-shrink:0;min-height:36px;padding:5px 8px;border:1px so
   </div>
 </dialog>
 
+<dialog id="updatesDialog" aria-labelledby="updatesTitle">
+  <div class="chatPanel">
+    <div class="chatHead">
+      <h2 id="updatesTitle">Yangilanishlar</h2>
+      <button id="updatesClose" type="button" aria-label="Yangilanishlarni yopish" autofocus>✕</button>
+    </div>
+    <div class="chatScroll">
+      <button class="btn" id="updatesReload" type="button" hidden>Yangi versiyani ochish</button>
+      <div id="updatesList"></div>
+    </div>
+  </div>
+</dialog>
+
 <div id="toast" class="toast" role="status"></div>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
@@ -262,7 +291,6 @@ header.top #chatOpen{flex-shrink:0;min-height:36px;padding:5px 8px;border:1px so
 // Supabase (reyting va foydalanuvchilar uchun). Bo‘sh bo‘lsa ilova mehmon rejimida ishlaydi.
 var SB_URL = "https://gcodvokjgwqndtflpvva.supabase.co";
 var SB_KEY = "sb_publishable_prTGTYGt-hPTtgmtDZvtqQ_hy8sxl4T";
-var ADMIN_EMAIL = "dxabibilloyev@gmail.com";
 // ===== BOZOR (narxlar shu yerda o‘zgartiriladi) =====
 
 
@@ -272,11 +300,6 @@ var TOKENS_PACK = 100;      // bitta paketdagi token soni
 var GEM_PACKS = [{n:1,p:1000},{n:6,p:5000},{n:14,p:10000},{n:30,p:20000}]; // olmos soni : narxi (so‘m)
 var GEM_TOKENS = 200;       // nechta tokenga 1 olmos
 
-var PAY_CARD = "9860 3501 4845 4340";   // To‘lov kartasi
-var PAY_NAME = "Dilyorbek Xabibilloyev";
-var PAY_PHONE = "77 705 10 99";          // Tasdiqlash uchun telefon
-var PAY_TEL = "+998777051099";
-var PAY_TG = "ziyo2011";                 // Cheklar qabul qilinadigan Telegram
 var UPDATE_URL = "https://bek155.github.io/Deutschbek/index.html";
 var LEVELS = [
   {id:"A1",name:"Boshlang‘ich"},{id:"A2",name:"Elementar"},
@@ -449,12 +472,7 @@ function safeAvatarUrl(u){
   return '';
 }
 
-function isAdmin(){
-  // Faqat ADMIN_EMAIL egasi admin panelga kira oladi
-  if(!user) return false;
-  if(user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) return true;
-  return false;
-}
+function isAdmin(){return isCloud()&&user.admin===true}
 var PLAN_NAMES={free:'Oddiy',pro:'Pro',plus:'Plus',pro_plus:'Pro Plus'};
 function assignedPlan(p){
   if(p.plan==='pro_plus'||p.plan==='plus') return 'plus';
@@ -511,10 +529,12 @@ function show(){
     }
     $("#who").textContent = user.name;
     tokUpd();
+    updateNotices.accountChanged();
     setTab(1);
     doc("A1",0,getMergedLessons("A1")[0],true);
   } else {
     if($("#adminChat").open) $("#adminChat").close();
+    if($("#updatesDialog").open) $("#updatesDialog").close();
     document.body.classList.remove("logged-in");
     if(loginEl){
       loginEl.classList.remove("hide");
@@ -943,6 +963,9 @@ function sbToken(){var x=store.get('sb'); if(!x)return Promise.reject(new Error(
 function api(path,method,body,prefer){return sbToken().then(function(t){
   var h={apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'}; if(prefer)h.Prefer=prefer; else if(method=='PATCH')h.Prefer='return=minimal';
   return fetch(SB_URL+path,{method:method||'GET',headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){return r.status==204?null:chk(r)})})}
+function sbAdmin(){
+  return api('/rest/v1/rpc/chat_is_admin','POST',{}).then(function(value){return value===true}).catch(function(){return null});
+}
 function sbProfile(){var x=store.get('sb'), base='/rest/v1/profiles?select=username,plan,tokens,streak,best_streak,minutes';
   return api(base+',plan_until,avatar&id=eq.'+x.uid).catch(function(){return api(base+',plan_until&id=eq.'+x.uid)}).catch(function(){return api(base+'&id=eq.'+x.uid)}).then(function(rows){return rows&&rows[0]||null})}
 function syncAvatarFromProfile(pr){
@@ -1118,13 +1141,18 @@ function syncLessons(force){
 function refreshPlan(){
   if(!isCloud()||!navigator.onLine) return Promise.resolve();
   var account=user.uid;
-  return sbProfile().then(function(pr){
-    if(!pr||!sameCloudAccount(account)) return;
-    var changed=user.plan!==pr.plan||user.plan_until!==(pr.plan_until||null);
-    user.plan=pr.plan; user.plan_until=pr.plan_until||null;
-    user.name=pr.username||user.name;
-    store.set('user',user); $("#who").textContent=user.name;
-    syncAvatarFromProfile(pr); mergeFrom(pr);
+  return Promise.all([sbProfile().catch(function(){return null}),sbAdmin()]).then(function(result){
+    if(!sameCloudAccount(account)) return;
+    var pr=result[0], admin=result[1];
+    var changed=(admin!==null&&isAdmin()!==admin)||(pr&&(user.plan!==pr.plan||user.plan_until!==(pr.plan_until||null)));
+    if(admin!==null) user.admin=admin;
+    if(pr){
+      user.plan=pr.plan; user.plan_until=pr.plan_until||null;
+      user.name=pr.username||user.name;
+      $("#who").textContent=user.name;
+      syncAvatarFromProfile(pr); mergeFrom(pr);
+    }
+    store.set('user',user);
     var grid=$("#view .grid[data-level]"), avatar=$("#view .avw[data-plan]"), plan=currentPlan();
     if(grid&&grid.dataset.plan!==plan) level(grid.dataset.level);
     if(avatar&&(changed||avatar.dataset.plan!==plan)) profil();
@@ -1170,9 +1198,10 @@ function startTimer(){
     if(!sbOn()){er.textContent='Server hali ulanmagan (SB_URL / SB_KEY). Hozircha “Mehmon” rejimidan foydalaning.';return}
     if(!navigator.onLine){er.textContent='Kirish uchun internet kerak.';return}
     $("#cgo").disabled=true; er.textContent='Kuting…';
-    (mode=='up'?sbSignup(u,e,pw):sbLogin(e,pw)).then(function(){return sbProfile()}).then(function(pr){
+    (mode=='up'?sbSignup(u,e,pw):sbLogin(e,pw)).then(function(){return Promise.all([sbProfile(),sbAdmin()])}).then(function(result){
+      var pr=result[0];
       mergeFrom(pr); er.textContent='';
-      enter({name:(pr&&pr.username)||u||e.split('@')[0],email:e,type:'cloud',uid:store.get('sb').uid,plan:(pr&&pr.plan)||'free',plan_until:(pr&&pr.plan_until)||null}); syncAvatarFromProfile(pr); applyOrders();
+      enter({name:(pr&&pr.username)||u||e.split('@')[0],email:e,type:'cloud',uid:store.get('sb').uid,admin:result[1]===true,plan:(pr&&pr.plan)||'free',plan_until:(pr&&pr.plan_until)||null}); syncAvatarFromProfile(pr); applyOrders();
     }).catch(function(x){var m=(x&&x.message)||'Xato'; if(/failed to fetch|networkerror|load failed/i.test(m))m='Serverga ulanib bo‘lmadi. Ilovani fayl sifatida emas, GitHub Pages havolasi orqali brauzerda oching va internetni tekshiring.'; er.textContent=m}).then(function(){$("#cgo").disabled=false});
   };
 })();
@@ -1645,7 +1674,7 @@ function market(){
   var h='<button class="back" id="bk">‹ Profil</button><h2>Bozor 🛒</h2><p class="m">Olmos, token va tariflar</p>'+
     '<div class="mk gem"><span class="pro" style="background:linear-gradient(90deg,#8fe3ff,#a58bff)">💎 Olmos</span><h3 style="margin-top:8px">Sizda: <span id="gbal">'+gmBal()+'</span> 💎</h3>'+
       '<p class="m" style="margin:0 0 6px">Oddiy tarifda A1 1-mavzu ochiq. Qolgan mavzular 2 💎.</p>'+
-      GEM_PACKS.map(function(p){ return '<button class="btn alt gp" data-n="'+p.n+'"><span>💎 '+p.n+' olmos</span><b>'+fm(p.p)+' so‘m</b></button>'; }).join('')+
+      GEM_PACKS.map(function(p){ return '<button class="btn alt gp"'+(adm?' disabled':'')+' data-n="'+p.n+'"><span>💎 '+p.n+' olmos</span><b>'+fm(p.p)+' so‘m</b></button>'; }).join('')+
       '<button class="btn" id="gx" style="margin-top:12px">🪙 '+GEM_TOKENS+' token → 1 💎</button>'+
       '<small style="display:block;color:var(--mute);margin-top:6px">Tokeningiz: <span id="marketTokens">'+actLoad().xp+'</span> 🪙</small></div>'+
     '<div class="mk"><h3>Tariflar</h3>'+
@@ -1680,28 +1709,11 @@ function shrinkImg(file,cb,err){
   rd.onerror=err; rd.readAsDataURL(file);
 }
 function buy(kind,pack){
-  VK='ui';
-  var gem=kind==='gems', title=gem?pack.n+' olmos 💎':TOKENS_PACK+' token', price=gem?pack.p:PRICE_TOKENS;
-  var cloud=!!(user&&user.type=='cloud'&&sbOn());
-  var MSG='Deutschbek xarid · Username: '+((user&&user.name)||'?')+' · '+title.replace(' 💎','')+' · '+fm(price)+' so‘m';
-  var h='<button class="back" id="bk">‹ Bozor</button><h2>Buyurtma</h2>'+
-    '<div class="card"><dl><dt>Mahsulot</dt><dd>'+title+'</dd><dt>Narxi</dt><dd>'+fm(price)+' so‘m</dd></dl></div>'+
-    '<div class="mc"><b style="display:block;margin-bottom:6px">1. Kartaga to‘lov qiling</b>'+
-      '<div style="font-size:22px;font-weight:800;letter-spacing:.03em" translate="no" id="cn">'+PAY_CARD+'</div>'+
-      '<div style="color:var(--mute);margin-bottom:8px" translate="no">'+PAY_NAME+'</div>'+
-      '<button type="button" class="mini" id="cpy">Karta raqamini nusxalash</button></div>'+
-    '<div class="mc"><b style="display:block;margin-bottom:6px">2. Chekni Telegram’ga yuboring</b>'+
-      '<p class="m" style="margin:0 0 8px;font-size:14px">To‘lov chekining skrinshotini va quyidagi xabarni <b translate="no">@'+PAY_TG+'</b> ga yuboring:</p>'+
-      '<div class="card" style="margin:0 0 10px;font-size:14px" translate="no">'+esc(MSG)+'</div>'+
-      '<a class="btn" id="tgo" href="https://t.me/'+PAY_TG+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">📲 Xabarni nusxalab, Telegram’ni ochish</a></div>'+
-    '<div class="mc"><b style="display:block;margin-bottom:6px">3. Xaridingizni kuting</b>'+
-      '<p class="m" style="margin:0">Admin to‘lovni tekshirib, xaridingizni yuboradi. U hisobingizga ilovani qayta ochganingizda qo‘shiladi.</p></div>'+
-    (cloud?'':'<p class="err">Xarid qilish uchun email bilan ro‘yxatdan o‘ting (Sozlamalar → Chiqish → Ro‘yxatdan o‘tish). Mehmon rejimida xarid qilib bo‘lmaydi.</p>');
-  $("#view").innerHTML=h;
-  $("#bk").onclick=market;
-  $("#cpy").onclick=function(){ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(PAY_CARD.replace(/\s/g,'')).then(function(){toast('Karta raqami nusxalandi.')}).catch(function(){toast('Nusxalab bo‘lmadi.')}); else toast('Nusxalab bo‘lmadi.'); };
-  $("#tgo").onclick=function(){ try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(MSG).then(function(){toast('Xabar nusxalandi, Telegram’da joylashtiring.')}).catch(function(){}); }catch(e){} };
-  window.scrollTo(0,0);
+  if(isAdmin()) return;
+  var gems=kind==='gems';
+  var product=gems?pack.n+' olmos':TOKENS_PACK+' token';
+  var price=gems?pack.p:PRICE_TOKENS;
+  openAdminChat('Salom! '+product+' ('+fm(price)+' so‘m) sotib olmoqchiman.');
 }
 function showReceipt(src){
   var d=document.createElement('div'); d.setAttribute('translate','no');
@@ -1774,7 +1786,7 @@ function adminPanel(){
   if(!isAdmin()){ profil(); return; }
   VK='ui';
   var lvOpts=LEVELS.map(function(l){return '<option value="'+l.id+'">'+l.id+'</option>'}).join('');
-  var h='<button class="back" id="bk">‹ Profil</button><h2>Admin panel 🛠️</h2><p class="m"><span translate="no">'+esc(user.email)+'</span> · Pro Plus cheksiz 💎</p>'+
+  var h='<button class="back" id="bk">‹ Profil</button><h2>Admin panel 🛠️</h2><p class="m">Pro Plus cheksiz 💎</p>'+
     '<div class="sg"><div class="sc"><b id="stU">…</b><small>Foydalanuvchilar</small></div><div class="sc"><b id="stP">…</b><small>Faol Pro va Plus</small></div></div>'+
     '<div class="mc"><div class="mh"><b>Buyurtmalar</b><button class="mini" id="oRef">↻</button></div><div id="ords"><p class="m">Yuklanmoqda…</p></div></div>'+
     '<div class="mc"><div class="mh"><b>Foydalanuvchilar</b></div>'+
@@ -2673,19 +2685,19 @@ function cyrNode(root,mode){
   if(root.hasAttribute&&root.hasAttribute('placeholder')) cyrAttrs({querySelectorAll:function(){return [root]}},mode);
 }
 function cyrStatic(){
-  ['#login','header.top','nav.tabs','#adminChat'].forEach(function(s){ var e=document.querySelector(s); if(e) cyrNode(e,modeOf('ui')); });
+  ['#login','header.top','nav.tabs','#adminChat','#updatesDialog'].forEach(function(s){ var e=document.querySelector(s); if(e) cyrNode(e,modeOf('ui')); });
 }
 function reapply(root,kind){ cyrNode(root,'lat'); cyrNode(root,modeOf(kind)); }
 function setOrth(v){
   ORTH=v==='new'?'new':'cur'; store.set('orth',ORTH);
-  ['#login','header.top','nav.tabs','#adminChat'].forEach(function(q){ var e=document.querySelector(q); if(e) reapply(e,'ui'); });
+  ['#login','header.top','nav.tabs','#adminChat','#updatesDialog'].forEach(function(q){ var e=document.querySelector(q); if(e) reapply(e,'ui'); });
   settings();
 }
 function setScript(kind,v){
   SC[kind]=v==='cyr'?'cyr':'lat';
   store.set(kind==='ui'?'ui_script':'lesson_script',SC[kind]);
   if(kind==='ui'){
-    ['#login','header.top','nav.tabs','#adminChat'].forEach(function(s){ var e=document.querySelector(s); if(e) reapply(e,'ui'); });
+    ['#login','header.top','nav.tabs','#adminChat','#updatesDialog'].forEach(function(s){ var e=document.querySelector(s); if(e) reapply(e,'ui'); });
   }
   settings();
 }
@@ -2698,8 +2710,121 @@ new MutationObserver(function(muts){
     });
   });
 }).observe(document.body,{childList:true,subtree:true});
+// ===== Versiya bildirishnomalari =====
+var updateNotices=(function(){
+  var dialog=$("#updatesDialog"), bell=$("#updatesOpen"), dot=$("#updatesDot");
+  var list=$("#updatesList"), reload=$("#updatesReload");
+  var historyUrl="https://github.com/bek155/Deutschbek/commits/main/index.html";
+  var releases=new Map(), announced=new Map();
+  var checking, checkAgain=false, checkedAt=0;
+
+  function add(entries){
+    if(!Array.isArray(entries)) return;
+    entries.forEach(function(entry){
+      if(!entry||!Number.isSafeInteger(entry.version)||entry.version<1) return;
+      var notes=Array.isArray(entry.notes)?entry.notes.filter(function(note){
+        return typeof note==='string'&&note.trim();
+      }).slice(0,8):[];
+      var previous=releases.get(entry.version);
+      if(notes.length||!previous) releases.set(entry.version,{version:entry.version,notes:notes});
+    });
+  }
+  function fromPage(page,version){
+    var tag=page.getElementById('releaseNotes');
+    if(tag){
+      try{
+        var entries=JSON.parse(tag.textContent);
+        if(Array.isArray(entries)) add(entries.filter(function(entry){return entry&&entry.version<=version}));
+      }catch(e){}
+    }
+    add([{version:version}]);
+  }
+  function sorted(){
+    return Array.from(releases.values()).sort(function(a,b){return b.version-a.version}).slice(0,8);
+  }
+  function accountKey(){return gmK('release-seen')}
+  function seen(){return +store.get(accountKey())||0}
+  function render(){
+    var entries=sorted(), latest=entries[0].version;
+    if(user&&dialog.open&&seen()<latest) store.set(accountKey(),latest);
+    var unread=!!user&&latest>seen();
+    dot.hidden=!unread;
+    bell.setAttribute('aria-label',unread?'Yangilanishlar · yangi xabar bor':'Yangilanishlar');
+    reload.hidden=latest<=APP_VERSION||!navigator.onLine;
+    list.innerHTML=entries.map(function(entry){
+      var details=entry.notes.length?'<ul>'+entry.notes.map(function(note){return '<li>'+esc(note)+'</li>'}).join('')+'</ul>':
+        '<p class="m"><a class="releaseSource" href="'+historyUrl+'" target="_blank" rel="noopener">GitHub’dagi o‘zgarishlarni ko‘rish ↗</a></p>';
+      return '<article><h3>'+entry.version+'-versiya</h3>'+details+'</article>';
+    }).join('');
+    if(unread&&document.visibilityState==='visible'&&announced.get(accountKey())!==latest){
+      announced.set(accountKey(),latest);
+      toast('🔔 Yangi yangilanish · '+latest+'-versiya. Tafsilotlar qo‘ng‘iroqda.');
+    }
+  }
+  function save(){
+    store.set('release-notes',sorted());
+    if(user) render();
+  }
+  function githubNotes(version){
+    if(releases.get(version).notes.length) return Promise.resolve();
+    return fetch('https://api.github.com/repos/bek155/Deutschbek/commits?sha=main&path=index.html&per_page=1').then(function(response){
+      if(!response.ok) return [];
+      return response.json();
+    }).then(function(rows){
+      var commit=Array.isArray(rows)&&rows[0]&&rows[0].commit;
+      if(!commit||typeof commit.message!=='string') return;
+      var notes=commit.message.split(/\r?\n/).map(function(line){return line.trim().replace(/^[-*] +/,'')}).filter(function(line){
+        return line&&!/^merge (pull request|branch)\b/i.test(line);
+      }).map(function(line){return line.slice(0,220)});
+      add([{version:version,notes:notes}]);
+    }).catch(function(){});
+  }
+  function check(force){
+    if(!user||!navigator.onLine||document.visibilityState!=='visible') return;
+    if(checking){if(force)checkAgain=true; return;}
+    if(!force&&Date.now()-checkedAt<300000) return;
+    checkedAt=Date.now();
+    checking=fetch(new URL('index.html?release-check=1',document.baseURI),{cache:'no-cache'}).then(function(response){
+      if(!response.ok) return '';
+      return response.text();
+    }).then(function(html){
+      var match=/var APP_VERSION = (\d+);/.exec(html), version=match&&Number(match[1]);
+      if(!version||version<APP_VERSION||html.indexOf('</html>')<0) return;
+      fromPage(new DOMParser().parseFromString(html,'text/html'),version);
+      save();
+      return githubNotes(version).then(save);
+    }).catch(function(){}).finally(function(){
+      checking=null;
+      if(checkAgain){checkAgain=false; check(true)}
+    });
+  }
+
+  add(store.get('release-notes'));
+  fromPage(document,APP_VERSION);
+  bell.onclick=function(){
+    dialog.showModal();
+    render();
+    check(true);
+  };
+  $("#updatesClose").onclick=function(){dialog.close()};
+  reload.onclick=function(){location.reload()};
+  window.addEventListener('online',function(){if(user){render();check(true)}});
+  window.addEventListener('offline',function(){if(user)render()});
+  window.addEventListener('storage',function(event){
+    if(user&&(event.key===accountKey()||event.key==='release-notes')){
+      if(event.key==='release-notes') add(store.get('release-notes'));
+      render();
+    }
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(user&&document.visibilityState==='visible'){render();check()}
+  });
+  setInterval(check,300000);
+  return {accountChanged:function(){render();check()}};
+})();
+
 // ===== Admin bilan chat =====
-(function(){
+var openAdminChat=(function(){
   var dialog=$("#adminChat"), status=$("#chatStatus"), scroll=$("#chatScroll"), rows=$("#chatRows");
   var title=$("#chatTitle"), back=$("#chatBack"), refresh=$("#chatRefresh"), more=$("#chatMore");
   var form=$("#chatCompose"), input=$("#chatText"), send=$("#chatSend");
@@ -2861,11 +2986,17 @@ new MutationObserver(function(muts){
     if(cloud){checkDelivery();load(v,false)}
   }
 
-  $("#chatOpen").onclick=function(){
+  function open(draft){
     if(!user||dialog.open)return;
     dialog.showModal();
     openView();
-  };
+    if(draft&&!form.hidden){
+      input.value=draft;
+      input.focus();
+      input.setSelectionRange(draft.length,draft.length);
+    }
+  }
+  $("#chatOpen").onclick=function(){open()};
   $("#chatClose").onclick=function(){dialog.close()};
   dialog.addEventListener('close',function(){
     if(!dialog.open){view=null;rows.replaceChildren();input.value=''}
@@ -2908,6 +3039,7 @@ new MutationObserver(function(muts){
   setInterval(refreshChat,5000);
   document.addEventListener('visibilitychange',refreshChat);
   window.addEventListener('online',refreshChat);
+  return open;
 })();
 
 // Ekran turi: ilova (ui) yoki dars (lesson) — alifbo shunga qarab tanlanadi
