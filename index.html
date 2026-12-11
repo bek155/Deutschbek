@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 235;
+var APP_VERSION = 236;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
@@ -99,7 +99,12 @@ nav.tabs button{font-size:13px;padding:12px 2px}
 .avw{position:relative;width:96px;height:96px;margin:10px auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .avw .av{position:relative;z-index:2;margin:0;overflow:hidden}
 .avw .av img{width:100%;height:100%;object-fit:cover;display:block}
-.avw.glow::before{content:"";position:absolute;inset:-7px;border-radius:50%;z-index:0;background:conic-gradient(from 0deg,#0072ff,#38bdf8,#e0f7ff,#38bdf8,transparent 65%,#0072ff);animation:avspin 2.2s linear infinite;box-shadow:0 0 18px 3px rgba(56,189,248,.7);filter:drop-shadow(0 0 6px #38bdf8)}
+.plan-pro{--plan-ring:#f472b6;--plan-light:#fff0f8;--plan-deep:#db2777}
+.plan-plus{--plan-ring:#facc15;--plan-light:#fff7c0;--plan-deep:#d97706}
+.plan-pro_plus{--plan-ring:#38bdf8;--plan-light:#e0f7ff;--plan-deep:#0072ff}
+.avw.glow::before{content:"";position:absolute;inset:-7px;border-radius:50%;z-index:0;background:conic-gradient(var(--plan-deep),var(--plan-ring),var(--plan-light),var(--plan-ring),var(--plan-deep));animation:avspin 2.2s linear infinite;box-shadow:0 0 15px 2px var(--plan-ring)}
+.pb[class*="plan-"]{background:var(--plan-light);color:#28212a;border:1px solid var(--plan-ring)}
+.avp[class*="plan-"],.lrav[class*="plan-"]{outline:2px solid var(--plan-ring);box-shadow:0 0 8px var(--plan-ring)}
 .avw.glow::after{content:"";position:absolute;inset:-3px;border-radius:50%;z-index:1;background:var(--bg)}
 @keyframes avspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.avw.glow::before{animation:none}}
@@ -259,14 +264,14 @@ var SB_URL = "https://gcodvokjgwqndtflpvva.supabase.co";
 var SB_KEY = "sb_publishable_prTGTYGt-hPTtgmtDZvtqQ_hy8sxl4T";
 var ADMIN_EMAIL = "dxabibilloyev@gmail.com";
 // ===== BOZOR (narxlar shu yerda o‘zgartiriladi) =====
-var PRICE_PRO = 25000;      // Pro Plus: 1 oy (so‘m)
-var PRO_DAYS = 30;          // 1 oy = necha kun
+
+
 var PRICE_TOKENS = 50000;   // 100 token (so‘m)
 var TOKENS_PACK = 100;      // bitta paketdagi token soni
 // ===== OLMOS (qulflangan darslar) =====
 var GEM_PACKS = [{n:1,p:1000},{n:6,p:5000},{n:14,p:10000},{n:30,p:20000}]; // olmos soni : narxi (so‘m)
 var GEM_TOKENS = 200;       // nechta tokenga 1 olmos
-var FREE_A1 = 6;            // A1 da bepul mavzular soni (qolganlari qulflangan)
+
 var PAY_CARD = "9860 3501 4845 4340";   // To‘lov kartasi
 var PAY_NAME = "Dilyorbek Xabibilloyev";
 var PAY_PHONE = "77 705 10 99";          // Tasdiqlash uchun telefon
@@ -450,21 +455,19 @@ function isAdmin(){
   if(user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) return true;
   return false;
 }
-var TRIAL_MS = 3*864e5;
-function trialLeft(){ return 0; // sinov o‘chirilgan: hamma Oddiy boshlaydi, Pro faqat admin beradi
-  try{ var t=+localStorage.getItem("trial_start"); if(!t) return 0; var l=TRIAL_MS-(Date.now()-t); return l>0?l:0; }catch(e){ return 0; }
+var PLAN_NAMES={free:'Oddiy',pro:'Pro',plus:'Plus',pro_plus:'Pro Plus'};
+function assignedPlan(p){
+  if(p.plan==='pro_plus'||p.plan==='plus') return 'plus';
+  return p.plan==='pro'?'pro':'free';
 }
-function planActive(){
-  if(!user || user.plan !== "pro_plus") return false;
-  if(!user.plan_until) return true; // eski (muddatsiz) Pro foydalanuvchilar
-  var t = Date.parse(user.plan_until); return isNaN(t) ? true : t > Date.now();
+function activePlan(p,admin){
+  if(admin) return 'pro_plus';
+  if(!p || (p.plan_until && Date.parse(p.plan_until)<=Date.now())) return 'free';
+  return assignedPlan(p);
 }
-function isPaidPro(){ return !!user && (isAdmin() || planActive()); }
-function proLeftDays(){ if(!user||!user.plan_until) return 0; var t=Date.parse(user.plan_until); return isNaN(t)?0:Math.max(0,Math.ceil((t-Date.now())/864e5)); }
-function isProPlus(){
-  if(!user) return false;
-  return isPaidPro() || trialLeft()>0;
-}
+function currentPlan(){return activePlan(user,isAdmin())}
+function quizReward(base){return currentPlan()==='pro'?base*2:base}
+function planClass(plan){return plan==='free'?'':' plan-'+plan}
 function avKey(){ return "avatar:"+((user&&(user.uid||user.email))||"guest"); }
 function getMergedLessons(id,noRemote){
   var base;
@@ -486,7 +489,7 @@ function getMergedLessons(id,noRemote){
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-function enter(u){ try{ if(!localStorage.getItem("trial_start")) localStorage.setItem("trial_start",String(Date.now())); }catch(e){} user=u; store.set("user",u); show(); }
+function enter(u){user=u; store.set("user",u); show()}
 function show(){
   var loginEl = $("#login"), appEl = $("#app");
   if(user){
@@ -540,15 +543,16 @@ $("#t4").onclick=function(){setTab(4);profil()};
 function gmK(k){return k+':'+((user&&(user.uid||user.email||user.name))||'guest')}
 function gmGot(){return +store.get(gmK('gb'))||0}
 function gmUnl(){return store.get(gmK('ul'))||[]}
-function gmCost(){return isPaidPro()?1:2}
+function gmCost(id,i){
+  var plan=currentPlan();
+  if(plan==='pro_plus'||(id==='A1'&&(i===0||plan==='plus'))) return 0;
+  if(plan==='plus'||(plan==='pro'&&id==='A1'&&i<6)) return 1;
+  return 2;
+}
 function gmSpent(){return gmUnl().reduce(function(s,k){var p=String(k).split('#');return s+(+p[1]||1)},0)}
 function gmHas(k){return gmUnl().some(function(x){return String(x).split('#')[0]===k})}
 function gmBal(){return Math.max(0,gmGot()-gmSpent())}
-function isLocked(id,i){
-  if(isAdmin()) return false;
-  if(isPaidPro()&&id==='A1'&&i<FREE_A1) return false;
-  return !gmHas(id+':'+i);
-}
+function isLocked(id,i){return gmCost(id,i)>0&&!gmHas(id+':'+i)}
 function gmUpd(){var e=$("#gbal"); if(e) e.textContent=gmBal();}
 function gmSync(){ return;
   if(!(sbOn()&&user&&user.type=='cloud'&&navigator.onLine)) return;
@@ -568,12 +572,21 @@ function gmLoad(){
   api('/rest/v1/profiles?select=gems,unlocked&id=eq.'+user.uid).then(function(r){ gmMerge(r&&r[0]); gmSync(); }).catch(function(){});
 }
 function gmAdd(n){ store.set(gmK('gb'),gmGot()+n); gmSync(); gmUpd(); }
-function gmOpen(id,i){
-  var c=gmCost(); if(gmBal()<c) return false;
-  var u=gmUnl(); if(!gmHas(id+':'+i)) u.push(id+':'+i+(c>1?'#'+c:''));
-  store.set(gmK('ul'),u);
-  if(isCloud()) srvCall('unlock_lesson',{p_key:id+':'+i,p_cost:c}).catch(function(e){ var k=id+':'+i, l=gmUnl().filter(function(x){return String(x).split('#')[0]!==k}); store.set(gmK('ul'),l); gmUpd(); toast((e&&e.message)||'Ochib bo‘lmadi'); });
-  return true;
+function gmOpen(id,i,cost){
+  var key=id+':'+i;
+  if(!isLocked(id,i)) return Promise.resolve();
+  if(gmCost(id,i)!==cost) return Promise.reject(new Error('Tarif o‘zgardi. Mavzuni qayta tanlang.'));
+  if(isCloud()){
+    var account=user.uid;
+    if(!navigator.onLine) return Promise.reject(new Error('Mavzuni ochish uchun internet kerak.'));
+    return sync().then(function(){
+      if(!sameCloudAccount(account)) throw new Error('Hisob o‘zgardi.');
+      return api('/rest/v1/rpc/unlock_plan_lesson','POST',{p_key:key,p_cost:cost});
+    }).then(function(state){if(sameCloudAccount(account)) gmMerge(state)});
+  }
+  if(gmBal()<cost) return Promise.reject(new Error('Olmos yetarli emas.'));
+  store.set(gmK('ul'),gmUnl().concat(key+(cost===2?'#2':'')));
+  return Promise.resolve();
 }
 function gmExchange(){
   var a=actLoad();
@@ -583,17 +596,27 @@ function gmExchange(){
   actAdd(0,0,-GEM_TOKENS); gmAdd(1);
   return true;
 }
-function ordTxt(o){return o.kind=='pro'?'Pro Plus · '+o.amount+' oy':o.kind=='gems'?o.amount+' olmos 💎':o.amount+' token'}
+function ordTxt(o){return o.kind=='pro'?'Plus · '+o.amount+' oy':o.kind=='gems'?o.amount+' olmos 💎':o.amount+' token'}
 function lockAsk(id,i){
   var m=$("#tm");
-  var c=gmCost();
+  var c=gmCost(id,i);
   if(gmBal()<c){
     toast('Bu mavzu qulflangan. Ochish uchun '+c+' 💎 kerak.');
     market(); return;
   }
   m.innerHTML='<b>🔒 '+id+' · '+(i+1)+'-mavzu</b><br>Ochish uchun '+c+' 💎 sarflanadi. Sizda: <b>'+gmBal()+'</b> 💎'+
     '<button class="btn" id="gopen" style="margin-top:10px">'+c+' 💎 evaziga ochish</button>';
-  $("#gopen").onclick=function(){ if(gmOpen(id,i)){ toast('Dars ochildi 🎉'); level(id); } else { market(); } };
+  $("#gopen").onclick=function(){
+    var b=this; b.disabled=true;
+    gmOpen(id,i,c).then(function(){
+      if(!b.isConnected) return;
+      toast('Dars ochildi 🎉'); level(id);
+    }).catch(function(e){
+      if(!b.isConnected) return;
+      b.disabled=false; toast(e.message);
+      refreshPlan();
+    });
+  };
 }
 function topicCount(id){
   var m = getMergedLessons(id);
@@ -612,7 +635,7 @@ function home(){
 }
 function level(id){
   var n=topicCount(id), items=getMergedLessons(id);
-  var h='<button class="back" id="bk">‹ Darajalar</button><h2>'+id+' darajasi</h2><p class="m">Mavzuni tanlang. 💎 Sizda: <b id="gbal">'+gmBal()+'</b></p><div class="grid">';
+  var h='<button class="back" id="bk">‹ Darajalar</button><h2>'+id+' darajasi</h2><p class="m">Mavzuni tanlang. 💎 Sizda: <b id="gbal">'+gmBal()+'</b></p><div class="grid" data-level="'+id+'" data-plan="'+currentPlan()+'">';
   for(var i=0;i<n;i++) h+='<button class="tp'+((items[i]&&items[i].v7?store.get("done:"+id+":"+i+"f")!=null:(store.get("done:"+id+":"+i)!=null||(items[i]&&!items[i].words&&anyDone(id,i))))?' done':'')+(isLocked(id,i)?' lk':'')+'" data-i="'+i+'">'+(isLocked(id,i)?'💎<small>'+(i+1)+'</small>':(i+1))+'</button>';
   $("#view").innerHTML=h+'</div><p class="msg m" id="tm" aria-live="polite"></p>';
   $("#bk").onclick=home;
@@ -685,10 +708,13 @@ function quiz(id,i,t,k,s){
   $("#view").innerHTML=h+'</div><div id="nx"></div>';
   var sb=$("#spq"); if(sb)sb.onclick=function(){speak(q.sq)}; if(q.sq)speak(q.sq);
   document.querySelectorAll(".op").forEach(function(b){b.onclick=function(){
-    var good=opts[+b.dataset.j]===right, pw=t.pts||[3,-1]; if(k===0&&t.onFirst)t.onFirst(); t.earned=(t.earned||0)+(good?pw[0]:pw[1]); actAdd(0,0,good?pw[0]:pw[1]);
+    var good=opts[+b.dataset.j]===right, points=t.pts||[3,-1];
+    var earned=good?quizReward(points[0]):points[1];
+    if(k===0&&t.onFirst)t.onFirst();
+    t.earned=(t.earned||0)+earned; actAdd(0,0,earned);
     document.querySelectorAll(".op").forEach(function(x){x.disabled=true; if(opts[+x.dataset.j]===right) x.classList.add("ok");});
     if(!good) b.classList.add("no");
-    $("#nx").innerHTML='<p class="msg"><b>'+(good?'✓ To‘g‘ri! +'+pw[0]+' token':'✗ Noto‘g‘ri. −1 token')+'</b>'+(q.e?'<br><span style="color:var(--mute)">'+esc(q.e)+'</span>':'')+'</p><button class="btn" style="margin-top:14px" id="nb">'+(k+1<N?'Keyingi savol':'Natijani ko‘rish')+'</button>';
+    $("#nx").innerHTML='<p class="msg"><b>'+(good?'✓ To‘g‘ri! +'+earned+' token':'✗ Noto‘g‘ri. −1 token')+'</b>'+(q.e?'<br><span style="color:var(--mute)">'+esc(q.e)+'</span>':'')+'</p><button class="btn" style="margin-top:14px" id="nb">'+(k+1<N?'Keyingi savol':'Natijani ko‘rish')+'</button>';
     sfx(good); if(q.sa)setTimeout(function(){speak(q.sa)},good?550:450); $("#nb").onclick=function(){quiz(id,i,t,k+1,s+(good?1:0))};
   }});
 }
@@ -1017,7 +1043,6 @@ function srvCall(fn,args){
   args=args||{};
   if(fn==='buy_ice')walletArgs={p_action:'ice',p_amount:args.p_n};
   else if(fn==='buy_gem')walletArgs={p_action:'gem',p_amount:1};
-  else if(fn==='unlock_lesson')walletArgs={p_action:'lesson',p_amount:1,p_lesson:args.p_key};
   return sync().then(function(){
     if(!sameCloudAccount(account))throw new Error('Kirish kerak.');
     if(!walletArgs)return api('/rest/v1/rpc/'+fn,'POST',args);
@@ -1053,9 +1078,12 @@ function iceModal(){
       .catch(function(e){ $("#icm").textContent=(e&&e.message)||'Xato'; }).then(function(){ bs.forEach(function(x){x.disabled=false}) });
   }});
 }
-function lbBadge(r){
-  var t=r.plan_until?Date.parse(r.plan_until):0; if(r.plan_until&&!isNaN(t)&&t<Date.now()) return '';
-  return r.plan=='pro_plus'?'<span class="pb pp">PRO+</span>':r.plan=='pro'?'<span class="pb">PRO</span>':'';
+function lbPlan(r){
+  if(r.id&&user&&r.id===user.uid) return currentPlan();
+  return activePlan(r,r.is_admin===true);
+}
+function lbBadge(plan){
+  return plan==='free'?'':'<span class="pb'+planClass(plan)+'">'+PLAN_NAMES[plan]+'</span>';
 }
 function syncRemoteContent(){
   if(!navigator.onLine) return;
@@ -1087,12 +1115,25 @@ function syncLessons(force){
     LEX=null; return true;
   }).catch(function(){return false});
 }
+function refreshPlan(){
+  if(!isCloud()||!navigator.onLine) return Promise.resolve();
+  var account=user.uid;
+  return sbProfile().then(function(pr){
+    if(!pr||!sameCloudAccount(account)) return;
+    var changed=user.plan!==pr.plan||user.plan_until!==(pr.plan_until||null);
+    user.plan=pr.plan; user.plan_until=pr.plan_until||null;
+    user.name=pr.username||user.name;
+    store.set('user',user); $("#who").textContent=user.name;
+    syncAvatarFromProfile(pr); mergeFrom(pr);
+    var grid=$("#view .grid[data-level]"), avatar=$("#view .avw[data-plan]"), plan=currentPlan();
+    if(grid&&grid.dataset.plan!==plan) level(grid.dataset.level);
+    if(avatar&&(changed||avatar.dataset.plan!==plan)) profil();
+  }).catch(function(){});
+}
 function cloudInit(){
   syncRemoteContent(); syncLessons(true);
-  if(!(sbOn()&&user&&user.type=='cloud'&&navigator.onLine))return;
-  var account=user.uid;
-  applyOrders();
-  sbProfile().then(function(pr){ if(!pr||!sameCloudAccount(account))return; user.plan=pr.plan; user.plan_until=pr.plan_until||null; user.name=pr.username||user.name; store.set('user',user); $("#who").textContent=user.name; syncAvatarFromProfile(pr); mergeFrom(pr); gmLoad()}).catch(function(){});
+  if(!isCloud()||!navigator.onLine)return;
+  applyOrders(); refreshPlan().then(gmLoad);
 }
 var IDLE=Date.now();
 ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,function(){IDLE=Date.now()},{passive:true})});
@@ -1105,12 +1146,13 @@ function startTimer(){
     if(got){tokUpd(); toast('Bugungi 5 daqiqa bajarildi! 🎉'); sync()}
   },5000);
   setInterval(sync,60000);
-  setInterval(function(){if(document.visibilityState==='visible')applyOrders()},30000);
+  setInterval(function(){if(document.visibilityState==='visible'){applyOrders(); refreshPlan()}},30000);
   document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState==='visible')applyOrders();
+    if(document.visibilityState==='visible'){applyOrders(); refreshPlan()}
     else sync();
   });
   window.addEventListener('online',function(){
+    refreshPlan();
     applyOrders().then(function(){var select=$("#lbSort"); if(select)loadLb(select.value)});
   });
 }
@@ -1174,11 +1216,11 @@ function loadLb(sortBy){
       for(var oi=0;oi<3;oi++){
         var idx=order[oi];
         if(!rows[idx]){ html+='<div class="pod"></div>'; continue; }
-        var r=rows[idx], place=idx+1, cls='p'+place;
+        var r=rows[idx], place=idx+1, cls='p'+place, plan=lbPlan(r);
         var initial=(r.username||'?').charAt(0).toUpperCase();
         var av=rowAvatar(r);
         var sub = sortBy==='streak' ? ('🔥 '+ (r.streak||0) +' kun') : (sortBy==='minutes' ? (Math.round(r.minutes||0)+' daq') : ((r.total!=null?r.total:(r.tokens||0))+' 🪙'));
-        html+='<div class="pod '+cls+'"><div class="avp" translate="no">'+(av?'<img alt="" src="'+esc(av)+'">':esc(initial))+'</div><div class="pn" translate="no">'+esc(r.username)+lbBadge(r)+'</div><div class="ps">'+sub+'</div><div class="pl">'+place+'</div></div>';
+        html+='<div class="pod '+cls+'"><div class="avp'+planClass(plan)+'" translate="no">'+(av?'<img alt="" src="'+esc(av)+'">':esc(initial))+'</div><div class="pn" translate="no">'+esc(r.username)+lbBadge(plan)+'</div><div class="ps">'+sub+'</div><div class="pl">'+place+'</div></div>';
       }
       pod.innerHTML=html;
     } else if(pod) pod.innerHTML='';
@@ -1186,12 +1228,12 @@ function loadLb(sortBy){
     // Ro‘yxat — hammasi
     $("#lb").innerHTML=rows.map(function(r,i){
       var sub = sortBy==='streak' ? ('🔥'+(r.streak||0)) : (sortBy==='minutes' ? (Math.round(r.minutes||0)+' daq') : ((r.total!=null?r.total:(r.tokens||0))+' 🪙'));
-      var isMe = rowIsMe(r), initial=(r.username||'?').charAt(0).toUpperCase(), av=rowAvatar(r);
-      return '<div class="lr'+(isMe?' me':'')+'"><span class="rk">'+(i+1)+'</span><span class="lrav" translate="no">'+(av?'<img alt="" src="'+esc(av)+'">':esc(initial))+'</span><span class="nm" translate="no">'+esc(r.username||'?')+lbBadge(r)+'</span><span class="sk">🔥'+(r.streak||0)+'</span><b>'+sub+'</b></div>';
+      var isMe = rowIsMe(r), plan=lbPlan(r), initial=(r.username||'?').charAt(0).toUpperCase(), av=rowAvatar(r);
+      return '<div class="lr'+(isMe?' me':'')+'"><span class="rk">'+(i+1)+'</span><span class="lrav'+planClass(plan)+'" translate="no">'+(av?'<img alt="" src="'+esc(av)+'">':esc(initial))+'</span><span class="nm" translate="no">'+esc(r.username||'?')+lbBadge(plan)+'</span><span class="sk">🔥'+(r.streak||0)+'</span><b>'+sub+'</b></div>';
     }).join('')||'<p class="m">Hozircha hech kim yo‘q.</p>';
   }
   sync().then(function(){
-    return api('/rest/v1/rpc/leaderboard2','POST',{}).catch(function(){return api('/rest/v1/rpc/leaderboard','POST',{})});
+    return api('/rest/v1/rpc/leaderboard_plans','POST',{}).catch(function(){return api('/rest/v1/rpc/leaderboard2','POST',{})}).catch(function(){return api('/rest/v1/rpc/leaderboard','POST',{})});
   }).then(function(rows){
     if(!Array.isArray(rows)) return rows;
     var hasAv=rows.some(function(r){ return r && Object.prototype.hasOwnProperty.call(r,'avatar'); });
@@ -1448,26 +1490,26 @@ function piSave(){
   if(f.k==='phone' && v && !/^\+?[0-9 ()\-]{7,20}$/.test(v)){ er.textContent='Telefon raqamni to‘g‘ri kiriting.'; return; }
   var o=pinfoGet(); o[f.k]=v; store.set(pinfoKey(),o); piEdit=null; renderPi();
 }
-function proBadge(){
-  if(isAdmin()) return '💎 Pro Plus · cheksiz';
-  if(isPaidPro()) return '💎 Pro Plus'+(user.plan_until?' · '+proLeftDays()+' kun qoldi':'');
-  if(isProPlus()) return '💎 Pro · sinov: '+Math.ceil(trialLeft()/864e5)+' kun qoldi';
-  return '';
+function proBadge(plan){
+  if(plan==='free') return '';
+  if(plan==='pro_plus') return 'Pro Plus · cheksiz';
+  var left=user.plan_until?Math.max(0,Math.ceil((Date.parse(user.plan_until)-Date.now())/864e5)):0;
+  return PLAN_NAMES[plan]+(left?' · '+left+' kun qoldi':'');
 }
 function profil(){
   piEdit=null; VK='ui';
   var a=sharedActivity(), si=streakInfo(a), lv=Math.floor(a.xp/100)+1, pr=a.xp%100,
       nq=Object.keys(a.d).reduce(function(s,k){return s+(a.d[k].q||0)},0),
       mins=Math.round(totalSecs(a)/60),
-      pp=isProPlus(), adm=isAdmin(), bd=proBadge(),
+      plan=currentPlan(), adm=isAdmin(), bd=proBadge(plan),
       initial=esc((user.name||'?').charAt(0).toUpperCase());
   var photo=''; try{photo=safeAvatarUrl(localStorage.getItem(avKey())||'')}catch(e){}
   var h =
     '<div style="text-align:center;padding:8px 0 4px">'+
-      '<div class="avw'+(pp?' glow':'')+'"><div class="av" id="avc" translate="no" style="width:88px;height:88px;font-size:40px;border:3px solid '+(pp?'#38bdf8':'var(--ac)')+'">'+(photo?'<img alt="" src="'+esc(photo)+'">':initial)+'</div>'+
+      '<div class="avw'+planClass(plan)+(bd?' glow':'')+'" data-plan="'+plan+'"><div class="av" id="avc" translate="no" style="width:88px;height:88px;font-size:40px">'+(photo?'<img alt="" src="'+esc(photo)+'">':initial)+'</div>'+
         '<button type="button" class="pen" id="ph" aria-label="Rasmni o‘zgartirish">✏️</button></div>'+
-      '<h2 style="margin:0 0 4px;font-size:22px" translate="no">'+esc(user.name)+(pp?' 💎':'')+'</h2>'+
-      (bd?'<span class="pro" style="margin-bottom:6px">'+bd+'</span>':'')+
+      '<h2 style="margin:0 0 4px;font-size:22px" translate="no">'+esc(user.name)+'</h2>'+
+      (bd?'<span class="pb'+planClass(plan)+'" style="margin-bottom:6px">'+bd+'</span>':'')+
       '<div><button type="button" class="btn alt phb" id="phb2">'+(photo?'📷 Rasmni almashtirish':'📷 Galereyadan rasm tanlash')+'</button>'+(photo?'<button type="button" class="btn alt phb" id="phx">Rasmni olib tashlash</button>':'')+'</div>'+
       (!isCloud()?'<p class="m" style="font-size:12px;margin:6px 0 0">Mehmon rejimida rasm faqat shu qurilmada saqlanadi. Marra bo‘limida hammaga ko‘rinishi uchun email bilan kiring.</p>':'')+
       '<input type="file" id="pf" accept="image/*" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0">'+
@@ -1476,7 +1518,7 @@ function profil(){
     '<div class="mc" style="margin-bottom:12px">'+
       '<div class="mh"><b>Daraja '+lv+'</b><span style="font-weight:700">'+a.xp+' 🪙</span></div>'+
       '<div class="bar"><i style="width:'+pr+'%"></i></div>'+
-      '<small style="color:var(--mute)">Keyingi darajagacha '+(100-pr)+' token · To‘g‘ri +3 · Xato −1</small>'+
+      '<small style="color:var(--mute)">Keyingi darajagacha '+(100-pr)+' token · Testda to‘g‘ri +'+quizReward(3)+' · Xato −1</small>'+
     '</div>'+
     '<div class="sg" style="margin-bottom:14px">'+
       '<div class="sc"><b>'+si.cur+'</b><small>Joriy marra 🔥</small></div>'+
@@ -1486,7 +1528,7 @@ function profil(){
     '</div>'+
     '<div class="mc"><div class="mh"><b>Shaxsiy ma’lumotlar</b><small style="color:var(--mute)">✏️ — tahrirlash</small></div><div id="pic"></div></div>'+
     (adm?'<button type="button" class="navbtn" id="adm"><i>🛠️</i><span>Admin panel<small>Foydalanuvchilar, buyurtmalar, darslar</small></span><b>›</b></button>':'')+
-    '<button type="button" class="navbtn" id="mkt"><i>🛒</i><span>Bozor<small>Pro Plus va tokenlar</small></span><b>›</b></button>'+
+    '<button type="button" class="navbtn" id="mkt"><i>🛒</i><span>Bozor<small>Tariflar, olmos va tokenlar</small></span><b>›</b></button>'+
     '<button type="button" class="navbtn" id="stg"><i>⚙️</i><span>Sozlamalar<small>Til, mavzu, hisob</small></span><b>›</b></button>';
   $("#view").innerHTML = h;
   renderPi();
@@ -1600,24 +1642,22 @@ var ST_TXT={pending:'⏳ Kutilmoqda',approved:'✅ Tasdiqlandi',done:'✅ Tasdiq
 function market(){
   VK='ui';
   var adm=isAdmin();
-  var h='<button class="back" id="bk">‹ Profil</button><h2>Bozor 🛒</h2><p class="m">Olmos, Pro Plus va tokenlarni shu yerdan sotib oling.</p>'+
+  var h='<button class="back" id="bk">‹ Profil</button><h2>Bozor 🛒</h2><p class="m">Olmos, token va tariflar</p>'+
     '<div class="mk gem"><span class="pro" style="background:linear-gradient(90deg,#8fe3ff,#a58bff)">💎 Olmos</span><h3 style="margin-top:8px">Sizda: <span id="gbal">'+gmBal()+'</span> 💎</h3>'+
-      '<p class="m" style="margin:0 0 6px">Oddiy: 1 dars = 2 💎 · Pro Plus: 1 dars = 1 💎</p>'+
+      '<p class="m" style="margin:0 0 6px">Oddiy tarifda A1 1-mavzu ochiq. Qolgan mavzular 2 💎.</p>'+
       GEM_PACKS.map(function(p){ return '<button class="btn alt gp" data-n="'+p.n+'"><span>💎 '+p.n+' olmos</span><b>'+fm(p.p)+' so‘m</b></button>'; }).join('')+
       '<button class="btn" id="gx" style="margin-top:12px">🪙 '+GEM_TOKENS+' token → 1 💎</button>'+
       '<small style="display:block;color:var(--mute);margin-top:6px">Tokeningiz: <span id="marketTokens">'+actLoad().xp+'</span> 🪙</small></div>'+
-    '<div class="mk pro"><span class="pro">💎 Pro Plus</span><h3 style="margin-top:8px">Pro Plus · 1 oy</h3>'+
-      '<div class="pr">'+fm(PRICE_PRO)+' <small>so‘m / oyiga</small></div>'+
-      '<p class="m" style="margin:0 0 12px">'+PRO_DAYS+' kun davomida Pro Plus: A1 dagi 1–'+FREE_A1+'-darslar bepul, qolgan darslar 1 💎 dan (oddiyda 2 💎). Muddat tugagach, qayta sotib olishingiz mumkin.'+
-        (adm?' <b>Sizda Pro Plus cheksiz.</b>':(isPaidPro()&&user.plan_until?' Hozirgi muddat: '+proLeftDays()+' kun qoldi, yangi oy ustiga qo‘shiladi.':''))+'</p>'+
-      '<button class="btn" id="b1"'+(adm?' disabled style="opacity:.5"':'')+'>Sotib olish</button></div>'+
+    '<div class="mk"><h3>Tariflar</h3>'+
+      '<p class="m"><span class="pb plan-pro">Pro</span> A1: 1-mavzu ochiq, 2–6-mavzular 1 💎. A1 7-mavzudan C1 70-mavzugacha 2 💎. Testda to‘g‘ri javob uchun ×2 token.</p>'+
+      '<p class="m"><span class="pb plan-plus">Plus</span> A1 ochiq. A2 dan C1 70-mavzugacha 1 💎.</p>'+
+      '<small>Pro va Plus tariflarini admin paneldan faollashtiradi.</small></div>'+
     '<div class="mk"><h3>🪙 '+TOKENS_PACK+' token</h3>'+
       '<div class="pr">'+fm(PRICE_TOKENS)+' <small>so‘m</small></div>'+
       '<button class="btn" id="b2"'+(adm?' disabled style="opacity:.5"':'')+'>Sotib olish</button></div>'+
     '<div class="mc" id="myo" hidden><div class="mh"><b>Buyurtmalarim</b></div><div id="myol"></div></div>';
   $("#view").innerHTML=h;
   $("#bk").onclick=profil;
-  $("#b1").onclick=function(){ buy('pro'); };
   document.querySelectorAll('.gp').forEach(function(b){ b.onclick=function(){ var n=+b.dataset.n; buy('gems',GEM_PACKS.filter(function(p){return p.n===n})[0]); }; });
   $("#gx").onclick=function(){ if(gmExchange()){ toast('1 💎 olmos olindi'); market(); } else toast(GEM_TOKENS+' token kerak. Sizda '+actLoad().xp+' 🪙'); };
   $("#b2").onclick=function(){ buy('tokens'); };
@@ -1641,7 +1681,7 @@ function shrinkImg(file,cb,err){
 }
 function buy(kind,pack){
   VK='ui';
-  var pro=kind==='pro', gem=kind==='gems', title=pro?'Pro Plus · 1 oy':gem?pack.n+' olmos 💎':TOKENS_PACK+' token', price=pro?PRICE_PRO:gem?pack.p:PRICE_TOKENS, amount=pro?1:gem?pack.n:TOKENS_PACK, RC=null;
+  var gem=kind==='gems', title=gem?pack.n+' olmos 💎':TOKENS_PACK+' token', price=gem?pack.p:PRICE_TOKENS;
   var cloud=!!(user&&user.type=='cloud'&&sbOn());
   var MSG='Deutschbek xarid · Username: '+((user&&user.name)||'?')+' · '+title.replace(' 💎','')+' · '+fm(price)+' so‘m';
   var h='<button class="back" id="bk">‹ Bozor</button><h2>Buyurtma</h2>'+
@@ -1727,20 +1767,15 @@ function admPatch(path,body){
   });
 }
 function admErr(x){ toast((x&&x.message)||'Xato yuz berdi.'); }
-function grantPro(uid,months){
-  return api('/rest/v1/profiles?select=plan,plan_until&id=eq.'+uid).then(function(rows){
-    var p=rows&&rows[0]; if(!p) throw new Error('Foydalanuvchi topilmadi.');
-    if(p.plan==='pro_plus' && !p.plan_until) throw new Error('Bu foydalanuvchida Pro Plus allaqachon muddatsiz.');
-    var base=Math.max(Date.now(), p.plan_until?Date.parse(p.plan_until):0);
-    return admPatch('/rest/v1/profiles?id=eq.'+uid,{plan:'pro_plus',plan_until:new Date(base+months*PRO_DAYS*864e5).toISOString()});
-  });
+function changePlan(uid,plan,grant){
+  return api('/rest/v1/rpc/admin_change_plan','POST',{p_user_id:uid,p_plan:plan,p_grant:grant});
 }
 function adminPanel(){
   if(!isAdmin()){ profil(); return; }
   VK='ui';
   var lvOpts=LEVELS.map(function(l){return '<option value="'+l.id+'">'+l.id+'</option>'}).join('');
   var h='<button class="back" id="bk">‹ Profil</button><h2>Admin panel 🛠️</h2><p class="m"><span translate="no">'+esc(user.email)+'</span> · Pro Plus cheksiz 💎</p>'+
-    '<div class="sg"><div class="sc"><b id="stU">…</b><small>Foydalanuvchilar</small></div><div class="sc"><b id="stP">…</b><small>Pro Plus</small></div></div>'+
+    '<div class="sg"><div class="sc"><b id="stU">…</b><small>Foydalanuvchilar</small></div><div class="sc"><b id="stP">…</b><small>Faol Pro va Plus</small></div></div>'+
     '<div class="mc"><div class="mh"><b>Buyurtmalar</b><button class="mini" id="oRef">↻</button></div><div id="ords"><p class="m">Yuklanmoqda…</p></div></div>'+
     '<div class="mc"><div class="mh"><b>Foydalanuvchilar</b></div>'+
       '<input type="text" id="uq" placeholder="Qidirish (username)"><div id="usrs"><p class="m">Yuklanmoqda…</p></div></div>'+
@@ -2302,7 +2337,7 @@ function admOrders(){
       var o=rows[+b.dataset.i]; b.disabled=true;
       if(b.dataset.a==='no'){ admPatch('/rest/v1/orders?id=eq.'+o.id,{status:'rejected'}).then(function(){toast('Qaytarildi.');admOrders()}).catch(admErr); return; }
       var p=(o.kind==='pro')
-        ? grantPro(o.user_id,o.amount).then(function(){return admPatch('/rest/v1/orders?id=eq.'+o.id,{status:'done'})})
+        ? api('/rest/v1/rpc/admin_approve_plan_order','POST',{p_id:o.id})
         : admPatch('/rest/v1/orders?id=eq.'+o.id,{status:'approved'});
       p.then(function(){ toast('Tasdiqlandi ✓'); admOrders(); admUsers(); }).catch(function(x){ b.disabled=false; admErr(x); });
     }; });
@@ -2314,7 +2349,7 @@ function admUsers(){
   api('/rest/v1/profiles?select=id,username,plan,plan_until,tokens&order=tokens.desc&limit=300').catch(function(){return api(q)}).then(function(rows){
     ADM_USERS=rows||[];
     if($("#stU")) $("#stU").textContent=ADM_USERS.length;
-    if($("#stP")) $("#stP").textContent=ADM_USERS.filter(function(u){return u.plan==='pro_plus'}).length;
+    if($("#stP")) $("#stP").textContent=ADM_USERS.filter(function(u){return u.id!==user.uid&&activePlan(u,false)!=='free'}).length;
     admUsersDraw();
   }).catch(function(){ if($("#usrs")) $("#usrs").innerHTML='<p class="m" style="margin:0">Foydalanuvchilarni yuklab bo‘lmadi.</p>'; });
 }
@@ -2324,19 +2359,20 @@ function admUsersDraw(){
   var list=ADM_USERS.filter(function(u){ return !f||String(u.username||'').toLowerCase().indexOf(f)>=0; }).slice(0,30);
   if(!list.length){ el.innerHTML='<p class="m" style="margin:0">Topilmadi.</p>'; return; }
   el.innerHTML=list.map(function(u,i){
-    var pro=u.plan==='pro_plus', until=u.plan_until?' · '+dt(u.plan_until).split(' ')[0]+' gacha':(pro?' · muddatsiz':'');
-    return '<div class="ad-row"><div class="t"><span translate="no">'+esc(u.username||'?')+(pro?' 💎':'')+'</span><span>'+(u.tokens||0)+' 🪙</span></div>'+
-      '<div class="s">'+(pro?'Pro Plus'+until:'Oddiy')+'</div>'+
-      '<button class="mini g" data-a="pro" data-i="'+i+'">+1 oy Pro</button>'+
-      (pro?'<button class="mini r" data-a="rm" data-i="'+i+'">Pro ni olish</button>':'')+
+    var admin=u.id===user.uid, plan=assignedPlan(u), active=activePlan(u,admin);
+    var until=admin?' · cheksiz':plan==='free'?'':u.plan_until?' · '+dt(u.plan_until).split(' ')[0]+(active==='free'?' · muddati tugagan':' gacha'):' · muddatsiz';
+    return '<div class="ad-row"><div class="t"><span translate="no">'+esc(u.username||'?')+'</span><span>'+(u.tokens||0)+' 🪙</span></div>'+
+      '<div class="s">'+PLAN_NAMES[admin?'pro_plus':plan]+until+'</div>'+
+      (admin?'':['pro','plus'].map(function(tier){
+        return '<button class="mini g" data-a="grant" data-plan="'+tier+'" data-i="'+i+'">+1 oy '+PLAN_NAMES[tier]+'</button>';
+      }).join('')+(plan==='free'?'':'<button class="mini r" data-a="revoke" data-plan="'+plan+'" data-i="'+i+'">'+PLAN_NAMES[plan]+'ni olish</button>'))+
       '<button class="mini" data-a="tk" data-i="'+i+'">+'+TOKENS_PACK+' 🪙</button>'+
       GEM_PACKS.map(function(g){ return '<button class="mini" data-a="gm" data-n="'+g.n+'" data-i="'+i+'">+'+g.n+' 💎</button>'; }).join('')+'</div>';
   }).join('');
   el.querySelectorAll('button[data-a]').forEach(function(b){ b.onclick=function(){
     var u=list[+b.dataset.i], a=b.dataset.a; b.disabled=true;
     var p;
-    if(a==='pro') p=grantPro(u.id,1);
-    else if(a==='rm') p=admPatch('/rest/v1/profiles?id=eq.'+u.id,{plan:'free',plan_until:null});
+    if(a==='grant'||a==='revoke') p=changePlan(u.id,b.dataset.plan,a==='grant');
     else {
       var kind=a==='gm'?'gems':'tokens', amount=a==='gm'?+b.dataset.n:TOKENS_PACK;
       b.dataset.requestId=b.dataset.requestId||crypto.randomUUID();
@@ -2351,7 +2387,7 @@ function admUsersDraw(){
         },'return=minimal').then(function(){toast('Sovg‘a navbatga yozildi. Supabase sozlangach hisobga qo‘shiladi.')});
       });
     }
-    p.then(function(){ if(a==='pro'||a==='rm')toast('Bajarildi ✓'); admUsers(); }).catch(function(x){ b.disabled=false; admErr(x); });
+    p.then(function(){ if(a==='grant'||a==='revoke')toast('Tarif yangilandi ✓'); admUsers(); }).catch(function(x){ b.disabled=false; admErr(x); });
   }; });
 }
 function anyDone(id,i){return ['v0','v1','v2','x'].some(function(k){return store.get('done:'+id+':'+i+k)!=null})}
@@ -2459,8 +2495,8 @@ function finalIntro(id,i,t){
   if(!qs.length){ toast('Umumiy test uchun savol yo‘q.'); return; }
   var att=(store.get('att:'+id+':'+i)||0)+1, pt=att==1?3:att==2?2:1;
   var h='<button class="back" id="bk">‹ '+(i+1)+'-mavzu</button><h2>🏆 Umumiy test</h2>'+
-    '<p class="m">'+qs.length+' ta savol. Bu sizning <b>'+att+'-urinishingiz</b>: to‘g‘ri javob <b>+'+pt+'</b> token, xato javob <b>−1</b> token.</p>'+
-    '<div class="card"><dl><dt>1-urinish</dt><dd>+3 / −1</dd><dt>2-urinish</dt><dd>+2 / −1</dd><dt>3-urinish va keyingilari</dt><dd>+1 / −1</dd></dl></div>'+
+    '<p class="m">'+qs.length+' ta savol. Bu sizning <b>'+att+'-urinishingiz</b>: to‘g‘ri javob <b>+'+quizReward(pt)+'</b> token, xato javob <b>−1</b> token.</p>'+
+    '<div class="card"><dl><dt>1-urinish</dt><dd>+'+quizReward(3)+' / −1</dd><dt>2-urinish</dt><dd>+'+quizReward(2)+' / −1</dd><dt>3-urinish va keyingilari</dt><dd>+'+quizReward(1)+' / −1</dd></dl></div>'+
     '<button class="btn" id="go">Boshlash</button>';
   $("#view").innerHTML=h;
   $("#bk").onclick=function(){menu7(id,i,t)};
