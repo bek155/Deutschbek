@@ -1,5 +1,5 @@
--- Deutschbek: Pro va Plus tariflari. Ilovaning 235-versiyasidan oldin ishga tushiring.
--- supabase_setup.sql va supabase_chat.sql avval bajarilgan bo‘lishi kerak.
+-- Deutschbek: Pro va Plus tariflari. Ilovaning 236-versiyasidan oldin ishga tushiring.
+-- supabase_setup.sql, supabase_chat.sql va supabase_account.sql avval bajarilgan bo‘lishi kerak.
 begin;
 
 alter table public.profiles add column if not exists avatar text;
@@ -158,7 +158,7 @@ begin
   ) as lessons;
 
   if cost > 0 and not already_open then
-    if p_cost is distinct from cost then
+    if p_cost is not null and p_cost <> cost then
       raise exception 'Tarif o‘zgardi. Mavzuni qayta tanlang.';
     end if;
     if coalesce(profile.gems, 0) - spent < cost then
@@ -175,6 +175,45 @@ end;
 $$;
 revoke all on function public.unlock_plan_lesson(text,integer) from public, anon;
 grant execute on function public.unlock_plan_lesson(text,integer) to authenticated;
+
+-- Avvalgi ilovada ham bir xil mavzu narxi qo‘llanadi.
+create or replace function public.use_account_wallet(p_action text, p_amount integer, p_lesson text default null)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  account uuid := auth.uid();
+  profile public.profiles%rowtype;
+  ice_balance integer;
+  cost integer;
+begin
+  if account is null then raise insufficient_privilege; end if;
+  select * into profile from public.profiles where id=account for update;
+  if not found then raise exception 'Foydalanuvchi profili topilmadi.'; end if;
+  insert into public.account_wallet (user_id) values (account) on conflict do nothing;
+  case p_action
+    when 'ice' then
+      if p_amount is null or p_amount not between 1 and 10 then raise invalid_parameter_value; end if;
+      cost := 100*p_amount;
+      if coalesce(profile.tokens,0)<cost then raise exception 'Token yetarli emas.'; end if;
+      update public.profiles set tokens=tokens-cost where id=account returning * into profile;
+      update public.account_wallet set ice=ice+p_amount where user_id=account;
+    when 'gem' then
+      if coalesce(profile.tokens,0)<200 then raise exception 'Token yetarli emas.'; end if;
+      update public.profiles set tokens=tokens-200,gems=coalesce(gems,0)+1 where id=account returning * into profile;
+    when 'lesson' then
+      perform public.unlock_plan_lesson(p_lesson, null);
+      select * into profile from public.profiles where id=account;
+    else raise invalid_parameter_value;
+  end case;
+  select ice into ice_balance from public.account_wallet where user_id=account;
+  return jsonb_build_object('tokens',profile.tokens,'gems',profile.gems,'unlocked',coalesce(profile.unlocked,''),'ice',ice_balance);
+end;
+$$;
+revoke all on function public.use_account_wallet(text,integer,text) from public, anon;
+grant execute on function public.use_account_wallet(text,integer,text) to authenticated;
 
 -- Yangi tarif narxi serverda tekshiriladi. Eski narx qabul qiluvchi RPC yopiladi.
 do $$
