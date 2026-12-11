@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 232;
+var APP_VERSION = 233;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
@@ -823,7 +823,7 @@ function streakInfo(a){
   var keys=Object.keys(a.d).filter(function(k){return isAct(a.d[k])}).sort(), best=0, run=0, prev=null;
   keys.forEach(function(k){var t=new Date(k+'T00:00:00'); if(prev&&Math.round((t-prev)/864e5)==1)run++; else run=1; if(run>best)best=run; prev=t});
   var o={cur:cur,best:best,days:keys.length,ice:0,burned:false,lost:0}, sv=isCloud()&&store.get('srv');
-  if(sv){ o.cur=Math.max(sv.live||0,(sv.streak||0)+(isAct(a.d[dstr()])?1:0)); o.best=Math.max(sv.best||0,o.cur); o.ice=sv.ice||0; o.lost=sv.lost||0; o.burned=!!sv.burned&&o.cur===0; }
+  if(sv){ o.cur=Math.max(o.cur,sv.live||0,(sv.streak||0)+(isAct(a.d[dstr()])?1:0)); o.best=Math.max(o.best,sv.best||0,o.cur); o.ice=sv.ice||0; o.lost=sv.lost||0; o.burned=!!sv.burned&&o.cur===0; }
   return o;
 }
 // ---------- Supabase (bulut) ----------
@@ -837,7 +837,9 @@ function chk(r){
     else if(/invalid login/i.test(m))m='Email yoki parol noto‘g‘ri.';
     else if(/already registered/i.test(m))m='Bu email allaqachon ro‘yxatdan o‘tgan. “Kirish” ni tanlang.';
     else if(/password/i.test(m)&&/6/.test(m))m='Parol kamida 6 belgidan iborat bo‘lsin.';
-    throw new Error(m);
+    var error=new Error(m);
+    error.code=j.code;
+    throw error;
   });
 }
 function saveSess(d){store.set('sb',{at:d.access_token,rt:d.refresh_token,exp:Date.now()+(d.expires_in||3600)*1000,uid:d.user&&d.user.id,email:d.user&&d.user.email})}
@@ -890,16 +892,72 @@ function saveCloudAvatar(dataUrl){
 }
 function mergeFrom(pr){if(isCloud()||!pr||store.get('tkd'))return; var a=actLoad(); if(pr.tokens>a.xp){a.xp=pr.tokens; store.set('act',a); tokUpd()}}
 function isCloud(){return !!(sbOn()&&user&&user.type=='cloud')}
-function pendAdd(k,n){ if(!isCloud())return; var p=store.get('pend')||{s:0,p:0,m:0}; p[k]=(p[k]||0)+n; store.set('pend',p)}
-var SYNCP=Promise.resolve();
-function doSync(){
-  if(!isCloud()||!navigator.onLine) return Promise.resolve();
-  var pd=store.get('pend')||{s:0,p:0,m:0}; store.set('pend',{s:0,p:0,m:0});
-  return api('/rest/v1/rpc/sync_state','POST',{p_secs:pd.s|0,p_plus:pd.p|0,p_minus:pd.m|0}).then(applySrv).catch(function(){
-    var q=store.get('pend')||{s:0,p:0,m:0}; store.set('pend',{s:(q.s||0)+pd.s,p:(q.p||0)+pd.p,m:(q.m||0)+pd.m});
+function pendingFor(account,change){
+  var key='pend:'+account;
+  function run(){
+    var pending=store.get(key)||{days:{}};
+    var result=change(pending);
+    store.set(key,pending);
+    return result;
+  }
+  return navigator.locks?navigator.locks.request(key,run):Promise.resolve().then(run);
+}
+function pendAdd(k,n,day){
+  if(!isCloud()||!user.uid)return;
+  return pendingFor(user.uid,function(pending){
+    if(day)pending.days[day]=(pending.days[day]||0)+n;
+    else pending[k]=(pending[k]||0)+n;
   });
 }
-function sync(){ if(!isCloud()||!navigator.onLine) return Promise.resolve(); SYNCP=SYNCP.then(doSync,doSync); return SYNCP; }
+function migratePending(){
+  if(!isCloud()||!user.uid)return;
+  pendingFor(user.uid,function(pending){
+    var legacy=store.get('pend');
+    if(!legacy||pending.legacyMigrated)return;
+    ['s','p','m'].forEach(function(k){pending[k]=(pending[k]||0)+(legacy[k]||0)});
+    pending.legacyMigrated=true;
+  }).then(function(){store.del('pend')});
+}
+var SYNCP=Promise.resolve();
+function doSync(account){
+  function connected(){return isCloud()&&user.uid===account&&navigator.onLine}
+  if(!connected())return Promise.resolve();
+  return pendingFor(account,function(pending){
+    if(!pending.batch&&(pending.s||pending.p||pending.m||Object.keys(pending.days).length)){
+      pending.batch={id:crypto.randomUUID(),days:pending.days,s:pending.s||0,p:pending.p||0,m:pending.m||0};
+      pending.days={};
+      pending.s=pending.p=pending.m=0;
+    }
+    return pending.batch;
+  }).then(function(batch){
+    if(!connected())return;
+    var empty={p_secs:0,p_plus:0,p_minus:0};
+    if(!batch)return api('/rest/v1/rpc/sync_state','POST',empty).then(function(result){
+      if(connected())applySrv(result);
+    });
+    return api('/rest/v1/rpc/sync_marra_batch','POST',{
+      p_batch_id:batch.id,p_days:batch.days,p_legacy_secs:batch.s,p_plus:batch.p,p_minus:batch.m
+    }).catch(function(error){
+      if(error.code!=='PGRST202'||!connected())throw error;
+      // SQL yangilanmaguncha eski sinxronlash usuli ishlashda davom etadi.
+      var seconds=Object.values(batch.days).reduce(function(total,n){return total+n},batch.s);
+      return api('/rest/v1/rpc/sync_state','POST',{p_secs:seconds,p_plus:batch.p,p_minus:batch.m});
+    }).then(function(result){
+      return pendingFor(account,function(pending){
+        if(pending.batch&&pending.batch.id===batch.id)delete pending.batch;
+      }).then(function(){if(connected())applySrv(result)});
+    });
+  }).catch(function(){ /* Tasdiqlanmagan vaqt keyingi ulanishda qayta yuboriladi. */ });
+}
+function sync(){
+  if(!isCloud()||!user.uid||!navigator.onLine)return Promise.resolve();
+  var account=user.uid,key='marra-sync:'+account;
+  function run(){
+    return navigator.locks?navigator.locks.request(key,function(){return doSync(account)}):doSync(account);
+  }
+  SYNCP=SYNCP.then(run,run);
+  return SYNCP;
+}
 function srvCall(fn,args){ return sync().then(function(){ return api('/rest/v1/rpc/'+fn,'POST',args||{}) }).then(applySrv); }
 function applySrv(r){
   if(!r||typeof r.tokens!=='number') return r;
@@ -907,7 +965,7 @@ function applySrv(r){
   (r.frozen||[]).forEach(function(k){ var d=a.d[k]||(a.d[k]={q:0,c:0,t:0}); d.fz=1 });
   store.set('act',a); store.set(gmK('gb'),r.gems||0);
   if(r.unlocked){ var u=gmUnl(); r.unlocked.split(',').forEach(function(k){ if(k&&u.indexOf(k)<0)u.push(k) }); store.set(gmK('ul'),u) }
-  store.set('srv',r); tokUpd(); gmUpd(); iceUpd();
+  store.set('srv',r); tokUpd(); gmUpd(); iceUpd(); refreshMarra();
   if(r.gift) toast('🎁 Sovg‘a: +300 🪙 token, +2 💎 olmos, +2 ❄️ muz!');
   return r;
 }
@@ -965,19 +1023,24 @@ function syncLessons(force){
 function cloudInit(){
   syncRemoteContent(); syncLessons(true);
   if(!(sbOn()&&user&&user.type=='cloud'&&navigator.onLine))return;
-  sbProfile().then(function(pr){ if(!pr)return; user.plan=pr.plan; user.plan_until=pr.plan_until||null; user.name=pr.username||user.name; store.set('user',user); $("#who").textContent=user.name; syncAvatarFromProfile(pr); mergeFrom(pr); sync(); gmLoad(); applyOrders()}).catch(function(){});
+  sync();
+  sbProfile().then(function(pr){ if(!pr)return; user.plan=pr.plan; user.plan_until=pr.plan_until||null; user.name=pr.username||user.name; store.set('user',user); $("#who").textContent=user.name; syncAvatarFromProfile(pr); mergeFrom(pr); gmLoad(); applyOrders()}).catch(function(){});
 }
 var IDLE=Date.now();
 ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,function(){IDLE=Date.now()},{passive:true})});
 function startTimer(){
   setInterval(function(){
     if(!user||document.visibilityState!=='visible'||Date.now()-IDLE>60000)return;
-    var a=actLoad(),t=dstr(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0}), b=r.t||0; r.t=b+5; pendAdd('s',5);
+    var a=actLoad(),t=dstr(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0}), b=r.t||0; r.t=b+5; pendAdd('s',5,t);
     var got=(b<300&&r.t>=300); if(got)a.xp+=5;
-    store.set('act',a); if(got){tokUpd(); toast('Bugungi 5 daqiqa bajarildi! Marra +1 va +5 token 🎉'); sync()}
+    store.set('act',a); refreshMarra();
+    if(got){tokUpd(); toast('Bugungi 5 daqiqa bajarildi! Marra +1 va +5 token 🎉'); sync()}
   },5000);
   setInterval(sync,60000);
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')sync()});
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('online',function(){
+    sync().then(function(){var select=$("#lbSort"); if(select)loadLb(select.value)});
+  });
 }
 // ---------- kirish (bulut) ----------
 (function(){
@@ -1088,21 +1151,27 @@ function calMonth(y,m,a){
   return '<div class="mc"><div class="mh"><b>'+MO[m]+' '+y+'</b><span>'+cnt+'/'+dn+'</span></div><div class="cal">'+WD.map(function(x){return '<small>'+x+'</small>'}).join('')+cells+'</div></div>';
 }
 function fmt(x){return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2)}
-function marra(){
+function refreshMarra(){
+  var progress=$("#marraProgress"), history=$("#marraHistory");
+  if(!progress||!history)return;
   var a=actLoad(), si=streakInfo(a), t=a.d[dstr()]||{q:0,c:0,t:0}, sec=t.t||0, done=sec>=300, p=Math.min(1,sec/300);
   var nx=MS.filter(function(m){return m>si.cur})[0]||si.cur, now=new Date(), wd=(now.getDay()+6)%7, wk='';
   for(var i=0;i<7;i++){var d=new Date(now); d.setDate(now.getDate()-wd+i); var k=dstr(d); wk+='<div class="wd"><span class="dot'+(isAct(a.d[k])?' on':(a.d[k]&&a.d[k].fz?' fz':''))+(k==dstr()?' td':'')+'">'+d.getDate()+'</span><small>'+WD[i]+'</small></div>'}
   var pm=new Date(now.getFullYear(),now.getMonth()-1,1);
-  $("#view").innerHTML='<div class="mt"><h2>Marra</h2><button class="icechip" id="ice" aria-label="Muz sotib olish">❄️ <b id="icen">'+(si.ice||0)+'</b></button></div><div class="hero'+(si.burned?' burn':'')+'"><div class="rw">'+ring(p)+'<div class="rc">'+(done?'<i class="ck">✓</i><span>Bugungi reja bajarildi</span>':'<b>'+fmt(sec)+'</b><span>/ 5:00 daqiqa</span>')+'</div></div><div class="tr">'+treeOf(si.cur)+'</div></div>'+
+  progress.innerHTML='<div class="hero'+(si.burned?' burn':'')+'"><div class="rw">'+ring(p)+'<div class="rc">'+(done?'<i class="ck">✓</i><span>Bugungi reja bajarildi</span>':'<b>'+fmt(sec)+'</b><span>/ 5:00 daqiqa</span>')+'</div></div><div class="tr">'+treeOf(si.cur)+'</div></div>'+
   '<div class="ban'+(si.burned?' red':'')+'">'+(si.burned?'🔥 Marra kuydi ('+si.lost+' kun). Bugun 5 daqiqa o‘qib, yangidan boshlang. ❄️ Muz olib qo‘ying!':done?'Bugun 5 daqiqa bajarildi! Marra: '+si.cur+' kun ✓':'Kuniga 5 daqiqa ilovada bo‘ling: marra ortadi va +5 token olasiz')+'</div>'+
-  '<div class="sg"><div class="sc"><b>'+si.cur+' kun</b><small>Joriy marra 📅</small></div><div class="sc"><b>'+nx+' kun</b><small>Keyingi marra 🏆</small></div><div class="sc"><b>'+a.xp+'</b><small>Tokenlar 🪙</small></div><div class="sc"><b>'+si.best+' kun</b><small>Eng uzun marra 🔥</small></div></div>'+
+  '<div class="sg"><div class="sc"><b>'+si.cur+' kun</b><small>Joriy marra 📅</small></div><div class="sc"><b>'+nx+' kun</b><small>Keyingi marra 🏆</small></div><div class="sc"><b>'+a.xp+'</b><small>Tokenlar 🪙</small></div><div class="sc"><b>'+si.best+' kun</b><small>Eng uzun marra 🔥</small></div></div>';
+  history.innerHTML='<div class="mc"><div class="mh"><b>Shu hafta</b></div><div class="wk">'+wk+'</div></div>'+
+  calMonth(now.getFullYear(),now.getMonth(),a)+calMonth(pm.getFullYear(),pm.getMonth(),a)+
+  '<p class="m" style="text-align:center">Boshlangan: '+esc(a.s)+' · Faol kunlar: '+si.days+' · Jami: '+Math.round(totalSecs(a)/60)+' daq.</p>';
+}
+function marra(){
+  $("#view").innerHTML='<div class="mt"><h2>Marra</h2><button class="icechip" id="ice" aria-label="Muz sotib olish">❄️ <b id="icen">'+streakInfo(actLoad()).ice+'</b></button></div><div id="marraProgress"></div>'+
   '<div class="mc"><div class="mh"><b>Reyting 🏆</b><span id="lbme"></span></div>'+
   '<div class="lb-filter"><select id="lbSort"><option value="streak">Marra bo‘yicha</option><option value="tokens">Jami token</option><option value="minutes">Vaqt bo‘yicha</option></select></div>'+
   '<div id="podium" class="podium"></div>'+
-  '<div id="lb" class="lb"><p class="m">Yuklanmoqda…</p></div></div>'+
-  '<div class="mc"><div class="mh"><b>Shu hafta</b></div><div class="wk">'+wk+'</div></div>'+
-  calMonth(now.getFullYear(),now.getMonth(),a)+calMonth(pm.getFullYear(),pm.getMonth(),a)+
-  '<p class="m" style="text-align:center">Boshlangan: '+esc(a.s)+' · Faol kunlar: '+si.days+' · Jami: '+Math.round(totalSecs(a)/60)+' daq.</p>';
+  '<div id="lb" class="lb"><p class="m">Yuklanmoqda…</p></div></div><div id="marraHistory"></div>';
+  refreshMarra();
   window.scrollTo(0,0); loadLb();
   $("#ice").onclick=iceModal; iceUpd();
   var sel=$("#lbSort"); if(sel)sel.onchange=function(){loadLb(sel.value)};
@@ -2680,6 +2749,7 @@ new MutationObserver(function(muts){
 ['home','level','marra','profil','updates','market','settings','adminPanel','buy'].forEach(function(nm){ var f=window[nm]; window[nm]=function(){ VK='ui'; return f.apply(this,arguments); }; });
 ['lesson','quiz','menu','read','cards','matchGame','menuV','doc','menu7','wview','wtest','finalIntro','examHome','examLevels','examSkills','examTopics','examStart','examRun'].forEach(function(nm){ var f=window[nm]; window[nm]=function(){ VK='lesson'; return f.apply(this,arguments); }; });
 cyrStatic();
+migratePending();
 
 show();
 cloudInit(); startTimer();
