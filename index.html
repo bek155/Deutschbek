@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 238;
+var APP_VERSION = 239;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":239,"notes":["Barcha A1 darslariga batafsil grammatika, misollar va suhbatlar qo‘shildi.","Mustaqil mashqlarning javobini bosib ochish va nemischa namunalarni tinglash mumkin.","Har darsdagi 25 ta majburiy so‘z mavzu lug‘atidan alohida."]},
   {"version":238,"notes":["A1 uchun ketma-ket 30 ta dars tayyorlandi.","O‘qish bo‘limida nemischa so‘z va gaplarning o‘zbekcha talaffuzi berildi.","Har bir A1 darsida 25 ta majburiy so‘z va 30 savolli umumiy test bor."]},
   {"version":237,"notes":["Yuqori paneldagi qo‘ng‘iroqda yangi versiyalar va ulardagi o‘zgarishlarni ko‘rish mumkin.","Yangi versiya chiqsa, ilova avtomatik xabar beradi.","Bozorda olmos yoki token tanlanganda admin bilan chat ochiladi va xarid matni tayyorlanadi."]},
   {"version":236,"notes":["Pro va Plus tariflari ajratildi. Pro testdagi to‘g‘ri javoblar uchun ikki baravar token beradi, Plus esa A1 mavzularini ochadi.","Admin panelidan Pro va Plus tariflarini berish yoki olib tashlash mumkin."]}
@@ -80,6 +81,10 @@ body.logged-in #login{display:none!important;height:0!important;overflow:hidden!
 .mk.gem{border-color:#7b6cf0}.gp{display:flex!important;justify-content:space-between;align-items:center;margin-top:8px}
 .tp.done{background:var(--gold);border-color:var(--gold);color:#111}
 .dh{margin:22px 0 8px}h3.dh{font-size:19px}h4.dh{font-size:16px}.dp{line-height:1.7;margin:0 0 12px}
+.a1-audio{background:none;border:0;padding:0;text-align:start;font-weight:700;text-decoration:underline dotted;text-underline-offset:3px;overflow-wrap:anywhere}
+.a1-check{padding:12px 14px;margin-bottom:10px}
+.a1-check summary{cursor:pointer;font-weight:600}
+.a1-check p{margin:10px 0 0}
 .nt{border-left:5px solid var(--gold);background:var(--card);padding:12px 14px;border-radius:8px;margin:0 0 16px;line-height:1.6}
 .tb{overflow-x:auto;margin:0 0 16px}.tb table{border-collapse:collapse;width:100%;font-size:14px}.tb th{background:var(--blk);color:#fff;text-align:left;padding:8px}.tb td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;min-width:70px}
 .c1{color:#1f3864}.c2{color:#1b7a3e}.a-der{color:#2a62d6;font-weight:700}.a-die{color:#d62a2a;font-weight:700}.a-das{color:#1f8a3b;font-weight:700}
@@ -306,7 +311,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Gute Nacht!»ni qachon aytasiz?", "Uxlagani ketayotgan odamga", "Ertalab salomlashganda", "Odamning ismini so‘raganda"],
       ["«Ertagacha!» qaysi ibora?", "Bis morgen!", "Bis später!", "Bis bald!"]
     ],
-    "vocabulary": [
+    "words": [
       ["Hallo!", "Salom!", "halo"],
       ["Guten Morgen!", "Xayrli tong!", "guten morgen"],
       ["Guten Tag!", "Xayrli kun!", "guten tak"],
@@ -314,7 +319,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["Gute Nacht!", "Xayrli tun!", "gute naxt"],
       ["Tschüss!", "Xayr!", "chyus"],
       ["Auf Wiedersehen!", "Ko‘rishguncha!", "auf viderzeyen"],
-      ["Wie geht es dir?", "Qalaysan?", "vi geyt es dir"],
+      ["Wie geht es dir?", "Qalaysan?", "vi geyt es dir"]
+    ],
+    "must": [
       ["Wie geht es Ihnen?", "Qalaysiz?"],
       ["Danke!", "Rahmat!"],
       ["Bitte!", "Arzimaydi!"],
@@ -331,7 +338,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["nein", "yo‘q"],
       ["auch", "ham"],
       ["heute", "bugun"],
-      ["morgen", "ertaga"]
+      ["morgen", "ertaga"],
+      ["der Gruß", "salom, salom yo‘llash"],
+      ["grüßen", "salom bermoq"],
+      ["sich verabschieden", "xayrlashmoq"],
+      ["Willkommen!", "Xush kelibsiz!"],
+      ["Entschuldigung!", "Kechirasiz!"],
+      ["Schön, Sie zu sehen!", "Sizni ko‘rganimdan xursandman!"],
+      ["Guten Appetit!", "Yoqimli ishtaha!"],
+      ["der Besucher", "tashrif buyuruvchi"]
+    ],
+    "grammar": [
+      ["1. Suhbatni boshlash", "Uchrashganda avval salom bering. «Hallo!» (halo) kunning turli vaqtida ishlatiladi va tanishlar bilan tabiiy eshitiladi. Do‘kon, ishxona yoki qabulxonada «Guten Tag!» (guten tak) xavfsiz tanlov. Ertalab «Guten Morgen!» (guten morgen), kechga yaqin «Guten Abend!» (guten abent) deyish mumkin."],
+      ["2. Kim bilan gaplashyapsiz?", "Nemischada yaqin odamga «du» (du), rasmiy vaziyatda «Sie» (zi) deyiladi. «Wie geht es dir?»dagi «dir» (dir) — tanish odamga, «Wie geht es Ihnen?»dagi «Ihnen» (inen) — sizlab murojaat qilgan odamga. Hozir bu shakllarni bir butun ibora sifatida yodlang. Javobdan keyin suhbatni davom ettirish uchun «Und dir?» (unt dir) yoki «Und Ihnen?» (unt inen) deng."],
+      ["3. Suhbatni tugatish", "«Tschüss!» (chyus) do‘stona xayrlashuv, «Auf Wiedersehen!» (auf viderzeyen) rasmiyroq. Qachon ko‘rishishingiz ma’lum bo‘lsa, «Bis morgen!» (bis morgen) kabi vaqtni qo‘shing. Kechqurun uchrashganda «Guten Abend!», uyquga ketayotgan odamga esa «Gute Nacht!» (gute naxt) deyiladi."]
+    ],
+    "dialogue": [
+      ["Guten Abend! Wie geht es Ihnen?", "guten abent! vi geyt es inen?", "Xayrli kech! Qalaysiz?"],
+      ["Danke, sehr gut. Und Ihnen?", "danke, zea gut. unt inen?", "Rahmat, juda yaxshi. O‘zingiz-chi?"],
+      ["Ganz gut, danke. Auf Wiedersehen!", "gants gut, danke. auf viderzeyen!", "Ancha yaxshi, rahmat. Ko‘rishguncha!"],
+      ["Auf Wiedersehen! Bis morgen!", "auf viderzeyen! bis morgen!", "Ko‘rishguncha! Ertagacha!"]
+    ],
+    "pitfalls": [
+      "Kechqurun tanishingizni ilk ko‘rganingizda «Gute Nacht!» demang. Bu ibora odatda uyqu oldidan yoki kechasi xayrlashayotganda aytiladi.",
+      "Suhbatni sizlab boshlasangiz, shu suhbatda hol-ahvolni ham «Ihnen» bilan so‘rang. «Und dir?»ga birdan o‘tish ohangni o‘zgartiradi."
+    ],
+    "selfCheck": [
+      ["Ertalab ishxonaga kirdingiz. Birinchi salomingiz qanday bo‘ladi?", "Guten Morgen!", "guten morgen", "Bu tonggi salom."],
+      ["Qabulxonadagi xodimdan hol-ahvol so‘rang.", "Wie geht es Ihnen?", "vi geyt es inen", "Rasmiy murojaatda «Ihnen» ishlatiladi."],
+      ["Do‘stingiz bilan ertaga ko‘rishasiz. Qanday xayrlashasiz?", "Bis morgen!", "bis morgen", "«bis» davomiylik chegarasini, «morgen» ertani bildiradi."]
     ]
   },
   {
@@ -352,7 +387,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["Ismingizni aytish uchun to‘g‘ri gapni tanlang.", "Ich heiße Ali.", "Ich wohne Ali.", "Ich buchstabiere in Ali."],
       ["«Können Sie das wiederholen?» nimani so‘raydi?", "Qayta aytishni", "Ismni o‘zgartirishni", "Xat yozishni"]
     ],
-    "vocabulary": [
+    "words": [
       ["der Name", "nom, ism", "der name"],
       ["der Vorname", "ism", "der forname"],
       ["der Nachname", "familiya", "der naxname"],
@@ -360,12 +395,14 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["das Alphabet", "alifbo", "das alfabet"],
       ["buchstabieren", "harflab aytmoq", "buxshtabiren"],
       ["schreiben", "yozmoq", "shrayben"],
-      ["heißen", "atalmoq", "haysen"],
+      ["heißen", "atalmoq", "haysen"]
+    ],
+    "must": [
       ["Ich heiße …", "Mening ismim …"],
       ["Wie heißt du?", "Isming nima?"],
       ["Wie heißen Sie?", "Ismingiz nima?"],
       ["Wie schreibt man das?", "Bu qanday yoziladi?"],
-      ["mein Name", "mening ismim"],
+      ["die Namensangabe", "ism haqidagi ma’lumot"],
       ["Ihr Name", "sizning ismingiz"],
       ["der Punkt", "nuqta"],
       ["das Formular", "anketa"],
@@ -377,7 +414,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["langsam", "sekin"],
       ["noch einmal", "yana bir marta"],
       ["wiederholen", "takrorlamoq"],
-      ["Können Sie das wiederholen?", "Qayta ayta olasizmi?"]
+      ["Können Sie das wiederholen?", "Qayta ayta olasizmi?"],
+      ["das Zeichen", "belgi"],
+      ["der Großbuchstabe", "bosh harf"],
+      ["der Kleinbuchstabe", "kichik harf"],
+      ["die Schreibweise", "yozilish shakli"],
+      ["der Doppelname", "qo‘shaloq ism yoki familiya"],
+      ["der Bindestrich", "chiziqcha"],
+      ["die Anrede", "murojaat shakli"],
+      ["die Aussprache", "talaffuz"]
+    ],
+    "grammar": [
+      ["1. Ismni qanday so‘rash kerak?", "Tengdoshga «Wie heißt du?» (vi hayst du), rasmiy vaziyatda «Wie heißen Sie?» (vi haysen zi) deng. Ikkisida ham «wie» (vi) savolni boshlab beradi. Javob «Ich heiße …» (ix hayse) yoki «Mein Name ist …» (mayn name ist) bo‘lishi mumkin. Anketada «Vorname» (forname) — ism, «Nachname» (naxname) — familiya."],
+      ["2. Ism eshitilmasa, harflang", "«Wie schreibt man …?» (vi shraypt man) deb yozilishini so‘rashingiz mumkin. Eshitgan odamga harflarni bittadan ayting. Masalan, «M» — em, «A» — a, «Y» — yupsilon, «I» — i. Nemischa «J» harfi yot, «W» ve, «Z» tset deb ataladi. «Nina»ni yozdirayotganda harfdan harfga o‘tishda bir oz to‘xtang."],
+      ["3. Harf nomi bilan so‘zdagi tovush farqi", "«W»ning nomi ve, lekin «Wasser» (vasa) boshida v eshitiladi. «Z»ning nomi tset, «Zeit» (tsayt) so‘zida ts eshitiladi. Harflab aytishda harf nomini, so‘zni o‘qishda uning tovushini ishlating. Agar suhbatdoshingiz juda tez aytsa, «Langsam, bitte» (langzam, bite) deng."]
+    ],
+    "dialogue": [
+      ["Wie ist Ihr Vorname?", "vi ist ir forname?", "Ismingiz nima?"],
+      ["Mein Vorname ist Nora.", "mayn forname ist Nora.", "Mening ismim Nora."],
+      ["Buchstabieren Sie bitte Ihren Namen.", "buxshtabiren zi bite iren namen.", "Ismingizni harflab ayting, iltimos."],
+      ["N, O, R, A.", "en, o, er, a.", "N, O, R, A."]
+    ],
+    "pitfalls": [
+      "«Wie heißen du?» shaklida rasmiy fe’l bilan norasmiy murojaat aralashadi. «du» bilan «heißt», «Sie» bilan «heißen»ni ishlating.",
+      "Familiyangizni «Vorname» qatoriga yozmang. Masalan, Dilnoza Karimova uchun Vorname — Dilnoza, Nachname — Karimova."
+    ],
+    "selfCheck": [
+      ["Do‘stingizdan ismini so‘rang.", "Wie heißt du?", "vi hayst du", "Do‘stona murojaatda «du» ishlatiladi."],
+      ["Ismingiz Ali ekanini rasmiy vaziyatda qanday aytasiz?", "Mein Name ist Ali.", "mayn name ist Ali", "«Mein Name ist …» ism aytishning muqobil shakli."],
+      ["«Nina»ni nemischa harflang.", "N, I, N, A.", "en, i, en, a", "Avval N, so‘ng I, yana N va A aytiladi."]
     ]
   },
   {
@@ -398,7 +463,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["Qaysi javob tilni bildiradi?", "Ich spreche Deutsch.", "Ich wohne in Berlin.", "Ich komme aus Deutschland."],
       ["«ein bisschen» nimani anglatadi?", "ozgina", "faqat shu yerda", "hammasi"]
     ],
-    "vocabulary": [
+    "words": [
       ["das Land", "mamlakat", "das lant"],
       ["die Stadt", "shahar", "di shtat"],
       ["die Sprache", "til", "di shpraxe"],
@@ -406,7 +471,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["wohnen", "yashamoq", "vonen"],
       ["sprechen", "gapirmoq", "shprexen"],
       ["aus", "…dan", "aus"],
-      ["in", "…da", "in"],
+      ["in", "…da", "in"]
+    ],
+    "must": [
       ["Deutschland", "Germaniya"],
       ["Usbekistan", "O‘zbekiston"],
       ["Österreich", "Avstriya"],
@@ -423,7 +490,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["gut", "yaxshi"],
       ["lernen", "o‘rganmoq"],
       ["die Muttersprache", "ona tili"],
-      ["die Adresse", "manzil"]
+      ["die Adresse", "manzil"],
+      ["die Herkunft", "kelib chiqish"],
+      ["die Heimat", "vatan"],
+      ["der Wohnort", "yashash joyi"],
+      ["das Ausland", "chet el"],
+      ["die Region", "hudud"],
+      ["die Nationalität", "fuqarolik, millatga mansublik"],
+      ["zweisprachig", "ikki tilli"],
+      ["die Landkarte", "geografik xarita"]
+    ],
+    "grammar": [
+      ["1. Bitta odam, uch xil ma’lumot", "Odamdan qayerdan kelganini «Woher kommen Sie?» (voher komen zi) bilan, yashash joyini «Wo wohnen Sie?» (vo vonen zi) bilan, tilini «Welche Sprache sprechen Sie?» (velxe shpraxe shprexen zi) bilan so‘rang. «woher?» kelib chiqishni, «wo?» turgan joyni so‘raydi."],
+      ["2. «aus» va «in»ni ajrating", "«aus Usbekistan» (aus Usbekistan) — O‘zbekistondan, «in Berlin» (in Berlin) — Berlinda. Shahar va mamlakat nomlarini shu ikki qolip bilan mashq qiling. «die Schweiz» artiklli mamlakat nomi: undan kelgan odam «aus der Schweiz» (aus der shvayts) deydi. Dastlab bu istisnoni tayyor birikma sifatida o‘rganing."],
+      ["3. Til va fe’l", "«Ich spreche Deutsch» (ix shprexe doych) gapida «spreche» til ishlatishni bildiradi. «Ich lerne Deutsch» (ix lerne doych) — tilni o‘rganayotganingizni aytadi. Ikki tilni «und» (unt) bilan ulang. «ein bisschen» (ayn bisxen) iborasi tilni ozroq bilishingizni bildiradi."]
+    ],
+    "dialogue": [
+      ["Wo wohnen Sie jetzt?", "vo vonen zi yetst?", "Hozir qayerda yashaysiz?"],
+      ["Ich wohne jetzt in Bonn.", "ix vone yetst in bon.", "Hozir Bonnda yashayman."],
+      ["Sprechen Sie auch Englisch?", "shprexen zi aux english?", "Inglizcha ham gapirasizmi?"],
+      ["Ja, und ich lerne Deutsch.", "ya, unt ix lerne doych.", "Ha, nemis tilini ham o‘rganyapman."]
+    ],
+    "pitfalls": [
+      "«Ich komme in Usbekistan» kelib chiqishni anglatmaydi. Kelib chiqish uchun «aus» qo‘llanadi.",
+      "«Deutsch» til nomi, «Deutschland» mamlakat nomi. Ular bir-birining o‘rnida ishlatilmaydi."
+    ],
+    "selfCheck": [
+      ["«Toshkentda yashayman» jumlasini tuzing.", "Ich wohne in Taschkent.", "ix vone in Toshkent", "«in» doimiy joylashuvni bildiradi."],
+      ["Rasmiy suhbatda qayerdan kelganini so‘rang.", "Woher kommen Sie?", "voher komen zi", "«woher» — qayerdan."],
+      ["Nemis tilini o‘rganayotganingizni ayting.", "Ich lerne Deutsch.", "ix lerne doych", "«lernen» o‘rganish jarayonini bildiradi."]
     ]
   },
   {
@@ -444,7 +539,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["17 qaysi shaklda yoziladi?", "siebzehn", "siebenzehn", "sechzehn"],
       ["Yoshni aytish uchun qaysi gap mos?", "Ich bin zwanzig Jahre alt.", "Meine Nummer ist zwanzig.", "Ich wohne in Berlin."]
     ],
-    "vocabulary": [
+    "words": [
       ["null", "0", "nul"],
       ["eins", "1", "ayns"],
       ["zwei", "2", "tsvay"],
@@ -452,7 +547,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["vier", "4", "fia"],
       ["fünf", "5", "fyunf"],
       ["sechs", "6", "zeks"],
-      ["sieben", "7", "ziben"],
+      ["sieben", "7", "ziben"]
+    ],
+    "must": [
       ["acht", "8", "axt"],
       ["neun", "9", "noyn"],
       ["zehn", "10", "tseyn"],
@@ -469,7 +566,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["die Telefonnummer", "telefon raqami"],
       ["die Zahl", "son"],
       ["Wie alt bist du?", "Yoshing nechada?"],
-      ["das Jahr", "yil"]
+      ["das Jahr", "yil"],
+      ["zählen", "sanamoq"],
+      ["die Ziffer", "raqam belgisi"],
+      ["die Vorwahl", "telefon hudud kodi"],
+      ["die Handynummer", "mobil telefon raqami"],
+      ["die Reihenfolge", "ketma-ketlik"],
+      ["das Alter", "yosh, necha yoshlilik"],
+      ["das Geburtsdatum", "tug‘ilgan sana"],
+      ["jünger", "yoshroq"]
+    ],
+    "grammar": [
+      ["1. Sonlarni uch guruhda o‘rganing", "Avval 0–5, keyin 6–12 sonlarini eshitib takrorlang. «zehn» (tseyn) — 10, «elf» (elf) — 11, «zwölf» (tsvyolf) — 12. So‘ng 13–19 ga o‘ting. «dreizehn» (draytseyn) — 13, «vierzehn» (firtseyn) — 14. «sechzehn» (zextseyn) va «siebzehn» (ziptseyn)da birlik odatdagi shaklidan qisqaradi."],
+      ["2. Telefon raqami va miqdorni ajrating", "Telefon raqamini diktovka qilganda raqamlarni birma-bir ayting: 204 — «zwei, null, vier» (tsvay, nul, fia). Bu yerda 204 ni bitta katta son qilib o‘qish shart emas. Biror buyumni sanaganda esa bitta miqdorni aytasiz: «zwei Bücher» (tsvay byuxa) — ikkita kitob."],
+      ["3. Yosh qolipi", "Nemischada yosh «sein» (zayn) bilan aytiladi: «Ich bin neunzehn Jahre alt» (ix bin noyntseyn yaare alt). Savol «Wie alt bist du?» (vi alt bist du) yoki «Wie alt sind Sie?» (vi alt zint zi). «Jahre alt»ni tushirib, «Ich bin neunzehn» deb qisqa javob berish ham mumkin."]
+    ],
+    "dialogue": [
+      ["Wie alt bist du?", "vi alt bist du?", "Yoshing nechada?"],
+      ["Ich bin achtzehn Jahre alt.", "ix bin axttseyn yaare alt.", "Men o‘n sakkiz yoshdaman."],
+      ["Wie ist deine Nummer?", "vi ist dayne numa?", "Raqaming qanaqa?"],
+      ["Null, sieben, vier, zwei, sechs.", "nul, ziben, fia, tsvay, zeks.", "0, 7, 4, 2, 6."]
+    ],
+    "pitfalls": [
+      "«Ich habe achtzehn Jahre» yosh aytishning nemischa qolipi emas. «Ich bin achtzehn Jahre alt»ni tanlang.",
+      "O‘zbekcha «ikki»dan farqli ravishda «zwei» boshida ts eshitiladi: «tsvay». Sonni aytganda 12 («zwölf») va 20 («zwanzig»)ni adashtirmang."
+    ],
+    "selfCheck": [
+      ["17 ni yozing va ayting.", "siebzehn", "ziptseyn", "«sieben»ning oxiridagi «-en» bu sonda tushadi."],
+      ["026 ni telefon raqamining bir bo‘lagi sifatida o‘qing.", "null, zwei, sechs", "nul, tsvay, zeks", "Boshidagi nol ham aytiladi."],
+      ["«Men 19 yoshdaman»ni nemischa ayting.", "Ich bin neunzehn Jahre alt.", "ix bin noyntseyn yaare alt", "Yosh uchun «bin … Jahre alt» qolipi ishlatiladi."]
     ]
   },
   {
@@ -490,7 +615,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Bu sening singlingmi?» qaysi gap?", "Ist das deine Schwester?", "Ist das dein Bruder?", "Das ist meine Schwester."],
       ["«die Eltern» kimlar?", "ota-ona", "bobo-buvi", "aka-uka va opa-singillar"]
     ],
-    "vocabulary": [
+    "words": [
       ["die Familie", "oila", "di familiye"],
       ["die Mutter", "ona", "di muta"],
       ["der Vater", "ota", "der fata"],
@@ -498,7 +623,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["der Bruder", "aka yoki uka", "der bruda"],
       ["die Schwester", "opa yoki singil", "di shvesta"],
       ["das Kind", "bola", "das kint"],
-      ["die Kinder", "bolalar", "di kinda"],
+      ["die Kinder", "bolalar", "di kinda"]
+    ],
+    "must": [
       ["der Sohn", "o‘g‘il farzand"],
       ["die Tochter", "qiz farzand"],
       ["der Großvater", "bobo"],
@@ -515,7 +642,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["dein", "sening, erkak yoki o‘rta jins bilan"],
       ["deine", "sening, ayol jins yoki ko‘plik bilan"],
       ["Das ist …", "Bu …"],
-      ["das Foto", "surat"]
+      ["das Foto", "surat"],
+      ["das Familienmitglied", "oila a’zosi"],
+      ["die Verwandten", "qarindoshlar"],
+      ["die Enkelin", "qiz nabira"],
+      ["der Enkel", "o‘g‘il nabira"],
+      ["verheiratet", "oilali, turmush qurgan"],
+      ["ledig", "turmush qurmagan"],
+      ["das Einzelkind", "yolg‘iz farzand"],
+      ["das Familienfoto", "oilaviy surat"]
+    ],
+    "grammar": [
+      ["1. Bir odam va bir necha odamni tanishtirish", "Bitta inson uchun «Das ist …» (das ist), bir nechta uchun «Das sind …» (das zint) deng. Suratdagi ikki odamni birgalikda tanishtirsangiz, «Das sind meine Eltern» (das zint mayne eltan) deyiladi."],
+      ["2. «mein» yoki «meine»?", "Avval egani toping: «mening» uchun «mein-» (mayn), «sening» uchun «dein-» (dayn). So‘ng oilaviy otga qarang. «der Vater» va «das Kind» oldida «mein/dein», «die Mutter» oldida va ko‘plikda «meine/deine». Demak, «meine» qiz bola gapirgani uchun kelmaydi. Ot «die Mutter» bo‘lgani uchun keladi."],
+      ["3. Rasmiy savol va ha-yo‘q javobi", "Do‘stga suratni ko‘rsatib, «Ist das dein Vater?» (ist das dayn fata) deyishingiz mumkin. Ha-yo‘q savolida «ist» boshida turadi. Tasdiqlashda «Ja, das ist mein Vater» (ya, das ist mayn fata), tuzatishda «Nein, das ist mein Onkel» (nayn, das ist mayn onkel) deng."]
+    ],
+    "dialogue": [
+      ["Ist das dein Vater?", "ist das dayn fata?", "Bu otangmi?"],
+      ["Nein, das ist mein Onkel.", "nayn, das ist mayn onkel.", "Yo‘q, bu amakim yoki tog‘am."],
+      ["Und wer ist das?", "unt vea ist das?", "Unda bu kim?"],
+      ["Das ist meine Schwester. Das sind unsere Kinder.", "das ist mayne shvesta. das zint unzere kinda.", "Bu mening opam yoki singlim. Bular bizning bolalarimiz."]
+    ],
+    "pitfalls": [
+      "«meine Vater» o‘rniga «mein Vater» deng. «Vater» erkak jinsdagi birlik ot.",
+      "«Das ist meine Eltern»da fe’l birlikda qolib ketgan. «Eltern» ko‘plik, shuning uchun «Das sind» keladi."
+    ],
+    "selfCheck": [
+      ["«Bu mening onam» deb ayting.", "Das ist meine Mutter.", "das ist mayne muta", "«die Mutter» bilan «meine» keladi."],
+      ["«Bu sening bolangmi?» degan savolni tuzing.", "Ist das dein Kind?", "ist das dayn kint", "«das Kind» bilan «dein», savol boshida «ist»."],
+      ["Suratdagi ikkita bolangizni tanishtiring.", "Das sind meine Kinder.", "das zint mayne kinda", "«Kinder» ko‘plikda bo‘lgani uchun «sind» va «meine» ishlatiladi."]
     ]
   },
   {
@@ -536,7 +691,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Was sind Sie von Beruf?» nimani so‘raydi?", "Kasbni", "Yoshni", "Familiyani"],
       ["«Wir ___ in der Schule.» Qaysi fe’l shakli mos?", "lernen", "lerne", "lernst"]
     ],
-    "vocabulary": [
+    "words": [
       ["der Beruf", "kasb", "der beruf"],
       ["die Arbeit", "ish", "di arbayt"],
       ["arbeiten", "ishlamoq", "arbayten"],
@@ -544,7 +699,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["die Schule", "maktab", "di shule"],
       ["der Lehrer", "erkak o‘qituvchi", "der lera"],
       ["die Lehrerin", "ayol o‘qituvchi", "di lererin"],
-      ["lernen", "o‘rganmoq", "lernen"],
+      ["lernen", "o‘rganmoq", "lernen"]
+    ],
+    "must": [
       ["studieren", "oliy ta’limda o‘qimoq"],
       ["die Universität", "universitet"],
       ["der Student", "erkak talaba"],
@@ -561,7 +718,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["ich bin", "men …man"],
       ["du bist", "sen …san"],
       ["wir sind", "biz …miz"],
-      ["von Beruf", "kasbi bo‘yicha"]
+      ["von Beruf", "kasbi bo‘yicha"],
+      ["der Arbeitsplatz", "ish joyi"],
+      ["die Ausbildung", "kasbiy ta’lim"],
+      ["die Abteilung", "bo‘lim, ishxonada"],
+      ["die Firma", "korxona"],
+      ["die Schicht", "ish smenasi"],
+      ["die Arbeitszeit", "ish vaqti"],
+      ["das Krankenhaus", "kasalxona"],
+      ["die Werkstatt", "ustaxona"]
+    ],
+    "grammar": [
+      ["1. Kasbni aytish", "«Ich bin …»dan keyin kasb odatda artiklsiz keladi: «Ich bin Lehrer» (ix bin lera), «Ich bin Lehrerin» (ix bin lererin). «-in» ko‘p kasb nomlarida ayol shaklini bildiradi. Ba’zisida tovush ham o‘zgaradi: «Arzt» (artst) va «Ärztin» (ertstin)."],
+      ["2. «sein» va oddiy fe’l", "«sein»ning asosiy shakllari «ich bin», «du bist», «er/sie ist», «wir sind», «ihr seid», «Sie sind». Oddiy fe’l «lernen» (lernen)da qo‘shimcha ishlaydi: «ich lerne», «du lernst», «er lernt», «wir lernen». Kim gapirayotganingizni toping va fe’l shaklini shunga bog‘lang."],
+      ["3. Fe’lning ikkinchi o‘rni", "Darak gapda birinchi o‘rin odamga yoki vaqtga berilishi mumkin. «Ich arbeite heute» va «Heute arbeite ich»da «arbeite» ikkinchi bo‘lak. «Heute Morgen arbeite ich im Büro»da «Heute Morgen» ikki so‘z bo‘lsa ham bitta vaqt bo‘lagi."]
+    ],
+    "dialogue": [
+      ["Arbeiten Sie oder studieren Sie?", "arbayten zi oda shtudiren zi?", "Ishlaysizmi yoki oliygohda o‘qiysizmi?"],
+      ["Ich studiere an der Universität.", "ix shtudire an der univezitet.", "Men universitetda o‘qiyman."],
+      ["Meine Schwester ist Ärztin.", "mayne shvesta ist ertstin.", "Opam yoki singlim shifokor."],
+      ["Heute arbeitet sie im Krankenhaus.", "hoyte arbaytet zi im krankenhaus.", "U bugun kasalxonada ishlaydi."]
+    ],
+    "pitfalls": [
+      "«Ich bist» emas, «ich bin» aytiladi. «bist» faqat «du» bilan ishlatiladi.",
+      "Gap vaqt bilan boshlansa, «Heute ich lerne Deutsch» demang. «Heute lerne ich Deutsch»da tuslangan fe’l ikkinchi o‘rinda."
+    ],
+    "selfCheck": [
+      ["«Men haydovchiman» deb ayting (erkak).", "Ich bin Fahrer.", "ix bin fara", "Kasb aytganda «ein» bu qolipda kerak emas."],
+      ["«Sen nemis tilini o‘rganyapsan».", "Du lernst Deutsch.", "du lernst doych", "«du» bilan oddiy fe’l «-st» oladi."],
+      ["«Bugun men ofisda ishlayman»ni vaqt bilan boshlang.", "Heute arbeite ich im Büro.", "hoyte arbayte ix im byuro", "«Heute»dan keyin «arbeite» turadi."]
     ]
   },
   {
@@ -582,7 +767,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«der Stuhl»ning ko‘pligi qaysi?", "die Stühle", "die Stuhl", "der Stühle"],
       ["«die Bücher» nechta buyumni bildirishi mumkin?", "Ikki yoki undan ortiq", "Faqat bitta", "Nol"]
     ],
-    "vocabulary": [
+    "words": [
       ["der Tisch", "stol", "der tish"],
       ["der Stuhl", "stul", "der shtul"],
       ["die Tasche", "sumka", "di tashe"],
@@ -590,7 +775,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["der Stift", "yozuv qalami", "der shtift"],
       ["das Heft", "daftar", "das heft"],
       ["das Papier", "qog‘oz", "das papir"],
-      ["der Computer", "kompyuter", "der kompyuta"],
+      ["der Computer", "kompyuter", "der kompyuta"]
+    ],
+    "must": [
       ["die Tastatur", "klaviatura"],
       ["die Maus", "kompyuter sichqonchasi"],
       ["der Bildschirm", "monitor"],
@@ -607,7 +794,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["die Taschen", "sumkalar"],
       ["das ist", "bu …"],
       ["das sind", "bular …"],
-      ["der Gegenstand", "buyum"]
+      ["der Gegenstand", "buyum"],
+      ["der Bleistift", "grafit qalam"],
+      ["der Kugelschreiber", "sharikli ruchka"],
+      ["der Radiergummi", "o‘chirg‘ich"],
+      ["der Notizblock", "eslatma daftarchasi"],
+      ["die Mappe", "hujjat jildi"],
+      ["der USB-Stick", "fleshka"],
+      ["der Umschlag", "konvert"],
+      ["die Büroklammer", "qog‘oz qisqichi"]
+    ],
+    "grammar": [
+      ["1. Otning artikli lug‘atning bir qismi", "Nemis tilida otlar katta harf bilan yoziladi va artikli bilan yodlanadi: «der Tisch» (der tish), «die Tasche» (di tashe), «das Buch» (das bux). «der», «die» va «das» grammatik jinsni ko‘rsatadi. O‘zbekchada bunday tizim yo‘qligi uchun daftar yoki kartochkada artiklni ot bilan birga yozing."],
+      ["2. Narsani tanishtirish va qayta tilga olish", "Ilk bor «Das ist ein Tisch» (das ist ayn tish) deb qanday buyum ekanini aytasiz. Endi qaysi stol haqida gap ketayotgani ma’lum: «Der Tisch ist groß» (der tish ist gros). «der» va «das» uchun «ein», «die» uchun «eine» (ayne) keladi. Bu darsda ot gapda kim yoki nima ekanini bildirayotgan oddiy qolipni mashq qilamiz."],
+      ["3. Ko‘plik shakli", "«ein Stuhl»dan «zwei Stühle» (tsvay shtyule) hosil bo‘ladi. «ein Buch»dan «zwei Bücher» (tsvay byuxa), «eine Tasche»dan «zwei Taschen» (tsvay tashen). Hammasiga bitta qo‘shimcha qo‘shib bo‘lmaydi. Ko‘plikni ham birga yozing: «der Stuhl — die Stühle». Aniq ko‘plik artikli barcha jinslarda «die»."]
+    ],
+    "dialogue": [
+      ["Ist das ein Heft?", "ist das ayn heft?", "Bu daftarmi?"],
+      ["Nein, das ist ein Buch.", "nayn, das ist ayn bux.", "Yo‘q, bu kitob."],
+      ["Und was sind das?", "unt vas zint das?", "Bular nima?"],
+      ["Das sind zwei Taschen.", "das zint tsvay tashen.", "Bular ikkita sumka."]
+    ],
+    "pitfalls": [
+      "«ein Tasche» o‘rniga «eine Tasche» deng. «die Tasche» ayol jinsidagi ot.",
+      "Ko‘plikda «zwei Stuhl» emas, «zwei Stühle» deyiladi. Son birlikdan ko‘plik yasash vazifasini o‘zi bajarmaydi."
+    ],
+    "selfCheck": [
+      ["Noma’lum bir daftarni tanishtiring.", "Das ist ein Heft.", "das ist ayn heft", "«das Heft» tanishtirishda «ein Heft» bo‘ladi."],
+      ["«Bu stol katta» deb ma’lum stolni ayting.", "Der Tisch ist groß.", "der tish ist gros", "Ma’lum, erkak jinsidagi buyum uchun «der Tisch»."],
+      ["«Bular ikkita kitob» deb ayting.", "Das sind zwei Bücher.", "das zint tsvay byuxa", "Ikki buyum uchun «sind» va «Bücher» keladi."]
     ]
   },
   {
@@ -628,7 +843,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Men bugun ishlamayman» qaysi gap?", "Ich arbeite heute nicht.", "Ich habe heute nicht Papier.", "Ich brauche keinen Stift."],
       ["«Du ___ einen Stift.» Bo‘sh joyni to‘ldiring.", "hast", "habe", "hat"]
     ],
-    "vocabulary": [
+    "words": [
       ["haben", "ega bo‘lmoq", "haben"],
       ["ich habe", "menda bor", "ix habe"],
       ["du hast", "senda bor", "du hast"],
@@ -636,7 +851,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["kein Papier", "qog‘oz yo‘q", "kayn papir"],
       ["keine Maus", "sichqoncha yo‘q", "kayne maus"],
       ["keinen Drucker", "printer yo‘q", "kaynen druka"],
-      ["nicht", "… emas, inkor", "nixt"],
+      ["nicht", "… emas, inkor", "nixt"]
+    ],
+    "must": [
       ["der Drucker", "printer"],
       ["das Papier", "qog‘oz"],
       ["die Maus", "sichqoncha"],
@@ -653,7 +870,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["kaputt", "buzilgan"],
       ["frei", "bo‘sh"],
       ["besetzt", "band"],
-      ["kein Problem", "muammo yo‘q"]
+      ["kein Problem", "muammo yo‘q"],
+      ["leihen", "qarzga olib turmoq"],
+      ["fehlen", "yetishmaslik"],
+      ["vorrätig", "zaxirada bor"],
+      ["leer", "ichi bo‘sh"],
+      ["voll", "to‘la"],
+      ["der Vorrat", "zaxira"],
+      ["die Ersatzpatrone", "printer uchun zaxira kartrij"],
+      ["der Toner", "printer toneri"]
+    ],
+    "grammar": [
+      ["1. Nima bor?", "«Ich habe …» (ix habe) — menda bor. «du hast», «er/sie hat», «wir haben» shakllarini yonma-yon o‘qing. «Wir haben einen Drucker»da «wir» ega, «haben» fe’l, «einen Drucker» mavjud buyum. «der Drucker» bu o‘rinda «einen Drucker»ga o‘tadi."],
+      ["2. Nima yo‘q?", "Ot yoki buyum yo‘qligini «kein» oilasi bilan bildiring: «kein Papier» (kayn papir), «keine Maus» (kayne maus), «keinen Drucker» (kaynen druka). Eslab qolish uchun ijobiy va inkor shaklni juftlang: «ein Kabel → kein Kabel», «eine Schere → keine Schere», «einen Stift → keinen Stift»."],
+      ["3. Nima qilmayapsiz yoki nima kerak?", "Harakatni inkor qilishda «nicht» (nixt) ishlatiladi: «Ich arbeite heute nicht» (ix arbayte hoyte nixt). Yetishmayotgan buyum uchun «Ich brauche …» (ix brauxe) deng. Inkor gap orqali buyum yo‘qligini, keyingi gap orqali ehtiyojingizni tushuntiring."]
+    ],
+    "dialogue": [
+      ["Hast du eine Schere?", "hast du ayne shere?", "Qayching bormi?"],
+      ["Nein, ich habe keine Schere.", "nayn, ix habe kayne shere.", "Yo‘q, qaychim yo‘q."],
+      ["Brauchst du einen Stift?", "brauxst du aynen shtift?", "Qalam kerakmi?"],
+      ["Ja, ich brauche einen Stift.", "ya, ix brauxe aynen shtift.", "Ha, menga qalam kerak."]
+    ],
+    "pitfalls": [
+      "«Ich habe nicht Drucker» o‘rniga «Ich habe keinen Drucker» deng. Bu gapda yo‘qlik otga tegishli.",
+      "«du habe» demang. «du» bilan «hast» keladi. Ha-yo‘q savolida «Hast du …?» bo‘ladi."
+    ],
+    "selfCheck": [
+      ["«Bizda kabel yo‘q» deb ayting.", "Wir haben kein Kabel.", "vir haben kayn kabel", "«das Kabel» bilan «kein» ishlatiladi."],
+      ["«Senda qaychi bormi?» deb so‘rang.", "Hast du eine Schere?", "hast du ayne shere", "Savolda fe’l boshiga chiqadi."],
+      ["«Menga qalam kerak» jumlasini tuzing.", "Ich brauche einen Stift.", "ix brauxe aynen shtift", "«der Stift» bu vazifada «einen Stift»."]
     ]
   },
   {
@@ -674,7 +919,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Kannst du schwimmen?» qaysi javob mos?", "Ja, ich kann schwimmen.", "Ja, ich bin schwimmen.", "Ja, ich wohne in Berlin."],
       ["«gern» qaysi ma’noda ishlatiladi?", "Bajonidil, yoqtirib", "Hozirgina", "Har yakshanba"]
     ],
-    "vocabulary": [
+    "words": [
       ["die Freizeit", "bo‘sh vaqt", "di fraytsayt"],
       ["das Hobby", "qiziqish", "das hobi"],
       ["spielen", "o‘ynamoq", "shpilen"],
@@ -682,7 +927,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["lesen", "o‘qimoq", "lezen"],
       ["können", "qila olmoq", "kyonen"],
       ["gern", "bajonidil", "gern"],
-      ["der Fußball", "futbol", "der fusbal"],
+      ["der Fußball", "futbol", "der fusbal"]
+    ],
+    "must": [
       ["tanzen", "raqsga tushmoq"],
       ["singen", "kuylamoq"],
       ["malen", "rasm chizmoq"],
@@ -699,7 +946,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["das Spiel", "o‘yin"],
       ["zusammen", "birga"],
       ["oft", "tez-tez"],
-      ["manchmal", "ba’zan"]
+      ["manchmal", "ba’zan"],
+      ["das Fitnessstudio", "fitnes zali"],
+      ["das Schwimmbad", "hovuz, suzish majmuasi"],
+      ["der Verein", "klub yoki uyushma"],
+      ["das Konzert", "konsert"],
+      ["fotografieren", "suratga olmoq"],
+      ["wandern", "piyoda sayohat qilmoq"],
+      ["üben", "mashq qilmoq"],
+      ["der Krimi", "detektiv asar"]
+    ],
+    "grammar": [
+      ["1. Qiziqishni aytish", "«Was machst du gern?» (vas maxst du gern) — qaysi ishni yoqtirishni so‘raydi. Harakatdan keyingi «gern» shu ishni yoqtirib bajarishni bildiradi: «Ich lese gern» (ix leze gern). Yoqtirmasangiz «nicht gern» bilan javob bering. «gern» otning artikli kabi qo‘shimcha olmaydi."],
+      ["2. Qobiliyat haqida", "«können» (kyonen) qobiliyatni bildiradi. «ich kann», «du kannst», «er/sie kann», «wir können». «Ich kann gut schwimmen»da «kann» tuslangan, «schwimmen» (shvimen) oxirida lug‘atdagi shaklda turibdi."],
+      ["3. Yoqtirish va qila olish farqi", "«Ich spiele gern Gitarre» (ix shpile gern gitare) gitara chalishni yoqtirishingizni aytadi. «Ich kann gut Gitarre spielen» (ix kan gut gitare shpilen) yaxshi chala olishingizni aytadi. Ha-yo‘q savolida «Kannst du …?» shaklidan foydalaning. Savolga «Ja, ein bisschen» deb ham javob berish mumkin."]
+    ],
+    "dialogue": [
+      ["Liest du gern?", "list du gern?", "Kitob o‘qishni yoqtirasanmi?"],
+      ["Ja, ich lese gern Krimis.", "ya, ix leze gern krimis.", "Ha, detektiv kitoblar o‘qishni yoqtiraman."],
+      ["Kannst du auch tanzen?", "kanst du aux tantsen?", "Raqsga ham tusha olasanmi?"],
+      ["Nein, aber ich kann gut singen.", "nayn, aba ix kan gut zingen.", "Yo‘q, lekin yaxshi kuylay olaman."]
+    ],
+    "pitfalls": [
+      "«Ich kann schwimme» demang. Oxiridagi fe’l «schwimmen» bo‘ladi. «kann»ning o‘zi allaqachon tuslangan.",
+      "«Ich schwimme gut» va «Ich schwimme gern» bir xil ma’no bermaydi. «gut» sifatni, «gern» yoqtirishni bildiradi."
+    ],
+    "selfCheck": [
+      ["«Men rasm chizishni yoqtiraman» deb ayting.", "Ich male gern.", "ix male gern", "Fe’l «male», yoqtirishni bildiruvchi so‘z «gern»."],
+      ["«Sen yaxshi kuylay olasan» jumlasini tuzing.", "Du kannst gut singen.", "du kanst gut zingen", "«du» bilan «kannst», «singen» esa oxirida."],
+      ["«Suzishni uncha yoqtirmayman» deb ayting.", "Ich schwimme nicht gern.", "ix shvime nixt gern", "«nicht» bu safar «gern»ni inkor qiladi."]
     ]
   },
   {
@@ -720,7 +995,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Auf welchen Namen?» nima haqida?", "Bron qaysi ismga ekani haqida", "Xona narxi haqida", "Chiqish vaqti haqida"],
       ["«Hier ist Ihr Zimmerschlüssel.» Sizga nima berilyapti?", "Xona kaliti", "Pasport", "Anketa"]
     ],
-    "vocabulary": [
+    "words": [
       ["das Hotel", "mehmonxona", "das hotel"],
       ["die Rezeption", "qabulxona", "di retseptsion"],
       ["das Zimmer", "xona", "das tsima"],
@@ -728,7 +1003,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["das Doppelzimmer", "ikki kishilik xona", "das dopeltsima"],
       ["die Reservierung", "bron", "di rezervirung"],
       ["reservieren", "bron qilmoq", "rezerviren"],
-      ["die Nacht", "tun, kecha", "di naxt"],
+      ["die Nacht", "tun, kecha", "di naxt"]
+    ],
+    "must": [
       ["die Nächte", "kechalar"],
       ["der Zimmerschlüssel", "xona kaliti"],
       ["der Ausweis", "shaxsni tasdiqlovchi hujjat"],
@@ -745,7 +1022,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["mit Frühstück", "nonushta bilan"],
       ["ohne Frühstück", "nonushtasiz"],
       ["für zwei Nächte", "ikki kechaga"],
-      ["Auf welchen Namen?", "Qaysi ismga?"]
+      ["Auf welchen Namen?", "Qaysi ismga?"],
+      ["die Übernachtung", "bir kecha tunash"],
+      ["die Buchungsnummer", "bron raqami"],
+      ["die Zimmernummer", "xona raqami"],
+      ["die Schlüsselkarte", "kalit karta"],
+      ["die Unterkunft", "tunash joyi"],
+      ["die Empfangsdame", "qabulxona xodimasi"],
+      ["der Eingang", "kirish joyi"],
+      ["der Ausgang", "chiqish joyi"]
+    ],
+    "grammar": [
+      ["1. Qabulxonada o‘zingizni tanishtiring", "Salomdan keyin «Ich habe reserviert» (ix habe rezervirt) deb bron qilganingizni ayting. Xodim «Auf welchen Namen?» (auf velxen namen) deb so‘rasa, «Auf den Namen Karimova» (auf den namen Karimova) kabi javob bering. Familiyani tushunishmasa, 2-darsdagi harflab aytish usulidan foydalaning."],
+      ["2. Odam soni va qolish muddatini ajrating", "«für zwei Personen» (fyur tsvay perzonen) — ikki kishiga. «für zwei Nächte» (fyur tsvay nexte) — ikki kechaga. Ikki kishi bir kecha qolsa, «für zwei Personen, für eine Nacht» deysiz. Xona turi uchun «ein Einzelzimmer» (ayn aynzeltsima) yoki «ein Doppelzimmer» (ayn dopeltsima)ni ishlating."],
+      ["3. Hujjat va kalit", "«Haben Sie Ihren Pass dabei?» (haben zi iren pas dabay) — pasport o‘zingiz bilanmi? Qabulxonadagi «Hier ist Ihr Schlüssel»da «Ihr» sizning degani. Anketa so‘ralsa, ism, familiya va sanani tegishli qatorlarga yozing. «Wann ist das Frühstück?» (van ist das fryushtyuk) bilan nonushta vaqtini so‘rashingiz mumkin."]
+    ],
+    "dialogue": [
+      ["Guten Abend. Haben Sie ein Zimmer frei?", "guten abent. haben zi ayn tsima fray?", "Xayrli kech. Bo‘sh xona bormi?"],
+      ["Ja. Für wie viele Personen?", "ya. fyur vi file perzonen?", "Ha. Necha kishiga?"],
+      ["Für zwei Personen, für eine Nacht.", "fyur tsvay perzonen, fyur ayne naxt.", "Ikki kishiga, bir kechaga."],
+      ["Gut. Bitte zeigen Sie Ihren Pass.", "gut. bite tsaygen zi iren pas.", "Yaxshi. Iltimos, pasportingizni ko‘rsating."]
+    ],
+    "pitfalls": [
+      "«zweimal» ikki marta degani. Mehmonxonada ikki kechani «zwei Nächte» bilan bildiring.",
+      "«Einzelzimmer» xona raqami emas, bir kishilik xona turi. «Zimmer zwölf» esa 12-xona."
+    ],
+    "selfCheck": [
+      ["Xona ikki kishiga ekanini ayting.", "Für zwei Personen.", "fyur tsvay perzonen", "Odam soni «Personen» bilan ko‘rsatiladi."],
+      ["«Men bron qilganman» deb ayting.", "Ich habe reserviert.", "ix habe rezervirt", "Qabulxonada bu gap avvaldan bron borligini bildiradi."],
+      ["«Ikki kechaga» qanday aytiladi?", "Für zwei Nächte.", "fyur tsvay nexte", "Qolish muddati «Nächte» bilan aytiladi."]
     ]
   },
   {
@@ -766,7 +1071,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Marktstraße zehn» manzilida uy raqami nechchi?", "10", "2", "20"],
       ["Kartada pochta izlayapsiz. Qaysi so‘zni qidirasiz?", "die Post", "die Polizei", "die Apotheke"]
     ],
-    "vocabulary": [
+    "words": [
       ["der Stadtplan", "shahar xaritasi", "der shtatplan"],
       ["die Straße", "ko‘cha", "di shtrase"],
       ["der Bahnhof", "vokzal", "der banhof"],
@@ -774,7 +1079,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["die Post", "pochta", "di post"],
       ["der Park", "bog‘, park", "der park"],
       ["die Adresse", "manzil", "di adrese"],
-      ["die Hausnummer", "uy raqami", "di hausnuma"],
+      ["die Hausnummer", "uy raqami", "di hausnuma"]
+    ],
+    "must": [
       ["die Apotheke", "dorixona"],
       ["der Supermarkt", "supermarket"],
       ["die Bäckerei", "novvoyxona"],
@@ -791,7 +1098,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["in der Nähe", "yaqin atrofda"],
       ["weit", "uzoq"],
       ["hier", "shu yerda"],
-      ["dort", "u yerda"]
+      ["dort", "u yerda"],
+      ["die Innenstadt", "shaharning markaziy qismi"],
+      ["die Seitenstraße", "yon ko‘cha"],
+      ["die Fußgängerzone", "piyodalar hududi"],
+      ["das Einkaufszentrum", "savdo markazi"],
+      ["das Gebäude", "bino"],
+      ["der Hauptbahnhof", "asosiy vokzal"],
+      ["der Marktplatz", "bozor maydoni"],
+      ["die Postleitzahl", "pochta indeksi"]
+    ],
+    "grammar": [
+      ["1. Qayerdaligini so‘rash", "Suhbatni «Entschuldigung» (entshuldigung) bilan boshlang. «Wo ist die Post?» (vo ist di post) — pochta qayerda? Xaritada ikki yoki undan ko‘p joyni so‘rasangiz, «Wo sind die Haltestellen?» (vo zint di halteshtelen) kabi «sind» ishlatiladi."],
+      ["2. Joylashuvni birikma bilan o‘rganing", "«neben dem Hotel» (neben dem hotel) — mehmonxona yonida. «gegenüber dem Bahnhof» (gegenyuba dem banhof) — vokzal ro‘parasida. Hozir «dem Hotel», «dem Bahnhof» shakllarini butun birikma sifatida eslab qoling. 26-darsda joylashuvda artikl nega o‘zgarishini yana ko‘ramiz."],
+      ["3. Manzilni eshitish va yozish", "Manzilda avval ko‘cha nomini, keyin uy raqamini yozing. «Gartenstraße fünf» (gartenshtrase fyunf) — Gartenstraße, 5-uy. Qayta o‘qib tasdiqlashingiz mumkin: «Gartenstraße fünf, richtig?» (gartenshtrase fyunf, rixtix). Harflar noaniq bo‘lsa, ko‘chani harflab aytishni so‘rang."]
+    ],
+    "dialogue": [
+      ["Entschuldigung, wo ist die Post?", "entshuldigung, vo ist di post?", "Kechirasiz, pochta qayerda?"],
+      ["Die Post ist neben der Bank.", "di post ist neben der bank.", "Pochta bank yonida."],
+      ["Ist das weit?", "ist das vayt?", "Uzoqmi?"],
+      ["Nein, das ist ganz in der Nähe.", "nayn, das ist gants in der neye.", "Yo‘q, juda yaqin."]
+    ],
+    "pitfalls": [
+      "«Wo?» turgan joyni, «wohin?» boriladigan yo‘nalishni so‘raydi. Hozir xaritada joy topish uchun «Wo ist …?»ni ishlating.",
+      "«neben» yonma-yon joylashuv, «gegenüber» qarama-qarshi tomonni anglatadi. Ikkisini xaritada qo‘l bilan ko‘rsatib takrorlang."
+    ],
+    "selfCheck": [
+      ["Dorixona qayerdaligini so‘rang.", "Wo ist die Apotheke?", "vo ist di apoteke", "Bitta joy uchun «ist» ishlatiladi."],
+      ["«Bank mehmonxona yonida» deb ayting.", "Die Bank ist neben dem Hotel.", "di bank ist neben dem hotel", "«neben dem Hotel» — mehmonxona yonida."],
+      ["«Gartenstraße, 5-uy» manzilini ayting.", "Gartenstraße fünf.", "gartenshtrase fyunf", "Avval ko‘cha, keyin uy raqami."]
     ]
   },
   {
@@ -812,7 +1147,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["Dorixona «auf der rechten Seite». Qayerda?", "O‘ng tomonda", "Chap tomonda", "Orqada"],
       ["Yo‘l so‘rash uchun qaysi gap mos?", "Wie komme ich zum Bahnhof?", "Wann fährt der Zug ab?", "Was kostet die Fahrkarte?"]
     ],
-    "vocabulary": [
+    "words": [
       ["links", "chapga", "links"],
       ["rechts", "o‘ngga", "rexts"],
       ["geradeaus", "to‘g‘riga", "geradeaus"],
@@ -820,7 +1155,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["die Ampel", "svetofor", "di ampel"],
       ["die Kreuzung", "chorraha", "di kroytsung"],
       ["der Weg", "yo‘l", "der veyk"],
-      ["die Brücke", "ko‘prik", "di bryuke"],
+      ["die Brücke", "ko‘prik", "di bryuke"]
+    ],
+    "must": [
       ["bis zur Ampel", "svetoforgacha"],
       ["die erste Straße", "birinchi ko‘cha"],
       ["die zweite Straße", "ikkinchi ko‘cha"],
@@ -837,7 +1174,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["danach", "shundan so‘ng"],
       ["Entschuldigung!", "Kechirasiz!"],
       ["Vielen Dank!", "Katta rahmat!"],
-      ["Wie komme ich zum Bahnhof?", "Vokzalga qanday borsam bo‘ladi?"]
+      ["Wie komme ich zum Bahnhof?", "Vokzalga qanday borsam bo‘ladi?"],
+      ["überqueren", "kesib o‘tmoq"],
+      ["der Zebrastreifen", "zebra piyodalar o‘tish joyi"],
+      ["der Kreisverkehr", "aylanma yo‘l"],
+      ["der Gehweg", "piyodalar yo‘lagi"],
+      ["die Unterführung", "yerosti o‘tish yo‘li"],
+      ["das Schild", "yo‘l belgisi"],
+      ["weitergehen", "yurishda davom etmoq"],
+      ["zurückgehen", "ortga piyoda qaytmoq"]
+    ],
+    "grammar": [
+      ["1. Yo‘lni to‘liq savol bilan so‘rang", "«Wie komme ich zum Bahnhof?» (vi kome ix tsum banhof) — vokzalga qanday boraman? «zum» aslida «zu dem», «zur» esa «zu der». Masalan «zum Bahnhof» va «zur Apotheke» (tsur apoteke). Bu qoliplarni manzil bilan birga mashq qiling."],
+      ["2. Ko‘rsatma beruvchi fe’l boshida", "Rasmiy ko‘rsatmada «Gehen Sie» (geyen zi) yoki «Biegen Sie … ab» (bigen zi … ap) deb boshlang. Avval harakatni, keyin yo‘nalishni ayting. «ab» «abbiegen»dan ajralib oxirida turadi. «Gehen Sie geradeaus» va «Biegen Sie links ab» ikki alohida buyruq."],
+      ["3. Yo‘lni tartib bilan ayting", "Avval «zuerst» (tsuerst), keyin «dann» (dan) keladi. «bis zur Ampel» — svetoforgacha, «an der Ecke» — burchakda. Odamga bitta yo‘l belgisini va bitta burilishni aytsangiz, u ko‘rsatmani osonroq eslab qoladi."]
+    ],
+    "dialogue": [
+      ["Wie komme ich zur Apotheke?", "vi kome ix tsur apoteke?", "Dorixonaga qanday boraman?"],
+      ["Gehen Sie zuerst bis zur Kreuzung.", "geyen zi tsuerst bis tsur kroytsung.", "Avval chorrahagacha boring."],
+      ["Biegen Sie dann rechts ab.", "bigen zi dan rexts ap.", "Keyin o‘ngga buriling."],
+      ["Die Apotheke ist an der Ecke.", "di apoteke ist an der eke.", "Dorixona burchakda."]
+    ],
+    "pitfalls": [
+      "«Biegen Sie ab links» o‘rniga «Biegen Sie links ab» deng. «ab» gap oxiriga boradi.",
+      "«bis zur Ampel» svetoforgacha, «an der Ampel» svetofor yonida degani. Birinchisi yo‘lning chegarasi, ikkinchisi joy."
+    ],
+    "selfCheck": [
+      ["«O‘ngga buriling» deb ayting.", "Biegen Sie rechts ab.", "bigen zi rexts ap", "Rasmiy ko‘rsatmada «Biegen Sie» va oxirida «ab»."],
+      ["«Chorrahagacha boring»ni ayting.", "Gehen Sie bis zur Kreuzung.", "geyen zi bis tsur kroytsung", "«bis zur» — …gacha."],
+      ["Vokzalga qanday borishni so‘rang.", "Wie komme ich zum Bahnhof?", "vi kome ix tsum banhof", "Erkak jinsdagi «Bahnhof» bilan «zum»."]
     ]
   },
   {
@@ -858,7 +1223,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Brot mit Käse» nima?", "pishloqli non", "sariyog‘li non", "sutli choy"],
       ["«Trinkst du Milch?» nimani so‘raydi?", "Sut ichasanmi?", "Non yeysanmi?", "Choy yoqtirasanmi?"]
     ],
-    "vocabulary": [
+    "words": [
       ["das Frühstück", "nonushta", "das fryushtyuk"],
       ["das Brot", "non", "das brot"],
       ["der Käse", "pishloq", "der keze"],
@@ -866,7 +1231,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["der Tee", "choy", "der te"],
       ["das Wasser", "suv", "das vasa"],
       ["essen", "yemoq", "esen"],
-      ["trinken", "ichmoq", "trinken"],
+      ["trinken", "ichmoq", "trinken"]
+    ],
+    "must": [
       ["das Brötchen", "kichik dumaloq non"],
       ["die Butter", "sariyog‘"],
       ["das Ei", "tuxum"],
@@ -883,7 +1250,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["das Obst", "meva"],
       ["das Gemüse", "sabzavot"],
       ["hungrig", "och"],
-      ["durstig", "chanqagan"]
+      ["durstig", "chanqagan"],
+      ["das Mittagessen", "tushlik"],
+      ["das Abendessen", "kechki ovqat"],
+      ["der Hafer", "suli"],
+      ["die Haferflocken", "suli yormasi"],
+      ["die Zitrone", "limon"],
+      ["der Zucker", "shakar"],
+      ["das Salz", "tuz"],
+      ["die Birne", "nok"]
+    ],
+    "grammar": [
+      ["1. Ovqat va ichimlik fe’llari", "«essen» (esen) — yemoq. «ich esse» (ix ese), «du isst» (du ist), «er/sie isst» shakllarini yonma-yon ayting. «trinken» (trinken) — ichmoq: «ich trinke», «du trinkst», «er/sie trinkt». «isst» va «ist» talaffuzda bir xil eshitiladi, lekin «isst» yemoq, «ist» bo‘lmoq."],
+      ["2. Ovqatlanish paytini ayting", "«zum Frühstück» (tsum fryushtyuk) — nonushtaga, «zum Mittagessen» (tsum mitagesen) — tushlikka, «zum Abendessen» (tsum abentesen) — kechki ovqatga. Gap vaqt bilan boshlansa, fe’l undan keyin keladi: «Zum Frühstück trinke ich Tee» (tsum fryushtyuk trinke ix te)."],
+      ["3. Nima bilan va qanday?", "«mit Käse» (mit keze) — pishloq bilan, «ohne Zucker» (one tsuka) — shakarsiz. Ichimlikni oddiy aytishda «Ich trinke Kaffee» yetarli. Odat yoki yoqtirishni ko‘rsatish uchun «morgens» yoki «gern» qo‘shing."]
+    ],
+    "dialogue": [
+      ["Was isst du morgens?", "vas ist du morgens?", "Ertalablari nima yeysan?"],
+      ["Morgens esse ich Brot mit Butter.", "morgens ese ix brot mit buta.", "Ertalablari sariyog‘ surtilgan non yeyman."],
+      ["Trinkst du Kaffee mit Zucker?", "trinkst du kafe mit tsuka?", "Shakarli qahva ichasanmi?"],
+      ["Nein, ich trinke Kaffee ohne Zucker.", "nayn, ix trinke kafe one tsuka.", "Yo‘q, qahvani shakarsiz ichaman."]
+    ],
+    "pitfalls": [
+      "«du esst» o‘rniga «du isst». «essen» fe’lida «du» va «er/sie» bilan unli o‘zgaradi.",
+      "«Zum Frühstück ich trinke Tee» so‘z tartibi xato. «Zum Frühstück trinke ich Tee»da fe’l ikkinchi bo‘lak."
+    ],
+    "selfCheck": [
+      ["«Nonushtaga sut ichaman»ni vaqt bilan boshlang.", "Zum Frühstück trinke ich Milch.", "tsum fryushtyuk trinke ix milx", "Birinchi bo‘lakdan keyin «trinke» keladi."],
+      ["«Non yeysanmi?» deb so‘rang.", "Isst du Brot?", "ist du brot", "Ha-yo‘q savolida fe’l boshida."],
+      ["Shakarsiz choy ichishingizni ayting.", "Ich trinke Tee ohne Zucker.", "ix trinke te one tsuka", "«ohne» — …siz."]
     ]
   },
   {
@@ -904,7 +1299,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«der Salat» gapda «Ich nehme ___ Salat» bo‘lsa?", "den", "der", "dem"],
       ["«Nimmst du den Salat?» savolida nima haqida gap ketmoqda?", "Salatni tanlash haqida", "Sho‘rvani pishirish haqida", "Narxni so‘rash haqida"]
     ],
-    "vocabulary": [
+    "words": [
       ["nehmen", "olmoq", "neymen"],
       ["der Apfel", "olma", "der apfel"],
       ["die Suppe", "sho‘rva", "di zupe"],
@@ -912,7 +1307,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["der Salat", "salat", "der zalat"],
       ["das Gericht", "taom", "das gerixt"],
       ["die Portion", "bir kishilik ulush", "di portsion"],
-      ["die Auswahl", "tanlov", "di ausval"],
+      ["die Auswahl", "tanlov", "di ausval"]
+    ],
+    "must": [
       ["das Sandwich", "sendvich"],
       ["die Pizza", "pitsa"],
       ["der Reis", "guruch"],
@@ -929,7 +1326,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["lecker", "mazali"],
       ["mit", "bilan"],
       ["ohne", "…siz"],
-      ["oder", "yoki"]
+      ["oder", "yoki"],
+      ["das Gemüsegericht", "sabzavotli taom"],
+      ["die Beilage", "taom yonidagi garnir"],
+      ["der Nachtisch", "desert"],
+      ["die Soße", "qayla, sous"],
+      ["vegetarisch", "go‘shtsiz, vegetarian"],
+      ["scharf", "achchiq"],
+      ["frisch", "yangi, barra"],
+      ["probieren", "tatib ko‘rmoq"]
+    ],
+    "grammar": [
+      ["1. Akkusativ nimani ko‘rsatadi?", "«Ich nehme einen Apfel»da «ich» tanlayotgan odam, «einen Apfel» tanlangan buyum. O‘zbekchada bu «nimani?» savoliga javob beradi. Nemischada ko‘p fe’llar, jumladan «nehmen» (neymen), «kaufen» (kaufen) va «brauchen» (brauxen), shu shakldagi otni oladi."],
+      ["2. Faqat erkak jinsdagi o‘zgarishni ajrating", "Kim yoki nima ekanini aytganda «Das ist ein Apfel». Uni olayotganda «Ich nehme einen Apfel». Xuddi shunday «der Salat → den Salat». Ayol jinsda «eine Suppe → eine Suppe», o‘rta jinsda «ein Brötchen → ein Brötchen». Ko‘plikdagi aniq artikl «die» bo‘lib qoladi: «Ich kaufe die Tomaten»."],
+      ["3. Tanlovni tasdiqlang", "Yangi bir narsani tanlayotgan bo‘lsangiz «einen Apfel», oldingizdagi aniq olmani aytayotgan bo‘lsangiz «den Apfel». «nehmen»ning savol shakliga e’tibor bering: «Nimmst du …?» (nimst du). «ich nehme»dagi tovush «du nimmst»da o‘zgaradi."]
+    ],
+    "dialogue": [
+      ["Was nimmst du heute?", "vas nimst du hoyte?", "Bugun nimani olasan?"],
+      ["Ich nehme den Fisch.", "ix neyme den fish.", "Men baliqni olaman."],
+      ["Möchtest du auch einen Salat?", "myoxtest du aux aynen zalat?", "Salat ham xohlaysanmi?"],
+      ["Nein, ich nehme eine Suppe.", "nayn, ix neyme ayne zupe.", "Yo‘q, sho‘rva olaman."]
+    ],
+    "pitfalls": [
+      "«Ich nehme ein Apfel» emas, «Ich nehme einen Apfel». «Apfel» erkak jinsdagi tanlangan buyum.",
+      "«einen»ni hamma ot oldiga qo‘ymang. «eine Suppe» va «ein Brötchen» o‘z shaklini saqlaydi."
+    ],
+    "selfCheck": [
+      ["«Men bitta baliq olaman» deb ayting.", "Ich nehme einen Fisch.", "ix neyme aynen fish", "«der Fisch» bilan «einen» ishlatiladi."],
+      ["Oldingizdagi aniq salatni tanlang.", "Ich nehme den Salat.", "ix neyme den zalat", "«der» Akkusativda «den»ga o‘tadi."],
+      ["«Men bitta sho‘rva olaman»ni ayting.", "Ich nehme eine Suppe.", "ix neyme ayne zupe", "Ayol jinsda «eine» o‘zgarmaydi."]
     ]
   },
   {
@@ -950,7 +1375,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«ein halbes Kilo» necha gramm?", "500", "100", "1000"],
       ["«Das ist zu teuer.» Mijoz nimani aytdi?", "Bu juda qimmat.", "Bu arzon.", "Menga shundan ikkita kerak."]
     ],
-    "vocabulary": [
+    "words": [
       ["der Preis", "narx", "der prays"],
       ["kosten", "turmoq, pul haqida", "kosten"],
       ["der Euro", "yevro", "der oyro"],
@@ -958,7 +1383,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["das Kilo", "kilogramm", "das kilo"],
       ["die Flasche", "shisha idish", "di flashe"],
       ["teuer", "qimmat", "toya"],
-      ["günstig", "hamyonbop", "gyunstix"],
+      ["günstig", "hamyonbop", "gyunstix"]
+    ],
+    "must": [
       ["das Gramm", "gramm"],
       ["das Stück", "dona"],
       ["die Packung", "qadoq"],
@@ -975,7 +1402,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["dreißig", "30"],
       ["vierzig", "40"],
       ["fünfzig", "50"],
-      ["hundert", "100"]
+      ["hundert", "100"],
+      ["der Kassenzettel", "kassa cheki"],
+      ["der Rabatt", "chegirma"],
+      ["das Sonderangebot", "maxsus chegirmali taklif"],
+      ["der Marktstand", "bozordagi rasta"],
+      ["wiegen", "tarozida tortmoq"],
+      ["das Kleingeld", "mayda pul"],
+      ["die Geldbörse", "hamyon"],
+      ["ausverkauft", "sotilib bo‘lgan"]
+    ],
+    "grammar": [
+      ["1. O‘nlik va birlikni tushuning", "21 dan 99 gacha ko‘p sonlarda birlik avval keladi: «einundzwanzig» (aynunt tsvantsix) — 21, «vierundzwanzig» (firunt tsvantsix) — 24. 42 esa «zweiundvierzig» (tsvayunt firtsix). Avval aytilgan qism birlik, «und»dan keyingi qism o‘nlik. «dreißig» (draysix) — 30 alohida shakl."],
+      ["2. Narxni so‘rang va o‘qing", "«Was kostet …?» bitta narsa uchun. «Was kosten die Äpfel?» (vas kosten di epfel) ko‘plik uchun. «Drei Euro fünfzig» (dray oyro fyunftsix) odatda 3,50 yevro, chunki yevrodan keyin sent aytiladi. «Ein Euro fünf» 1,05 yevro. «ein halbes Kilo» — 500 gramm."],
+      ["3. Kassadagi sodda gaplar", "«Ich möchte …» bilan miqdorni ayting: «Ich möchte zwei Kilo Kartoffeln» (ix myoxte tsvay kilo kartofeln). «Mit Karte, bitte» (mit karte, bite) karta bilan, «bar» (bar) naqd degani. Narxni eshitmaganda qayta aytishni so‘rang."]
+    ],
+    "dialogue": [
+      ["Was kosten die Birnen?", "vas kosten di birnen?", "Noklar qancha turadi?"],
+      ["Ein Kilo kostet zwei Euro fünfzig.", "ayn kilo kostet tsvay oyro fyunftsix.", "Bir kilosi ikki yevro ellik sent."],
+      ["Dann nehme ich ein halbes Kilo.", "dan neyme ix ayn halbes kilo.", "Unda yarim kilo olaman."],
+      ["Zahlen Sie bar oder mit Karte?", "tsalen zi bar oda mit karte?", "Naqd yoki karta bilan to‘laysizmi?"]
+    ],
+    "pitfalls": [
+      "24 ni «zweiundvierzig» demang. Bu 42. 24 uchun «vier-und-zwanzig»ni qismlarga bo‘lib o‘qing.",
+      "«Was kostet die Äpfel?» o‘rniga «Was kosten die Äpfel?» deyish kerak. «Äpfel» ko‘plikda."
+    ],
+    "selfCheck": [
+      ["42 ni nemischa o‘qing.", "zweiundvierzig", "tsvayunt firtsix", "2, keyin «und», keyin 40 keladi."],
+      ["3,50 yevroni ayting.", "Drei Euro fünfzig.", "dray oyro fyunftsix", "«fünfzig» bu yerda ellik sent."],
+      ["Olmalar qancha turishini so‘rang.", "Was kosten die Äpfel?", "vas kosten di epfel", "Ko‘plik uchun «kosten» ishlatiladi."]
     ]
   },
   {
@@ -996,7 +1451,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«getrennt» to‘lovda nimani anglatadi?", "alohida", "birga", "oldindan"],
       ["«Und für mich …» iborasi nima uchun kerak?", "O‘zingizga buyurtma qo‘shish uchun", "Narxni yozib olish uchun", "Stol raqamini aytish uchun"]
     ],
-    "vocabulary": [
+    "words": [
       ["das Restaurant", "restoran", "das restoran"],
       ["das Café", "kafe", "das kafe"],
       ["die Speisekarte", "menyu", "di shpayzekarte"],
@@ -1004,7 +1459,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["ich möchte", "men xohlayman, muloyim", "ix myoxte"],
       ["die Rechnung", "hisob", "di rexnung"],
       ["das Getränk", "ichimlik", "das getrenk"],
-      ["das Glas", "stakan", "das glas"],
+      ["das Glas", "stakan", "das glas"]
+    ],
+    "must": [
       ["der Kellner", "erkak ofitsiant"],
       ["die Kellnerin", "ayol ofitsiant"],
       ["der Gast", "mehmon, mijoz"],
@@ -1021,7 +1478,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["zusammen", "birga"],
       ["getrennt", "alohida"],
       ["zum Mitnehmen", "olib ketish uchun"],
-      ["hier essen", "shu yerda ovqatlanmoq"]
+      ["hier essen", "shu yerda ovqatlanmoq"],
+      ["die Getränkekarte", "ichimliklar menyusi"],
+      ["die Serviette", "salfetka"],
+      ["das Besteck", "vilka, qoshiq va pichoq jamlanmasi"],
+      ["der Teller", "tarelka"],
+      ["nachbestellen", "qo‘shimcha buyurtma bermoq"],
+      ["die Empfehlung", "tavsiya"],
+      ["stilles Wasser", "gazsiz suv"],
+      ["Mineralwasser mit Kohlensäure", "gazlangan mineral suv"]
+    ],
+    "grammar": [
+      ["1. Stol va menyu", "Restoranga kirganda «Ein Tisch für zwei, bitte» (ayn tish fyur tsvay, bite) deb ikki kishilik stol so‘rang. «Die Speisekarte, bitte» (di shpayzekarte, bite) — menyuni so‘rashning qisqa shakli. Ofitsiant «Was möchten Sie?» deb so‘rasa, ovqat yoki ichimlik nomini ayting."],
+      ["2. Xushmuomala buyurtma", "«Ich möchte …» (ix myoxte) va «Für mich bitte …» (fyur mix bite) muloyim qoliplar. Yakunidagi «bitte» ohangni yumshatadi. 14-darsdagi Akkusativni ishlating: «einen Kaffee» erkak jins, «eine Suppe» ayol jins, «ein Glas Wasser» o‘rta jins."],
+      ["3. Buyurtmani o‘zgartirish va hisob", "«ohne Zwiebeln» (one tsvibeln) — piyozsiz, «mit Milch» (mit milx) — sut bilan. «Die Rechnung, bitte» hisobni so‘raydi. Ofitsiant «Zusammen oder getrennt?» (tsuzamen oda getrent) desa, hisobni birga yoki alohida to‘lashingizni bildiring."]
+    ],
+    "dialogue": [
+      ["Was möchten Sie trinken?", "vas myoxten zi trinken?", "Nima ichishni xohlaysiz?"],
+      ["Für mich bitte ein Glas Wasser.", "fyur mix bite ayn glas vasa.", "Menga bir stakan suv, iltimos."],
+      ["Und ich nehme eine Suppe ohne Zwiebeln.", "unt ix neyme ayne zupe one tsvibeln.", "Men esa piyozsiz sho‘rva olaman."],
+      ["Natürlich. Kommt sofort.", "natyurlix. komt zofort.", "Albatta. Hozir olib kelaman."]
+    ],
+    "pitfalls": [
+      "«Ich will einen Kaffee» tushuniladi, lekin buyurtmada keskinroq eshitilishi mumkin. «Ich möchte einen Kaffee, bitte» tabiiyroq.",
+      "Hisob uchun «die Rechnung», menyu uchun «die Speisekarte» ishlatiladi. Bular gapning turli bosqichida kerak."
+    ],
+    "selfCheck": [
+      ["Ikki kishilik stol so‘rang.", "Ein Tisch für zwei, bitte.", "ayn tish fyur tsvay, bite", "«für zwei» ikki kishiga degani."],
+      ["Bir stakan suvni muloyim buyurtma qiling.", "Ich möchte ein Glas Wasser, bitte.", "ix myoxte ayn glas vasa, bite", "«das Glas» bilan «ein» qoladi."],
+      ["Hisobni alohida so‘rang.", "Die Rechnung, bitte. Getrennt.", "di rexnung, bite. getrent", "«getrennt» alohida to‘lashni bildiradi."]
     ]
   },
   {
@@ -1042,7 +1527,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["Aniq vaqt oldidan qaysi so‘z keladi?", "um", "am", "im"],
       ["«Ich fange um acht Uhr an.» Harakat qachon boshlanadi?", "8:00", "7:00", "8:30"]
     ],
-    "vocabulary": [
+    "words": [
       ["die Uhr", "soat", "di ua"],
       ["die Stunde", "bir soat davomiyligi", "di shtunde"],
       ["die Minute", "daqiqa", "di minute"],
@@ -1050,7 +1535,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["anfangen", "boshlamoq", "anfangen"],
       ["frühstücken", "nonushta qilmoq", "fryushtyuken"],
       ["halb acht", "yetti yarim", "halp axt"],
-      ["um sieben Uhr", "soat yettida", "um ziben ua"],
+      ["um sieben Uhr", "soat yettida", "um ziben ua"]
+    ],
+    "must": [
       ["Viertel nach acht", "sakkizdan o‘n besh daqiqa o‘tdi"],
       ["Viertel vor neun", "to‘qqizga o‘n besh daqiqa qoldi"],
       ["morgens", "ertalablari"],
@@ -1067,7 +1554,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["schlafen", "uxlamoq"],
       ["der Tagesablauf", "kun tartibi"],
       ["der Wecker", "budilnik"],
-      ["Wie spät ist es?", "Soat necha bo‘ldi?"]
+      ["Wie spät ist es?", "Soat necha bo‘ldi?"],
+      ["die Schlafenszeit", "uxlash vaqti"],
+      ["die Mittagspause", "tushlik tanaffusi"],
+      ["aufwachen", "uyg‘onmoq"],
+      ["einschlafen", "uxlab qolmoq"],
+      ["der Alltag", "kundalik turmush"],
+      ["Feierabend haben", "ish kunini tugatgan bo‘lmoq"],
+      ["die Morgenroutine", "ertalabki odatlar"],
+      ["regelmäßig", "muntazam"]
+    ],
+    "grammar": [
+      ["1. Rasmiy va kundalik soat aytish", "Jadvalda «sieben Uhr dreißig» (ziben ua draysix) — 7:30. Suhbatda shu vaqtni «halb acht» (halp axt) deyishadi. Nemischa «halb» keyingi to‘liq soatni ko‘rsatadi. «Viertel nach acht» (firtel nax axt) — 8:15, «Viertel vor neun» (firtel for noyn) — 8:45."],
+      ["2. «Es ist» yoki «um»?", "Hozirgi vaqtni aytsangiz «Es ist acht Uhr» (es ist axt ua). Ishning qachon bajarilishini aytsangiz «um acht Uhr» (um axt ua). «Wann?» savoliga vaqt javob bo‘ladi: «Um acht Uhr». Odatni aytganda «morgens» — ertalablari, «abends» — kechqurunlari."],
+      ["3. Ajraladigan fe’l", "«aufstehen» (aufshteyen) — turmoq. Oddiy gapda «stehe» ikkinchi o‘rinda, «auf» oxirida: «Ich stehe um sieben Uhr auf». «anfangen» ham xuddi shunday: «Der Kurs fängt um neun Uhr an» (der kurs fengt um noyn ua an). «fängt»dagi ä ga e’tibor bering."]
+    ],
+    "dialogue": [
+      ["Wann stehst du auf?", "van shteyst du auf?", "Qachon turasan?"],
+      ["Ich stehe um halb sieben auf.", "ix shteye um halp ziben auf.", "Soat olti yarimda turaman."],
+      ["Wann fängt dein Deutschkurs an?", "van fengt dayn doychkurs an?", "Nemis tili kursing qachon boshlanadi?"],
+      ["Der Kurs fängt um Viertel nach acht an.", "der kurs fengt um firtel nax axt an.", "Kurs soat sakkizdan o‘n besh daqiqa o‘tganda boshlanadi."]
+    ],
+    "pitfalls": [
+      "«halb acht» 8:30 emas, 7:30. To‘liq sakkiz bo‘lishiga yarim soat bor deb tushuning.",
+      "«Ich aufstehe um sieben» o‘rniga «Ich stehe um sieben auf» deng. «auf» ajralib, oxiriga ketadi."
+    ],
+    "selfCheck": [
+      ["«Hozir soat 7:30»ni kundalik shaklda ayting.", "Es ist halb acht.", "es ist halp axt", "«halb acht» keyingi soatga qarab aytiladi."],
+      ["«Oltida turaman» jumlasini tuzing.", "Ich stehe um sechs Uhr auf.", "ix shteye um zeks ua auf", "Vaqtdan oldin «um», «auf» oxirida."],
+      ["«Kurs 8:45 da boshlanadi» deb ayting.", "Der Kurs fängt um Viertel vor neun an.", "der kurs fengt um firtel for noyn an", "To‘qqizga chorak soat qoldi."]
     ]
   },
   {
@@ -1088,7 +1603,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Das passt» bu suhbatda nimani bildiradi?", "Taklif qilingan vaqt mos.", "Uchrashuv bekor.", "Vaqt hali noma’lum."],
       ["«den Termin verschieben» nima degani?", "uchrashuvni boshqa vaqtga surmoq", "uchrashuvga erta kelmoq", "uchrashuvga manzil bermoq"]
     ],
-    "vocabulary": [
+    "words": [
       ["der Termin", "belgilangan uchrashuv", "der termin"],
       ["die Woche", "hafta", "di voxe"],
       ["der Montag", "dushanba", "der montak"],
@@ -1096,7 +1611,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["der Mittwoch", "chorshanba", "der mitvox"],
       ["der Donnerstag", "payshanba", "der donastak"],
       ["der Freitag", "juma", "der fraytak"],
-      ["vereinbaren", "kelishib olmoq", "feraynbarn"],
+      ["vereinbaren", "kelishib olmoq", "feraynbarn"]
+    ],
+    "must": [
       ["der Samstag", "shanba"],
       ["der Sonntag", "yakshanba"],
       ["der Vormittag", "tushgacha bo‘lgan vaqt"],
@@ -1113,7 +1630,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["zu spät", "kechikib"],
       ["Das passt.", "Bu menga mos."],
       ["Geht es auch …?", "… ham bo‘ladimi?"],
-      ["nächste Woche", "kelasi hafta"]
+      ["nächste Woche", "kelasi hafta"],
+      ["der Terminvorschlag", "uchrashuv uchun vaqt taklifi"],
+      ["die Bestätigung", "tasdiq"],
+      ["die Verabredung", "kelishilgan uchrashuv"],
+      ["der Zeitpunkt", "aniq vaqt nuqtasi"],
+      ["der Monatsanfang", "oy boshi"],
+      ["das Monatsende", "oy oxiri"],
+      ["die Erinnerung", "eslatma"],
+      ["verfügbar", "vaqti bor, mavjud"]
+    ],
+    "grammar": [
+      ["1. Kun va soatni birikmada ayting", "«am Montag» (am montak) — dushanbada, «um zehn Uhr» (um tseyn ua) — soat o‘nda. Birga aytganda «am Montag um zehn Uhr». Kun qismida ham odatda «am»: «am Vormittag» (am formitak) — tushgacha. «nächste Woche» (nexste voxe) — kelasi hafta, oldidan «am» qo‘yilmaydi."],
+      ["2. Aniq sana va kun", "Anketa yoki xabarda «am 3. Mai» (am driten may) deb yozib, «am dritten Mai» deb o‘qiladi. Nuqta bu yerda tartib sonni bildiradi. Dastlab uchta namunani tanib oling: «am ersten» (am ersten), «am zweiten» (am tsvayten), «am dritten» (am driten). Telefon suhbatida xato qilmaslik uchun hafta kuni va sanani qayta aytish mumkin."],
+      ["3. Taklif, bandlik va tasdiq", "«Hast du … Zeit?» bilan so‘rang. Mos kelmasa «Da kann ich nicht» (da kan ix nixt) deb aytib, boshqa vaqtni taklif qiling. «Das passt» (das past) tasdiq. Ikki tomon ham kun va soatni qayta aytsa, kelishuv aniq bo‘ladi."]
+    ],
+    "dialogue": [
+      ["Kannst du am Donnerstag um drei Uhr?", "kanst du am donastak um dray ua?", "Payshanba soat uchda vaqting bormi?"],
+      ["Nein, da habe ich einen Termin.", "nayn, da habe ix aynen termin.", "Yo‘q, o‘sha payt uchrashuvim bor."],
+      ["Geht es am Freitag um vier Uhr?", "geyt es am fraytak um fia ua?", "Juma kuni soat to‘rtda bo‘ladimi?"],
+      ["Ja. Dann bis Freitag um vier Uhr.", "ya. dan bis fraytak um fia ua.", "Ha. Unda juma soat to‘rtgacha."]
+    ],
+    "pitfalls": [
+      "«um Freitag» yoki «am zehn Uhr» demang. Hafta kuni «am», soat «um» bilan.",
+      "«verschieben» boshqa vaqtga surish, «absagen» bekor qilish. Taklif qilayotgan yangi vaqtni birinchi holatda ayting."
+    ],
+    "selfCheck": [
+      ["«Seshanba soat o‘nda» deb ayting.", "Am Dienstag um zehn Uhr.", "am dinstak um tseyn ua", "«am» kun, «um» soat oldida."],
+      ["Yozilgan «am 3. Mai»ni ovoz chiqarib o‘qing.", "am dritten Mai", "am driten may", "Nuqta tartib son belgisi."],
+      ["Berilgan vaqt mos kelishini bildiring.", "Ja, das passt.", "ya, das past", "Bu ibora kelishuvni tasdiqlaydi."]
     ]
   },
   {
@@ -1134,7 +1679,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["Nosoz printer haqida qaysi gap to‘g‘ri?", "Der Drucker funktioniert nicht.", "Der Drucker arbeitet im Büro.", "Der Drucker ist ein Bildschirm."],
       ["«die Datei» nima?", "fayl", "parol", "elektron xat"]
     ],
-    "vocabulary": [
+    "words": [
       ["helfen", "yordam bermoq", "helfen"],
       ["müssen", "qilishi shart bo‘lmoq", "myusen"],
       ["die E-Mail", "elektron xat", "di imeyl"],
@@ -1142,7 +1687,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["schicken", "yubormoq", "shiken"],
       ["funktionieren", "ishlamoq, moslama haqida", "funktsioniren"],
       ["die Aufgabe", "vazifa", "di aufgabe"],
-      ["die Hilfe", "yordam", "di hilfe"],
+      ["die Hilfe", "yordam", "di hilfe"]
+    ],
+    "must": [
       ["der Drucker", "printer"],
       ["drucken", "chop etmoq"],
       ["kopieren", "nusxa olmoq"],
@@ -1159,7 +1706,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["warten", "kutmoq"],
       ["sofort", "darhol"],
       ["fertig", "tayyor"],
-      ["das Problem", "muammo"]
+      ["das Problem", "muammo"],
+      ["das Dokument", "hujjat"],
+      ["die Anleitung", "yo‘riqnoma"],
+      ["die Fehlermeldung", "xatolik xabari"],
+      ["der Anhang", "xatga ilova"],
+      ["der Entwurf", "qoralama"],
+      ["weiterleiten", "boshqaga uzatmoq"],
+      ["bearbeiten", "tahrir qilmoq, qayta ishlamoq"],
+      ["die Warnung", "ogohlantirish"]
+    ],
+    "grammar": [
+      ["1. Xushmuomala yordam so‘rash", "«Können Sie mir bitte helfen?» (kyonen zi mir bite helfen) gapida «Sie» — suhbatdosh, «mir» — menga, «helfen» — yordam bermoq. Birga ishlayotgan yaqin odamga «Kannst du mir bitte helfen?» (kanst du mir bite helfen) deyish mumkin. «bitte» iltimosni yumshatadi."],
+      ["2. Vazifani «müssen» bilan ayting", "«ich muss», «du musst», «er/sie muss», «wir müssen». «Ich muss die Datei speichern» (ix mus di datay shpayxern) gapida «muss» ikkinchi o‘rinda. «speichern» oxirida tushadi va «ich» sabab o‘zgarmaydi."],
+      ["3. Muammo, iltimos va javob", "Avval muammoni ayting: «Der Drucker funktioniert nicht.» Keyin aniq ishni so‘rang: «Können Sie das Dokument drucken?» (kyonen zi das dokument druken). Javob «Ja, gern» (ya, gern) yoki «Einen Moment, bitte» (aynen moment, bite) bo‘lishi mumkin."]
+    ],
+    "dialogue": [
+      ["Können Sie mir bitte helfen?", "kyonen zi mir bite helfen?", "Iltimos, yordam bera olasizmi?"],
+      ["Ja, was ist das Problem?", "ya, vas ist das problem?", "Ha, muammo nimada?"],
+      ["Ich muss das Formular drucken.", "ix mus das formular druken.", "Anketani chiqarishim kerak."],
+      ["Einen Moment. Ich öffne die Datei.", "aynen moment. ix yofne di datay.", "Bir daqiqa. Faylni ochaman."]
+    ],
+    "pitfalls": [
+      "«Ich muss schreibe die E-Mail» o‘rniga «Ich muss die E-Mail schreiben» deng. Modal fe’l bilan ikkinchi fe’l oxirida va tuslanmagan bo‘ladi.",
+      "Tengdoshga «Kannst du …?», rasmiy suhbatda «Können Sie …?»ni ishlating. «Können du» ikki shaklni aralashtiradi."
+    ],
+    "selfCheck": [
+      ["Hamkasbga «menga yordam bera olasizmi?» deb rasmiy so‘rang.", "Können Sie mir bitte helfen?", "kyonen zi mir bite helfen", "Rasmiy «Sie» bilan savol «Können»dan boshlanadi."],
+      ["«Faylni saqlashim kerak» deb ayting.", "Ich muss die Datei speichern.", "ix mus di datay shpayxern", "Bajariladigan ish fe’li «speichern» oxirida."],
+      ["«Biz hujjatni chop etishimiz kerak» deb ayting.", "Wir müssen das Dokument drucken.", "vir myusen das dokument druken", "«wir müssen» ko‘plik shakli."]
     ]
   },
   {
@@ -1180,7 +1755,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Am Abend habe ich Suppe gegessen.» Qachon ovqat yegan?", "Kechqurun", "Ertalab", "Tushda"],
       ["«essen»ning Perfekt shakli qaysi?", "gegessen", "geesst", "geessen"]
     ],
-    "vocabulary": [
+    "words": [
       ["gestern", "kecha", "gestan"],
       ["vorgestern", "o‘tgan kuni", "forgestan"],
       ["gemacht", "qilgan", "gemaxt"],
@@ -1188,7 +1763,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["gelernt", "o‘rgangan", "gelernt"],
       ["eingekauft", "xarid qilgan", "ayngekauft"],
       ["gegessen", "yegan", "gegesen"],
-      ["danach", "undan keyin", "danax"],
+      ["danach", "undan keyin", "danax"]
+    ],
+    "must": [
       ["getrunken", "ichgan"],
       ["gekocht", "pishirgan"],
       ["gespielt", "o‘ynagan"],
@@ -1205,7 +1782,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["gefragt", "so‘ragan"],
       ["zuerst", "avval"],
       ["später", "keyinroq"],
-      ["zum Schluss", "oxirida"]
+      ["zum Schluss", "oxirida"],
+      ["bezahlt", "to‘lagan"],
+      ["bestellt", "buyurtma qilgan"],
+      ["telefoniert", "telefonda gaplashgan"],
+      ["abgeholt", "borib olib kelgan"],
+      ["vorbereitet", "tayyorlab qo‘ygan"],
+      ["repariert", "tuzatgan"],
+      ["gestern Abend", "kecha kechqurun"],
+      ["heute Morgen", "bugun tongda"]
+    ],
+    "grammar": [
+      ["1. Perfekt qachon ishlatiladi?", "Do‘stga kechagi ishlar haqida gapirayotganda kundalik nemischada «Perfekt» qulay. Bu darsda «haben» bilan tuziladigan gaplar bor. «Ich habe gestern gearbeitet»da «habe» yordamchi fe’l, «gearbeitet» ishlaganingizni bildiruvchi shakl."],
+      ["2. Ikki fe’l joyi va uch xil shakl", "«Ich habe Deutsch gelernt» (ix habe doych gelernt). «habe» ikkinchi, «gelernt» oxirida. Oddiy fe’l «lernen → gelernt», «arbeiten → gearbeitet». Ajraladigan «einkaufen → eingekauft»da «ge» o‘rtaga kiradi. «essen → gegessen»ni esa tayyor shakl sifatida yodlang."],
+      ["3. Kechagi kunni izchil ayting", "«zuerst» — avval, «danach» — undan keyin, «zum Schluss» — oxirida. «Gestern habe ich …» yoki «Danach habe ich …»ni ishlating. Gap vaqt yoki bog‘lovchi bo‘lak bilan boshlansa ham «habe» ikkinchi o‘rinda qoladi."]
+    ],
+    "dialogue": [
+      ["Hast du gestern gearbeitet?", "hast du gestan gearbaytet?", "Kecha ishladingmi?"],
+      ["Ja, zuerst habe ich im Büro gearbeitet.", "ya, tsuerst habe ix im byuro gearbaytet.", "Ha, avval ofisda ishladim."],
+      ["Was hast du danach gemacht?", "vas hast du danax gemaxt?", "Keyin nima qilding?"],
+      ["Danach habe ich eingekauft und Suppe gekocht.", "danax habe ix ayngekauft unt zupe gekoxt.", "Keyin xarid qildim va sho‘rva pishirdim."]
+    ],
+    "pitfalls": [
+      "«Ich habe gestern arbeiten» yetarli emas. O‘tgan voqeada «gearbeitet» shakli kerak.",
+      "«Gestern ich habe …» o‘rniga «Gestern habe ich …» deng. «gestern» birinchi, yordamchi fe’l ikkinchi."
+    ],
+    "selfCheck": [
+      ["«Kecha nemis tilini o‘rgandim» deb ayting.", "Gestern habe ich Deutsch gelernt.", "gestan habe ix doych gelernt", "«lernen»ning Perfekt shakli «gelernt»."],
+      ["«Sen xarid qildingmi?» deb so‘rang.", "Hast du eingekauft?", "hast du ayngekauft", "Ha-yo‘q savolida «hast» boshida."],
+      ["«Undan keyin sho‘rva pishirdim» deb ayting.", "Danach habe ich Suppe gekocht.", "danax habe ix zupe gekoxt", "«danach»dan keyin «habe», oxirida «gekocht»."]
     ]
   },
   {
@@ -1226,7 +1831,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«zwanzig Grad» qaysi harorat?", "20 daraja", "12 daraja", "2 daraja"],
       ["«Frühling» qaysi fasl?", "bahor", "yoz", "kuz"]
     ],
-    "vocabulary": [
+    "words": [
       ["das Wetter", "ob-havo", "das veta"],
       ["der Frühling", "bahor", "der fryuling"],
       ["der Sommer", "yoz", "der zoma"],
@@ -1234,7 +1839,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["der Winter", "qish", "der vinta"],
       ["sonnig", "quyoshli", "zonix"],
       ["regnen", "yomg‘ir yog‘moq", "regnen"],
-      ["kalt", "sovuq", "kalt"],
+      ["kalt", "sovuq", "kalt"]
+    ],
+    "must": [
       ["warm", "iliq"],
       ["heiß", "issiq"],
       ["kühl", "salqin"],
@@ -1251,7 +1858,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["die Temperatur", "harorat"],
       ["der Grad", "daraja, harorat birligi"],
       ["der Wetterbericht", "ob-havo xabari"],
-      ["minus fünf Grad", "minus besh daraja"]
+      ["minus fünf Grad", "minus besh daraja"],
+      ["der Nebel", "tuman"],
+      ["das Gewitter", "momaqaldiroqli bo‘ron"],
+      ["der Sturm", "bo‘ron"],
+      ["der Sonnenschein", "quyosh nuri"],
+      ["der Frost", "ayoz"],
+      ["das Eis", "muz"],
+      ["der Regenschirm", "soyabon"],
+      ["die Wettervorhersage", "ob-havo bashorati"]
+    ],
+    "grammar": [
+      ["1. Ob-havo gaplarida «es»", "Nemischada ko‘p ob-havo gaplari «es» bilan boshlanadi: «Es regnet» (es regnet), «Es schneit» (es shnayt), «Es ist windig» (es ist vindix). «es»ni o‘zbekchaga alohida tarjima qilish shart emas. Yomg‘ir yoki qor yog‘ishini fe’l bilan, havo holatini «ist + sifat» bilan aytasiz."],
+      ["2. Fasl, kun va vaqt", "Fasl oldida «im»: «im Frühling» (im fryuling), «im Winter» (im vinta). Kunning qismida «am Nachmittag» (am naxmitak), «am Abend» (am abent). Ob-havo «heute» yoki «morgen» bilan boshlansa, «Heute regnet es» tartibida fe’l ikkinchi bo‘lak."],
+      ["3. Harorat va qisqa prognoz", "«Es sind heute zwölf Grad» (es zint hoyte tsvyolf grat) — bugun 12 daraja. «minus fünf Grad» — noldan besh daraja past. «Heute ist es kalt, aber morgen wird es wärmer» jumlasida «aber» ikki kunni solishtiradi. «wärmer» — iliqroq."]
+    ],
+    "dialogue": [
+      ["Wie ist das Wetter morgen?", "vi ist das veta morgen?", "Ertaga ob-havo qanday?"],
+      ["Am Vormittag regnet es.", "am formitak regnet es.", "Tushgacha yomg‘ir yog‘adi."],
+      ["Und am Nachmittag?", "unt am naxmitak?", "Tushdan keyin-chi?"],
+      ["Dann ist es sonnig, bei zwölf Grad.", "dan ist es zonix, bay tsvyolf grat.", "Keyin quyoshli bo‘ladi, 12 daraja."]
+    ],
+    "pitfalls": [
+      "«Es ist regnet»da ikkita fe’l qo‘shilib ketgan. «Es regnet» yoki «Es ist regnerisch» deng.",
+      "«am Winter» emas, «im Winter». Fasl va kun qismini bir xil predlog bilan ishlatmang."
+    ],
+    "selfCheck": [
+      ["«Bugun qor yog‘yapti» deb vaqt bilan boshlang.", "Heute schneit es.", "hoyte shnayt es", "«Heute»dan keyin «schneit», so‘ng «es»."],
+      ["«Qishda ko‘pincha sovuq» deb ayting.", "Im Winter ist es oft kalt.", "im vinta ist es oft kalt", "Fasl «im» bilan keladi."],
+      ["«Minus 5 daraja»ni ayting.", "minus fünf Grad", "minus fyunf grat", "«minus» harorat noldan pastligini bildiradi."]
     ]
   },
   {
@@ -1272,7 +1907,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["Safar uchun chamadonni qaysi so‘z bildiradi?", "der Koffer", "die Fahrkarte", "der Pass"],
       ["«Ich packe meinen Koffer.» Nima qilinyapti?", "Chamadon yig‘ilyapti.", "Chipta olinmoqda.", "Ob-havo tekshirilyapti."]
     ],
-    "vocabulary": [
+    "words": [
       ["die Reise", "sayohat", "di rayze"],
       ["der Urlaub", "ta’til", "der ualaub"],
       ["reisen", "sayohat qilmoq", "rayzen"],
@@ -1280,7 +1915,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["der Koffer", "chamadon", "der kofa"],
       ["packen", "yig‘moq, chamadonni", "paken"],
       ["das Meer", "dengiz", "das meer"],
-      ["wohin?", "qayerga?", "vohin"],
+      ["wohin?", "qayerga?", "vohin"]
+    ],
+    "must": [
       ["die Berge", "tog‘lar"],
       ["das Reiseziel", "sayohat manzili"],
       ["die Kleidung", "kiyim-kechak"],
@@ -1297,7 +1934,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["buchen", "band qilmoq"],
       ["ans Meer", "dengiz bo‘yiga"],
       ["in die Berge", "tog‘larga"],
-      ["mit Freunden", "do‘stlar bilan"]
+      ["mit Freunden", "do‘stlar bilan"],
+      ["das Gepäck", "yuk, safar yuklari"],
+      ["die Packliste", "chamadonga solinadigan narsalar ro‘yxati"],
+      ["die Badehose", "suzish shortigi"],
+      ["der Badeanzug", "cho‘milish kiyimi"],
+      ["das Ladegerät", "quvvatlagich"],
+      ["die Reiseapotheke", "safar dori qutisi"],
+      ["die Hinfahrt", "borish safari"],
+      ["der Ferienort", "dam olish maskani"]
+    ],
+    "grammar": [
+      ["1. «wohin?» — yo‘nalish", "«Wohin möchtest du reisen?» (vohin myoxtest du rayzen) boradigan joyni so‘raydi. Shahar bilan «nach Wien» (nax vin), dengiz bo‘yi bilan «ans Meer» (ans meer), tog‘lar bilan «in die Berge» (in di berge) ishlatiladi. «ans» — «an das»ning qisqa shakli. A1 da ularni tayyor joy birikmalari sifatida yodlang."],
+      ["2. Istak, vaqt va sherik", "«Ich möchte … fahren»da bormoqchiligingizni aytasiz. «Wir möchten im Juli nach Wien fahren» (vir myoxten im yuli nax vin faren) gapida «im Juli» — iyulda. Kim bilan borishni «mit Freunden» (mit froynden) yoki «mit meiner Familie» (mit mayna familiye) bilan qo‘shing."],
+      ["3. Ro‘yxat va tayyorgarlik", "Bir kichik ro‘yxat tuzing: «Ich packe eine Jacke, ein Handtuch und eine Zahnbürste» (ix pake ayne yake, ayn hanttux unt ayne tsanbyurste). Ro‘yxatdagi oxirgi ikki narsani «und» ulaydi. Ehtiyojingizni «Ich brauche …» bilan alohida aytishingiz mumkin."]
+    ],
+    "dialogue": [
+      ["Wohin fahrt ihr im Juli?", "vohin fart ir im yuli?", "Iyulda qayerga borasizlar?"],
+      ["Wir fahren mit Freunden in die Berge.", "vir faren mit froynden in di berge.", "Do‘stlar bilan tog‘larga boramiz."],
+      ["Was packst du ein?", "vas pakst du ayn?", "Chamadonga nima solasan?"],
+      ["Eine Jacke und feste Schuhe.", "ayne yake unt feste shue.", "Kurtka va mustahkam oyoq kiyim."]
+    ],
+    "pitfalls": [
+      "«Ich wohne nach Wien» turgan joyni bildiradigan to‘g‘ri gap emas. Yashash uchun «in Wien», yo‘nalish uchun «nach Wien».",
+      "Oylar oldidan «am Juli» emas, «im Juli» ishlatiladi. Aniq kun aytsangiz «am dritten Juli» bo‘ladi."
+    ],
+    "selfCheck": [
+      ["«Men Venaga bormoqchiman» deb ayting.", "Ich möchte nach Wien fahren.", "ix myoxte nax vin faren", "Shahar yo‘nalishi uchun «nach», «fahren» oxirida."],
+      ["«Iyulda tog‘larga boramiz» jumlasini tuzing.", "Wir fahren im Juli in die Berge.", "vir faren im yuli in di berge", "«im Juli» vaqt, «in die Berge» yo‘nalish."],
+      ["Chamadonga kurtka solayotganingizni ayting.", "Ich packe eine Jacke ein.", "ix pake ayne yake ayn", "«einpacken» ajraladi: «packe … ein»."]
     ]
   },
   {
@@ -1318,7 +1983,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«umsteigen» nimani bildiradi?", "boshqa transportga o‘tmoq", "transportga chipta olmoq", "bekatda kutmoq"],
       ["«Der Zug hat Verspätung.» Nima bo‘ldi?", "Poyezd kechikyapti.", "Poyezd vaqtida keldi.", "Poyezd bekor qilindi."]
     ],
-    "vocabulary": [
+    "words": [
       ["die Fahrkarte", "chipta", "di farkarte"],
       ["der Zug", "poyezd", "der tsuk"],
       ["das Gleis", "temiryo‘l izi", "das glays"],
@@ -1326,7 +1991,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["ankommen", "yetib kelmoq", "ankomen"],
       ["umsteigen", "boshqa transportga o‘tmoq", "umshtaygen"],
       ["die Verspätung", "kechikish", "di fershpetung"],
-      ["hin und zurück", "borib-kelishga", "hin unt tsuryuk"],
+      ["hin und zurück", "borib-kelishga", "hin unt tsuryuk"]
+    ],
+    "must": [
       ["der Bus", "avtobus"],
       ["die Straßenbahn", "tramvay"],
       ["die U-Bahn", "metro"],
@@ -1343,7 +2010,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["die Ankunft", "yetib kelish"],
       ["einfache Fahrt", "bir tomonga qatnov"],
       ["der Schalter", "xizmat oynasi"],
-      ["die Durchsage", "ovozli e’lon"]
+      ["die Durchsage", "ovozli e’lon"],
+      ["der Fahrkartenautomat", "chipta avtomati"],
+      ["die Liniennummer", "qatnov yo‘nalishi raqami"],
+      ["der Umstieg", "boshqa qatnovga o‘tish"],
+      ["der Schnellzug", "tezyurar poyezd"],
+      ["der Regionalzug", "mintaqaviy poyezd"],
+      ["pünktlich ankommen", "vaqtida yetib kelmoq"],
+      ["der Ausfall", "qatnov bekor bo‘lishi"],
+      ["die Sitzplatzreservierung", "o‘rindiq broni"]
+    ],
+    "grammar": [
+      ["1. Chipta olish", "«Eine Fahrkarte nach Bonn, bitte» (ayne farkarte nax bon, bite) manzilni aytadi. Kassa xodimi bir tomon yoki qaytish ham kerakligini so‘rashi mumkin. «einfach» (aynfax) — faqat borish, «hin und zurück» (hin unt tsuryuk) — borish va qaytish."],
+      ["2. Jadvaldan to‘rtta ma’lumot", "Jo‘nash vaqti «Abfahrt», yetib borish «Ankunft», temiryo‘l izi «Gleis», qatnov almashtirish «Umstieg». «Der Zug fährt um acht Uhr von Gleis drei ab» (der tsuk fert um axt ua fon glays dray ap) gapida vaqt «um» bilan, yo‘l «von Gleis» bilan boshlanadi. «abfahren»ning «ab» bo‘lagi oxirida."],
+      ["3. E’lon o‘zgarganda nima qilish kerak?", "«Der Zug hat zehn Minuten Verspätung» (der tsuk hat tseyn minuten fershpetung) — o‘n daqiqaga kechikadi. «Heute von Gleis vier» — bugun to‘rtinchi yo‘ldan. E’londa avval manzilni, keyin yangi yo‘l yoki yangi vaqtni eshiting. Zarurat bo‘lsa, «Muss ich umsteigen?» (mus ix umshtaygen) deb so‘rang."]
+    ],
+    "dialogue": [
+      ["Eine Fahrkarte nach Köln, bitte.", "ayne farkarte nax kyoln, bite.", "Kyolnga bitta chipta, iltimos."],
+      ["Einfach oder hin und zurück?", "aynfax oda hin unt tsuryuk?", "Faqat borishgami yoki borib-kelishgami?"],
+      ["Hin und zurück. Muss ich umsteigen?", "hin unt tsuryuk. mus ix umshtaygen?", "Borib-kelishga. Boshqa qatnovga o‘tishim kerakmi?"],
+      ["Nein. Der Zug fährt direkt von Gleis vier ab.", "nayn. der tsuk fert direkt fon glays fia ap.", "Yo‘q. Poyezd to‘g‘ri 4-yo‘ldan jo‘naydi."]
+    ],
+    "pitfalls": [
+      "«Gleis»ni qatnov vaqti deb tushunmang. «Gleis 4» — yo‘l raqami, «um vier Uhr» — vaqt.",
+      "«Verspätung» kechikishni bildiradi. Qatnov umuman bo‘lmasa, e’londa «fällt aus» (felt aus) deyiladi."
+    ],
+    "selfCheck": [
+      ["«Bonnga bitta chipta» deb so‘rang.", "Eine Fahrkarte nach Bonn, bitte.", "ayne farkarte nax bon, bite", "«nach»dan keyin keladigan nom manzil."],
+      ["«Poyezd 4-yo‘ldan jo‘naydi»ni ayting.", "Der Zug fährt von Gleis vier ab.", "der tsuk fert fon glays fia ap", "«von Gleis» — qaysi yo‘ldan."],
+      ["«Boshqa poyezdga o‘tishim kerakmi?» deb so‘rang.", "Muss ich umsteigen?", "mus ix umshtaygen", "Ha-yo‘q savolida «muss» boshida."]
     ]
   },
   {
@@ -1364,7 +2059,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["Qaysi gap poyezdda safar qilganingizni aytadi?", "Wir sind mit dem Zug gefahren.", "Wir haben Fahrkarten gekauft.", "Wir haben die Altstadt gesehen."],
       ["«Wir sind zwei Tage geblieben.» Safar qancha davom etgan?", "Ikki kun", "Ikki soat", "Ikki hafta"]
     ],
-    "vocabulary": [
+    "words": [
       ["gefahren", "transportda borgan", "gefaren"],
       ["gegangen", "piyoda borgan", "gegangen"],
       ["gekommen", "kelgan", "gekomen"],
@@ -1372,7 +2067,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["gesehen", "ko‘rgan", "gezeyen"],
       ["besucht", "ziyorat qilgan", "bezuxt"],
       ["das Museum", "muzey", "das muzeum"],
-      ["die Altstadt", "shaharning eski qismi", "di altshtat"],
+      ["die Altstadt", "shaharning eski qismi", "di altshtat"]
+    ],
+    "must": [
       ["angekommen", "yetib kelgan"],
       ["abgefahren", "jo‘nab ketgan"],
       ["zurückgekommen", "qaytib kelgan"],
@@ -1389,7 +2086,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["unterwegs", "yo‘lda"],
       ["letztes Wochenende", "o‘tgan dam olish kunlari"],
       ["zwei Tage lang", "ikki kun davomida"],
-      ["mit dem Zug", "poyezdda"]
+      ["mit dem Zug", "poyezdda"],
+      ["der Reisebericht", "safar hikoyasi"],
+      ["die Sehenswürdigkeit", "diqqatga sazovor joy"],
+      ["der Dom", "sobor"],
+      ["die Führung", "gid boshchiligidagi sayr"],
+      ["die Rückfahrt", "qaytish safari"],
+      ["der Zwischenstopp", "oraliq to‘xtash"],
+      ["der Ankunftsort", "yetib boriladigan joy"],
+      ["die Aussicht", "manzara"]
+    ],
+    "grammar": [
+      ["1. Safar hikoyasida «sein»", "«Ich bin nach Bonn gefahren» (ix bin nax bon gefaren) — Bonnga bordim. Bu yerda joy o‘zgarishini bildiradigan «fahren», «gehen», «kommen» bilan Perfektda «sein» ishlatiladi. «ich bin», «du bist», «wir sind» yordamchi shakllarini eslang. «Wir sind zwei Tage geblieben»da «bleiben» ham «sein» bilan o‘rganiladi."],
+      ["2. Safarda qilgan ishlar uchun «haben»", "«Wir haben das Museum besucht» (vir haben das muzeum bezuxt) — muzeyga borib ko‘rdik. «Ich habe die Altstadt gesehen» (ix habe di altshtat gezeyen) — eski shaharni ko‘rdim. «besuchen»da «be-» old qo‘shimchasi bor va Perfekt shakli «besucht», «gebesucht» bo‘lmaydi."],
+      ["3. Yo‘l, vaqt va harakatni ketma-ketlikda ayting", "Hikoyani «Am Samstag» bilan boshlang, keyin «danach», «am Abend» yoki «am Sonntag»ni ishlating. Har gapda yordamchi fe’l ikkinchi bo‘lakda, asosiy shakl oxirida turadi. «mit dem Zug» (mit dem tsuk) transportni, «nach Köln» (nax kyoln) manzilni bildiradi."]
+    ],
+    "dialogue": [
+      ["Wie seid ihr nach Köln gefahren?", "vi zayt ir nax kyoln gefaren?", "Kyolnga qanday bordingizlar?"],
+      ["Wir sind mit dem Zug gefahren.", "vir zint mit dem tsuk gefaren.", "Poyezdda bordik."],
+      ["Was habt ihr dort gesehen?", "vas hapt ir dort gezeyen?", "U yerda nimalarni ko‘rdingizlar?"],
+      ["Wir haben den Dom gesehen und viele Fotos gemacht.", "vir haben den dom gezeyen unt file fotos gemaxt.", "Soborni ko‘rdik va ko‘p surat oldik."]
+    ],
+    "pitfalls": [
+      "Manzilga borish haqida «Wir haben nach Köln gefahren» o‘rniga «Wir sind nach Köln gefahren» deng.",
+      "«besucht»ga yana «ge-» qo‘shmang. «besuchen»ning tayyor shakli «besucht»."
+    ],
+    "selfCheck": [
+      ["«Men poyezdda bordim» deb ayting.", "Ich bin mit dem Zug gefahren.", "ix bin mit dem tsuk gefaren", "Joy o‘zgarishini bildiruvchi «fahren» bu gapda «sein» bilan."],
+      ["«Biz muzeyga bordik»ni «besuchen» bilan ayting.", "Wir haben das Museum besucht.", "vir haben das muzeum bezuxt", "«besuchen» bilan «haben», oxirida «besucht»."],
+      ["«Ular ikki kun qolishdi» deb ayting.", "Sie sind zwei Tage geblieben.", "zi zint tsvay tage gebliben", "«bleiben» Perfektda «sein» bilan ishlatiladi."]
     ]
   },
   {
@@ -1410,7 +2135,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«die Miete» nimani anglatadi?", "ijara haqi", "uy maydoni", "qavat"],
       ["Kvartirada balkon bor-yo‘qligini qanday so‘raysiz?", "Hat die Wohnung einen Balkon?", "Wie hoch ist die Miete?", "Wann fährt der Zug ab?"]
     ],
-    "vocabulary": [
+    "words": [
       ["die Wohnung", "kvartira", "di vonung"],
       ["die Miete", "ijara haqi", "di mite"],
       ["das Zimmer", "uydagi xona", "das tsima"],
@@ -1418,7 +2143,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["die Anzeige", "e’lon", "di antsayge"],
       ["der Balkon", "ayvon, balkon", "der balkon"],
       ["mieten", "ijaraga olmoq", "miten"],
-      ["im Monat", "oyiga", "im monat"],
+      ["im Monat", "oyiga", "im monat"]
+    ],
+    "must": [
       ["das Haus", "uy binosi"],
       ["die Lage", "joylashuv"],
       ["das Stadtviertel", "shahar mahallasi"],
@@ -1435,7 +2162,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["zentral", "markazga yaqin"],
       ["hell", "yorug‘"],
       ["frei ab Mai", "maydan boshlab bo‘sh"],
-      ["die Küche", "oshxona"]
+      ["die Küche", "oshxona"],
+      ["die Kaltmiete", "qo‘shimcha xarajatlarsiz ijara"],
+      ["die Warmmiete", "odatda qo‘shimcha xarajatlar bilan ijara"],
+      ["der Mietpreis", "ijara narxi"],
+      ["die Einzimmerwohnung", "bir xonali kvartira"],
+      ["der Grundriss", "uy reja chizmasi"],
+      ["die Wohnfläche", "yashash maydoni"],
+      ["der Einzug", "yangi uyga ko‘chib kirish"],
+      ["der Altbau", "eski qurilishdagi bino"]
+    ],
+    "grammar": [
+      ["1. E’lonni uch qismga ajrating", "Avval xona sonini toping: «zwei Zimmer» (tsvay tsima). Keyin maydonni o‘qing: «achtundvierzig Quadratmeter» (axtunt firtsix kvadratmeta) — 48 m². So‘ng oylik narx va qachondan bo‘shligini tekshiring: «620 Euro im Monat, frei ab Mai» (zexshunderttsvantsix oyro im monat, fray ap may)."],
+      ["2. Savol so‘rash uchun tayyor qoliplar", "«Wie viele Zimmer hat die Wohnung?» — nechta xona? «Wie hoch ist die Miete?» — ijara qancha? «Hat die Wohnung einen Balkon?» (hat di vonung aynen balkon) — balkoni bormi? «einen Balkon»da 14-darsdagi Akkusativ ishlatilmoqda: «der Balkon → einen Balkon»."],
+      ["3. Ijara xarajatlarini ajrating", "«Miete» ijara haqi, «Nebenkosten» (nebenkosten) qo‘shimcha xarajatlar, «Kaution» (kautsion) kafolat puli. «Sind die Nebenkosten in der Miete enthalten?» (zint di nebenkosten in der mite enthalten) deb xarajatlar kiritilganini aniqlashtiring. Ko‘rishga borishni «Kann ich die Wohnung besichtigen?» bilan so‘rang."]
+    ],
+    "dialogue": [
+      ["Ist die Wohnung ab Mai frei?", "ist di vonung ap may fray?", "Kvartira maydan boshlab bo‘shmi?"],
+      ["Ja. Sie hat zwei Zimmer und einen Balkon.", "ya. zi hat tsvay tsima unt aynen balkon.", "Ha. Ikki xonasi va balkoni bor."],
+      ["Sind die Nebenkosten in der Miete enthalten?", "zint di nebenkosten in der mite enthalten?", "Qo‘shimcha xarajatlar ijara haqiga kiritilganmi?"],
+      ["Nein, die Nebenkosten kommen dazu.", "nayn, di nebenkosten komen datsu.", "Yo‘q, qo‘shimcha xarajatlar ustiga qo‘shiladi."]
+    ],
+    "pitfalls": [
+      "«m²» uy maydoni, «im Monat» oylik davr. Narx yonidagi maydon raqamini qo‘shib yubormang.",
+      "«Kaution»ni har oy to‘lanadigan ijara deb tushunmang. U alohida kafolat puli."
+    ],
+    "selfCheck": [
+      ["E’londagi 48 m² ni nemischa o‘qing.", "achtundvierzig Quadratmeter", "axtunt firtsix kvadratmeta", "48 avval sakkiz, so‘ng qirq shaklida aytiladi."],
+      ["Balkon borligini so‘rang.", "Hat die Wohnung einen Balkon?", "hat di vonung aynen balkon", "«hat» savol boshida, «der Balkon» bu yerda «einen Balkon»."],
+      ["Ko‘rishga ruxsat so‘rang.", "Kann ich die Wohnung besichtigen?", "kan ix di vonung bezixtigen", "«besichtigen» joyni borib ko‘rish degani."]
     ]
   },
   {
@@ -1456,7 +2211,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Die Lampe steht …» gapida qaysi buyum tasvirlanadi?", "Chiroq", "Kurtka", "Rasm"],
       ["«Wo?» nimani so‘raydi?", "Buyumning turgan joyini", "Narxini", "Buyumning egasini"]
     ],
-    "vocabulary": [
+    "words": [
       ["die Möbel", "mebel", "di myobel"],
       ["das Wohnzimmer", "mehmonxona, uydagi xona", "das vontsima"],
       ["das Schlafzimmer", "yotoqxona", "das shlaftsima"],
@@ -1464,7 +2219,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["das Bad", "yuvinish xonasi", "das bat"],
       ["der Schrank", "shkaf", "der shrank"],
       ["die Wand", "devor", "di vant"],
-      ["stehen", "tik turmoq", "shteyen"],
+      ["stehen", "tik turmoq", "shteyen"]
+    ],
+    "must": [
       ["das Sofa", "divan"],
       ["das Bett", "karavot"],
       ["das Regal", "tokcha javon"],
@@ -1481,7 +2238,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["auf dem Tisch", "stol ustida"],
       ["unter dem Bett", "karavot tagida"],
       ["an der Wand", "devorda"],
-      ["im Schrank", "shkaf ichida"]
+      ["im Schrank", "shkaf ichida"],
+      ["der Sessel", "kreslo"],
+      ["die Kommode", "tortmali javon"],
+      ["der Nachttisch", "karavot yonidagi tumba"],
+      ["der Vorhang", "parda"],
+      ["das Kissen", "yostiq"],
+      ["das Arbeitszimmer", "uydagi ish xonasi"],
+      ["der Esstisch", "ovqatlanish stoli"],
+      ["die Zimmerpflanze", "xona o‘simligi"]
+    ],
+    "grammar": [
+      ["1. «Wo?» buyumning turgan joyi", "Buyum qayerda turganini uch ko‘rinishda aytamiz: «Die Lampe steht …» (di lampe shteyt), «Das Buch liegt …» (das bux likt), «Das Bild hängt …» (das bilt hengt). «stehen» oyoqda yoki tik turgan buyum, «liegen» yotgan buyum, «hängen» osilgan buyum uchun ishlatiladi."],
+      ["2. «der/das → dem», «die → der»", "Joyni bildiradigan «auf», «an», «in» bilan «Wo?» savolida Dativni ko‘ramiz. «der Tisch → auf dem Tisch» (auf dem tish), «das Bett → unter dem Bett» (unta dem bet), «die Wand → an der Wand» (an der vant). Bu artikllar otning lug‘atdagi jinsini almashtirmaydi. Faqat gapdagi vazifasi o‘zgargan."],
+      ["3. Qisqa birikmalarni o‘qing", "«in dem Schrank» odatda «im Schrank» (im shrank), «an dem Fenster» — «am Fenster» (am fensta). «auf dem Tisch»ni qisqartirish shart emas. Hozir buyumning turgan joyini aytamiz. Uni qayergadir qo‘yish harakati «Wohin?» savoli bilan alohida o‘rganiladi."]
+    ],
+    "dialogue": [
+      ["Wo liegt das Buch?", "vo likt das bux?", "Kitob qayerda yotibdi?"],
+      ["Es liegt auf dem Sofa.", "es likt auf dem zofa.", "U divan ustida."],
+      ["Und wo hängt der Spiegel?", "unt vo hengt der shpigel?", "Ko‘zgu qayerda osilib turibdi?"],
+      ["Der Spiegel hängt an der Wand.", "der shpigel hengt an der vant.", "Ko‘zgu devorda osilib turibdi."]
+    ],
+    "pitfalls": [
+      "«Das Bild hängt an die Wand» turgan joy uchun mos emas. «Wo?» savolida «an der Wand» deyish kerak.",
+      "«die Wand»ning lug‘atdagi artikli «die» bo‘lib qoladi. «an der Wand»dagi «der» Dativ shakli, grammatik jins o‘zgarmagan."
+    ],
+    "selfCheck": [
+      ["«Kitob stol ustida yotibdi» deb ayting.", "Das Buch liegt auf dem Tisch.", "das bux likt auf dem tish", "«der Tisch» turgan joyda «dem Tisch» bo‘ladi."],
+      ["«Ko‘zgu devorda osilib turibdi»ni ayting.", "Der Spiegel hängt an der Wand.", "der shpigel hengt an der vant", "«die Wand» joy birikmasida «der Wand»."],
+      ["«Kurtka shkaf ichida» deb ayting.", "Die Jacke ist im Schrank.", "di yake ist im shrank", "«im» — «in dem»ning qisqa shakli."]
     ]
   },
   {
@@ -1502,7 +2287,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Ab zehn Uhr» qaysi vaqtdan boshlab?", "soat o‘ndan", "soat o‘ngacha", "soat sakkizdan"],
       ["«leise» so‘zining teskarisi qaysi?", "laut", "sauber", "offen"]
     ],
-    "vocabulary": [
+    "words": [
       ["die Hausordnung", "uy qoidalari", "di hausordnung"],
       ["der Nachbar", "erkak qo‘shni", "der naxba"],
       ["die Nachbarin", "ayol qo‘shni", "di naxbarin"],
@@ -1510,7 +2295,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["müssen", "majbur bo‘lmoq", "myusen"],
       ["rauchen", "chekmoq", "rauxen"],
       ["leise", "past ovozda", "layze"],
-      ["laut", "baland ovozda", "laut"],
+      ["laut", "baland ovozda", "laut"]
+    ],
+    "must": [
       ["die Ruhe", "tinchlik"],
       ["die Ruhezeit", "tinchlik vaqti"],
       ["erlaubt", "ruxsat etilgan"],
@@ -1527,7 +2314,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["offen", "ochiq"],
       ["sauber", "toza"],
       ["ab zehn Uhr", "soat o‘ndan boshlab"],
-      ["Rücksicht nehmen", "boshqalarni hisobga olmoq"]
+      ["Rücksicht nehmen", "boshqalarni hisobga olmoq"],
+      ["der Innenhof", "ichki hovli"],
+      ["der Parkplatz", "mashina qo‘yish joyi"],
+      ["das Treppengeländer", "zina tutqichi"],
+      ["die Fahrradgarage", "velosiped saqlash joyi"],
+      ["die Nachtruhe", "tungi tinchlik"],
+      ["der Lärm", "shovqin"],
+      ["die Beschwerde", "shikoyat"],
+      ["das Rauchverbot", "chekish taqiqi"]
+    ],
+    "grammar": [
+      ["1. Ruxsat va taqiq", "«ich darf», «du darfst», «er/sie darf», «wir dürfen». «Hier darf man parken» (hir darf man parken) — bu yerda mashina qo‘yish mumkin. «Hier darf man nicht rauchen» — bu yerda chekish taqiqlangan. «man» muayyan odamni ko‘rsatmaydi, umumiy qoidani bildiradi."],
+      ["2. Majburiyat yoki majburiyat yo‘qligi", "«Wir müssen die Tür schließen» (vir myusen di tyur shlisen) — eshikni yopishimiz kerak. «Wir müssen nicht warten» (vir myusen nixt varten) — kutishimiz shart emas. «nicht dürfen» — mumkin emas, «nicht müssen» esa shart emas. Ikkalasi ham oxirida tuslanmagan fe’l oladi."],
+      ["3. Qoidani qo‘shniga muloyim aytish", "Buyruq shakli «Bitte schließen Sie die Tür» orqali xushmuomala bo‘ladi. «Ab zehn Uhr» (ap tseyn ua) boshlanish vaqtini, «bis sechs Uhr» (bis zeks ua) tugash chegarasini bildiradi. Vaqtni aytib, keyin nima qilish kerakligini tushuntiring."]
+    ],
+    "dialogue": [
+      ["Dürfen wir im Hof parken?", "dyurfen vir im hof parken?", "Hovliga mashina qo‘ysak bo‘ladimi?"],
+      ["Nein, hier darf man nicht parken.", "nayn, hir darf man nixt parken.", "Yo‘q, bu yerda mashina qo‘yish mumkin emas."],
+      ["Müssen wir die Haustür schließen?", "myusen vir di haustyur shlisen?", "Kirish eshigini yopishimiz kerakmi?"],
+      ["Ja, bitte schließen Sie die Tür.", "ya, bite shlisen zi di tyur.", "Ha, iltimos, eshikni yoping."]
+    ],
+    "pitfalls": [
+      "«nicht müssen»ni taqiq deb tarjima qilmang. «Das musst du nicht machen» — buni qilish shart emas.",
+      "«Darf ich hier rauche?» o‘rniga «Darf ich hier rauchen?» deng. Asosiy fe’l oxirida tuslanmagan holda qoladi."
+    ],
+    "selfCheck": [
+      ["«Bu yerda mashina qo‘yish mumkin emas»ni ayting.", "Hier darf man nicht parken.", "hir darf man nixt parken", "«nicht dürfen» taqiq bildiradi."],
+      ["«Biz eshikni yopishimiz kerak» deb ayting.", "Wir müssen die Tür schließen.", "vir myusen di tyur shlisen", "«müssen» majburiyat, «schließen» gap oxirida."],
+      ["«Kirish eshigini yoping, iltimos» deb ayting.", "Bitte schließen Sie die Haustür.", "bite shlisen zi di haustyur", "Rasmiy iltimosda fe’l + «Sie»."]
     ]
   },
   {
@@ -1548,7 +2363,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Die Feier beginnt um sechs Uhr.» Nechada boshlanadi?", "6:00", "7:00", "8:00"],
       ["«das Geschenk» nima?", "sovg‘a", "taklifnoma", "tadbir"]
     ],
-    "vocabulary": [
+    "words": [
       ["der Geburtstag", "tug‘ilgan kun", "der geburtstak"],
       ["die Feier", "bayram tadbiri", "di faya"],
       ["die Einladung", "taklifnoma", "di aynladung"],
@@ -1556,7 +2371,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["das Geschenk", "sovg‘a", "das geshenk"],
       ["gratulieren", "tabriklamoq", "gratuliren"],
       ["feiern", "bayram qilmoq", "fayarn"],
-      ["Alles Gute!", "Eng yaxshi tilaklar!", "ales gute"],
+      ["Alles Gute!", "Eng yaxshi tilaklar!", "ales gute"]
+    ],
+    "must": [
       ["die Party", "ziyofat"],
       ["der Gast", "mehmon"],
       ["die Karte", "tabriknoma"],
@@ -1573,7 +2390,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["bei mir zu Hause", "mening uyimda"],
       ["Danke für die Einladung!", "Taklif uchun rahmat!"],
       ["Liebe Grüße", "Samimiy salomlar"],
-      ["Bis Freitag!", "Jumagacha!"]
+      ["Bis Freitag!", "Jumagacha!"],
+      ["der Glückwunsch", "tabrik"],
+      ["die Geburtstagskarte", "tug‘ilgan kun tabriknomasi"],
+      ["die Kerze", "sham"],
+      ["der Blumenstrauß", "guldasta"],
+      ["die Überraschung", "kutilmagan sovg‘a yoki voqea"],
+      ["das Geschenkpapier", "sovg‘a o‘rash qog‘ozi"],
+      ["die Rückmeldung", "javob xabari"],
+      ["die Feierlichkeit", "tantana"]
+    ],
+    "grammar": [
+      ["1. Taklifning to‘rt qismi", "Avval kimga yozayotganingizni ayting: «Liebe Sara» yoki «Lieber Ben» (libe Sara, liba Ben). Keyin tadbirni, kun-soatni va joyni yozing. «Meine Feier ist am Freitag um sechs Uhr bei mir zu Hause» (mayne faya ist am fraytak um zeks ua bay mir tsu hauze)."],
+      ["2. «einladen»ni gapda ajrating", "«Ich lade dich ein» (ix lade dix ayn) — seni taklif qilaman. «einladen» ajraladi: «lade» ikkinchi o‘rinda, «ein» oxirida. «dich» sening o‘zingni, ya’ni «seni» bildiradi. Guruhga taklifda «Ich lade euch ein» (ix lade oyx ayn) — sizlarni taklif qilaman."],
+      ["3. Tasdiq, rad va tabrik", "«Danke für die Einladung»dan keyin «Ich komme gern» yoki «Leider kann ich nicht kommen» deng. «Alles Gute zum Geburtstag» (ales gute tsum geburtstak) tug‘ilgan kun tabrigi. Oddiy yakun «Liebe Grüße» (libe gryuse), keyingi satrga ism."]
+    ],
+    "dialogue": [
+      ["Liebe Sara, ich lade dich am Samstag ein.", "libe Sara, ix lade dix am zamstak ayn.", "Aziz Sara, seni shanba kuni taklif qilaman."],
+      ["Die Feier beginnt um sechs Uhr bei mir zu Hause.", "di faya begint um zeks ua bay mir tsu hauze.", "Bayram soat oltida mening uyimda boshlanadi."],
+      ["Danke für die Einladung. Ich komme gern.", "danke fyur di aynladung. ix kome gern.", "Taklif uchun rahmat. Bajonidil kelaman."],
+      ["Soll ich etwas mitbringen?", "zol ix etvas mitbringen?", "Biror narsa olib kelaymi?"]
+    ],
+    "pitfalls": [
+      "«Ich einlade dich» o‘rniga «Ich lade dich ein». «ein»ning gap oxirida ekanini tekshiring.",
+      "Taklif xabarida faqat «Komm zu mir» deya qolmang. Qabul qiluvchiga kun, soat va joy kerak."
+    ],
+    "selfCheck": [
+      ["«Seni juma kuni taklif qilaman» deb yozing.", "Ich lade dich am Freitag ein.", "ix lade dix am fraytak ayn", "«einladen»ning «ein» bo‘lagi oxirga o‘tadi."],
+      ["Kelolmasligingizni muloyim ayting.", "Leider kann ich nicht kommen.", "layda kan ix nixt komen", "«Leider» rad javobini muloyim qiladi."],
+      ["Tug‘ilgan kun bilan tabriklang.", "Alles Gute zum Geburtstag!", "ales gute tsum geburtstak", "Bu tug‘ilgan kun uchun tayyor tabrik."]
     ]
   },
   {
@@ -1594,7 +2439,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Geht es morgen um neun Uhr?» Qachon?", "Ertaga soat to‘qqizda", "Bugun soat to‘qqizda", "Ertaga soat yettida"],
       ["«die Apotheke» nima?", "dorixona", "shifokor xonasi", "bekat"]
     ],
-    "vocabulary": [
+    "words": [
       ["die Gesundheit", "sog‘liq", "di gezunthayt"],
       ["krank", "kasal", "krank"],
       ["der Kopf", "bosh", "der kopf"],
@@ -1602,7 +2447,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["die Kopfschmerzen", "bosh og‘rig‘i", "di kopfshmertsen"],
       ["weh tun", "og‘rimoq", "ve tun"],
       ["der Arzt", "erkak shifokor", "der artst"],
-      ["die Ärztin", "ayol shifokor", "di ertstin"],
+      ["die Ärztin", "ayol shifokor", "di ertstin"]
+    ],
+    "must": [
       ["der Bauch", "qorin"],
       ["die Bauchschmerzen", "qorin og‘rig‘i"],
       ["der Rücken", "orqa, bel"],
@@ -1619,7 +2466,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["anrufen", "qo‘ng‘iroq qilmoq"],
       ["den Termin absagen", "qabulni bekor qilmoq"],
       ["seit gestern", "kechadan beri"],
-      ["Gute Besserung!", "Tezroq sog‘ayib keting!"]
+      ["Gute Besserung!", "Tezroq sog‘ayib keting!"],
+      ["die Beschwerden", "sog‘liq bo‘yicha shikoyatlar"],
+      ["die Schmerzen", "og‘riqlar"],
+      ["die Sprechstunde", "shifokorning qabul soati"],
+      ["der Schnupfen", "burun oqishi, tumov"],
+      ["die Übelkeit", "ko‘ngil aynishi"],
+      ["der Notdienst", "navbatchi yordam xizmati"],
+      ["die Überweisung", "shifokorga yo‘llanma"],
+      ["die Untersuchung", "tibbiy ko‘rik"]
+    ],
+    "grammar": [
+      ["1. Shikoyatni ikki qolipda ayting", "«Ich habe Kopfschmerzen» (ix habe kopfshmertsen) — boshim og‘riyapti. «Ich habe Fieber» (ix habe fiba) — isitmaman. Ikkinchi qolip «Mein Hals tut weh» (mayn hals tut ve). Tana a’zosi gap boshida, «weh» oxirida. Ko‘plikda «Meine Beine tun weh» (mayne bayne tun ve)."],
+      ["2. Qachondan beri?", "«seit gestern» (zayt gestan) — kechadan beri. «Seit wann haben Sie Husten?» (zayt van haben zi husten) — qachondan beri yo‘tal bor? Hali davom etayotgan shikoyatga javob «Ich habe seit gestern Husten» bo‘lishi mumkin. Bu yerda nemis tilida hozirgi zamon ishlatiladi."],
+      ["3. Qabulga yoziling yoki vaqtni o‘zgartiring", "Avval o‘zingizni tanishtiring. «Ich brauche einen Termin» — qabulga yozilishim kerak. «Geht es morgen um neun Uhr?» bilan ertaga soat to‘qqizni taklif qiling. Uchrashuvga bora olmasangiz, «Ich muss den Termin absagen» (ix mus den termin apzagen) deb ayting."]
+    ],
+    "dialogue": [
+      ["Guten Tag. Ich brauche einen Termin.", "guten tak. ix brauxe aynen termin.", "Xayrli kun. Qabulga yozilishim kerak."],
+      ["Was haben Sie denn?", "vas haben zi den?", "Nima bezovta qilyapti?"],
+      ["Mein Hals tut weh. Ich habe seit gestern Husten.", "mayn hals tut ve. ix habe zayt gestan husten.", "Tomog‘im og‘riyapti. Kechadan beri yo‘talim bor."],
+      ["Können Sie morgen um neun Uhr kommen?", "kyonen zi morgen um noyn ua komen?", "Ertaga soat to‘qqizda kela olasizmi?"]
+    ],
+    "pitfalls": [
+      "«Mein Hals hat weh» o‘rniga «Mein Hals tut weh» deng. «Schmerzen» kabi ot bilan «haben», «weh» bilan «tun» ishlatiladi.",
+      "«seit gestern» aynan kecha bo‘lgan, tugagan holatni bildirmaydi. Bu vaziyat kechadan beri davom etmoqda."
+    ],
+    "selfCheck": [
+      ["«Tomog‘im og‘riyapti»ni ayting.", "Mein Hals tut weh.", "mayn hals tut ve", "Bitta tana a’zosi bilan «tut weh»."],
+      ["«Kechadan beri yo‘talim bor» deb ayting.", "Ich habe seit gestern Husten.", "ix habe zayt gestan husten", "Davom etayotgan holatda «seit» va hozirgi zamon keladi."],
+      ["«Ertaga soat to‘qqizda bo‘ladimi?» deb so‘rang.", "Geht es morgen um neun Uhr?", "geyt es morgen um noyn ua", "Qabul uchun «um» aniq soat oldida."]
     ]
   },
   {
@@ -1640,7 +2515,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["«Men O‘zbekistondanman» qaysi gap?", "Ich komme aus Usbekistan.", "Ich wohne in Berlin.", "Ich fahre nach Berlin."],
       ["Qisqa do‘stona xabar oxiriga nima mos?", "Liebe Grüße", "Wie viel kostet das?", "Wie alt bist du?"]
     ],
-    "vocabulary": [
+    "words": [
       ["die Stadtbibliothek", "shahar kutubxonasi", "di shtatbibliyotek"],
       ["die Veranstaltung", "tadbir", "di feranshtaltung"],
       ["der Eintritt", "kirish", "der ayntrit"],
@@ -1648,7 +2523,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["sich treffen", "uchrashmoq", "zix trefen"],
       ["vor der Bibliothek", "kutubxona oldida", "for der bibliyotek"],
       ["Hast du Zeit?", "Vaqting bormi?", "hast du tsayt"],
-      ["am Freitag", "juma kuni", "am fraytak"],
+      ["am Freitag", "juma kuni", "am fraytak"]
+    ],
+    "must": [
       ["heute", "bugun"],
       ["gestern", "kecha"],
       ["die Adresse", "manzil"],
@@ -1665,7 +2542,35 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
       ["hören", "eshitmoq"],
       ["schreiben", "yozmoq"],
       ["sprechen", "gapirmoq"],
-      ["Liebe Grüße", "Samimiy salomlar"]
+      ["Liebe Grüße", "Samimiy salomlar"],
+      ["die Lesung", "kitobdan o‘qish tadbiri"],
+      ["der Aushang", "osib qo‘yilgan e’lon"],
+      ["der Treffpunkt", "uchrashuv joyi"],
+      ["die Teilnehmerin", "ayol ishtirokchi"],
+      ["die Anmeldungspflicht", "ro‘yxatdan o‘tish majburiyati"],
+      ["das Programm", "tadbir dasturi"],
+      ["die Anfangszeit", "boshlanish vaqti"],
+      ["die Teilnahme", "ishtirok"]
+    ],
+    "grammar": [
+      ["1. Kichik e’lonni to‘rt savol bilan o‘qing", "Avval «Was?» — nima bo‘ladi? Keyin «Wo?» — qayerda, «Wann?» — qachon, «Wie viel?» — qancha. Masalan «Lesung in der Stadtbibliothek, Freitag, 16 Uhr, Eintritt frei» e’lonida tadbir kitob o‘qish uchrashuvi, joy kutubxona, vaqt juma 16:00, narx bepul. Har so‘zni tarjima qilishdan oldin kerakli ma’lumotni ajrating."],
+      ["2. Xabar uchun qisqa reja", "Taklifda sabab, vaqt va joy bo‘lsin: «Am Freitag ist eine Lesung. Treffen wir uns um vier vor der Bibliothek?» (am fraytak ist ayne lezung. trefen vir uns um fia for der bibliyotek). Boshlanishiga salom, oxiriga xayrlashuv va ismingizni qo‘shing."],
+      ["3. Gapirish va tinglashda bilgan qoliplaringizni ishlating", "Yangi suhbatda «Ich heiße …», «Ich komme aus …», «Ich wohne in …» va «Ich … gern» bilan to‘rtta ma’lumot bering. Vaqtni eshitmaganda «Können Sie das wiederholen?» deb qayta so‘rang. Yozgan javobingizni tekshirayotganda vaqt uchun «am/um» va darak gapning ikkinchi bo‘lagidagi fe’lga qarang."]
+    ],
+    "dialogue": [
+      ["Am Freitag ist eine Lesung in der Bibliothek.", "am fraytak ist ayne lezung in der bibliyotek.", "Juma kuni kutubxonada o‘qish tadbiri bor."],
+      ["Wann beginnt die Lesung?", "van begint di lezung?", "Tadbir qachon boshlanadi?"],
+      ["Um vier Uhr. Der Eintritt ist frei.", "um fia ua. der ayntrit ist fray.", "Soat to‘rtda. Kirish bepul."],
+      ["Gut. Treffen wir uns vor dem Eingang?", "gut. trefen vir uns for dem ayngang?", "Yaxshi. Kirish joyi oldida uchrashamizmi?"]
+    ],
+    "pitfalls": [
+      "E’londagi «16 Uhr» — kunduzi to‘rt, «6 Uhr» esa ertalab olti. Raqamni diqqat bilan tekshiring.",
+      "«Eintritt frei» kirish bepul degani. Bu tadbirga ro‘yxatdan o‘tish shart emasligini avtomatik bildirmaydi. «mit Anmeldung» deb yozilgan-yozilmaganini ham ko‘ring."
+    ],
+    "selfCheck": [
+      ["E’lon bo‘yicha tadbir vaqtini ayting.", "Die Lesung beginnt am Freitag um sechzehn Uhr.", "di lezung begint am fraytak um zextseyn ua", "Hafta kuni «am», soat «um» bilan."],
+      ["«Kirish bepul» deb ayting.", "Der Eintritt ist frei.", "der ayntrit ist fray", "Bu e’londagi narx ma’lumoti."],
+      ["Kutubxona oldida uchrashishni taklif qiling.", "Treffen wir uns vor der Bibliothek?", "trefen vir uns for der bibliyotek", "«Treffen wir uns …?» taklif sifatida ishlatiladi."]
     ]
   }
 ]
@@ -1740,18 +2645,47 @@ quiz:QZ([
 words:[['der Klimawandel','iqlim o‘zgarishi'],['die Erderwärmung','global isish'],['die Eindämmung','cheklash, oldini olish'],['die Anpassung','moslashish'],['der Kipppunkt','burilish nuqtasi'],['unumkehrbar','qaytarib bo‘lmaydigan'],['der Schwellenwert','chegaraviy qiymat'],['der Eisschild','muz qatlami'],['der Meeresspiegel','dengiz sathi'],['die Dürre','qurg‘oqchilik'],['der Starkregen','kuchli yomg‘ir'],['die Hitzewelle','issiqlik to‘lqini'],['die Abholzung','o‘rmonlarni kesish'],['die Verbrennung','yoqish'],['der fossile Energieträger','qazilma energiya manbai'],['die erneuerbaren Energien','qayta tiklanadigan energiya'],['der Emissionshandel','emissiya savdosi'],['die Bepreisung','narx belgilash'],['einsparen','tejab qolmoq'],['verstärken','kuchaytirmoq'],['freisetzen','ajratib chiqarmoq'],['abscheiden','ajratib olmoq'],['die Speicherung','saqlash'],['die Entnahme','olib tashlash'],['aufschieben','kechiktirmoq'],['energieintensiv','ko‘p energiya talab qiladigan'],['erproben','sinab ko‘rmoq'],['das Abkommen','bitim, kelishuv'],['die Unterzeichnerstaaten','imzolagan davlatlar'],['verpflichten','majburiyat yuklamoq'],['die Kluft','tafovut'],['der Sanktionsmechanismus','jazo mexanizmi'],['bemängeln','kamchilik sifatida ko‘rsatmoq'],['überfordern','imkoniyatidan ortiq yuk bo‘lmoq'],['vernichten','yo‘q qilmoq'],['besorgniserregend','tashvishli'],['maßgeblich','hal qiluvchi, asosiy'],['unstrittig','bahssiz'],['überproportional','nomutanosib darajada ko‘p'],['einkommensschwach','kam daromadli'],['der Ausgleich','kompensatsiya'],['die Klimagerechtigkeit','iqlim adolati'],['der Globale Süden','Global Janub'],['die Schäden und Verluste','zarar va yo‘qotishlar'],['der Fußabdruck','ekologik iz'],['abwälzen','(mas‘uliyatni) yuklab qo‘ymoq'],['verkürzt','haddan ortiq soddalashtirilgan'],['die Rahmenbedingungen','shart-sharoitlar'],['die Subvention','subsidiya'],['die Bewältigung','uddasidan chiqish, engish']]}]};
 function QZ(a){return a.map(function(x){return {q:x[0],o:x.slice(1)}})}
 BUILTIN.C1[0].quiz.forEach(function(q){q.sq=q.q});
+function a1SpokenGerman(text){
+  return '<button type="button" class="a1-audio" lang="de"><span class="c1">'+esc(text)+'</span></button>';
+}
 function a1ReadingRows(rows){
   return rows.map(function(row){
     return [
-      '<span class="c1" lang="de"><b>'+esc(row[0])+'</b></span>',
+      a1SpokenGerman(row[0]),
       '<span class="c2" translate="no">['+esc(row[1])+']</span>',
       esc(row[2])
     ];
   });
 }
-BUILTIN.A1 = JSON.parse(document.getElementById("a1Course").textContent).map(function(lesson){
-  var must = lesson.vocabulary, words = must.slice(0,8);
+function a1LessonDoc(lesson){
   var headings = ["Nemischa","Talaffuzi","O‘zbekcha"];
+  var doc = [
+    ["h","Dars maqsadi"], ["p",esc(lesson.goal)+"."],
+    ["h","Qisqacha qoida"], ["n",esc(lesson.explanation)],
+    ["h","Grammatika va qo‘llanish"]
+  ];
+  lesson.grammar.forEach(function(section){
+    doc.push(["h2",section[0]],["p",esc(section[1])]);
+  });
+  doc.push(
+    ["h","Namuna gaplar"],
+    ["p","Qavs ichida nemischa so‘z va gaplarning o‘zbekcha harflar bilan taxminiy talaffuzi berilgan."],
+    ["t",[headings,a1ReadingRows(lesson.examples)]],
+    ["h","Namunaviy suhbat"],
+    ["t",[headings,a1ReadingRows(lesson.dialogue)]],
+    ["h","Ko‘p uchraydigan xatolar"]
+  );
+  lesson.pitfalls.forEach(function(tip){ doc.push(["n",esc(tip)]); });
+  doc.push(
+    ["h","Darsdagi asosiy so‘z va iboralar"],
+    ["t",[headings,a1ReadingRows(lesson.words.map(function(row){return [row[0],row[2],row[1]]}))]],
+    ["h","Mustaqil mashq"], ["p",esc(lesson.practice)],
+    ["h2","O‘zingizni tekshiring"], ["p","Avval javobni ayting yoki yozing. Keyin savolni bosib, yechim va izohni oching."],
+    ["a1Checks",lesson.selfCheck]
+  );
+  return doc;
+}
+BUILTIN.A1 = JSON.parse(document.getElementById("a1Course").textContent).map(function(lesson){
   var questions = lesson.questions.map(function(row){ return {q:row[0],o:row.slice(1)}; });
   lesson.examples.forEach(function(row,i){
     questions.push({
@@ -1762,16 +2696,8 @@ BUILTIN.A1 = JSON.parse(document.getElementById("a1Course").textContent).map(fun
   });
   return {
     title:lesson.title, lesson:lesson.goal, v7:true,
-    doc:[
-      ["h","Dars maqsadi"], ["p",esc(lesson.goal)+"."],
-      ["h","Qanday aytiladi?"], ["p",esc(lesson.explanation)],
-      ["h","Namuna gaplar"], ["t",[headings,a1ReadingRows(lesson.examples)]],
-      ["h","Darsdagi asosiy so‘z va iboralar"],
-      ["n","Qavsdagi yozuv nemischa tovushlarni o‘zbekcha harflar bilan taxminan ifodalaydi."],
-      ["t",[headings,a1ReadingRows(words.map(function(row){return [row[0],row[2],row[1]]}))]],
-      ["h","Mustaqil mashq"], ["p",esc(lesson.practice)]
-    ],
-    words:words, must:must, ex:questions
+    doc:a1LessonDoc(lesson),
+    words:lesson.words, must:lesson.must, ex:questions
   };
 });
 function VQ(w){
@@ -3859,6 +4785,10 @@ function doc(id,i,t,automatic){
     else if(k=='h2')h+='<h4 class="dh">'+esc(c)+'</h4>';
     else if(k=='p')h+='<p class="dp">'+c+'</p>';
     else if(k=='n')h+='<div class="nt">'+c+'</div>';
+    else if(k==='a1Checks')h+=c.map(function(row){
+      return '<details class="card a1-check"><summary>'+esc(row[0])+'</summary><p>'+
+        a1SpokenGerman(row[1])+' <span class="c2" translate="no">['+esc(row[2])+']</span></p><p>'+esc(row[3])+'</p></details>';
+    }).join('');
     else h+='<div class="tb"><table><thead><tr>'+c[0].map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+c[1].map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
   });
   $("#view").innerHTML=h+(nz(t.ex)?'<button class="btn" id="go">'+(t.v7?'Mavzu testiga o‘tish':'Mashqlarga o‘tish')+'</button>':'');
@@ -3872,7 +4802,10 @@ function nz(a){ return a&&a.length?a.length:0 }
 function shuf(a){ return a.slice().sort(function(){return Math.random()-.5}) }
 // Umumiy test: 30 savol. Admin "final" bergan bo‘lsa shundan, aks holda mavzu testi + so‘zlar + majburiy so‘zlardan aralash tuziladi.
 function finalPool(t,id){
-  if(id==='A1') return shuf(t.ex.concat(VQ(t.must).slice(0,30-t.ex.length)));
+  if(id==='A1'){
+    var questions=t.ex.concat(VQ(t.words));
+    return shuf(questions.concat(VQ(t.must).slice(0,30-questions.length)));
+  }
   if(nz(t.final)) return shuf(t.final).slice(0,30);
   var P=[shuf(t.ex||[]), nz(t.words)>1?VQ(t.words):[], nz(t.must)>1?VQ(t.must):[]], out=[], k=0;
   while(out.length<30&&(P[0].length||P[1].length||P[2].length)){ var a=P[k%3]; if(a.length)out.push(a.shift()); k++; }
@@ -3980,6 +4913,8 @@ $("#vz").onclick=function(){
 };
 document.addEventListener('click',function(e){
   if(!VOICE)return; var el=e.target; if(!el.closest)return;
+  var spoken=el.closest('.a1-audio');
+  if(spoken){speak(spoken.textContent,false,true);return}
   var w=el.closest('.w'); if(w){var b0=w.querySelector('b'); if(b0)speak(b0.textContent); return}
   var a=el.closest('.art'); if(a){speak(a.textContent.replace(/^\d+\.\s*/,'')); return}
   var b=el.closest('.tb b, .dp b'); if(b){var t=b.textContent.trim(); if(t&&!/[‘’]/.test(t.replace(/\w’s/g,'')))speak(t)}
