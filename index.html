@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 239;
+var APP_VERSION = 240;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":240,"notes":["A2 bo‘limida ketma-ket 40 ta yangi dars.","Har darsda batafsil grammatika, o‘zbekcha talaffuzli gaplar va javobli mashqlar bor.","Mavzu lug‘atidan alohida 30 ta majburiy so‘z va 30 savolli umumiy test qo‘shildi."]},
   {"version":239,"notes":["Barcha A1 darslariga batafsil grammatika, misollar va suhbatlar qo‘shildi.","Mustaqil mashqlarning javobini bosib ochish va nemischa namunalarni tinglash mumkin.","Har darsdagi 25 ta majburiy so‘z mavzu lug‘atidan alohida."]},
   {"version":238,"notes":["A1 uchun ketma-ket 30 ta dars tayyorlandi.","O‘qish bo‘limida nemischa so‘z va gaplarning o‘zbekcha talaffuzi berildi.","Har bir A1 darsida 25 ta majburiy so‘z va 30 savolli umumiy test bor."]},
   {"version":237,"notes":["Yuqori paneldagi qo‘ng‘iroqda yangi versiyalar va ulardagi o‘zgarishlarni ko‘rish mumkin.","Yangi versiya chiqsa, ilova avtomatik xabar beradi.","Bozorda olmos yoki token tanlanganda admin bilan chat ochiladi va xarid matni tayyorlanadi."]},
@@ -81,10 +82,10 @@ body.logged-in #login{display:none!important;height:0!important;overflow:hidden!
 .mk.gem{border-color:#7b6cf0}.gp{display:flex!important;justify-content:space-between;align-items:center;margin-top:8px}
 .tp.done{background:var(--gold);border-color:var(--gold);color:#111}
 .dh{margin:22px 0 8px}h3.dh{font-size:19px}h4.dh{font-size:16px}.dp{line-height:1.7;margin:0 0 12px}
-.a1-audio{background:none;border:0;padding:0;text-align:start;font-weight:700;text-decoration:underline dotted;text-underline-offset:3px;overflow-wrap:anywhere}
-.a1-check{padding:12px 14px;margin-bottom:10px}
-.a1-check summary{cursor:pointer;font-weight:600}
-.a1-check p{margin:10px 0 0}
+.lesson-audio{background:none;border:0;padding:0;text-align:start;font-weight:700;text-decoration:underline dotted;text-underline-offset:3px;overflow-wrap:anywhere}
+.lesson-check{padding:12px 14px;margin-bottom:10px}
+.lesson-check summary{cursor:pointer;font-weight:600}
+.lesson-check p{margin:10px 0 0}
 .nt{border-left:5px solid var(--gold);background:var(--card);padding:12px 14px;border-radius:8px;margin:0 0 16px;line-height:1.6}
 .tb{overflow-x:auto;margin:0 0 16px}.tb table{border-collapse:collapse;width:100%;font-size:14px}.tb th{background:var(--blk);color:#fff;text-align:left;padding:8px}.tb td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;min-width:70px}
 .c1{color:#1f3864}.c2{color:#1b7a3e}.a-der{color:#2a62d6;font-weight:700}.a-die{color:#d62a2a;font-weight:700}.a-das{color:#1f8a3b;font-weight:700}
@@ -2575,6 +2576,2970 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
   }
 ]
 </script>
+<script id="a2Course" type="application/json">
+[
+  {
+    "title": "O‘zimni batafsil tanishtiraman",
+    "goal": "O‘qish, ish va hozirgi mashg‘ulotlaringiz haqida bog‘langan gaplar ayting.",
+    "grammar": [
+      ["Kim va nima qiladi?", "Präsensda fe’l egaga moslashadi: «ich lerne», «du lernst», «sie lernt», «wir lernen». «arbeiten»da talaffuzni yengillashtiruvchi e bor: «du arbeitest», «er arbeitet». Kasb aytishda «Ich bin Technikerin» kabi artiklsiz shakl odatiy."],
+      ["Ikkinchi o‘rin", "Oddiy darak gapda tuslangan fe’l ikkinchi bo‘lakda. «Ich studiere jetzt in Berlin» va «Jetzt studiere ich in Berlin»da urg‘u boshqa joyda, lekin «studiere» ikkinchi bo‘lak bo‘lib qoladi. «Seit einem Jahr» ham bitta vaqt bo‘lagi."],
+      ["Savol va bog‘lash", "Ha-yo‘q savolida «Lernen Sie Deutsch?» kabi fe’lni boshiga qo‘ying. Savol so‘zi bo‘lsa, «Wo arbeiten Sie?»da «wo» birinchi, «arbeiten» ikkinchi. Javoblaringizni «und» yoki «aber» bilan ulang va har yangi gapning fe’lini tekshiring."]
+    ],
+    "examples": [
+      ["Ich studiere Informatik in Bonn.", "ix shtudire informatik in bon", "Men Bonnda informatika yo‘nalishida o‘qiyman."],
+      ["Seit einem Jahr arbeite ich in einer Werkstatt.", "zayt aynem yar arbayte ix in ayna verkshtat", "Bir yildan beri ustaxonada ishlayman."],
+      ["Arbeitest du heute zu Hause?", "arbaytest du hoyte tsu hauze", "Bugun uyda ishlaysanmi?"],
+      ["Wo machen Sie Ihre Ausbildung?", "vo maxen zi ire ausbildung", "Kasbiy ta’limni qayerda olyapsiz?"]
+    ],
+    "dialogue": [
+      ["Was machen Sie beruflich?", "vas maxen zi beruflix", "Kasbingiz nima?"],
+      ["Ich bin Technikerin und arbeite in Bonn.", "ix bin texnikerin unt arbayte in bon", "Men texnikman va Bonnda ishlayman."],
+      ["Jetzt lerne ich auch Deutsch.", "yetst lerne ix aux doych", "Hozir nemis tili ham o‘rganyapman."]
+    ],
+    "pitfalls": [
+      "«Heute ich arbeite»da fe’l uchinchi bo‘lakka tushib qoladi. «Heute arbeite ich» tartibini tanlang.",
+      "«du arbeitst» o‘rniga «du arbeitest». «arbeit-»dan keyin talaffuz uchun e qoladi."
+    ],
+    "selfCheck": [
+      ["«Hozir men Bonnda o‘qiyman»ni vaqt bilan boshlang.", "Jetzt studiere ich in Bonn.", "yetst shtudire ix in bon", "«Jetzt»dan keyin tuslangan fe’l keladi."],
+      ["«Bugun ishlaysanmi?» deb so‘rang.", "Arbeitest du heute?", "arbaytest du hoyte", "Ha-yo‘q savolida fe’l birinchi."],
+      ["Nemischa ayting. «Kasbiy ta’limni qayerda olyapsiz?»", "Wo machen Sie Ihre Ausbildung?", "vo maxen zi ire ausbildung", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Seit einem Jahr ___ ich hier.»", "arbeite", "arbeitest", "arbeiten"],
+      ["«Wo ___ du?»", "arbeitest", "arbeitet", "arbeite"],
+      ["«Bugun men uyda o‘qiyman» gapini tanlang.", "Heute lerne ich zu Hause.", "Heute ich lerne zu Hause.", "Heute lernen ich zu Hause."]
+    ],
+    "words": [
+      ["beruflich", "kasbiy", "beruflix"],
+      ["die Ausbildung", "kasbiy ta’lim", "di ausbildung"],
+      ["studieren", "oliygohda o‘qimoq", "shtudiren"],
+      ["die Technikerin", "texnik mutaxassis ayol", "di texnikerin"],
+      ["die Werkstatt", "ustaxona", "di verkshtat"],
+      ["sich vorstellen", "o‘zini tanishtirmoq", "zix forshtelen"]
+    ],
+    "must": [
+      ["der Wohnort", "yashash joyi"],
+      ["der Geburtsort", "tug‘ilgan joy"],
+      ["die Nationalität", "fuqarolik yoki millat"],
+      ["die Muttersprache", "ona tili"],
+      ["der Studiengang", "oliy ta’lim yo‘nalishi"],
+      ["die Fachrichtung", "mutaxassislik yo‘nalishi"],
+      ["der Betrieb", "korxona"],
+      ["die Branche", "faoliyat sohasi"],
+      ["die Berufserfahrung", "kasbiy tajriba"],
+      ["derzeit", "hozirda"],
+      ["ursprünglich", "aslida, kelib chiqishi bo‘yicha"],
+      ["nebenbei", "asosiy ish bilan birga"],
+      ["tätig sein", "faoliyat yuritmoq"],
+      ["selbstständig", "mustaqil band"],
+      ["die Kenntnisse", "bilim va ko‘nikmalar"],
+      ["sich umziehen", "kiyimini almashtirmoq"],
+      ["das Enddatum", "tugash sanasi"],
+      ["der Stundenplan", "dars jadvali"],
+      ["die Spätschicht", "kechki smena"],
+      ["sich kämmen", "sochini taramoq"],
+      ["der Zeitraum", "vaqt oralig‘i"],
+      ["das Schulfach", "maktab fani"],
+      ["der Dienstplan", "navbatchilik jadvali"],
+      ["sich rasieren", "soqolini olmoq"],
+      ["das Praktikum", "amaliyot"],
+      ["die Hausaufgabe", "uy vazifasi"],
+      ["die Aufgabe", "vazifa"],
+      ["sich duschen", "dush qabul qilmoq"],
+      ["die Weiterbildung", "malaka oshirish"],
+      ["die Pause", "tanaffus"]
+    ]
+  },
+  {
+    "title": "Ish kunim qanday o‘tadi?",
+    "goal": "Ish kuningizni ketma-ket tasvirlab, ajraladigan fe’llarni ishlating.",
+    "grammar": [
+      ["Ajraladigan qism", "«anfangen», «anrufen», «vorbereiten» kabi fe’llarda urg‘u ko‘pincha boshlang‘ich bo‘lakka tushadi. Oddiy gapda «Ich fange um acht an»: «fange» ikkinchi, «an» oxirgi bo‘lak."],
+      ["Ajralmaydigan qism", "«besuchen», «erklären», «verstehen»dagi «be-», «er-», «ver-» harakat fe’lidan uzilmaydi. «Die Kollegin erklärt den Ablauf» gapida «erklärt» bitta bo‘lak bo‘lib turadi."],
+      ["Gap ramkasi", "«Zuerst rufe ich einen Kunden an»da vaqt birinchi, fe’l ikkinchi, «an» oxirida. «Wann fängst du an?» savolida ham «an» oxirida. Modal fe’l bilan butun infinitiv oxirga o‘tadi: «Ich muss früh anfangen»."]
+    ],
+    "examples": [
+      ["Ich fange um acht Uhr an.", "ix fange um axt ua an", "Soat sakkizda boshlayman."],
+      ["Danach rufe ich eine Kundin an.", "danax rufe ix ayne kundin an", "Keyin mijoz ayolga qo‘ng‘iroq qilaman."],
+      ["Mein Kollege erklärt den Ablauf.", "mayn kolege erklert den aplauf", "Hamkasbim ish tartibini tushuntiradi."],
+      ["Heute muss ich den Raum vorbereiten.", "hoyte mus ix den raum forbarayten", "Bugun xonani tayyorlashim kerak."]
+    ],
+    "dialogue": [
+      ["Wann fängst du heute an?", "van fengst du hoyte an", "Bugun qachon boshlaysan?"],
+      ["Um acht. Zuerst schalte ich den Computer ein.", "um axt. tsuerst shalte ix den kompyuta ayn", "Sakkizda. Avval kompyuterni yoqaman."],
+      ["Danach bereite ich die Sitzung vor.", "danax barayte ix di zitsung for", "Keyin yig‘ilishga tayyorgarlik ko‘raman."]
+    ],
+    "pitfalls": [
+      "«Ich anfange früh» o‘rniga «Ich fange früh an» deng.",
+      "«erklären»ni «kläre … er» shaklida bo‘lmang. «er-» ajralmaydi."
+    ],
+    "selfCheck": [
+      ["«Keyin men mijozga qo‘ng‘iroq qilaman».", "Danach rufe ich den Kunden an.", "danax rufe ix den kunden an", "«an» asosiy gap oxirida qoladi."],
+      ["«Men erta boshlashim kerak».", "Ich muss früh anfangen.", "ix mus fryu anfangen", "Modal fe’l bilan «anfangen» butun qoladi."],
+      ["Nemischa ayting. «Bugun xonani tayyorlashim kerak.»", "Heute muss ich den Raum vorbereiten.", "hoyte mus ix den raum forbarayten", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Ich ___ um acht ___.»", "fange … an", "anfange … an", "fängst … an"],
+      ["Qaysi fe’l ajralmaydi?", "erklären", "anrufen", "einschalten"],
+      ["«Wir müssen die Sitzung ___.»", "vorbereiten", "bereiten vor", "vorbereitet"]
+    ],
+    "words": [
+      ["anfangen", "boshlamoq", "anfangen"],
+      ["anrufen", "qo‘ng‘iroq qilmoq", "anrufen"],
+      ["vorbereiten", "tayyorlamoq", "forbarayten"],
+      ["erklären", "tushuntirmoq", "erkleren"],
+      ["einschalten", "yoqmoq", "aynshalten"],
+      ["der Ablauf", "jarayon tartibi", "der aplauf"]
+    ],
+    "must": [
+      ["der Arbeitsbeginn", "ish boshlanish vaqti"],
+      ["der Feierabend", "ish kuni tugagan payt"],
+      ["die Frühschicht", "ertalabki smena"],
+      ["die Spätschicht", "kechki smena"],
+      ["der Dienstplan", "navbatchilik jadvali"],
+      ["die Aufgabe", "vazifa"],
+      ["die Sitzung", "yig‘ilish"],
+      ["die Übergabe", "ishga oid topshirish"],
+      ["erledigen", "bitirmoq"],
+      ["überprüfen", "tekshirmoq"],
+      ["unterbrechen", "bo‘lmoq, to‘xtatib turmoq"],
+      ["aufräumen", "yig‘ishtirmoq"],
+      ["ausschalten", "o‘chirmoq"],
+      ["im Voraus", "oldindan"],
+      ["anschließend", "shundan keyin"],
+      ["der Geburtsort", "tug‘ilgan joy"],
+      ["sich rasieren", "soqolini olmoq"],
+      ["das Praktikum", "amaliyot"],
+      ["die Hausaufgabe", "uy vazifasi"],
+      ["die Nationalität", "fuqarolik yoki millat"],
+      ["sich duschen", "dush qabul qilmoq"],
+      ["die Weiterbildung", "malaka oshirish"],
+      ["die Pause", "tanaffus"],
+      ["die Muttersprache", "ona tili"],
+      ["sich entspannen", "bo‘shashmoq"],
+      ["die Bewerbung", "ishga ariza"],
+      ["das Zeugnis", "baholar varaqasi yoki guvohnoma"],
+      ["der Studiengang", "oliy ta’lim yo‘nalishi"],
+      ["der Wecker", "budilnik"],
+      ["der Werdegang", "ta’lim va ish yo‘li"]
+    ]
+  },
+  {
+    "title": "Maktab yillarim",
+    "goal": "Maktab davridagi ish va voqealarni Perfekt bilan hikoya qiling.",
+    "grammar": [
+      ["Perfektning ikki qismi", "«Ich habe viel gelernt»da «habe» tuslangan yordamchi, «gelernt» esa Partizip II. Gapni «In der Schule» bilan boshlasangiz ham «habe» ikkinchi bo‘lakka keladi: «In der Schule habe ich viel gelernt»."],
+      ["Haben yoki sein?", "Ko‘p fe’llar «haben» bilan keladi: «gelernt», «geschrieben», «besucht». Joy o‘zgarishini bildiruvchi «gehen», «fahren», «kommen» bu misollarda «sein» bilan: «Ich bin zur Schule gegangen». «bleiben» ham «sein» bilan yodlanadi."],
+      ["Partizip shakli", "Oddiy «lernen → gelernt», notekis «schreiben → geschrieben», ajraladigan «mitmachen → mitgemacht». Voqealarni «zuerst», «danach», «später» bilan bog‘lang. Bir gapda barcha o‘tgan voqealarni yig‘ishga urinmay, harakatlarni izchil ayting."]
+    ],
+    "examples": [
+      ["In der Schule habe ich viel gelesen.", "in der shule habe ix fil gelezen", "Maktabda ko‘p kitob o‘qidim."],
+      ["Ich bin jeden Tag zu Fuß gegangen.", "ix bin yeden tak tsu fus gegangen", "Har kuni piyoda bordim."],
+      ["Wir haben bei einem Projekt mitgemacht.", "vir haben bay aynem proyekt mitgemaxt", "Biz bir loyihada qatnashdik."],
+      ["Nach dem Unterricht bin ich geblieben.", "nax dem untarixt bin ix gebliben", "Darsdan keyin qolganman."]
+    ],
+    "dialogue": [
+      ["Hast du gern Mathematik gelernt?", "hast du gern matematik gelernt", "Matematikani yoqtirib o‘rganganmisan?"],
+      ["Ja, aber ich habe lieber Geschichten geschrieben.", "ya, aba ix habe liba geshixten geshriben", "Ha, lekin hikoyalar yozishni ko‘proq yoqtirardim."],
+      ["Später bin ich auf eine andere Schule gegangen.", "shpeta bin ix auf ayne andere shule gegangen", "Keyin boshqa maktabga o‘tdim."]
+    ],
+    "pitfalls": [
+      "«Ich habe zur Schule gegangen»da yordamchi fe’l mos kelmaydi. «Ich bin … gegangen» deng.",
+      "«Gestern ich habe gelernt» o‘rniga «Gestern habe ich gelernt» ishlating."
+    ],
+    "selfCheck": [
+      ["«Kecha ko‘p yozdim».", "Gestern habe ich viel geschrieben.", "gestan habe ix fil geshriben", "«schreiben»ning Partizipi «geschrieben»."],
+      ["«Biz uyga piyoda bordik».", "Wir sind zu Fuß nach Hause gegangen.", "vir zint tsu fus nax hauze gegangen", "Yo‘nalishdagi «gehen» bilan «sein» ishlatiladi."],
+      ["Nemischa ayting. «Darsdan keyin qolganman.»", "Nach dem Unterricht bin ich geblieben.", "nax dem untarixt bin ix gebliben", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Sie ___ mit dem Bus gefahren.»", "ist", "hat", "haben"],
+      ["«schreiben»ning Partizipi qaysi?", "geschrieben", "geschreibt", "schreiben"],
+      ["«Wir haben am Projekt ___.»", "mitgemacht", "gemitmacht", "mitmachen"]
+    ],
+    "words": [
+      ["der Unterricht", "dars mashg‘uloti", "der untarixt"],
+      ["die Schulzeit", "maktab davri", "di shultsayt"],
+      ["lesen", "o‘qimoq", "lezen"],
+      ["schreiben", "yozmoq", "shrayben"],
+      ["mitmachen", "qatnashmoq", "mitmaxen"],
+      ["bleiben", "qolmoq", "blayben"]
+    ],
+    "must": [
+      ["die Grundschule", "boshlang‘ich maktab"],
+      ["die Klasse", "sinf"],
+      ["der Stundenplan", "dars jadvali"],
+      ["das Schulfach", "maktab fani"],
+      ["die Hausaufgabe", "uy vazifasi"],
+      ["die Pause", "tanaffus"],
+      ["das Zeugnis", "baholar varaqasi yoki guvohnoma"],
+      ["die Note", "baho"],
+      ["die Prüfung", "imtihon"],
+      ["bestehen", "imtihondan o‘tmoq"],
+      ["durchfallen", "imtihondan yiqilmoq"],
+      ["sich erinnern an", "eslamoq"],
+      ["das Lieblingsfach", "sevimli fan"],
+      ["der Schulwechsel", "maktabni almashtirish"],
+      ["früher", "ilgari"],
+      ["die Frühschicht", "ertalabki smena"],
+      ["die Muttersprache", "ona tili"],
+      ["sich entspannen", "bo‘shashmoq"],
+      ["die Bewerbung", "ishga ariza"],
+      ["die Spätschicht", "kechki smena"],
+      ["der Studiengang", "oliy ta’lim yo‘nalishi"],
+      ["der Wecker", "budilnik"],
+      ["der Werdegang", "ta’lim va ish yo‘li"],
+      ["der Dienstplan", "navbatchilik jadvali"],
+      ["die Fachrichtung", "mutaxassislik yo‘nalishi"],
+      ["die Körperpflege", "tana parvarishi"],
+      ["der Nachweis", "tasdiqlovchi hujjat"],
+      ["die Aufgabe", "vazifa"],
+      ["der Betrieb", "korxona"],
+      ["pünktlich", "o‘z vaqtida"]
+    ]
+  },
+  {
+    "title": "Ta’lim yo‘lim va tarjimayi hol",
+    "goal": "Qisqa tarjimayi hol yozing va ta’limga oid sanalarni tushuning.",
+    "grammar": [
+      ["Yil va davr", "Jadvaldagi «von 2020 bis 2023» boshlanish va tugashni bildiradi. Hali davom etayotgan faoliyat uchun «seit 2023» yozing va gapda Präsens ishlating. Tugagan ishni «2022 habe ich …» bilan hikoya qilish mumkin."],
+      ["Ge- kelmaydigan shakllar", "Ajralmaydigan «besuchen → besucht», «beenden → beendet», «erreichen → erreicht» shakllariga boshidan «ge-» qo‘shilmaydi. «-ieren» bilan tugaydigan «studieren → studiert» va «absolvieren → absolviert» ham shunday."],
+      ["Genitivni tanish", "Rasmiy matndagi «Ende des Kurses» kursning oxiri degani. «des Kurses» nimaning oxiri ekanini bildiradi. Ayol jinsidagi «Beginn der Ausbildung»da «der Ausbildung» keladi. Dastlab bu iboralarni tayyor shaklda o‘qing."]
+    ],
+    "examples": [
+      ["Von 2020 bis 2023 habe ich in Bonn studiert.", "fon tsvaytauzent tsvantsix bis tsvaytauzent drayunt tsvantsix habe ix in bon shtudirt", "2020 dan 2023 gacha Bonnda o‘qidim."],
+      ["Ich habe einen Sprachkurs besucht.", "ix habe aynen shpraxxurs bezuxt", "Til kursiga qatnadim."],
+      ["Seit 2023 arbeite ich in einer Firma.", "zayt tsvaytauzent drayunt tsvantsix arbayte ix in ayna firma", "2023 yildan beri firmada ishlayman."],
+      ["Das Ende des Kurses war im Juli.", "das ende des kurses var im yuli", "Kurs iyul oyida tugagan."]
+    ],
+    "dialogue": [
+      ["Wann haben Sie Ihre Ausbildung beendet?", "van haben zi ire ausbildung beendet", "Kasbiy ta’limni qachon tugatdingiz?"],
+      ["Ich habe sie im Juni beendet.", "ix habe zi im yuni beendet", "Uni iyunda tugatdim."],
+      ["Seit August arbeite ich in einem Betrieb.", "zayt august arbayte ix in aynem betriip", "Avgustdan beri korxonada ishlayman."]
+    ],
+    "pitfalls": [
+      "«gestudiert» o‘rniga «studiert». «-ieren» bilan tugagan fe’lda Partizipga «ge-» qo‘shilmaydi.",
+      "«seit» bilan boshlangan va hozir davom etayotgan holatda «Seit Mai arbeite ich …» tabiiy shakl."
+    ],
+    "selfCheck": [
+      ["«Men til kursiga qatnadim».", "Ich habe einen Sprachkurs besucht.", "ix habe aynen shpraxxurs bezuxt", "«besuchen»ning Partizipi «besucht»."],
+      ["«Kasbiy ta’limning boshlanishi»ni ayting.", "der Beginn der Ausbildung", "der begin der ausbildung", "«der Ausbildung» qaysi faoliyatning boshlanishini bildiradi."],
+      ["Nemischa ayting. «Kurs iyul oyida tugagan.»", "Das Ende des Kurses war im Juli.", "das ende des kurses var im yuli", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["Qaysi Partizip to‘g‘ri?", "studiert", "gestudiert", "studieren"],
+      ["«Men 2023 yildan beri shu yerda ishlayman».", "Seit 2023 arbeite ich hier.", "Bis 2023 arbeite ich hier.", "Vor 2023 arbeite ich hier."],
+      ["«Ende des Kurses» nimani bildiradi?", "kursning oxiri", "kursdan oldin", "kurs uchun"]
+    ],
+    "words": [
+      ["der Lebenslauf", "tarjimayi hol", "der lebenslauf"],
+      ["der Abschluss", "o‘qishni tugatganlik darajasi", "der apshlus"],
+      ["absolvieren", "muvaffaqiyatli tugatmoq", "apzolviren"],
+      ["besuchen", "qatnamoq", "bezuxen"],
+      ["beenden", "tugatmoq", "beenden"],
+      ["seit", "…dan beri", "zayt"]
+    ],
+    "must": [
+      ["das Startdatum", "boshlanish sanasi"],
+      ["das Enddatum", "tugash sanasi"],
+      ["der Zeitraum", "vaqt oralig‘i"],
+      ["das Praktikum", "amaliyot"],
+      ["die Weiterbildung", "malaka oshirish"],
+      ["die Bewerbung", "ishga ariza"],
+      ["der Werdegang", "ta’lim va ish yo‘li"],
+      ["der Nachweis", "tasdiqlovchi hujjat"],
+      ["die Qualifikation", "malaka"],
+      ["das Zertifikat", "sertifikat"],
+      ["die Station", "faoliyat bosqichi"],
+      ["tabellarisch", "jadval shaklida"],
+      ["abgeschlossen", "yakunlangan"],
+      ["lückenlos", "uzilishsiz"],
+      ["einschlägig", "shu sohaga oid"],
+      ["das Schulfach", "maktab fani"],
+      ["der Dienstplan", "navbatchilik jadvali"],
+      ["die Fachrichtung", "mutaxassislik yo‘nalishi"],
+      ["die Körperpflege", "tana parvarishi"],
+      ["die Hausaufgabe", "uy vazifasi"],
+      ["die Aufgabe", "vazifa"],
+      ["der Betrieb", "korxona"],
+      ["pünktlich", "o‘z vaqtida"],
+      ["die Pause", "tanaffus"],
+      ["die Sitzung", "yig‘ilish"],
+      ["die Branche", "faoliyat sohasi"],
+      ["der Zeitdruck", "vaqt tig‘izligi"],
+      ["das Zeugnis", "baholar varaqasi yoki guvohnoma"],
+      ["die Übergabe", "ishga oid topshirish"],
+      ["die Berufserfahrung", "kasbiy tajriba"]
+    ]
+  },
+  {
+    "title": "Kundalik tayyorgarlik va odatlar",
+    "goal": "Refleksiv fe’llar yordamida kundalik odatlaringizni tushuntiring.",
+    "grammar": [
+      ["Refleksiv olmosh nimaga kerak?", "«Ich beeile mich»da shoshilayotgan odam ham, harakat o‘ziga qaratilgan odam ham «ich». Shuning uchun «mich» ishlatiladi. «du beeilst dich», «er/sie beeilt sich», «wir beeilen uns», «ihr beeilt euch», «sie/Sie beeilen sich»."],
+      ["Olmoshning o‘rni", "«Ich ziehe mich schnell an»da «mich» tuslangan fe’ldan keyin, «an» oxirida. Vaqt bilan boshlasak «Morgens ziehe ich mich schnell an» bo‘ladi. Olmoshni fe’l bilan birga lug‘atga yozing: «sich anziehen»."],
+      ["Harakat o‘ziga qaratilmasa", "«Ich wasche mich» — o‘zimni yuvaman. «Ich wasche das Auto» — mashinani yuvaman. Kim yoki nima yuvilayotganini so‘rab farqni toping. «sich auf etwas vorbereiten»da esa «auf»dan keyin tayyorgarlikning maqsadi keladi."]
+    ],
+    "examples": [
+      ["Ich beeile mich morgens oft.", "ix beayle mix morgens oft", "Ertalablari ko‘pincha shoshilaman."],
+      ["Du ziehst dich schnell an.", "du tsist dix shnel an", "Sen tez kiyinasan."],
+      ["Wir bereiten uns auf die Prüfung vor.", "vir barayten uns auf di pryufung for", "Biz imtihonga tayyorlanyapmiz."],
+      ["Am Abend ruht sie sich aus.", "am abent rut zi zix aus", "U kechqurun dam oladi."]
+    ],
+    "dialogue": [
+      ["Wann bereitest du dich auf den Kurs vor?", "van baraytest du dix auf den kurs for", "Kursga qachon tayyorlanasan?"],
+      ["Am Abend. Morgens beeile ich mich oft.", "am abent. morgens beayle ix mix oft", "Kechqurun. Ertalab ko‘pincha shoshilaman."],
+      ["Sonntags ruhen wir uns aus.", "zontaks ruen vir uns aus", "Yakshanba kunlari dam olamiz."]
+    ],
+    "pitfalls": [
+      "«Ich beeile sich» o‘rniga «Ich beeile mich» deng. «sich» bu gapning egasiga mos emas.",
+      "«Morgens ich ziehe mich an»da so‘z tartibi buziladi. «Morgens ziehe ich mich an»."
+    ],
+    "selfCheck": [
+      ["«Biz dam olamiz».", "Wir ruhen uns aus.", "vir ruen uns aus", "«wir» uchun «uns», «aus» oxirida."],
+      ["«Sen tez kiyinasan».", "Du ziehst dich schnell an.", "du tsist dix shnel an", "«du» bilan «dich» keladi."],
+      ["Nemischa ayting. «U kechqurun dam oladi.»", "Am Abend ruht sie sich aus.", "am abent rut zi zix aus", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Ich beeile ___.»", "mich", "dich", "sich"],
+      ["«Wir bereiten ___ vor.»", "uns", "euch", "mich"],
+      ["«U dam oladi» qaysi gap?", "Sie ruht sich aus.", "Sie ruht mich aus.", "Sie sich ruht aus."]
+    ],
+    "words": [
+      ["sich beeilen", "shoshilmoq", "zix beaylen"],
+      ["sich anziehen", "kiyinmoq", "zix antsiyen"],
+      ["sich ausruhen", "dam olmoq", "zix ausruen"],
+      ["sich vorbereiten", "tayyorlanmoq", "zix forbarayten"],
+      ["sich waschen", "yuvinmoq", "zix vashen"],
+      ["die Gewohnheit", "odat", "di gevonhayt"]
+    ],
+    "must": [
+      ["sich umziehen", "kiyimini almashtirmoq"],
+      ["sich kämmen", "sochini taramoq"],
+      ["sich rasieren", "soqolini olmoq"],
+      ["sich duschen", "dush qabul qilmoq"],
+      ["sich entspannen", "bo‘shashmoq"],
+      ["der Wecker", "budilnik"],
+      ["die Körperpflege", "tana parvarishi"],
+      ["pünktlich", "o‘z vaqtida"],
+      ["der Zeitdruck", "vaqt tig‘izligi"],
+      ["jeden Morgen", "har tong"],
+      ["gelegentlich", "vaqti-vaqti bilan"],
+      ["die Reihenfolge", "ketma-ketlik"],
+      ["der Feierabendverkehr", "ishdan qaytish paytidagi qatnov"],
+      ["ausnahmsweise", "istisno tariqasida"],
+      ["die Mittagspause", "tushlik tanaffusi"],
+      ["die Weiterbildung", "malaka oshirish"],
+      ["die Pause", "tanaffus"],
+      ["die Sitzung", "yig‘ilish"],
+      ["die Branche", "faoliyat sohasi"],
+      ["die Bewerbung", "ishga ariza"],
+      ["das Zeugnis", "baholar varaqasi yoki guvohnoma"],
+      ["die Übergabe", "ishga oid topshirish"],
+      ["die Berufserfahrung", "kasbiy tajriba"],
+      ["der Werdegang", "ta’lim va ish yo‘li"],
+      ["die Note", "baho"],
+      ["erledigen", "bitirmoq"],
+      ["derzeit", "hozirda"],
+      ["der Nachweis", "tasdiqlovchi hujjat"],
+      ["die Prüfung", "imtihon"],
+      ["überprüfen", "tekshirmoq"]
+    ]
+  },
+  {
+    "title": "Nima qila olaman?",
+    "goal": "Qobiliyat, qiziqish va rejangizni farqlab ayting.",
+    "grammar": [
+      ["Qobiliyat va istak", "«Ich kann gut schwimmen» qobiliyatni, «Ich will öfter schwimmen» aniq istak yoki niyatni anglatadi. «Ich mag Jazz»da «mögen» narsani yoqtirishni bildiradi; harakatni yoqtirish uchun «Ich höre gern Jazz» tabiiy."],
+      ["Modal fe’l shakllari", "«ich kann, du kannst, er kann, wir können» va «ich will, du willst, er will, wir wollen». Birlikda «ich» va «er/sie» bir xil. Tuslangan modal fe’l ikkinchi bo‘lakda, asosiy fe’l infinitivda oxirida."],
+      ["Savol va inkor", "«Kannst du am Samstag kommen?»da «kannst» savol boshida. «Ich kann am Samstag nicht kommen»da «nicht» kela olmaslikni bildiradi. Sababni keyingi sodda gapda ayting: «Ich arbeite am Samstag»."]
+    ],
+    "examples": [
+      ["Ich kann gut Gitarre spielen.", "ix kan gut gitare shpilen", "Men gitara chalishni yaxshi bilaman."],
+      ["Wir wollen öfter wandern.", "vir volen yofta vandern", "Biz ko‘proq piyoda sayohat qilmoqchimiz."],
+      ["Ich mag Jazz.", "ix mak yats", "Men jazni yoqtiraman."],
+      ["Kannst du am Samstag mitkommen?", "kanst du am zamstak mitkomen", "Shanba kuni birga kela olasanmi?"]
+    ],
+    "dialogue": [
+      ["Was machst du gern?", "vas maxst du gern", "Nima qilishni yoqtirasan?"],
+      ["Ich höre gern Jazz und will Gitarre lernen.", "ix hyore gern yats unt vil gitare lernen", "Jaz tinglashni yoqtiraman va gitara chalishni o‘rganmoqchiman."],
+      ["Dann können wir zusammen üben.", "dan kyonen vir tsuzamen yuben", "Unda birga mashq qilishimiz mumkin."]
+    ],
+    "pitfalls": [
+      "«Ich kann spiele» o‘rniga «Ich kann spielen». Modal fe’l tuslanadi, ikkinchi fe’l lug‘at shaklida.",
+      "«du kann» shaklida «-st» yetishmaydi: «du kannst»."
+    ],
+    "selfCheck": [
+      ["«Biz shanba kuni piyoda sayohat qilmoqchimiz».", "Wir wollen am Samstag wandern.", "vir volen am zamstak vandern", "«wandern» oxirida qoladi."],
+      ["«Gitara chala olasanmi?» deb so‘rang.", "Kannst du Gitarre spielen?", "kanst du gitare shpilen", "Savolda modal fe’l birinchi."],
+      ["Nemischa ayting. «Shanba kuni birga kela olasanmi?»", "Kannst du am Samstag mitkommen?", "kanst du am zamstak mitkomen", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Du ___ gut schwimmen.»", "kannst", "kann", "können"],
+      ["«Wir wollen Musik ___.»", "hören", "hört", "höre"],
+      ["Qaysi gap qobiliyatni bildiradi?", "Ich kann tanzen.", "Ich will tanzen.", "Ich tanze heute."]
+    ],
+    "words": [
+      ["können", "qila olmoq", "kyonen"],
+      ["wollen", "xohlamoq, niyat qilmoq", "volen"],
+      ["mögen", "yoqtirmoq", "myogen"],
+      ["wandern", "piyoda sayohat qilmoq", "vandern"],
+      ["Gitarre spielen", "gitara chalmoq", "gitare shpilen"],
+      ["mitkommen", "birga kelmoq", "mitkomen"]
+    ],
+    "must": [
+      ["das Hobby", "qiziqish"],
+      ["das Training", "mashg‘ulot"],
+      ["der Freizeitkurs", "bo‘sh vaqt to‘garagi"],
+      ["der Verein", "uyushma, klub"],
+      ["das Schwimmbad", "suzish havzasi"],
+      ["das Fitnessstudio", "fitnes zali"],
+      ["die Mannschaft", "jamoa"],
+      ["die Fähigkeit", "qobiliyat"],
+      ["das Instrument", "cholg‘u asbobi"],
+      ["üben", "mashq qilmoq"],
+      ["zeichnen", "rasm chizmoq"],
+      ["joggen", "yengil yugurmoq"],
+      ["sich begeistern für", "biror narsaga ishtiyoqmand bo‘lmoq"],
+      ["gemeinsam", "birgalikda"],
+      ["regelmäßig", "muntazam"],
+      ["der Saal", "zal"],
+      ["die Dokumentation", "hujjatli film"],
+      ["der Autor", "muallif erkak"],
+      ["beschäftigt", "band"],
+      ["die Bühne", "sahna"],
+      ["der Untertitel", "subtitr"],
+      ["die Autorin", "muallif ayol"],
+      ["verhindert", "kelishga imkoni bo‘lmagan"],
+      ["die Reihe", "o‘rindiqlar qatori"],
+      ["die Aufnahme", "yozuv yoki kadr"],
+      ["der Erfolg", "muvaffaqiyat"],
+      ["spontan", "oldindan rejasiz"],
+      ["der Sitzplatz", "o‘rindiq"],
+      ["das Objektiv", "kamera obyektivi"],
+      ["der Durchbruch", "katta natijaga erishish"]
+    ]
+  },
+  {
+    "title": "Dam olish rejasini kelishamiz",
+    "goal": "Oldingi reja nima sababdan amalga oshmaganini va hozirgi taklifingizni ayting.",
+    "grammar": [
+      ["Modal fe’llarning o‘tgan zamoni", "Suhbatda modal fe’lning Präteritum shakli ko‘p ishlatiladi: «ich konnte», «ich musste», «ich wollte». «Ich wollte kommen» kelish niyati bo‘lganini bildiradi; u gapning o‘zi kelgan-kelmaganini aytmaydi."],
+      ["Odamga mos shakl", "«ich konnte, du konntest, er konnte, wir konnten». «musste» va «wollte» ham shu qo‘shimchalarni oladi. Ikkinchi fe’l oxirida infinitivda: «Wir mussten länger arbeiten»."],
+      ["O‘tgan to‘siq va yangi taklif", "Avval «Gestern konnte ich nicht kommen» deb holatni ayting. Keyin bugungi imkoniyatni Präsens bilan: «Heute kann ich um sechs». Birinchi gapdagi «konnte» va ikkinchisidagi «kann» ikki xil vaqtga tegishli."]
+    ],
+    "examples": [
+      ["Ich wollte gestern ins Kino gehen.", "ix volte gestan ins kino geyen", "Kecha kinoga bormoqchi edim."],
+      ["Ich musste länger arbeiten.", "ix muste lenga arbayten", "Uzoqroq ishlashimga to‘g‘ri keldi."],
+      ["Wir konnten nicht kommen.", "vir konten nixt komen", "Bora olmadik."],
+      ["Heute können wir uns treffen.", "hoyte kyonen vir uns trefen", "Bugun uchrasha olamiz."]
+    ],
+    "dialogue": [
+      ["Warum konntest du gestern nicht kommen?", "varum kontest du gestan nixt komen", "Kecha nega kela olmading?"],
+      ["Ich musste bis sieben arbeiten.", "ix muste bis ziben arbayten", "Yettigacha ishlashim kerak edi."],
+      ["Treffen wir uns heute um acht?", "trefen vir uns hoyte um axt", "Bugun sakkizda uchrashamizmi?"]
+    ],
+    "pitfalls": [
+      "«Ich wollte gegangen» o‘rniga «Ich wollte gehen». Modal fe’ldan keyin infinitiv keladi.",
+      "«Wir konnte» ko‘plikka mos kelmaydi. «Wir konnten» deng."
+    ],
+    "selfCheck": [
+      ["«Kecha bora olmadim».", "Ich konnte gestern nicht kommen.", "ix konte gestan nixt komen", "O‘tgan qobiliyat yoki imkon «konnte» bilan."],
+      ["«Biz kutishimiz kerak edi».", "Wir mussten warten.", "vir musten varten", "«wir mussten» ko‘plikda, «warten» oxirida."],
+      ["Nemischa ayting. «Bugun uchrasha olamiz.»", "Heute können wir uns treffen.", "hoyte kyonen vir uns trefen", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Ich ___ gestern arbeiten.» Majburiyatni tanlang.", "musste", "wollte", "konnte"],
+      ["«Du ___ gestern nicht kommen.» Imkon bo‘lmaganini ayting.", "konntest", "konnte", "kannst"],
+      ["«Wir wollten zusammen ___.»", "essen", "gegessen", "esst"]
+    ],
+    "words": [
+      ["sich verabreden", "uchrashishga kelishmoq", "zix ferabreden"],
+      ["konnte", "qila oldi", "konte"],
+      ["musste", "qilishi kerak edi", "muste"],
+      ["wollte", "qilmoqchi edi", "volte"],
+      ["der Vorschlag", "taklif", "der forshlak"],
+      ["länger", "uzoqroq", "lenga"]
+    ],
+    "must": [
+      ["der Treffpunkt", "uchrashuv joyi"],
+      ["der Kalender", "taqvim"],
+      ["der Kalendertermin", "taqvimga kiritilgan uchrashuv"],
+      ["die Absage", "bekor qilish xabari"],
+      ["die Zusage", "rozilik xabari"],
+      ["verschieben", "boshqa vaqtga surmoq"],
+      ["ausmachen", "kelishib olmoq"],
+      ["vorbeikommen", "kirib o‘tmoq"],
+      ["beschäftigt", "band"],
+      ["verhindert", "kelishga imkoni bo‘lmagan"],
+      ["spontan", "oldindan rejasiz"],
+      ["stattdessen", "uning o‘rniga"],
+      ["nächstes Mal", "keyingi safar"],
+      ["rechtzeitig", "o‘z vaqtida ulgurib"],
+      ["die Alternative", "muqobil variant"],
+      ["die Mannschaft", "jamoa"],
+      ["die Reihe", "o‘rindiqlar qatori"],
+      ["die Aufnahme", "yozuv yoki kadr"],
+      ["der Erfolg", "muvaffaqiyat"],
+      ["die Fähigkeit", "qobiliyat"],
+      ["der Sitzplatz", "o‘rindiq"],
+      ["das Objektiv", "kamera obyektivi"],
+      ["der Durchbruch", "katta natijaga erishish"],
+      ["das Instrument", "cholg‘u asbobi"],
+      ["die Führung", "gid bilan ekskursiya"],
+      ["das Lied", "qo‘shiq"],
+      ["die Erinnerung", "xotira"],
+      ["üben", "mashq qilmoq"],
+      ["der Rundgang", "aylanib ko‘rish"],
+      ["die Melodie", "kuy"]
+    ]
+  },
+  {
+    "title": "Qisqa biografiyani o‘qiymiz",
+    "goal": "Tarjimayi holdan sanalar va voqealarni ajratib, tartib bilan ayting.",
+    "grammar": [
+      ["Präteritumni matnda tanish", "Biografiyada «war», «hatte», «lebte», «kam»ni ko‘p ko‘rasiz. «war» — «sein», «hatte» — «haben», «kam» — «kommen». Avval kim, qachon va qayerda degan uchta savolga javob toping."],
+      ["Oddiy va notekis shakllar", "«leben → lebte», «arbeiten → arbeitete» qo‘shimcha oladi. «kommen → kam», «gehen → ging»da o‘zak o‘zgaradi. Matn o‘qishda notekis shaklning infinitivini yoniga yozing."],
+      ["Vaqt chizig‘ini tuzish", "Sana bilan boshlansa fe’l undan keyin: «2018 zog sie nach Bremen». «später», «danach» va «mit 20 Jahren» voqealarning ketma-ketligini ko‘rsatadi. Suhbatda ko‘p voqealar Perfekt bilan aytiladi, biografik yozuvda Präteritum tabiiy."]
+    ],
+    "examples": [
+      ["Sie war als Kind oft im Theater.", "zi var als kint oft im teata", "U bolaligida teatrga ko‘p borardi."],
+      ["2018 kam sie nach Bremen.", "tsvaytauzent axttseyn kam zi nax bremen", "2018 yilda Bremenga keldi."],
+      ["Dort lebte sie vier Jahre.", "dort lebte zi fia yaare", "U yerda to‘rt yil yashadi."],
+      ["Später schrieb sie ein Buch.", "shpeta shrip zi ayn bux", "Keyin kitob yozdi."]
+    ],
+    "dialogue": [
+      ["Wann kam sie nach Bremen?", "van kam zi nax bremen", "U Bremenga qachon keldi?"],
+      ["2018. Damals war sie zwanzig.", "tsvaytauzent axttseyn. damals var zi tsvantsix", "2018 yilda. O‘shanda yigirma yoshda edi."],
+      ["Danach arbeitete sie im Theater.", "danax arbaytete zi im teata", "Keyin teatrda ishladi."]
+    ],
+    "pitfalls": [
+      "«2018 sie kam»da fe’lning o‘rni noto‘g‘ri. «2018 kam sie».",
+      "«kam» va «kommt»ni vaqt jihatidan ajrating: «kam» o‘tgan, «kommt» hozirgi zamon."
+    ],
+    "selfCheck": [
+      ["«U o‘sha paytda yigirma yoshda edi».", "Damals war sie zwanzig.", "damals var zi tsvantsix", "«war» «sein»ning Präteritum shakli."],
+      ["«Keyin u teatrda ishladi».", "Danach arbeitete sie im Theater.", "danax arbaytete zi im teata", "«Danach» birinchi bo‘lak, «arbeitete» ikkinchi."],
+      ["Nemischa ayting. «Keyin kitob yozdi.»", "Später schrieb sie ein Buch.", "shpeta shrip zi ayn bux", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«kam» qaysi fe’ldan?", "kommen", "können", "kaufen"],
+      ["«Sie ___ damals wenig Zeit.»", "hatte", "hattest", "haben"],
+      ["«Keyin u kitob yozdi».", "Später schrieb sie ein Buch.", "Später sie schrieb ein Buch.", "Später schreibt sie gestern ein Buch."]
+    ],
+    "words": [
+      ["die Biografie", "tarjimayi hol hikoyasi", "di biografi"],
+      ["damals", "o‘sha paytda", "damals"],
+      ["lebte", "yashadi", "lebte"],
+      ["kam", "keldi", "kam"],
+      ["schrieb", "yozdi", "shrip"],
+      ["die Kindheit", "bolalik davri", "di kint hayt"]
+    ],
+    "must": [
+      ["das Geburtsjahr", "tug‘ilgan yil"],
+      ["die Jugend", "yoshlik davri"],
+      ["die Laufbahn", "faoliyat yo‘li"],
+      ["der Umzug", "ko‘chish"],
+      ["aufwachsen", "ulg‘aymoq"],
+      ["geboren werden", "tug‘ilmoq"],
+      ["die Veröffentlichung", "nashr etish"],
+      ["der Autor", "muallif erkak"],
+      ["die Autorin", "muallif ayol"],
+      ["der Erfolg", "muvaffaqiyat"],
+      ["der Durchbruch", "katta natijaga erishish"],
+      ["die Erinnerung", "xotira"],
+      ["zunächst", "avvaliga"],
+      ["schließlich", "nihoyat"],
+      ["der Lebensabschnitt", "hayot davri"],
+      ["vorbeikommen", "kirib o‘tmoq"],
+      ["das Instrument", "cholg‘u asbobi"],
+      ["die Führung", "gid bilan ekskursiya"],
+      ["das Lied", "qo‘shiq"],
+      ["beschäftigt", "band"],
+      ["üben", "mashq qilmoq"],
+      ["der Rundgang", "aylanib ko‘rish"],
+      ["die Melodie", "kuy"],
+      ["verhindert", "kelishga imkoni bo‘lmagan"],
+      ["zeichnen", "rasm chizmoq"],
+      ["die Ermäßigung", "chegirmali narx"],
+      ["die Band", "musiqa guruhi"],
+      ["spontan", "oldindan rejasiz"],
+      ["joggen", "yengil yugurmoq"],
+      ["die Eintrittskarte", "kirish chiptasi"]
+    ]
+  },
+  {
+    "title": "Kino, musiqa va suratlar",
+    "goal": "Madaniy mashg‘ulot haqida fikr ayting va inkorni mos tanlang.",
+    "grammar": [
+      ["«kein» bilan otni inkor qilish", "«Ich habe keinen Film gesehen»da «kein» noma’lum otni inkor qiladi. «der Film → keinen Film», «eine Kamera → keine Kamera», «ein Foto → kein Foto»."],
+      ["«nicht» va «nie»", "«Der Film war nicht spannend»da «nicht» sifatni inkor qiladi. «Ich gehe nicht ins Kino» harakatni inkor qiladi. «Ich gehe nie ins Kino» hech qachon bormaslikni bildiradi, «nicht oft» esa tez-tez emasligini."],
+      ["Qisqa fikr tuzilishi", "Avval taassurot: «Der Film war interessant». Keyin qanday jihati yoqqanini ayting: «Die Musik hat mir gut gefallen». Inkorni nimaga qaratayotganingizni aniqlang: sifat, harakat yoki ot."]
+    ],
+    "examples": [
+      ["Ich habe keinen Film gesehen.", "ix habe kaynen film gezeyen", "Men hech qanday film ko‘rmadim."],
+      ["Der Film war nicht langweilig.", "der film var nixt langvaylix", "Film zerikarli emas edi."],
+      ["Ich fotografiere nie im Kino.", "ix fotografire ni im kino", "Kinoda hech qachon suratga olmayman."],
+      ["Die Musik hat mir gut gefallen.", "di muzik hat mir gut gefalen", "Musiqa menga yoqdi."]
+    ],
+    "dialogue": [
+      ["Wie hat dir der Film gefallen?", "vi hat dir der film gefalen", "Film senga qanday yoqdi?"],
+      ["Die Geschichte war nicht spannend.", "di geshixte var nixt shpanent", "Hikoya hayajonli emas edi."],
+      ["Aber die Musik hat mir gut gefallen.", "aba di muzik hat mir gut gefalen", "Lekin musiqasi menga yoqdi."]
+    ],
+    "pitfalls": [
+      "«nicht Film» o‘rniga «keinen Film» ishlatiladi, gapda noma’lum film inkor qilinyapti.",
+      "«nie»ning o‘zi kuchli inkor. «Ich gehe nie nicht …» bu maqsad uchun kerak emas."
+    ],
+    "selfCheck": [
+      ["«Film zerikarli emas edi».", "Der Film war nicht langweilig.", "der film var nixt langvaylix", "Sifatni «nicht» inkor qiladi."],
+      ["«Men hech qanday surat olmadim».", "Ich habe kein Foto gemacht.", "ix habe kayn foto gemaxt", "«das Foto» uchun «kein Foto»."],
+      ["Nemischa ayting. «Musiqa menga yoqdi.»", "Die Musik hat mir gut gefallen.", "di muzik hat mir gut gefalen", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Ich habe ___ Kamera.»", "keine", "kein", "keinen"],
+      ["«Der Film war ___ spannend.»", "nicht", "kein", "keinen"],
+      ["«Hech qachon» ma’nosini bering.", "nie", "nicht oft", "manchmal"]
+    ],
+    "words": [
+      ["der Film", "kino asari", "der film"],
+      ["spannend", "hayajonli", "shpanent"],
+      ["langweilig", "zerikarli", "langvaylix"],
+      ["gefallen", "yoqmoq", "gefalen"],
+      ["fotografieren", "suratga olmoq", "fotografiren"],
+      ["nie", "hech qachon", "ni"]
+    ],
+    "must": [
+      ["die Handlung", "film voqealari"],
+      ["die Hauptrolle", "bosh rol"],
+      ["der Schauspieler", "aktyor"],
+      ["die Schauspielerin", "aktrisa"],
+      ["die Komödie", "komediya"],
+      ["der Krimi", "detektiv asar"],
+      ["die Dokumentation", "hujjatli film"],
+      ["der Untertitel", "subtitr"],
+      ["die Aufnahme", "yozuv yoki kadr"],
+      ["das Objektiv", "kamera obyektivi"],
+      ["das Lied", "qo‘shiq"],
+      ["die Melodie", "kuy"],
+      ["die Band", "musiqa guruhi"],
+      ["der Eindruck", "taassurot"],
+      ["die Bewertung", "baholash"],
+      ["die Autorin", "muallif ayol"],
+      ["verhindert", "kelishga imkoni bo‘lmagan"],
+      ["zeichnen", "rasm chizmoq"],
+      ["die Ermäßigung", "chegirmali narx"],
+      ["der Erfolg", "muvaffaqiyat"],
+      ["spontan", "oldindan rejasiz"],
+      ["joggen", "yengil yugurmoq"],
+      ["die Eintrittskarte", "kirish chiptasi"],
+      ["der Durchbruch", "katta natijaga erishish"],
+      ["stattdessen", "uning o‘rniga"],
+      ["sich begeistern für", "biror narsaga ishtiyoqmand bo‘lmoq"],
+      ["das Programm", "dastur"],
+      ["die Erinnerung", "xotira"],
+      ["nächstes Mal", "keyingi safar"],
+      ["gemeinsam", "birgalikda"]
+    ]
+  },
+  {
+    "title": "Muzey yoki konsertga boramiz",
+    "goal": "Tadbir haqida so‘rang va sherigingiz bilan borish rejasini kelishing.",
+    "grammar": [
+      ["Kerakli savolni tanlang", "«Wann beginnt …?» vaqtni, «Wie viel kostet …?» narxni, «Wo findet … statt?» joyni so‘raydi. Savol so‘zi birinchi, tuslangan fe’l ikkinchi. «stattfinden» ajralgani uchun «statt» oxiriga boradi."],
+      ["Taklif va imkoniyat", "«Wollen wir …?» bilan reja taklif qiling. «Können wir die Karten online kaufen?» imkoniyatni so‘raydi. Modal fe’l savolning boshida, «kaufen» gap oxirida."],
+      ["Javobni aniqlashtirish", "«Gibt es noch Karten?» qolipi «chipta qolganmi?» degani. Eshitgan vaqtni qaytaring: «Also um halb sieben?» «halb sieben» 6:30. Joy va vaqt aniq bo‘lgach, tasdiqlovchi xabar yozing."]
+    ],
+    "examples": [
+      ["Wann beginnt das Konzert?", "van begint das kontsert", "Konsert qachon boshlanadi?"],
+      ["Wo findet die Ausstellung statt?", "vo findet di ausshtelung shtat", "Ko‘rgazma qayerda bo‘ladi?"],
+      ["Gibt es noch Karten?", "gipt es nox karten", "Chiptalar hali bormi?"],
+      ["Können wir online reservieren?", "kyonen vir onlayn rezerviren", "Internet orqali bron qila olamizmi?"]
+    ],
+    "dialogue": [
+      ["Wollen wir am Sonntag ins Museum gehen?", "volen vir am zontak ins muzeum geyen", "Yakshanba kuni muzeyga boramizmi?"],
+      ["Gern. Wie viel kostet der Eintritt?", "gern. vi fil kostet der ayntrit", "Bajonidil. Kirish qancha turadi?"],
+      ["Acht Euro. Wir treffen uns um halb drei.", "axt oyro. vir trefen uns um halp dray", "Sakkiz yevro. Ikki yarimda uchrashamiz."]
+    ],
+    "pitfalls": [
+      "«halb drei» 3:30 emas, 2:30. «drei» kelgusi to‘liq soat.",
+      "«Wo die Ausstellung stattfindet?» bilvosita tuzilishga o‘xshaydi. Bevosita savol «Wo findet die Ausstellung statt?»."
+    ],
+    "selfCheck": [
+      ["Chipta qolgan-qolmaganini so‘rang.", "Gibt es noch Karten?", "gipt es nox karten", "«Gibt es …?» mavjudligini so‘raydi."],
+      ["Ko‘rgazma qayerda bo‘lishini so‘rang.", "Wo findet die Ausstellung statt?", "vo findet di ausshtelung shtat", "Tuslangan «findet» ikkinchi, «statt» oxirida."],
+      ["Nemischa ayting. «Internet orqali bron qila olamizmi?»", "Können wir online reservieren?", "kyonen vir onlayn rezerviren", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«halb drei» qaysi vaqt?", "2:30", "3:30", "3:15"],
+      ["«Wo ___ die Ausstellung ___?»", "findet … statt", "stattfindet … statt", "finden … statt"],
+      ["«Können wir …?» nimani so‘raydi?", "imkoniyatni", "chipta narxini", "faqat boshlanish vaqtini"]
+    ],
+    "words": [
+      ["die Ausstellung", "ko‘rgazma", "di ausshtelung"],
+      ["das Konzert", "konsert", "das kontsert"],
+      ["der Eintritt", "kirish haqi yoki kirish", "der ayntrit"],
+      ["stattfinden", "bo‘lib o‘tmoq", "shtatfinden"],
+      ["reservieren", "band qilmoq", "rezerviren"],
+      ["Gibt es noch Karten?", "Chiptalar hali bormi?", "gipt es nox karten"]
+    ],
+    "must": [
+      ["die Öffnungszeit", "ochiq bo‘ladigan vaqt"],
+      ["der Einlass", "tadbirga kiritish vaqti"],
+      ["der Vorverkauf", "oldindan chipta sotish"],
+      ["die Abendkasse", "tadbir kuni ishlaydigan kassa"],
+      ["ausverkauft", "chiptalari sotilib bo‘lgan"],
+      ["der Saal", "zal"],
+      ["die Bühne", "sahna"],
+      ["die Reihe", "o‘rindiqlar qatori"],
+      ["der Sitzplatz", "o‘rindiq"],
+      ["die Führung", "gid bilan ekskursiya"],
+      ["der Rundgang", "aylanib ko‘rish"],
+      ["die Ermäßigung", "chegirmali narx"],
+      ["die Eintrittskarte", "kirish chiptasi"],
+      ["das Programm", "dastur"],
+      ["der Veranstaltungsort", "tadbir o‘tkaziladigan joy"],
+      ["das Objektiv", "kamera obyektivi"],
+      ["der Durchbruch", "katta natijaga erishish"],
+      ["stattdessen", "uning o‘rniga"],
+      ["sich begeistern für", "biror narsaga ishtiyoqmand bo‘lmoq"],
+      ["das Lied", "qo‘shiq"],
+      ["die Erinnerung", "xotira"],
+      ["nächstes Mal", "keyingi safar"],
+      ["gemeinsam", "birgalikda"],
+      ["die Melodie", "kuy"],
+      ["zunächst", "avvaliga"],
+      ["rechtzeitig", "o‘z vaqtida ulgurib"],
+      ["regelmäßig", "muntazam"],
+      ["die Band", "musiqa guruhi"],
+      ["schließlich", "nihoyat"],
+      ["die Alternative", "muqobil variant"]
+    ]
+  },
+  {
+    "title": "Oylik xarajatlar",
+    "goal": "Xarajatlaringizni misollar bilan tushuntiring va sabab ayting.",
+    "grammar": [
+      ["Sababni «weil» bilan bog‘lang", "«Ich spare. Ich brauche einen Laptop» ikki mustaqil gap. Ikkinchisini sabab qilsangiz «Ich spare, weil ich einen Laptop brauche» bo‘ladi. «weil»dan oldin vergul qo‘ying."],
+      ["Tuslangan fe’l oxirida", "Modal fe’l bilan «weil ich sparen muss»: «sparen»dan keyin «muss». Ajraladigan fe’l ham ergash gapda birlashadi: «weil ich online einkaufe». Asosiy gapda esa «Ich kaufe online ein»."],
+      ["Miqdor va gapning o‘rni", "«Ich gebe pro Monat fünfzig Euro für Bücher aus» — oyiga ma’lum miqdor. Sababni oldin aytsangiz «Weil ich wenig Zeit habe, kaufe ich online ein». Verguldan keyin asosiy gapning fe’li «kaufe» keladi."]
+    ],
+    "examples": [
+      ["Ich spare, weil ich einen Laptop brauche.", "ix shpare, vayl ix aynen laptop brauxe", "Noutbuk kerakligi uchun pul tejayman."],
+      ["Ich kaufe online ein, weil ich wenig Zeit habe.", "ix kaufe onlayn ayn, vayl ix venix tsayt habe", "Vaqtim kamligi uchun internetdan xarid qilaman."],
+      ["Ich koche zu Hause, weil ich sparen muss.", "ix koxe tsu hauze, vayl ix shparen mus", "Tejashim kerakligi uchun uyda ovqat pishiraman."],
+      ["Weil die Miete hoch ist, spare ich beim Essen.", "vayl di mite hox ist, shpare ix baym esen", "Ijara qimmatligi uchun ovqatga kamroq sarflayman."]
+    ],
+    "dialogue": [
+      ["Wofür gibst du im Monat viel Geld aus?", "vofyur gipst du im monat fil gelt aus", "Oyiga nimaga ko‘p pul sarflaysan?"],
+      ["Für Fahrkarten, weil ich jeden Tag pendle.", "fyur farkarten, vayl ix yeden tak pendle", "Har kuni qatnaganim uchun chiptaga."],
+      ["Ich fahre mit dem Rad, weil ich sparen möchte.", "ix fare mit dem rat, vayl ix shparen myoxte", "Tejamoqchi bo‘lganim uchun velosipedda boraman."]
+    ],
+    "pitfalls": [
+      "«weil ich habe wenig Zeit» o‘rniga «weil ich wenig Zeit habe».",
+      "«weil ich muss sparen» o‘rniga «weil ich sparen muss»."
+    ],
+    "selfCheck": [
+      ["«Vaqtim kamligi uchun uyda qolaman».", "Ich bleibe zu Hause, weil ich wenig Zeit habe.", "ix blaybe tsu hauze, vayl ix venix tsayt habe", "Sabab gapida «habe» oxirida."],
+      ["«Tejashim kerakligi uchun uyda ovqat pishiraman».", "Ich koche zu Hause, weil ich sparen muss.", "ix koxe tsu hauze, vayl ix shparen mus", "Modal fe’l «muss» oxirida."],
+      ["Nemischa ayting. «Ijara qimmatligi uchun ovqatga kamroq sarflayman.»", "Weil die Miete hoch ist, spare ich beim Essen.", "vayl di mite hox ist, shpare ix baym esen", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Ich spare, weil ich einen Laptop ___.»", "brauche", "brauchen", "brauchst"],
+      ["Qaysi gapda «weil» to‘g‘ri qo‘llangan?", "weil ich arbeiten muss", "weil ich muss arbeiten", "weil muss ich arbeiten"],
+      ["«pro Monat» nimani bildiradi?", "har oy uchun", "har hafta uchun", "faqat bugun"]
+    ],
+    "words": [
+      ["Geld ausgeben", "pul sarflamoq", "gelt ausgeben"],
+      ["sparen", "tejamoq", "shparen"],
+      ["die Miete", "ijara haqi", "di mite"],
+      ["pro Monat", "har oy uchun", "pro monat"],
+      ["pendeln", "muntazam qatnamoq", "pendeln"],
+      ["weil", "chunki", "vayl"]
+    ],
+    "must": [
+      ["das Einkommen", "daromad"],
+      ["die Ausgabe", "chiqim"],
+      ["die Einnahme", "kirim"],
+      ["das Budget", "budjet"],
+      ["die Stromkosten", "elektr xarajati"],
+      ["der Haushaltsplan", "oila budjeti rejasi"],
+      ["die Versicherung", "sug‘urta"],
+      ["die Rate", "bo‘lib to‘lash summasi"],
+      ["die Gebühr", "xizmat haqi"],
+      ["übrig bleiben", "ortib qolmoq"],
+      ["monatlich", "har oylik"],
+      ["der Lebensunterhalt", "tirikchilik xarajati"],
+      ["der Preisvergleich", "narxlarni solishtirish"],
+      ["die Ersparnis", "tejalgan pul"],
+      ["die Rücklage", "zaxira mablag‘i"],
+      ["verzichten auf", "voz kechmoq"],
+      ["bargeldlos", "naqd pulsiz"],
+      ["die Lieferzeit", "yetkazish muddati"],
+      ["reklamieren", "nuqson bo‘yicha e’tiroz bildirmoq"],
+      ["investieren", "sarmoya qilmoq"],
+      ["der Empfänger", "pul oluvchi"],
+      ["stornieren", "buyurtmani bekor qilmoq"],
+      ["der Kundenservice", "mijozlarga xizmat"],
+      ["der Vorteil", "afzallik"],
+      ["der Verwendungszweck", "to‘lov maqsadi"],
+      ["die Bestätigungsmail", "tasdiq elektron xati"],
+      ["die Rückgabe", "tovarni qaytarish"],
+      ["der Nachteil", "kamchilik"],
+      ["die Kontobewegung", "hisobdagi pul harakati"],
+      ["der Warenkorb", "xarid savati"]
+    ]
+  },
+  {
+    "title": "Xarid, almashtirish va qaytarish",
+    "goal": "Chekni ko‘rsating, mahsulotni almashtirish yoki pulni qaytarishni so‘rang.",
+    "grammar": [
+      ["Bitta gap, ikkita to‘ldiruvchi", "«Ich zeige Ihnen den Kassenzettel»da «Ihnen» kimga degan savolga javob, Dativ. «den Kassenzettel» nimani degan savolga javob, Akkusativ. «geben», «zeigen», «bringen» bilan shu tuzilmani mashq qiling."],
+      ["Artikllarni ajrating", "Dativ: «dem Kunden», «der Kundin». Akkusativ: «den Pullover», «die Hose», «das Hemd». Masalan «Die Verkäuferin bringt dem Kunden den Pullover»: harakatning qabul qiluvchisi va buyumini alohida toping."],
+      ["Olmosh bilan almashtirish", "«Zeigen Sie mir bitte den Bon» tabiiy. Ikki to‘ldiruvchi ham olmosh bo‘lsa «Zeigen Sie ihn mir, bitte»: «ihn» chekni, «mir» menga degani. Nega qaytarayotganingizni bitta sodda sabab bilan ayting."]
+    ],
+    "examples": [
+      ["Ich zeige Ihnen den Bon.", "ix tsayge inen den bon", "Sizga chekni ko‘rsataman."],
+      ["Geben Sie mir bitte das Geld zurück.", "geben zi mir bite das gelt tsuryuk", "Pulni menga qaytaring, iltimos."],
+      ["Der Verkäufer gibt der Kundin einen Gutschein.", "der ferkoyfa gipt der kundin aynen gutshayn", "Sotuvchi mijoz ayolga vaucher beradi."],
+      ["Können Sie ihn mir zeigen?", "kyonen zi in mir tsaygen", "Uni menga ko‘rsata olasizmi?"]
+    ],
+    "dialogue": [
+      ["Kann ich den Pullover umtauschen?", "kan ix den pulova umtaushen", "Sviterning boshqasiga almashtirsam bo‘ladimi?"],
+      ["Ja. Zeigen Sie mir bitte den Kassenzettel.", "ya. tsaygen zi mir bite den kasentsetel", "Ha. Chekni ko‘rsating, iltimos."],
+      ["Hier ist er. Der Pullover ist zu klein.", "hir ist ea. der pulova ist tsu klayn", "Mana u. Sviter kichkina ekan."]
+    ],
+    "pitfalls": [
+      "«Zeigen Sie mich den Bon»da «mich» mos kelmaydi. «mir» — menga.",
+      "«ihn» va «ihm»ni ajrating: «ihn» — uni, «ihm» — unga."
+    ],
+    "selfCheck": [
+      ["«Menga chekni ko‘rsating, iltimos».", "Zeigen Sie mir bitte den Bon.", "tsaygen zi mir bite den bon", "«mir» qabul qiluvchini bildiradi."],
+      ["«Men unga vaucherni beraman» (erkakka).", "Ich gebe ihm den Gutschein.", "ix gebe im den gutshayn", "«ihm» Dativ; «den Gutschein» Akkusativ."],
+      ["Nemischa ayting. «Uni menga ko‘rsata olasizmi?»", "Können Sie ihn mir zeigen?", "kyonen zi in mir tsaygen", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Zeigen Sie ___ den Bon.» (menga)", "mir", "mich", "ich"],
+      ["«Ich gebe der Kundin ___ Gutschein.»", "einen", "einem", "eine"],
+      ["«ihm» nimani bildiradi?", "unga, erkak kishiga", "uni, erkak kishini", "bizga"]
+    ],
+    "words": [
+      ["umtauschen", "almashtirmoq", "umtaushen"],
+      ["zurückgeben", "qaytarib bermoq", "tsuryukgeben"],
+      ["der Kassenzettel", "kassa cheki", "der kasentsetel"],
+      ["die Kundin", "mijoz ayol", "di kundin"],
+      ["der Gutschein", "vaucher", "der gutshayn"],
+      ["der Bon", "chek", "der bon"]
+    ],
+    "must": [
+      ["die Rückgabe", "tovarni qaytarish"],
+      ["die Erstattung", "pulni qaytarish"],
+      ["der Umtausch", "almashtirish"],
+      ["die Umtauschfrist", "almashtirish muddati"],
+      ["die Originalverpackung", "asl qadoq"],
+      ["der Mangel", "nuqson"],
+      ["fehlerhaft", "nuqsonli"],
+      ["unbenutzt", "ishlatilmagan"],
+      ["beschädigt", "shikastlangan"],
+      ["nachweisen", "dalil bilan ko‘rsatmoq"],
+      ["die Größe", "o‘lcham"],
+      ["die Quittung", "to‘lov tilxati"],
+      ["die Preisdifferenz", "narx farqi"],
+      ["reklamieren", "nuqson bo‘yicha e’tiroz bildirmoq"],
+      ["der Kundenservice", "mijozlarga xizmat"],
+      ["der Lebensunterhalt", "tirikchilik xarajati"],
+      ["der Vorteil", "afzallik"],
+      ["der Verwendungszweck", "to‘lov maqsadi"],
+      ["die Bestätigungsmail", "tasdiq elektron xati"],
+      ["der Preisvergleich", "narxlarni solishtirish"],
+      ["der Nachteil", "kamchilik"],
+      ["die Kontobewegung", "hisobdagi pul harakati"],
+      ["der Warenkorb", "xarid savati"],
+      ["die Ersparnis", "tejalgan pul"],
+      ["die Priorität", "ustuvorlik"],
+      ["der Geldautomat", "bankomat"],
+      ["der Warenwert", "tovar qiymati"],
+      ["die Rücklage", "zaxira mablag‘i"],
+      ["das Wunschziel", "orzu qilingan maqsad"],
+      ["die Überweisung", "pul o‘tkazmasi"]
+    ]
+  },
+  {
+    "title": "Internetdan buyurtma",
+    "goal": "Buyurtmaning kechikishi yoki noto‘g‘ri yetkazilishi haqida shartli gap tuzing.",
+    "grammar": [
+      ["«wenn» shart qo‘yadi", "«Wenn das Paket nicht kommt, schreibe ich dem Shop» — paket kelmasa, do‘konga yozaman. Birinchi gap shart, ikkinchi gap shu shart bajarilgandagi harakat."],
+      ["Ikki tartib", "«Ich schreibe dem Shop, wenn das Paket nicht kommt» shaklida asosiy gap avval. Har ikki tartibda «wenn» ichidagi «kommt» oxirida. «Wenn …, schreibe ich»da verguldan keyin asosiy fe’l keladi."],
+      ["Shart va sabab farqi", "«weil es zu teuer ist» mavjud sababni, «wenn es zu teuer ist» tekshiriladigan shartni bildiradi. Masalan, «Wenn die Größe nicht passt, schicke ich die Hose zurück». «passt» shart oxirida, «zurück» asosiy gap oxirida."]
+    ],
+    "examples": [
+      ["Wenn das Paket nicht kommt, schreibe ich dem Shop.", "ven das paket nixt komt, shraybe ix dem shop", "Paket kelmasa, do‘konga yozaman."],
+      ["Wenn die Größe nicht passt, schicke ich die Hose zurück.", "ven di gryose nixt past, shike ix di hoze tsuryuk", "O‘lcham mos kelmasa, shimni qaytarib yuboraman."],
+      ["Ich bestelle das Hemd, wenn der Versand kostenlos ist.", "ix beshtele das hemt, ven der fersant kostenlos ist", "Yetkazish bepul bo‘lsa, ko‘ylakka buyurtma beraman."],
+      ["Wenn Sie heute bestellen, kommt das Paket morgen.", "ven zi hoyte beshtelen, komt das paket morgen", "Bugun buyurtma bersangiz, paket ertaga keladi."]
+    ],
+    "dialogue": [
+      ["Was machst du, wenn die Lieferung zu spät kommt?", "vas maxst du, ven di liferung tsu shpet komt", "Yetkazish kechiksa, nima qilasan?"],
+      ["Dann frage ich nach dem Lieferdatum.", "dan frage ix nax dem liferdatum", "Unda yetkazish sanasini so‘rayman."],
+      ["Gut. Halte die Bestellnummer bereit.", "gut. halte di beshtelnuma barayt", "Yaxshi. Buyurtma raqamini tayyor tut."]
+    ],
+    "pitfalls": [
+      "«Wenn kommt das Paket nicht» bevosita savol tartibiga o‘xshaydi. Shartda «wenn das Paket nicht kommt».",
+      "Shart birinchi kelsa «Wenn …, ich schreibe» o‘rniga «Wenn …, schreibe ich» ishlatiladi."
+    ],
+    "selfCheck": [
+      ["«Paket kelmasa, do‘konga yozaman».", "Wenn das Paket nicht kommt, schreibe ich dem Shop.", "ven das paket nixt komt, shraybe ix dem shop", "Shart oxirida «kommt», undan keyin «schreibe ich»."],
+      ["«Yetkazish bepul bo‘lsa, buyurtma beraman».", "Ich bestelle, wenn der Versand kostenlos ist.", "ix beshtele, ven der fersant kostenlos ist", "«ist» ergash gap oxirida."],
+      ["Nemischa ayting. «Bugun buyurtma bersangiz, paket ertaga keladi.»", "Wenn Sie heute bestellen, kommt das Paket morgen.", "ven zi hoyte beshtelen, komt das paket morgen", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Wenn der Versand kostenlos ___, bestelle ich.»", "ist", "sind", "sein"],
+      ["Shart qaysi so‘z bilan boshlanadi?", "wenn", "weil", "dass"],
+      ["«Wenn die Hose nicht passt, ___ ich sie zurück.»", "schicke", "schicken", "ich schicke"]
+    ],
+    "words": [
+      ["die Bestellung", "buyurtma", "di beshtelung"],
+      ["der Versand", "jo‘natish", "der fersant"],
+      ["das Paket", "paket", "das paket"],
+      ["zurückschicken", "qaytarib yubormoq", "tsuryukshiken"],
+      ["kostenlos", "bepul", "kostenlos"],
+      ["wenn", "agar", "ven"]
+    ],
+    "must": [
+      ["der Warenkorb", "xarid savati"],
+      ["der Warenwert", "tovar qiymati"],
+      ["der Versandstatus", "jo‘natma holati"],
+      ["die Sendungsnummer", "jo‘natmani kuzatish raqami"],
+      ["der Zusteller", "yetkazuvchi"],
+      ["die Lieferanschrift", "yetkazish manzili"],
+      ["voraussichtlich", "taxminan, reja bo‘yicha"],
+      ["die Verfügbarkeit", "mavjudlik"],
+      ["bewerten", "baho bermoq"],
+      ["die Produktbeschreibung", "mahsulot tavsifi"],
+      ["der Rücksendeaufkleber", "qaytarish yorlig‘i"],
+      ["unvollständig", "to‘liq bo‘lmagan"],
+      ["die Lieferzeit", "yetkazish muddati"],
+      ["stornieren", "buyurtmani bekor qilmoq"],
+      ["die Bestätigungsmail", "tasdiq elektron xati"],
+      ["die Preisdifferenz", "narx farqi"],
+      ["die Ersparnis", "tejalgan pul"],
+      ["die Priorität", "ustuvorlik"],
+      ["der Geldautomat", "bankomat"],
+      ["reklamieren", "nuqson bo‘yicha e’tiroz bildirmoq"],
+      ["die Rücklage", "zaxira mablag‘i"],
+      ["das Wunschziel", "orzu qilingan maqsad"],
+      ["die Überweisung", "pul o‘tkazmasi"],
+      ["der Kundenservice", "mijozlarga xizmat"],
+      ["das Einkommen", "daromad"],
+      ["die Vorstellung", "tasavvur"],
+      ["der Betrag", "summa"],
+      ["die Rückgabe", "tovarni qaytarish"],
+      ["die Ausgabe", "chiqim"],
+      ["die Möglichkeit", "imkoniyat"]
+    ]
+  },
+  {
+    "title": "Bankda va to‘lov paytida",
+    "goal": "Oddiy bank shaklini to‘ldiring va takrorlangan otni olmosh bilan almashtiring.",
+    "grammar": [
+      ["Otni qaytarmaslik", "«Brauchen Sie ein Formular? – Ja, ich brauche eins». «eins» oldin aytilgan «ein Formular» o‘rnida keladi. Qaysi buyum haqida gap ketayotgani suhbatda ma’lum bo‘lishi kerak."],
+      ["Jins va kelishik", "Nominativda «Da ist einer» (der Schalter), «Da ist eine» (die Karte), «Da ist eins» (das Formular). Akkusativda erkak shakli «einen»: «Ich brauche einen» (einen Kontoauszug). Ayol va o‘rta jins «eine» va «eins» bo‘lib qoladi."],
+      ["Shakl va raqamlarni tekshirish", "Ism, manzil, hisob raqami va summani alohida yozing. «Bitte unterschreiben Sie hier» imzo joyini ko‘rsatadi. Takror so‘rashda «Haben Sie noch eins?» deyishdan oldin qaysi shakl kerakligini ayting."]
+    ],
+    "examples": [
+      ["Brauchen Sie ein Formular? – Ja, ich brauche eins.", "brauxen zi ayn formular. ya, ix brauxe ayns", "Blank kerakmi? — Ha, bitta kerak."],
+      ["Da ist eine. Sie liegt auf dem Tisch.", "da ist ayne. zi likt auf dem tish", "Mana bittasi. U stol ustida."],
+      ["Ich brauche einen. Wo bekomme ich einen Kontoauszug?", "ix brauxe aynen. vo bekome ix aynen konto austsuk", "Menga bittasi kerak. Hisob ko‘chirmasini qayerdan olaman?"],
+      ["Bitte unterschreiben Sie hier.", "bite untarshrayben zi hir", "Iltimos, shu yerga imzo qo‘ying."]
+    ],
+    "dialogue": [
+      ["Möchten Sie eine Bankkarte?", "myoxten zi ayne bankkarte", "Bank kartasini xohlaysizmi?"],
+      ["Ja, ich möchte eine.", "ya, ix myoxte ayne", "Ha, bittasini xohlayman."],
+      ["Füllen Sie bitte das Formular aus.", "fyulen zi bite das formular aus", "Iltimos, shaklni to‘ldiring."]
+    ],
+    "pitfalls": [
+      "«Ich brauche ein» gapini ot tushganda «Ich brauche eins» qiling.",
+      "«Da ist einer» va «Ich brauche einen» bir xil kelishikda emas. Ikkinchisida Akkusativ bor."
+    ],
+    "selfCheck": [
+      ["«Das Formular»ni qaytarmay «Menga bittasi kerak» deb javob bering.", "Ich brauche eins.", "ix brauxe ayns", "O‘rta jinsda mustaqil «eins»."],
+      ["«Eine Bankkarte»ni qaytarmay rozilik bildiring.", "Ja, ich möchte eine.", "ya, ix myoxte ayne", "«eine» ayol jinsidagi «Karte» o‘rnida."],
+      ["Nemischa ayting. «Iltimos, shu yerga imzo qo‘ying.»", "Bitte unterschreiben Sie hier.", "bite untarshrayben zi hir", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Haben Sie ein Formular?» – «Ja, ich habe ___.»", "eins", "ein", "einen"],
+      ["«Da ist ___» gapida «der Schalter» tushirilgan.", "einer", "einen", "eine"],
+      ["«Ich brauche ___» (der Kontoauszug).", "einen", "einer", "eins"]
+    ],
+    "words": [
+      ["das Formular", "shakl, blank", "das formular"],
+      ["das Konto", "bank hisobi", "das konto"],
+      ["die Bankkarte", "bank kartasi", "di bankkarte"],
+      ["der Kontoauszug", "hisob ko‘chirmasi", "der konto austsuk"],
+      ["unterschreiben", "imzo qo‘ymoq", "untarshrayben"],
+      ["ausfüllen", "to‘ldirmoq", "ausfyulen"]
+    ],
+    "must": [
+      ["der Geldautomat", "bankomat"],
+      ["die Überweisung", "pul o‘tkazmasi"],
+      ["der Betrag", "summa"],
+      ["das Guthaben", "hisobdagi ijobiy qoldiq"],
+      ["die Kontonummer", "hisob raqami"],
+      ["die Kontoführung", "hisobni yuritish"],
+      ["abheben", "naqd pul yechmoq"],
+      ["einzahlen", "hisobga pul kiritmoq"],
+      ["die Unterschrift", "imzo"],
+      ["der Ausweis", "shaxsni tasdiqlovchi hujjat"],
+      ["die Filiale", "filial"],
+      ["bargeldlos", "naqd pulsiz"],
+      ["der Empfänger", "pul oluvchi"],
+      ["der Verwendungszweck", "to‘lov maqsadi"],
+      ["die Kontobewegung", "hisobdagi pul harakati"],
+      ["stornieren", "buyurtmani bekor qilmoq"],
+      ["der Kundenservice", "mijozlarga xizmat"],
+      ["das Einkommen", "daromad"],
+      ["die Vorstellung", "tasavvur"],
+      ["die Bestätigungsmail", "tasdiq elektron xati"],
+      ["die Rückgabe", "tovarni qaytarish"],
+      ["die Ausgabe", "chiqim"],
+      ["die Möglichkeit", "imkoniyat"],
+      ["der Warenkorb", "xarid savati"],
+      ["die Erstattung", "pulni qaytarish"],
+      ["die Einnahme", "kirim"],
+      ["unrealistisch", "amalga oshishi qiyin yoki real bo‘lmagan"],
+      ["der Warenwert", "tovar qiymati"],
+      ["der Umtausch", "almashtirish"],
+      ["das Budget", "budjet"]
+    ]
+  },
+  {
+    "title": "Imkonim bo‘lsa, nima sotib olardim?",
+    "goal": "Xayoliy shart, istak va uning natijasini ayting.",
+    "grammar": [
+      ["Haqiqiy shart va faraz", "«Wenn ich Zeit habe, komme ich» amalga oshishi mumkin bo‘lgan rejadir. «Wenn ich mehr Zeit hätte, würde ich öfter reisen» hozirgi vaziyatga zid yoki tasavvur qilingan shartni bildiradi."],
+      ["«hätte», «wäre», «würde»", "«haben → hätte», «sein → wäre». Ko‘p harakatlarda «würde + infinitiv» qulay: «Ich würde einen Laptop kaufen». «würde» tuslanadi, «kaufen» oxirida qoladi."],
+      ["Gapning ramkasi", "«Wenn ich mehr Geld hätte»da «hätte» oxirida. Shart avval kelsa «würde ich» verguldan keyin, harakat infinitivi eng oxirida: «Wenn ich mehr Geld hätte, würde ich weniger arbeiten»."]
+    ],
+    "examples": [
+      ["Wenn ich mehr Geld hätte, würde ich reisen.", "ven ix mea gelt hete, vyurde ix rayzen", "Pulim ko‘proq bo‘lganida, sayohat qilardim."],
+      ["Mit mehr Zeit wäre ich entspannter.", "mit mea tsayt vere ix entspanta", "Vaqtim ko‘proq bo‘lsa, xotirjamroq bo‘lardim."],
+      ["Ich würde ein Fahrrad kaufen.", "ix vyurde ayn farrat kaufen", "Velosiped sotib olardim."],
+      ["Was würdest du kaufen?", "vas vyurdest du kaufen", "Nima sotib olarding?"]
+    ],
+    "dialogue": [
+      ["Was würdest du mit tausend Euro machen?", "vas vyurdest du mit tauzent oyro maxen", "Ming yevro bilan nima qilarding?"],
+      ["Ich würde einen Teil sparen.", "ix vyurde aynen tayl shparen", "Bir qismini tejab qo‘yardim."],
+      ["Und den Rest würde ich für einen Kurs ausgeben.", "unt den rest vyurde ix fyur aynen kurs ausgeben", "Qolganini kursga sarflardim."]
+    ],
+    "pitfalls": [
+      "«Ich würde kaufe» o‘rniga «Ich würde kaufen» ishlatiladi.",
+      "«Wenn ich hätte mehr Geld»da «hätte»ni sabab bo‘lagining oxiriga suring: «wenn ich mehr Geld hätte»."
+    ],
+    "selfCheck": [
+      ["«Ko‘proq pulim bo‘lsa, velosiped olardim».", "Wenn ich mehr Geld hätte, würde ich ein Fahrrad kaufen.", "ven ix mea gelt hete, vyurde ix ayn farrat kaufen", "«hätte» shart oxirida, «kaufen» natija oxirida."],
+      ["«Nima olarding?» deb so‘rang.", "Was würdest du kaufen?", "vas vyurdest du kaufen", "Savol so‘zidan keyin «würdest»."],
+      ["Nemischa ayting. «Nima sotib olarding?»", "Was würdest du kaufen?", "vas vyurdest du kaufen", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Wenn ich Zeit ___, würde ich reisen.»", "hätte", "habe", "hatte"],
+      ["«Ich würde ein Fahrrad ___.»", "kaufen", "kaufe", "gekauft"],
+      ["«sein»ning Konjunktiv II shakli qaysi?", "wäre", "war", "bin"]
+    ],
+    "words": [
+      ["der Wunsch", "istak", "der vunsh"],
+      ["die Bedingung", "shart", "di bedingung"],
+      ["hätte", "ega bo‘lgan bo‘lardi", "hete"],
+      ["wäre", "bo‘lar edi", "vere"],
+      ["würde", "… qilardi", "vyurde"],
+      ["der Rest", "qolgan qism", "der rest"]
+    ],
+    "must": [
+      ["das Wunschziel", "orzu qilingan maqsad"],
+      ["die Vorstellung", "tasavvur"],
+      ["die Möglichkeit", "imkoniyat"],
+      ["unrealistisch", "amalga oshishi qiyin yoki real bo‘lmagan"],
+      ["zufällig", "tasodifan"],
+      ["die Entscheidung", "qaror"],
+      ["das Los", "lotereya chiptasi"],
+      ["der Gewinn", "yutuq"],
+      ["gewinnen", "yutmoq"],
+      ["sich etwas leisten", "biror narsaga qurbi yetmoq"],
+      ["verzichten auf", "voz kechmoq"],
+      ["investieren", "sarmoya qilmoq"],
+      ["der Vorteil", "afzallik"],
+      ["der Nachteil", "kamchilik"],
+      ["die Priorität", "ustuvorlik"],
+      ["die Kontobewegung", "hisobdagi pul harakati"],
+      ["der Warenkorb", "xarid savati"],
+      ["die Erstattung", "pulni qaytarish"],
+      ["die Einnahme", "kirim"],
+      ["der Geldautomat", "bankomat"],
+      ["der Warenwert", "tovar qiymati"],
+      ["der Umtausch", "almashtirish"],
+      ["das Budget", "budjet"],
+      ["die Überweisung", "pul o‘tkazmasi"],
+      ["der Versandstatus", "jo‘natma holati"],
+      ["die Umtauschfrist", "almashtirish muddati"],
+      ["die Stromkosten", "elektr xarajati"],
+      ["der Betrag", "summa"],
+      ["die Sendungsnummer", "jo‘natmani kuzatish raqami"],
+      ["die Originalverpackung", "asl qadoq"]
+    ]
+  },
+  {
+    "title": "Ofisdagi vazifalar",
+    "goal": "Predlogli fe’llar bilan kim bilan gaplashishingizni va nimani kutayotganingizni ayting.",
+    "grammar": [
+      ["Fe’lni predlogi bilan yodlash", "«warten auf» (kutmoq), «sprechen mit» (bilan gaplashmoq), «sich kümmern um» (bilan shug‘ullanmoq). O‘zbekcha tarjimadan predlogni taxmin qilish o‘rniga tayyor birikmani yodlang."],
+      ["Kelishikni tekshirish", "«auf den Bericht warten»da Akkusativ, «mit dem Kunden sprechen»da Dativ, «um die Anfrage kümmern»da Akkusativ. Savol berganda ham birikma saqlanadi: «Mit wem sprichst du?» — kim bilan?"],
+      ["Buyum va inson savoli", "«Worauf wartest du?» buyum yoki hodisani, «Auf wen wartest du?» insonni so‘raydi. «Ich warte darauf» oldin tilga olingan ishni takrorlamaslik uchun xizmat qiladi."]
+    ],
+    "examples": [
+      ["Ich warte auf den Bericht.", "ix varte auf den berixt", "Hisobotni kutyapman."],
+      ["Ich spreche mit dem Kunden.", "ix shprexe mit dem kunden", "Mijoz bilan gaplashyapman."],
+      ["Sie kümmert sich um die Anfrage.", "zi kyumert zix um di anfrage", "U so‘rov bilan shug‘ullanyapti."],
+      ["Worauf wartest du?", "vorauf vartest du", "Nimani kutyapsan?"]
+    ],
+    "dialogue": [
+      ["Wer kümmert sich um die Anfrage?", "vea kyumert zix um di anfrage", "So‘rov bilan kim shug‘ullanadi?"],
+      ["Ich. Zuerst spreche ich mit der Kundin.", "ix. tsuerst shprexe ix mit der kundin", "Men. Avval mijoz bilan gaplashaman."],
+      ["Gut, ich warte auf deine Rückmeldung.", "gut, ix varte auf dayne ryukmeldung", "Yaxshi, javobingni kutaman."]
+    ],
+    "pitfalls": [
+      "«warten für» o‘rniga «warten auf» ishlatiladi.",
+      "«mit den Kunden» birlik ma’nosida mos emas: «mit dem Kunden»."
+    ],
+    "selfCheck": [
+      ["«Hisobotni kutyapman».", "Ich warte auf den Bericht.", "ix varte auf den berixt", "«warten auf» Akkusativ oladi."],
+      ["«Kim bilan gaplashyapsan?»", "Mit wem sprichst du?", "mit vem shprixst du", "Inson uchun «mit wem»."],
+      ["Nemischa ayting. «Nimani kutyapsan?»", "Worauf wartest du?", "vorauf vartest du", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Ich warte ___ den Bericht.»", "auf", "mit", "um"],
+      ["«mit ___ Kunden» (bitta mijoz).", "dem", "den", "der"],
+      ["«sich kümmern ___ die Anfrage»", "um", "auf", "mit"]
+    ],
+    "words": [
+      ["der Bericht", "hisobot", "der berixt"],
+      ["die Anfrage", "so‘rov", "di anfrage"],
+      ["warten auf", "kutmoq", "varten auf"],
+      ["sprechen mit", "bilan gaplashmoq", "shprexen mit"],
+      ["sich kümmern um", "bilan shug‘ullanmoq", "zix kyumern um"],
+      ["die Rückmeldung", "javob xabari", "di ryukmeldung"]
+    ],
+    "must": [
+      ["die Besprechung", "ish muhokamasi"],
+      ["die Ablage", "hujjatlar arxivi"],
+      ["der Auftrag", "topshiriq yoki buyurtma"],
+      ["der Vorgang", "ish jarayoni yoki holat"],
+      ["die Unterlage", "hujjat materiallari"],
+      ["die Akte", "ish hujjatlari jildi"],
+      ["die Frist", "belgilangan muddat"],
+      ["weiterleiten", "boshqaga uzatmoq"],
+      ["ausdrucken", "printerda chiqarmoq"],
+      ["scannen", "skanerlamoq"],
+      ["genehmigen", "tasdiqlab ruxsat bermoq"],
+      ["zuständig für", "… uchun mas’ul"],
+      ["zurzeit", "hozircha"],
+      ["erreichbar", "bog‘lanish mumkin"],
+      ["die Vertretung", "o‘rinbosarlik"],
+      ["der Absender", "yuboruvchi"],
+      ["die Nachfrage", "qo‘shimcha savol"],
+      ["die Fristverlängerung", "muddatni uzaytirish"],
+      ["die Zentrale", "markaziy telefon bo‘limi"],
+      ["der Empfänger", "qabul qiluvchi"],
+      ["das Anliegen", "murojaat maqsadi"],
+      ["die Verzögerung", "kechikish"],
+      ["der Anrufbeantworter", "avtojavob qurilmasi"],
+      ["der Anhang", "ilova qilingan fayl"],
+      ["der Ansprechpartner", "bog‘laniladigan mas’ul xodim"],
+      ["fristgerecht", "muddatida"],
+      ["die Warteschleife", "telefon kutish navbati"],
+      ["die Anlage", "xatga ilova"],
+      ["die Verfügbarkeit", "band bo‘lmagan holat"],
+      ["kurzfristig", "qisqa muddatda"]
+    ]
+  },
+  {
+    "title": "Ish yuzasidan telefon qilaman",
+    "goal": "O‘zingizni tanishtiring, odamni chaqirishni yoki xabar qoldirishni so‘rang.",
+    "grammar": [
+      ["Suhbatni ochish", "Qo‘ng‘iroqda salom, ism va sababni qisqa ayting: «Guten Tag, hier ist Nora Ali. Ich rufe wegen des Termins an». «hier ist» telefon orqali o‘zini tanishtirishda ishlatiladi."],
+      ["Muloyim iltimos", "«Könnten Sie mich verbinden?» rasmiy iltimos. «Würden Sie ihm bitte etwas ausrichten?» xabar yetkazishni so‘raydi. Savolda «Könnten/Würden» boshida, asosiy infinitiv oxirida."],
+      ["Qayta so‘rash va tasdiqlash", "«Könnten Sie das bitte wiederholen?» noaniq ma’lumotni qaytartiradi. Ism va raqamni qayta o‘qib tasdiqlang. «Er ruft Sie zurück»dagi «zurück» oxirida qoladi."]
+    ],
+    "examples": [
+      ["Guten Tag, hier ist Nora Ali.", "guten tak, hir ist Nora Ali", "Xayrli kun, men Nora Aliman."],
+      ["Könnten Sie mich mit Herrn Braun verbinden?", "kyonten zi mix mit hern braun ferbinden", "Janob Braun bilan bog‘lab bera olasizmi?"],
+      ["Würden Sie ihm bitte etwas ausrichten?", "vyurden zi im bite etvas ausrixten", "Unga bir gapni yetkazib qo‘yasizmi?"],
+      ["Er ruft Sie am Nachmittag zurück.", "ea ruft zi am naxmitak tsuryuk", "U tushdan keyin sizga yana qo‘ng‘iroq qiladi."]
+    ],
+    "dialogue": [
+      ["Guten Tag, könnten Sie mich mit Frau Wolf verbinden?", "guten tak, kyonten zi mix mit frau volf ferbinden", "Assalomu alaykum, Volf xonimga ulab bera olasizmi?"],
+      ["Sie ist gerade nicht da. Möchten Sie eine Nachricht hinterlassen?", "zi ist gerade nixt da. myoxten zi ayne naxrixt hintarlasen", "U hozir yo‘q. Xabar qoldirasizmi?"],
+      ["Ja, bitte. Sie kann mich morgen zurückrufen.", "ya, bite. zi kan mix morgen tsuryukrufen", "Ha, iltimos. U ertaga menga qayta qo‘ng‘iroq qilishi mumkin."]
+    ],
+    "pitfalls": [
+      "«Könnten Sie verbinden mich?» o‘rniga «Könnten Sie mich verbinden?».",
+      "«mich» bog‘lanadigan odamni, «mir» menga degan yo‘nalishni bildiradi."
+    ],
+    "selfCheck": [
+      ["Telefon orqali «Iltimos, takrorlay olasizmi?» deb so‘rang.", "Könnten Sie das bitte wiederholen?", "kyonten zi das bite viderholen", "Savol «Könnten»dan boshlanadi."],
+      ["«U sizga qayta qo‘ng‘iroq qiladi».", "Sie ruft Sie zurück.", "zi ruft zi tsuryuk", "«ruft … zurück» ajralgan fe’l."],
+      ["Nemischa ayting. «U tushdan keyin sizga yana qo‘ng‘iroq qiladi.»", "Er ruft Sie am Nachmittag zurück.", "ea ruft zi am naxmitak tsuryuk", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["Qaysi gap muloyim iltimos?", "Könnten Sie mich verbinden?", "Ich verbinde Sie.", "Er ist gerade nicht da."],
+      ["«Würden Sie ihm etwas ___?»", "ausrichten", "richtet aus", "ausgerichtet"],
+      ["«Er ruft mich morgen ___.»", "zurück", "verbinden", "mit"]
+    ],
+    "words": [
+      ["verbinden", "telefon orqali ulab bermoq", "ferbinden"],
+      ["ausrichten", "xabar yetkazmoq", "ausrixten"],
+      ["zurückrufen", "qayta qo‘ng‘iroq qilmoq", "tsuryukrufen"],
+      ["die Nachricht", "xabar", "di naxrixt"],
+      ["die Durchwahl", "ichki telefon raqami", "di durxval"],
+      ["hinterlassen", "qoldirmoq", "hintarlasen"]
+    ],
+    "must": [
+      ["der Anruf", "qo‘ng‘iroq"],
+      ["die Leitung", "telefon liniyasi"],
+      ["das Besetztzeichen", "bandlik signali"],
+      ["die Zentrale", "markaziy telefon bo‘limi"],
+      ["der Anrufbeantworter", "avtojavob qurilmasi"],
+      ["die Warteschleife", "telefon kutish navbati"],
+      ["das Gespräch", "suhbat"],
+      ["der Gesprächspartner", "suhbatdosh"],
+      ["die Rückrufnummer", "qayta qo‘ng‘iroq raqami"],
+      ["abnehmen", "telefonni ko‘tarmoq"],
+      ["auflegen", "telefonni qo‘ymoq"],
+      ["sich verwählen", "raqamni xato termoq"],
+      ["laut und deutlich", "baland va aniq"],
+      ["schlecht zu verstehen", "eshitib tushunish qiyin"],
+      ["die Störung", "texnik uzilish"],
+      ["die Ablage", "hujjatlar arxivi"],
+      ["der Anhang", "ilova qilingan fayl"],
+      ["der Ansprechpartner", "bog‘laniladigan mas’ul xodim"],
+      ["fristgerecht", "muddatida"],
+      ["der Auftrag", "topshiriq yoki buyurtma"],
+      ["die Anlage", "xatga ilova"],
+      ["die Verfügbarkeit", "band bo‘lmagan holat"],
+      ["kurzfristig", "qisqa muddatda"],
+      ["der Vorgang", "ish jarayoni yoki holat"],
+      ["die Signatur", "elektron imzo satri"],
+      ["unklar", "noaniq"],
+      ["voraussichtlich", "taxminan reja bo‘yicha"],
+      ["die Unterlage", "hujjat materiallari"],
+      ["der Entwurf", "qoralama"],
+      ["eindeutig", "aniq, bitta ma’noli"]
+    ]
+  },
+  {
+    "title": "Uchrashuv vaqtini aniqlashtiramiz",
+    "goal": "Uchrashuvni belgilash, surish yoki bekor qilishda vaqtni aniq ayting.",
+    "grammar": [
+      ["«seit» va «vor»", "«Seit zwei Tagen warte ich» — ikki kundan beri hozir ham kutyapman. «Vor zwei Tagen habe ich angerufen» — ikki kun oldin bo‘lgan voqea."],
+      ["Boshlanish va chegara", "«ab Montag» dushanbadan boshlab, «bis Freitag» jumagacha. «von acht bis zehn» soat sakkizdan o‘ngacha bo‘lgan intervalni bildiradi. «um» aniq soat, «am» aniq kun bilan."],
+      ["Vaqtni qayta kelishish", "«Wir verschieben den Termin vom Montag auf Mittwoch» eski va yangi kunni bildiradi. «vor dem Termin» uchrashuvdan oldin degani, «vor zwei Tagen» esa hozirga qarab o‘tgan ikki kunni sanaydi."]
+    ],
+    "examples": [
+      ["Seit zwei Tagen warte ich auf eine Antwort.", "zayt tsvay tagen varte ix auf ayne antvort", "Ikki kundan beri javob kutyapman."],
+      ["Vor zwei Tagen habe ich angerufen.", "for tsvay tagen habe ix angerufen", "Ikki kun oldin telefon qilganman."],
+      ["Ab Montag bin ich wieder im Büro.", "ap montak bin ix vider im byuro", "Dushanbadan boshlab yana ofisda bo‘laman."],
+      ["Die Sprechzeit ist von acht bis zehn.", "di shprextsayt ist fon axt bis tseyn", "Qabul vaqti sakkizdan o‘ngacha."]
+    ],
+    "dialogue": [
+      ["Können wir den Termin auf Mittwoch verschieben?", "kyonen vir den termin auf mitvox fershiben", "Uchrashuvni chorshanbaga sursak bo‘ladimi?"],
+      ["Ja, ab zehn Uhr habe ich Zeit.", "ya, ap tseyn ua habe ix tsayt", "Ha, soat o‘ndan boshlab vaqtim bor."],
+      ["Dann treffen wir uns am Mittwoch um elf.", "dan trefen vir uns am mitvox um elf", "Unda chorshanba soat o‘n birda uchrashamiz."]
+    ],
+    "pitfalls": [
+      "«seit zwei Tagen» va «vor zwei Tagen»ni almashtirmang. Birinchisi davom etayotgan muddatni bildiradi.",
+      "Aniq soat oldidan «am elf» emas, «um elf» deng."
+    ],
+    "selfCheck": [
+      ["«Ikki kundan beri kutyapman».", "Seit zwei Tagen warte ich.", "zayt tsvay tagen varte ix", "Davom etayotgan holat uchun «seit» va Präsens."],
+      ["«Soat sakkizdan o‘ngacha» deb ayting.", "Von acht bis zehn Uhr.", "fon axt bis tseyn ua", "«von … bis» intervalni belgilaydi."],
+      ["Nemischa ayting. «Qabul vaqti sakkizdan o‘ngacha.»", "Die Sprechzeit ist von acht bis zehn.", "di shprextsayt ist fon axt bis tseyn", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«___ zwei Tagen habe ich angerufen.» (ikki kun oldin)", "Vor", "Seit", "Ab"],
+      ["«___ Montag bin ich wieder da.» (dushanbadan boshlab)", "Ab", "Bis", "Um"],
+      ["«von acht ___ zehn»", "bis", "seit", "vor"]
+    ],
+    "words": [
+      ["den Termin verschieben", "uchrashuvni boshqa vaqtga surmoq", "den termin fershiben"],
+      ["seit", "…dan beri", "zayt"],
+      ["vor", "… oldin", "for"],
+      ["ab", "…dan boshlab", "ap"],
+      ["bis", "…gacha", "bis"],
+      ["die Sprechzeit", "qabul vaqti", "di shprextsayt"]
+    ],
+    "must": [
+      ["die Vorlaufzeit", "oldindan tayyorgarlik muddati"],
+      ["der Zeitraum", "vaqt oralig‘i"],
+      ["die Fristverlängerung", "muddatni uzaytirish"],
+      ["die Verzögerung", "kechikish"],
+      ["fristgerecht", "muddatida"],
+      ["kurzfristig", "qisqa muddatda"],
+      ["voraussichtlich", "taxminan reja bo‘yicha"],
+      ["die Terminänderung", "uchrashuv vaqtining o‘zgarishi"],
+      ["der Ersatztermin", "muqobil uchrashuv vaqti"],
+      ["der Vormittag", "tushgacha bo‘lgan payt"],
+      ["der Nachmittag", "tushdan keyingi payt"],
+      ["der Werktag", "ish kuni"],
+      ["der Feiertag", "bayram kuni"],
+      ["inzwischen", "shu orada"],
+      ["spätestens", "eng kech deganda"],
+      ["das Besetztzeichen", "bandlik signali"],
+      ["der Vorgang", "ish jarayoni yoki holat"],
+      ["die Signatur", "elektron imzo satri"],
+      ["unklar", "noaniq"],
+      ["die Zentrale", "markaziy telefon bo‘limi"],
+      ["die Unterlage", "hujjat materiallari"],
+      ["der Entwurf", "qoralama"],
+      ["eindeutig", "aniq, bitta ma’noli"],
+      ["der Anrufbeantworter", "avtojavob qurilmasi"],
+      ["die Akte", "ish hujjatlari jildi"],
+      ["das Postfach", "pochta qutisi"],
+      ["bestätigen", "tasdiqlamoq"],
+      ["die Warteschleife", "telefon kutish navbati"],
+      ["die Frist", "belgilangan muddat"],
+      ["der Satzanfang", "jumla boshi"]
+    ]
+  },
+  {
+    "title": "Ma’lumotni muloyim so‘rayman",
+    "goal": "Bevosita savolni rasmiy, bilvosita savolga aylantiring.",
+    "grammar": [
+      ["Savol so‘zini saqlang", "«Wann beginnt der Kurs?» bevosita savol. «Können Sie mir sagen, wann der Kurs beginnt?» ichki savol. «wann» qoladi, tuslangan «beginnt» ichki gap oxiriga boradi."],
+      ["«ob» qachon kerak?", "«Ist der Laden offen?»ga ha yoki yo‘q deb javob beriladi. Bilvosita shaklda «Wissen Sie, ob der Laden offen ist?» deymiz. Savol so‘zi bor bo‘lsa «ob»ni qo‘shmang."],
+      ["Vergul va oxiridagi belgi", "Kirish gapidan keyin vergul yoziladi. Butun gap savol bo‘lsa so‘roq belgisi: «Können Sie …?» «Ich weiß nicht, wann …» kabi bayon gapida nuqta. Ichki gap ikkala holatda ham fe’l bilan tugaydi."]
+    ],
+    "examples": [
+      ["Können Sie mir sagen, wann der Kurs beginnt?", "kyonen zi mir zagen, van der kurs begint", "Kurs qachon boshlanishini ayta olasizmi?"],
+      ["Wissen Sie, ob der Laden offen ist?", "visen zi, op der laden ofen ist", "Do‘kon ochiqmi, bilasizmi?"],
+      ["Ich weiß nicht, wo die Besprechung stattfindet.", "ix vays nixt, vo di beshprexung shtatfindet", "Yig‘ilish qayerda bo‘lishini bilmayman."],
+      ["Können Sie prüfen, ob der Raum frei ist?", "kyonen zi pryufen, op der raum fray ist", "Xona bo‘shligini tekshira olasizmi?"]
+    ],
+    "dialogue": [
+      ["Wissen Sie, wann Frau Wolf kommt?", "visen zi, van frau volf komt", "Volf xonim qachon kelishini bilasizmi?"],
+      ["Nein, aber ich kann fragen, ob sie schon unterwegs ist.", "nayn, aba ix kan fragen, op zi shon untarveks ist", "Yo‘q, lekin yo‘lga chiqqanini so‘rashim mumkin."],
+      ["Vielen Dank. Sagen Sie mir bitte Bescheid.", "filen dank. zagen zi mir bite beshayt", "Katta rahmat. Iltimos, menga xabar bering."]
+    ],
+    "pitfalls": [
+      "«wann beginnt der Kurs» ichki gapda «wann der Kurs beginnt» bo‘ladi.",
+      "«ob wann»ni birga qo‘shmang. «wann» bor joyda «ob» kerak emas."
+    ],
+    "selfCheck": [
+      ["«Xona bo‘shmi, bilasizmi?»", "Wissen Sie, ob der Raum frei ist?", "visen zi, op der raum fray ist", "Ha-yo‘q mazmuni uchun «ob», «ist» oxirida."],
+      ["«U qachon kelishini bilmayman».", "Ich weiß nicht, wann sie kommt.", "ix vays nixt, van zi komt", "«wann»dan keyin ega, oxirida «kommt»."],
+      ["Nemischa ayting. «Xona bo‘shligini tekshira olasizmi?»", "Können Sie prüfen, ob der Raum frei ist?", "kyonen zi pryufen, op der raum fray ist", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Wissen Sie, ___ der Raum frei ist?»", "ob", "wann ob", "weil"],
+      ["To‘g‘ri ichki savolni tanlang.", "wann der Kurs beginnt", "wann beginnt der Kurs", "ob wann der Kurs beginnt"],
+      ["«wo die Sitzung ___»", "stattfindet", "findet statt", "stattfinden"]
+    ],
+    "words": [
+      ["Bescheid sagen", "xabar bermoq", "beshayt zagen"],
+      ["nachfragen", "aniqlashtirib so‘ramoq", "naxfragen"],
+      ["ob", "…mi ekanini", "op"],
+      ["die Auskunft", "ma’lumot, ma’lumotxona", "di auskunft"],
+      ["wissen", "bilmoq", "visen"],
+      ["prüfen", "tekshirmoq", "pryufen"]
+    ],
+    "must": [
+      ["die Information", "ma’lumot"],
+      ["die Nachfrage", "qo‘shimcha savol"],
+      ["das Anliegen", "murojaat maqsadi"],
+      ["der Ansprechpartner", "bog‘laniladigan mas’ul xodim"],
+      ["die Verfügbarkeit", "band bo‘lmagan holat"],
+      ["unklar", "noaniq"],
+      ["eindeutig", "aniq, bitta ma’noli"],
+      ["bestätigen", "tasdiqlamoq"],
+      ["erfragen", "so‘rab bilmoq"],
+      ["erläutern", "tushuntirib bermoq"],
+      ["erreichbar sein", "bog‘lanish mumkin bo‘lmoq"],
+      ["die Auskunftsstelle", "ma’lumot berish shoxobchasi"],
+      ["die Zuständigkeit", "mas’ullik doirasi"],
+      ["die Einzelheit", "tafsilot"],
+      ["gegebenenfalls", "zarur bo‘lsa"],
+      ["die Verzögerung", "kechikish"],
+      ["der Anrufbeantworter", "avtojavob qurilmasi"],
+      ["die Akte", "ish hujjatlari jildi"],
+      ["das Postfach", "pochta qutisi"],
+      ["fristgerecht", "muddatida"],
+      ["die Warteschleife", "telefon kutish navbati"],
+      ["die Frist", "belgilangan muddat"],
+      ["der Satzanfang", "jumla boshi"],
+      ["kurzfristig", "qisqa muddatda"],
+      ["das Gespräch", "suhbat"],
+      ["weiterleiten", "boshqaga uzatmoq"],
+      ["die Nachricht weiterleiten", "xabarni uzatmoq"],
+      ["voraussichtlich", "taxminan reja bo‘yicha"],
+      ["der Gesprächspartner", "suhbatdosh"],
+      ["ausdrucken", "printerda chiqarmoq"]
+    ]
+  },
+  {
+    "title": "Qisqa rasmiy elektron xat",
+    "goal": "Rasmiy xatda uchrashuvni tasdiqlang yoki yangi vaqt taklif qiling.",
+    "grammar": [
+      ["Xatning tartibi", "Mavzu qatorida maqsadni yozing: «Termin am Mittwoch». «Sehr geehrte Frau Wolf,» bilan boshlang. Mazmun: sabab, so‘rov va taklif. Oxirida «Mit freundlichen Grüßen»dan keyin ism yozing."],
+      ["«dass» bilan axborot berish", "«Ich bestätige, dass der Termin stattfindet»da «dass» xabar mazmunini kiritadi. Ajraladigan fe’l «stattfindet» ichki gap oxirida birga yoziladi. «Ich hoffe, dass Sie kommen können»da modal fe’l oxirida."],
+      ["Tasdiq va taklifni ajrating", "«Ich bestätige …» aniq kelishuvni, «Wäre Donnerstag möglich?» yangi variantni bildiradi. Vaqtni bitta aniq shaklda yozing: «am Donnerstag um 10 Uhr». Javob kutayotganingizni oxirgi qisqa gapda bildiring."]
+    ],
+    "examples": [
+      ["Ich bestätige, dass der Termin stattfindet.", "ix beshtetige, das der termin shtatfindet", "Uchrashuv bo‘lishini tasdiqlayman."],
+      ["Ich hoffe, dass Sie am Donnerstag kommen können.", "ix hofe, das zi am donastak komen kyonen", "Payshanba kela olasiz deb umid qilaman."],
+      ["Wäre zehn Uhr möglich?", "vere tseyn ua myoglix", "Soat o‘nda bo‘ladimi?"],
+      ["Vielen Dank für Ihre Rückmeldung.", "filen dank fyur ire ryukmeldung", "Javobingiz uchun katta rahmat."]
+    ],
+    "dialogue": [
+      ["Hat Frau Wolf den Termin bestätigt?", "hat frau volf den termin beshtetigt", "Volf xonim uchrashuvni tasdiqladimi?"],
+      ["Ja. Sie hat geschrieben, dass sie um zehn kommt.", "ya. zi hat geshriben, das zi um tseyn komt", "Ha. U soat o‘nda kelishini yozdi."],
+      ["Dann schicke ich ihr eine kurze Bestätigung.", "dan shike ix ir ayne kurtse beshtetigung", "Unda unga qisqa tasdiq xati yuboraman."]
+    ],
+    "pitfalls": [
+      "«dass der Termin findet statt» o‘rniga «dass der Termin stattfindet».",
+      "«dass» xabar mazmunini kiritadi, «ob» esa tasdiqlanmagan ha-yo‘q savolini bildiradi."
+    ],
+    "selfCheck": [
+      ["«Uchrashuv bo‘lishini tasdiqlayman».", "Ich bestätige, dass der Termin stattfindet.", "ix beshtetige, das der termin shtatfindet", "Ergash gapda fe’l to‘liq holda oxirida."],
+      ["«Soat o‘n bir bo‘ladimi?»ni rasmiy taklif qiling.", "Wäre elf Uhr möglich?", "vere elf ua myoglix", "«Wäre … möglich?» muloyim qolip."],
+      ["Nemischa ayting. «Javobingiz uchun katta rahmat.»", "Vielen Dank für Ihre Rückmeldung.", "filen dank fyur ire ryukmeldung", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Ich hoffe, ___ Sie kommen können.»", "dass", "ob", "weil"],
+      ["«dass der Termin …»ni to‘ldiring.", "stattfindet", "findet statt", "stattgefunden"],
+      ["Rasmiy xatning yakunini tanlang.", "Mit freundlichen Grüßen", "Tschüss!", "Bis gleich, Kumpel!"]
+    ],
+    "words": [
+      ["der Betreff", "xat mavzusi", "der betref"],
+      ["die Grußformel", "xatdagi xayrlashuv iborasi", "di grusformel"],
+      ["die Bestätigung", "tasdiq", "di beshtetigung"],
+      ["die Anrede", "murojaat shakli", "di anrede"],
+      ["dass", "… ekanini", "das"],
+      ["Wäre … möglich?", "… mumkin bo‘larmidi?", "vere … myoglix"]
+    ],
+    "must": [
+      ["der Absender", "yuboruvchi"],
+      ["der Empfänger", "qabul qiluvchi"],
+      ["der Anhang", "ilova qilingan fayl"],
+      ["die Anlage", "xatga ilova"],
+      ["die Signatur", "elektron imzo satri"],
+      ["der Entwurf", "qoralama"],
+      ["das Postfach", "pochta qutisi"],
+      ["der Satzanfang", "jumla boshi"],
+      ["die Nachricht weiterleiten", "xabarni uzatmoq"],
+      ["die Bitte", "iltimos"],
+      ["verbindlich", "mustahkam kelishilgan"],
+      ["höflich", "xushmuomala"],
+      ["schriftlich", "yozma ravishda"],
+      ["beigefügt", "ilova qilingan"],
+      ["die Geschäfts-E-Mail", "ish yuzasidan elektron xat"],
+      ["die Verfügbarkeit", "band bo‘lmagan holat"],
+      ["kurzfristig", "qisqa muddatda"],
+      ["das Gespräch", "suhbat"],
+      ["weiterleiten", "boshqaga uzatmoq"],
+      ["unklar", "noaniq"],
+      ["voraussichtlich", "taxminan reja bo‘yicha"],
+      ["der Gesprächspartner", "suhbatdosh"],
+      ["ausdrucken", "printerda chiqarmoq"],
+      ["eindeutig", "aniq, bitta ma’noli"],
+      ["die Terminänderung", "uchrashuv vaqtining o‘zgarishi"],
+      ["die Rückrufnummer", "qayta qo‘ng‘iroq raqami"],
+      ["scannen", "skanerlamoq"],
+      ["bestätigen", "tasdiqlamoq"],
+      ["der Ersatztermin", "muqobil uchrashuv vaqti"],
+      ["abnehmen", "telefonni ko‘tarmoq"]
+    ]
+  },
+  {
+    "title": "Qayerga boramiz?",
+    "goal": "Safar manziliga mos yo‘nalish predlogini tanlang.",
+    "grammar": [
+      ["Shahar va artiklsiz mamlakat", "«nach Berlin», «nach Usbekistan» yo‘nalishni bildiradi. Turgan joyda «in Berlin», kelib chiqishda «aus Berlin». Savolga qarang: «wohin?» qayerga, «wo?» qayerda, «woher?» qayerdan."],
+      ["Artiklli manzil va tabiat", "«in die Schweiz», «in die Berge», «ins Ausland»: bu birikmalarda «in» va yo‘nalish uchun Akkusativ keladi. «ins» — «in das», «ans Meer» — «an das Meer»."],
+      ["Shaxs va muassasa", "«zu Freunden», «zum Arzt», «zur Haltestelle». «zum» — «zu dem», «zur» — «zu der». «ins Museum» ichiga kirishni, «zum Museum» bino tomonga borishni bildirishi mumkin."]
+    ],
+    "examples": [
+      ["Wir fahren nach Berlin.", "vir faren nax berlin", "Berlinga boramiz."],
+      ["Nächste Woche fliege ich in die Schweiz.", "nexste voxe flige ix in di shvayts", "Kelasi hafta Shveytsariyaga uchaman."],
+      ["Im Sommer fahren wir ans Meer.", "im zoma faren vir ans meer", "Yozda dengiz bo‘yiga boramiz."],
+      ["Ich fahre zu Freunden.", "ix fare tsu froynden", "Do‘stlarimnikiga boraman."]
+    ],
+    "dialogue": [
+      ["Wohin fahren wir am Freitag?", "vohin faren vir am fraytak", "Juma qayerga boramiz?"],
+      ["Zuerst fahren wir nach Köln.", "tsuerst faren vir nax kyoln", "Avval Kyolnga boramiz."],
+      ["Danach gehen wir ins Museum.", "danax geyen vir ins muzeum", "Keyin muzeyga kiramiz."]
+    ],
+    "pitfalls": [
+      "«nach die Schweiz» o‘rniga «in die Schweiz».",
+      "«Ich wohne nach Berlin» o‘rniga «Ich wohne in Berlin»."
+    ],
+    "selfCheck": [
+      ["«Yozda tog‘larga boramiz».", "Im Sommer fahren wir in die Berge.", "im zoma faren vir in di berge", "Yo‘nalish «in die Berge»."],
+      ["«Do‘stlarimnikiga boraman».", "Ich fahre zu Freunden.", "ix fare tsu froynden", "Odam tomon yo‘nalishda «zu»."],
+      ["Nemischa ayting. «Do‘stlarimnikiga boraman.»", "Ich fahre zu Freunden.", "ix fare tsu froynden", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Wir fahren ___ Berlin.»", "nach", "ins", "zum"],
+      ["«Ich fliege ___ Schweiz.»", "in die", "nach die", "zu die"],
+      ["«ans Meer» qayerga?", "dengiz bo‘yiga", "dengiz bo‘yida", "dengiz bo‘yidan"]
+    ],
+    "words": [
+      ["wohin", "qayerga", "vohin"],
+      ["nach Berlin", "Berlinga", "nax berlin"],
+      ["in die Schweiz", "Shveytsariyaga", "in di shvayts"],
+      ["ans Meer", "dengiz bo‘yiga", "ans meer"],
+      ["zu Freunden", "do‘stlarinikiga", "tsu froynden"],
+      ["das Reiseziel", "sayohat manzili", "das rayzetsil"]
+    ],
+    "must": [
+      ["das Inland", "mamlakat ichkarisi"],
+      ["das Ausland", "chet el"],
+      ["die Grenze", "chegara"],
+      ["die Küste", "sohil"],
+      ["die Insel", "orol"],
+      ["das Gebirge", "tog‘ tizmasi"],
+      ["die Hauptstadt", "poytaxt"],
+      ["der Ferienort", "dam olish maskani"],
+      ["der Ausflug", "qisqa safar"],
+      ["die Strecke", "yo‘l masofasi"],
+      ["die Route", "yo‘nalish"],
+      ["das Reiseziel auswählen", "safar manzilini tanlamoq"],
+      ["die Umgebung", "atrof"],
+      ["sich auf den Weg machen", "yo‘lga chiqmoq"],
+      ["die Anreise", "safar manziliga yetib kelish"],
+      ["die Wanderung", "piyoda sayohat"],
+      ["umsteigen", "transport almashtirmoq"],
+      ["der Gangplatz", "yo‘lak yonidagi joy"],
+      ["geräumig", "keng"],
+      ["das Ersatzprogramm", "muqobil dastur"],
+      ["die Durchfahrt", "to‘xtamasdan o‘tish"],
+      ["die Klimaanlage", "konditsioner"],
+      ["preiswert", "narxiga arzigulik"],
+      ["die Wetterlage", "ob-havo holati"],
+      ["die Sperrung", "yo‘lning yopilishi"],
+      ["die Steckdose", "rozetka"],
+      ["die Lage", "joylashuv"],
+      ["der Reisebericht", "safar hikoyasi"],
+      ["die Umleitung", "aylanma yo‘l"],
+      ["die Reisetasche", "sayohat sumkasi"]
+    ]
+  },
+  {
+    "title": "Sayohat joyini tanlaymiz",
+    "goal": "Mehmonxona va transport takliflarini sifatlar yordamida solishtiring.",
+    "grammar": [
+      ["Sifatning joyi", "«Das Hotel ist ruhig»da «ruhig» o‘zgarmaydi. Ot oldida «ein ruhiges Hotel» bo‘lib qo‘shimcha oladi. Avval otning jinsini, keyin gapdagi vazifasini toping."],
+      ["«ein»dan keyin Nominativ", "«ein günstiger Flug», «eine günstige Fahrt», «ein günstiges Hotel». «ein» erkak yoki o‘rta jinsni ochiq ko‘rsatmaganida sifat «-er» yoki «-es» oladi."],
+      ["Akkusativ va aniq artikl", "«Ich buche einen günstigen Flug»da erkak jinsdagi artikl «einen», sifat «-en». «eine günstige Fahrt» va «ein günstiges Hotel» qoladi. Aniq artikl bilan «der günstige Flug → den günstigen Flug»."]
+    ],
+    "examples": [
+      ["Ein ruhiges Hotel ist mir wichtig.", "ayn ruiges hotel ist mir vixtix", "Tinch mehmonxona men uchun muhim."],
+      ["Wir buchen einen günstigen Flug.", "vir buxen aynen gyunstigen fluk", "Arzon parvozni bron qilamiz."],
+      ["Ich suche eine zentrale Unterkunft.", "ix zuxe ayne tsentrale untarkunft", "Markazga yaqin turar joy qidiryapman."],
+      ["Das Hotel ist ruhig und sauber.", "das hotel ist ruix unt zauba", "Mehmonxona tinch va toza."]
+    ],
+    "dialogue": [
+      ["Möchtest du den günstigen Flug buchen?", "myoxtest du den gyunstigen fluk buxen", "Arzon parvozni bron qilmoqchimisan?"],
+      ["Ja, und wir brauchen ein ruhiges Hotel.", "ya, unt vir brauxen ayn ruiges hotel", "Ha, bizga tinch mehmonxona ham kerak."],
+      ["Ich habe eine zentrale Unterkunft gefunden.", "ix habe ayne tsentrale untarkunft gefunden", "Markazdagi turar joyni topdim."]
+    ],
+    "pitfalls": [
+      "«ein ruhige Hotel» o‘rniga «ein ruhiges Hotel».",
+      "«einen günstiger Flug» o‘rniga «einen günstigen Flug»."
+    ],
+    "selfCheck": [
+      ["«Arzon parvozni bron qilaman».", "Ich buche einen günstigen Flug.", "ix buxe aynen gyunstigen fluk", "«Flug» erkak jins, Akkusativ «einen günstigen»."],
+      ["«Tinch mehmonxona kerak».", "Ich brauche ein ruhiges Hotel.", "ix brauxe ayn ruiges hotel", "«das Hotel» bilan «ein ruhiges»."],
+      ["Nemischa ayting. «Mehmonxona tinch va toza.»", "Das Hotel ist ruhig und sauber.", "das hotel ist ruix unt zauba", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«ein ___ Hotel»", "ruhiges", "ruhige", "ruhiger"],
+      ["«Ich buche einen ___ Flug.»", "günstigen", "günstiger", "günstiges"],
+      ["«Das Hotel ist ___.»", "ruhig", "ruhiges", "ruhige"]
+    ],
+    "words": [
+      ["buchen", "bron qilmoq", "buxen"],
+      ["der Flug", "parvoz", "der fluk"],
+      ["ruhig", "tinch", "ruix"],
+      ["günstig", "hamyonbop", "gyunstix"],
+      ["zentral", "markazga yaqin", "tsentral"],
+      ["die Unterkunft", "turar joy", "di untarkunft"]
+    ],
+    "must": [
+      ["das Reiseangebot", "safar taklifi"],
+      ["der Gesamtpreis", "umumiy narx"],
+      ["die Pauschalreise", "to‘plam sayohat xizmati"],
+      ["der Direktflug", "to‘g‘ridan-to‘g‘ri parvoz"],
+      ["die Pension", "kichik mehmon uyi"],
+      ["das Gästehaus", "mehmon uyi"],
+      ["die Ferienwohnung", "ta’til kvartirasi"],
+      ["die Ausstattung", "jihozlanish"],
+      ["geräumig", "keng"],
+      ["preiswert", "narxiga arzigulik"],
+      ["die Lage", "joylashuv"],
+      ["die Buchung", "bron"],
+      ["die Zimmerkategorie", "xona toifasi"],
+      ["vergleichen", "solishtirmoq"],
+      ["das Frühstücksbuffet", "nonushta bufeti"],
+      ["die Hauptstadt", "poytaxt"],
+      ["die Wetterlage", "ob-havo holati"],
+      ["die Sperrung", "yo‘lning yopilishi"],
+      ["die Steckdose", "rozetka"],
+      ["der Ferienort", "dam olish maskani"],
+      ["der Reisebericht", "safar hikoyasi"],
+      ["die Umleitung", "aylanma yo‘l"],
+      ["die Reisetasche", "sayohat sumkasi"],
+      ["der Ausflug", "qisqa safar"],
+      ["die Enttäuschung", "hafsalasi pir bo‘lishi"],
+      ["das Unwetter", "kuchli noqulay ob-havo"],
+      ["das Gepäckfach", "yuk javoni"],
+      ["die Strecke", "yo‘l masofasi"],
+      ["die Überraschung", "kutilmagan voqea"],
+      ["die Abfahrtszeit", "jo‘nash vaqti"]
+    ]
+  },
+  {
+    "title": "Yuk, transport va safar qulayliklari",
+    "goal": "Safar sharoitini Dativdagi sifatli birikmalar bilan tasvirlang.",
+    "grammar": [
+      ["Predlog va kelishik", "«mit» doim Dativ: «mit dem Zug», «mit einem kleinen Koffer». «in» turgan joyni bildirsa Dativ: «in einem ruhigen Hotel». Avval predlogni, keyin otning jinsini toping."],
+      ["Dativda sifat", "Artikldan keyin sifat odatda «-en»: «einem kleinen Koffer», «einer schweren Tasche», «einem modernen Hotel», «den großen Taschen». Artiklda esa «einem», «einer» yoki «den» kelishi otga bog‘liq."],
+      ["Akkusativ bilan solishtiring", "«Ich habe einen kleinen Koffer» — menda nima bor. «Ich reise mit einem kleinen Koffer» — nima bilan ketyapman. Ayol jinsda «eine schwere Tasche → mit einer schweren Tasche»."]
+    ],
+    "examples": [
+      ["Ich reise mit einem kleinen Koffer.", "ix rayze mit aynem klaynen kofa", "Kichik chamadon bilan sayohat qilaman."],
+      ["Wir wohnen in einem ruhigen Hotel.", "vir vonen in aynem ruigen hotel", "Tinch mehmonxonada turibmiz."],
+      ["Sie fährt mit einer schweren Tasche.", "zi fert mit ayna shveren tashe", "U og‘ir sumka bilan ketyapti."],
+      ["Wir sitzen in einem modernen Zug.", "vir zitsen in aynem modernen tsuk", "Zamonaviy poyezdda o‘tiribmiz."]
+    ],
+    "dialogue": [
+      ["Reist du mit einem großen Koffer?", "rayst du mit aynem grosen kofa", "Katta chamadon bilan ketasanmi?"],
+      ["Nein, mit einer kleinen Tasche.", "nayn, mit ayna klaynen tashe", "Yo‘q, kichkina sumka bilan."],
+      ["Gut, dann fahren wir mit dem schnellen Zug.", "gut, dan faren vir mit dem shnelen tsuk", "Yaxshi, unda tez poyezdda boramiz."]
+    ],
+    "pitfalls": [
+      "«mit einen kleinen Koffer» o‘rniga «mit einem kleinen Koffer».",
+      "«in einem ruhig Hotel»da sifatga «-en» qo‘shing."
+    ],
+    "selfCheck": [
+      ["«Og‘ir sumka bilan».", "mit einer schweren Tasche", "mit ayna shveren tashe", "«mit» Dativ, sifat «-en» oladi."],
+      ["«Tinch mehmonxonada turibmiz».", "Wir wohnen in einem ruhigen Hotel.", "vir vonen in aynem ruigen hotel", "Turgan joy uchun «in» va Dativ."],
+      ["Nemischa ayting. «Zamonaviy poyezdda o‘tiribmiz.»", "Wir sitzen in einem modernen Zug.", "vir zitsen in aynem modernen tsuk", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«mit ___ kleinen Koffer»", "einem", "einen", "ein"],
+      ["«in einem ___ Hotel»", "ruhigen", "ruhiges", "ruhiger"],
+      ["«mit einer ___ Tasche»", "schweren", "schwere", "schwerer"]
+    ],
+    "words": [
+      ["der Koffer", "chamadon", "der kofa"],
+      ["die Tasche", "sumka", "di tashe"],
+      ["schwer", "og‘ir", "shvea"],
+      ["bequem", "qulay", "bekvem"],
+      ["modern", "zamonaviy", "modern"],
+      ["mit", "bilan", "mit"]
+    ],
+    "must": [
+      ["das Handgepäck", "qo‘l yuki"],
+      ["das Aufgabegepäck", "topshiriladigan yuk"],
+      ["der Rucksack", "ryukzak"],
+      ["die Gepäckablage", "yuk tokchasi"],
+      ["die Gepäckgrenze", "yuk chegarasi"],
+      ["das Abteil", "vagon bo‘limi"],
+      ["der Fensterplatz", "deraza yonidagi joy"],
+      ["der Gangplatz", "yo‘lak yonidagi joy"],
+      ["die Klimaanlage", "konditsioner"],
+      ["die Steckdose", "rozetka"],
+      ["die Reisetasche", "sayohat sumkasi"],
+      ["das Gepäckfach", "yuk javoni"],
+      ["leicht", "yengil"],
+      ["platzsparend", "joyni tejaydigan"],
+      ["der Komfort", "qulaylik"],
+      ["die Ausstattung", "jihozlanish"],
+      ["der Ausflug", "qisqa safar"],
+      ["die Enttäuschung", "hafsalasi pir bo‘lishi"],
+      ["das Unwetter", "kuchli noqulay ob-havo"],
+      ["geräumig", "keng"],
+      ["die Strecke", "yo‘l masofasi"],
+      ["die Überraschung", "kutilmagan voqea"],
+      ["die Abfahrtszeit", "jo‘nash vaqti"],
+      ["preiswert", "narxiga arzigulik"],
+      ["die Route", "yo‘nalish"],
+      ["sich lohnen", "arziydigan bo‘lmoq"],
+      ["die Ankunftszeit", "yetib kelish vaqti"],
+      ["die Lage", "joylashuv"],
+      ["das Reiseziel auswählen", "safar manzilini tanlamoq"],
+      ["beeindruckend", "ta’sirli"]
+    ]
+  },
+  {
+    "title": "E’lonlar va safar rejasidagi o‘zgarish",
+    "goal": "Vokzal e’lonidan yangi yo‘l, vaqt yoki bekor qilingan qatnovni aniqlang.",
+    "grammar": [
+      ["Avval nima tinglanadi?", "Poyezd manzili, «Gleis» va vaqtni toping. Sizga tegishli qatnov chiqmaguncha har bir raqamni yozish shart emas. «Heute von Gleis vier statt von Gleis zwei» eski va yangi yo‘lni bildiradi."],
+      ["Ajraladigan fe’llar", "«Der Zug fährt um zehn ab», «er kommt später an», «der Bus fällt aus». Oddiy gapda «fährt», «kommt», «fällt» ikkinchi bo‘lak, «ab/an/aus» oxirida."],
+      ["Yangi reja", "«wegen starken Regens» kuchli yomg‘ir tufayli degani. «fällt aus»ni eshitsangiz muqobil qatnov izlang. «Dann nehmen wir den nächsten Zug» bilan taklif qiling."]
+    ],
+    "examples": [
+      ["Der Zug fährt von Gleis vier ab.", "der tsuk fert fon glays fia ap", "Poyezd to‘rtinchi izdan jo‘naydi."],
+      ["Der Bus fällt wegen starken Regens aus.", "der bus felt vegen shtarken regens aus", "Kuchli yomg‘ir sabab avtobus qatnovi bekor."],
+      ["Der Zug kommt zwanzig Minuten später an.", "der tsuk komt tsvantsix minuten shpeta an", "Poyezd yigirma daqiqa kechroq keladi."],
+      ["Dann nehmen wir den nächsten Zug.", "dan neymen vir den nexsten tsuk", "Unda keyingi poyezdga chiqamiz."]
+    ],
+    "dialogue": [
+      ["Fährt der Zug von Gleis zwei ab?", "fert der tsuk fon glays tsvay ap", "Poyezd ikkinchi izdan jo‘naydimi?"],
+      ["Nein, heute fährt er von Gleis vier ab.", "nayn, hoyte fert ea fon glays fia ap", "Yo‘q, bugun to‘rtinchi izdan jo‘naydi."],
+      ["Gut, dann gehen wir zu Gleis vier.", "gut, dan geyen vir tsu glays fia", "Yaxshi, unda to‘rtinchi izga boramiz."]
+    ],
+    "pitfalls": [
+      "«fällt aus» bekor bo‘lish, «kommt später an» kechikib yetib kelish.",
+      "«von Gleis vier» iz raqami, «um vier Uhr» vaqt."
+    ],
+    "selfCheck": [
+      ["«Avtobus bugun qatnamaydi».", "Der Bus fällt heute aus.", "der bus felt hoyte aus", "«ausfallen»ning ajralgan qismi oxirida."],
+      ["«Poyezd 4-izdan jo‘naydi».", "Der Zug fährt von Gleis vier ab.", "der tsuk fert fon glays fia ap", "«abfahren» ajraladi."],
+      ["Nemischa ayting. «Unda keyingi poyezdga chiqamiz.»", "Dann nehmen wir den nächsten Zug.", "dan neymen vir den nexsten tsuk", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Der Zug kommt später ___.»", "an", "aus", "ab"],
+      ["«fällt aus» nimani bildiradi?", "bekor bo‘ladi", "yetib keladi", "vaqtida jo‘naydi"],
+      ["«von Gleis vier» qaysi ma’lumot?", "iz raqami", "soat", "narx"]
+    ],
+    "words": [
+      ["die Durchsage", "ovozli e’lon", "di durxzage"],
+      ["das Gleis", "temiryo‘l izi", "das glays"],
+      ["abfahren", "jo‘nab ketmoq", "apfaren"],
+      ["ankommen", "yetib kelmoq", "ankomen"],
+      ["ausfallen", "qatnov bekor bo‘lmoq", "ausfalen"],
+      ["wegen starken Regens", "kuchli yomg‘ir sababli", "vegen shtarken regens"]
+    ],
+    "must": [
+      ["der Bahnsteig", "platforma"],
+      ["der Ersatzverkehr", "o‘rinbosar transport"],
+      ["der Anschlusszug", "keyingi ulanuvchi poyezd"],
+      ["die Verspätung", "qatnov kechikishi"],
+      ["der Fahrplan", "qatnov jadvali"],
+      ["die Anzeigetafel", "elektron axborot taxtasi"],
+      ["umsteigen", "transport almashtirmoq"],
+      ["die Durchfahrt", "to‘xtamasdan o‘tish"],
+      ["die Sperrung", "yo‘lning yopilishi"],
+      ["die Umleitung", "aylanma yo‘l"],
+      ["das Unwetter", "kuchli noqulay ob-havo"],
+      ["die Abfahrtszeit", "jo‘nash vaqti"],
+      ["die Ankunftszeit", "yetib kelish vaqti"],
+      ["verspätet", "kechikkan"],
+      ["der Schienenersatzverkehr", "temiryo‘l o‘rnini bosuvchi avtobus qatnovi"],
+      ["die Klimaanlage", "konditsioner"],
+      ["preiswert", "narxiga arzigulik"],
+      ["die Route", "yo‘nalish"],
+      ["sich lohnen", "arziydigan bo‘lmoq"],
+      ["die Steckdose", "rozetka"],
+      ["die Lage", "joylashuv"],
+      ["das Reiseziel auswählen", "safar manzilini tanlamoq"],
+      ["beeindruckend", "ta’sirli"],
+      ["die Reisetasche", "sayohat sumkasi"],
+      ["die Buchung", "bron"],
+      ["die Umgebung", "atrof"],
+      ["unvergesslich", "unutilmas"],
+      ["das Gepäckfach", "yuk javoni"],
+      ["die Zimmerkategorie", "xona toifasi"],
+      ["sich auf den Weg machen", "yo‘lga chiqmoq"]
+    ]
+  },
+  {
+    "title": "Ta’tildan xat va rejaning o‘zgarishi",
+    "goal": "Ta’til haqida yozing va to‘siqqa qaramay nima bo‘lganini ayting.",
+    "grammar": [
+      ["Sabab va kutilmagan natija", "«Wir gehen spazieren, obwohl es regnet». Yomg‘ir sayrga xalaqit beradi deb kutamiz, ammo sayrga chiqamiz. «weil» esa nima sababdan chiqqanimizni tushuntiradi."],
+      ["Ergash gapdagi tartib", "«obwohl es regnet»da «regnet» oxirida. «Obwohl es geregnet hat, haben wir …»da ergash gapning oxirida «hat», verguldan keyin asosiy fe’l «haben»."],
+      ["Ta’til xabari", "Qayerda bo‘lganingiz, nima qilganingiz va reja qanday o‘zgarganini yozing. «Leider muss ich … absagen» bekor qilishni bildiradi. Muqobil taklif uchun joy va vaqtni aniq ayting."]
+    ],
+    "examples": [
+      ["Wir gehen spazieren, obwohl es regnet.", "vir geyen shpatsiren, opvol es regnet", "Yomg‘irga qaramay sayrga chiqamiz."],
+      ["Obwohl es kalt war, haben wir gebadet.", "opvol es kalt var, haben vir gebadet", "Sovuq bo‘lsa ham cho‘mildik."],
+      ["Ich bleibe im Hotel, weil ich krank bin.", "ix blaybe im hotel, vayl ix krank bin", "Kasal bo‘lganim uchun mehmonxonada qolaman."],
+      ["Leider muss ich den Ausflug absagen.", "layda mus ix den ausfluk apzagen", "Afsuski, safarni bekor qilishim kerak."]
+    ],
+    "dialogue": [
+      ["Hat euch das Wetter gestört?", "hat oyx das veta geshtyort", "Ob-havo sizga xalaqit berdimi?"],
+      ["Nein, obwohl es geregnet hat, waren wir draußen.", "nayn, opvol es geregnet hat, varen vir drausen", "Yo‘q, yomg‘irga qaramay tashqarida bo‘ldik."],
+      ["Heute schicken wir eine Karte nach Hause.", "hoyte shiken vir ayne karte nax hauze", "Bugun uyga otkritka yuboramiz."]
+    ],
+    "pitfalls": [
+      "«obwohl regnet es» o‘rniga «obwohl es regnet».",
+      "«Obwohl …, wir haben» o‘rniga «Obwohl …, haben wir»."
+    ],
+    "selfCheck": [
+      ["«Sovuq bo‘lsa ham sayrga chiqamiz».", "Wir gehen spazieren, obwohl es kalt ist.", "vir geyen shpatsiren, opvol es kalt ist", "«ist» ichki gap oxirida."],
+      ["«Yomg‘irga qaramay, muzeyga bordik».", "Obwohl es geregnet hat, haben wir das Museum besucht.", "opvol es geregnet hat, haben vir das muzeum bezuxt", "Verguldan keyin «haben wir»."],
+      ["Nemischa ayting. «Afsuski, safarni bekor qilishim kerak.»", "Leider muss ich den Ausflug absagen.", "layda mus ix den ausfluk apzagen", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Wir gehen raus, ___ es regnet.» (qaramay)", "obwohl", "weil", "dass"],
+      ["«obwohl es kalt ___»", "ist", "sind", "sein"],
+      ["«Obwohl es regnet, ___ wir raus.»", "gehen", "wir gehen", "gegangen"]
+    ],
+    "words": [
+      ["obwohl", "…ga qaramay", "opvol"],
+      ["die Urlaubskarte", "ta’til otkritkasi", "di urlaubskarte"],
+      ["draußen", "tashqarida", "drausen"],
+      ["absagen", "bekor qilmoq", "apzagen"],
+      ["die Altstadt", "eski shahar", "di altshtat"],
+      ["der Gegengrund", "qarama-qarshi sabab", "der gegengrunt"]
+    ],
+    "must": [
+      ["der Urlaubsgruß", "ta’tildan salom"],
+      ["die Postkarte", "otkritka"],
+      ["der Aussichtspunkt", "manzara tomosha joyi"],
+      ["die Sehenswürdigkeit", "diqqatga sazovor joy"],
+      ["die Hafenrundfahrt", "port bo‘ylab sayr"],
+      ["die Wanderung", "piyoda sayohat"],
+      ["das Ersatzprogramm", "muqobil dastur"],
+      ["die Wetterlage", "ob-havo holati"],
+      ["der Reisebericht", "safar hikoyasi"],
+      ["die Enttäuschung", "hafsalasi pir bo‘lishi"],
+      ["die Überraschung", "kutilmagan voqea"],
+      ["sich lohnen", "arziydigan bo‘lmoq"],
+      ["beeindruckend", "ta’sirli"],
+      ["unvergesslich", "unutilmas"],
+      ["die Tagesplanung", "kunlik reja"],
+      ["die Umleitung", "aylanma yo‘l"],
+      ["die Reisetasche", "sayohat sumkasi"],
+      ["die Buchung", "bron"],
+      ["die Umgebung", "atrof"],
+      ["das Unwetter", "kuchli noqulay ob-havo"],
+      ["das Gepäckfach", "yuk javoni"],
+      ["die Zimmerkategorie", "xona toifasi"],
+      ["sich auf den Weg machen", "yo‘lga chiqmoq"],
+      ["die Abfahrtszeit", "jo‘nash vaqti"],
+      ["leicht", "yengil"],
+      ["vergleichen", "solishtirmoq"],
+      ["die Anreise", "safar manziliga yetib kelish"],
+      ["die Ankunftszeit", "yetib kelish vaqti"],
+      ["platzsparend", "joyni tejaydigan"],
+      ["das Frühstücksbuffet", "nonushta bufeti"]
+    ]
+  },
+  {
+    "title": "Uy hayvonlarini solishtiramiz",
+    "goal": "Ikki hayvonni kattalik va parvarish jihatidan taqqoslang.",
+    "grammar": [
+      ["Oddiy va qiyosiy daraja", "«klein → kleiner», «ruhig → ruhiger», «groß → größer». Teng bo‘lsa «so ruhig wie», farq bo‘lsa «ruhiger als». Sifatdagi o‘zgarishni lug‘at bilan birga yozing."],
+      ["Eng yuqori daraja", "«am kleinsten», «am ruhigsten». «gut → besser → am besten» va «viel → mehr → am meisten» alohida shakllar. «Welches Tier ist am ruhigsten?» uch yoki undan ko‘p variantdan tanlaydi."],
+      ["Bitta belgiga umumlashtirmang", "«Diese Katze ist ruhiger als dieser Hund» aynan ikki hayvonni solishtiradi. «Für mich ist eine Katze praktischer» shaxsiy fikr. Parvarish, joy va vaqtga qarab mezonni alohida ayting."]
+    ],
+    "examples": [
+      ["Diese Katze ist kleiner als der Hund.", "dize katse ist klayna als der hunt", "Bu mushuk itdan kichikroq."],
+      ["Mein Hund ist so ruhig wie deiner.", "mayn hunt ist zo ruix vi dayna", "Mening itim seniki kabi tinch."],
+      ["Dieser Hund ist am ruhigsten.", "diza hunt ist am ruigsten", "Bu it eng tinch."],
+      ["Eine Katze passt besser zu meiner Wohnung.", "ayne katse past besa tsu mayna vonung", "Mushuk kvartiramga yaxshiroq mos keladi."]
+    ],
+    "dialogue": [
+      ["Welches Tier braucht mehr Platz?", "velxes tir brauxt mea plats", "Qaysi hayvonga ko‘proq joy kerak?"],
+      ["Der Hund braucht mehr Platz als das Kaninchen.", "der hunt brauxt mea plats als das kaninxen", "It quyondan ko‘proq joy talab qiladi."],
+      ["Für mich ist das Kaninchen praktischer.", "fyur mix ist das kaninxen praktisha", "Men uchun quyon qulayroq."]
+    ],
+    "pitfalls": [
+      "Tenglikda «so … wie», farqda «…er als».",
+      "«am bessersten» o‘rniga «am besten»."
+    ],
+    "selfCheck": [
+      ["«Mushuk itdan kichikroq».", "Die Katze ist kleiner als der Hund.", "di katse ist klayna als der hunt", "Farq «kleiner als» bilan."],
+      ["«Bu it eng tinch».", "Dieser Hund ist am ruhigsten.", "diza hunt ist am ruigsten", "«am …sten» yuqori darajani bildiradi."],
+      ["Nemischa ayting. «Mushuk kvartiramga yaxshiroq mos keladi.»", "Eine Katze passt besser zu meiner Wohnung.", "ayne katse past besa tsu mayna vonung", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«kleiner ___ der Hund»", "als", "wie", "mit"],
+      ["«so ruhig ___ deiner»", "wie", "als", "zu"],
+      ["«gut → besser → …»", "am besten", "am bessersten", "am gutsten"]
+    ],
+    "words": [
+      ["das Haustier", "uy hayvoni", "das haustir"],
+      ["die Katze", "mushuk", "di katse"],
+      ["der Hund", "it", "der hunt"],
+      ["das Kaninchen", "quyon", "das kaninxen"],
+      ["größer", "kattaroq", "gryosa"],
+      ["am besten", "eng yaxshi", "am besten"]
+    ],
+    "must": [
+      ["der Vogel", "qush"],
+      ["das Meerschweinchen", "dengiz cho‘chqachasi"],
+      ["der Hamster", "xomyak"],
+      ["der Wellensittich", "to‘lqinsimon to‘ti"],
+      ["das Aquarium", "akvarium"],
+      ["das Fell", "hayvon juni"],
+      ["die Pfote", "panja"],
+      ["zutraulich", "odamga tez o‘rganadigan"],
+      ["lebhaft", "serharakat"],
+      ["scheu", "hurkak"],
+      ["pflegeleicht", "parvarishi oson"],
+      ["der Platzbedarf", "kerakli joy miqdori"],
+      ["die Lebensdauer", "umr davomiyligi"],
+      ["der Unterschied", "tafovut"],
+      ["die Eigenschaft", "xususiyat"],
+      ["den Ton senken", "ovozni pasaytirmoq"],
+      ["sich vertragen", "yarashmoq"],
+      ["ordentlich", "tartibli"],
+      ["sich kümmern um", "parvarish bilan shug‘ullanmoq"],
+      ["begeistert", "juda ta’sirlangan"],
+      ["die Trennung", "ajralish"],
+      ["aufmerksam", "e’tiborli"],
+      ["die Verantwortung", "mas’uliyat"],
+      ["enttäuscht", "hafsalasi pir bo‘lgan"],
+      ["der Familienbesuch", "oilaviy tashrif"],
+      ["die Gesichtszüge", "yuz chizgilari"],
+      ["die Pflege", "parvarish"],
+      ["höflich bleiben", "muloyimlikni saqlamoq"],
+      ["vertraut", "yaqin, yaxshi tanish"],
+      ["die Brille", "ko‘zoynak"]
+    ]
+  },
+  {
+    "title": "Uy hayvonini parvarish qilish",
+    "goal": "Parvarish bo‘yicha muloyim tavsiya bering va majburiyatni ajrating.",
+    "grammar": [
+      ["«sollte» tavsiya beradi", "«Du solltest täglich mit dem Hund spazieren gehen» — shaxsiy maslahat. Shakllar «ich sollte, du solltest, er sollte, wir sollten». Asosiy infinitiv oxirida."],
+      ["Tavsiya va majburiyat", "«Du musst» qat’iy zaruratni, «du solltest» maslahatni bildiradi. Savol «Sollte ich zuerst den Tierarzt anrufen?» shaklida modal fe’l bilan boshlanadi."],
+      ["Tavsiyani asoslang", "«Du solltest frisches Wasser geben, weil …» bilan sabab qo‘shing. «regelmäßig» qanchalik tez-tez qilinishini bildiradi. Katta vazifani ikki kichik ko‘rsatmaga bo‘lib ayting."]
+    ],
+    "examples": [
+      ["Du solltest dem Hund frisches Wasser geben.", "du zoltest dem hunt frishes vasa geben", "Itga toza suv berishing kerak."],
+      ["Wir sollten regelmäßig spazieren gehen.", "vir zolten regelmesix shpatsiren geyen", "Muntazam sayr qilishni maslahat beraman."],
+      ["Das Tier muss genug trinken.", "das tir mus genug trinken", "Hayvon yetarlicha suv ichishi zarur."],
+      ["Sollte ich den Tierarzt anrufen?", "zolte ix den tirartst anrufen", "Veterinarga qo‘ng‘iroq qilsam bo‘ladimi?"]
+    ],
+    "dialogue": [
+      ["Was sollte ich für die Katze kaufen?", "vas zolte ix fyur di katse kaufen", "Mushuk uchun nima olsam yaxshi?"],
+      ["Du solltest geeignetes Futter kaufen.", "du zoltest geaygnetes futa kaufen", "Mos ozuqa sotib olganing yaxshi."],
+      ["Und sie braucht einen ruhigen Schlafplatz.", "unt zi brauxt aynen ruigen shlafplats", "Unga tinch yotish joyi ham kerak."]
+    ],
+    "pitfalls": [
+      "«du sollte» o‘rniga «du solltest».",
+      "«solltest gibst» o‘rniga «solltest geben». Ikkinchi fe’l tuslanmaydi."
+    ],
+    "selfCheck": [
+      ["«Itni muntazam sayr qildirishing yaxshi».", "Du solltest regelmäßig mit dem Hund spazieren gehen.", "du zoltest regelmesix mit dem hunt shpatsiren geyen", "«solltest» tavsiya."],
+      ["«Veterinarga qo‘ng‘iroq qilsam yaxshi bo‘ladimi?»", "Sollte ich den Tierarzt anrufen?", "zolte ix den tirartst anrufen", "Savolda «sollte» birinchi."],
+      ["Nemischa ayting. «Veterinarga qo‘ng‘iroq qilsam bo‘ladimi?»", "Sollte ich den Tierarzt anrufen?", "zolte ix den tirartst anrufen", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Du ___ mehr Zeit einplanen.» (tavsiya)", "solltest", "sollte", "sollen"],
+      ["«Wir sollten regelmäßig spazieren ___.»", "gehen", "geht", "gegangen"],
+      ["Qaysi biri qat’iyroq zarurat?", "Du musst.", "Du solltest.", "Du könntest."]
+    ],
+    "words": [
+      ["sollten", "tavsiya shakli", "zolten"],
+      ["das Futter", "hayvon ozuqasi", "das futa"],
+      ["der Tierarzt", "veterinar", "der tirartst"],
+      ["füttern", "hayvonni boqmoq", "fyutern"],
+      ["regelmäßig", "muntazam", "regelmesix"],
+      ["der Schlafplatz", "yotish joyi", "der shlafplats"]
+    ],
+    "must": [
+      ["die Pflege", "parvarish"],
+      ["die Leine", "hayvon bog‘ichi"],
+      ["der Napf", "hayvon kosasi"],
+      ["das Halsband", "bo‘yinbog‘"],
+      ["der Käfig", "qafas"],
+      ["der Stall", "og‘il"],
+      ["der Tierhalter", "hayvon egasi"],
+      ["die Impfbescheinigung", "emlash ma’lumotnomasi"],
+      ["die Bewegung", "jismoniy harakat"],
+      ["die Sauberkeit", "tozalik"],
+      ["der Auslauf", "erkin harakat qiladigan joy"],
+      ["geeignet", "mos"],
+      ["reinigen", "tozalamoq"],
+      ["sich kümmern um", "parvarish bilan shug‘ullanmoq"],
+      ["die Verantwortung", "mas’uliyat"],
+      ["der Platzbedarf", "kerakli joy miqdori"],
+      ["enttäuscht", "hafsalasi pir bo‘lgan"],
+      ["der Familienbesuch", "oilaviy tashrif"],
+      ["die Gesichtszüge", "yuz chizgilari"],
+      ["die Lebensdauer", "umr davomiyligi"],
+      ["höflich bleiben", "muloyimlikni saqlamoq"],
+      ["vertraut", "yaqin, yaxshi tanish"],
+      ["die Brille", "ko‘zoynak"],
+      ["der Unterschied", "tafovut"],
+      ["Rücksicht nehmen", "boshqalarni hisobga olmoq"],
+      ["der Ehepartner", "turmush o‘rtog‘i erkak"],
+      ["der Bart", "soqol"],
+      ["die Eigenschaft", "xususiyat"],
+      ["das Kompliment", "maqtov gapi"],
+      ["die Ehepartnerin", "turmush o‘rtog‘i ayol"]
+    ]
+  },
+  {
+    "title": "Odamning tashqi ko‘rinishi va fe’l-atvori",
+    "goal": "Odamni tanitish uchun Nominativda nisbiy gap tuzing.",
+    "grammar": [
+      ["Bir otga qo‘shimcha izoh", "«Das ist die Frau. Sie wohnt nebenan»ni «Das ist die Frau, die nebenan wohnt» qilib bog‘laymiz. Nisbiy gap vergul bilan ajratiladi, «wohnt» oxirida."],
+      ["Qachon Nominativ?", "Ichki gapda kim harakat qilayotganini toping. «der Mann, der hilft», «die Frau, die hilft», «das Kind, das hilft», «die Leute, die helfen». Bu yerda nisbiy olmoshning o‘zi ega."],
+      ["Ko‘rinish va xarakter", "Odamni tanitishda kuzatiladigan belgi va xarakterga oid belgi bering. «die Frau, die eine blaue Brille trägt» ko‘rinish, «der Kollege, der immer hilft» fe’l-atvor haqida."]
+    ],
+    "examples": [
+      ["Das ist die Frau, die nebenan wohnt.", "das ist di frau, di nebenan vont", "Bu yonimizda yashaydigan ayol."],
+      ["Ich kenne den Mann, der immer hilft.", "ix kene den man, der ima hilft", "Doim yordam beradigan erkakni taniyman."],
+      ["Das ist das Kind, das eine blaue Jacke trägt.", "das ist das kint, das ayne blaue yake trekt", "Bu ko‘k kurtka kiygan bola."],
+      ["Das sind Leute, die sehr geduldig sind.", "das zint loyte, di zea geduldix zint", "Bular juda sabrli odamlar."]
+    ],
+    "dialogue": [
+      ["Wer ist die Frau, die dort steht?", "vea ist di frau, di dort shteyt", "U yerda turgan ayol kim?"],
+      ["Das ist meine Nachbarin, die oft hilft.", "das ist mayne naxbarin, di oft hilft", "Bu tez-tez yordam beradigan qo‘shnim."],
+      ["Der Mann, der neben ihr steht, ist ihr Bruder.", "der man, der neben ir shteyt, ist ir bruda", "Uning yonida turgan erkak akasi yoki ukasi."]
+    ],
+    "pitfalls": [
+      "«die Frau, der …» emas, «die Frau, die …» agar olmosh ichki gapning egasi.",
+      "«den Mann, der hilft» mumkin. Asosiy gapdagi «den» nisbiy gapning kelishigini belgilamaydi."
+    ],
+    "selfCheck": [
+      ["«Bu qo‘shni uyda yashaydigan ayol».", "Das ist die Frau, die nebenan wohnt.", "das ist di frau, di nebenan vont", "«die» ichki gapda ega."],
+      ["«Bu doim yordam beradigan erkak».", "Das ist der Mann, der immer hilft.", "das ist der man, der ima hilft", "Erkak jinsdagi ega «der»."],
+      ["Nemischa ayting. «Bular juda sabrli odamlar.»", "Das sind Leute, die sehr geduldig sind.", "das zint loyte, di zea geduldix zint", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«die Frau, ___ nebenan wohnt»", "die", "der", "den"],
+      ["«das Kind, ___ dort spielt»", "das", "den", "der"],
+      ["«die Leute, die …»ni to‘ldiring.", "geduldig sind", "sind geduldig", "geduldig ist"]
+    ],
+    "words": [
+      ["aussehen", "ko‘rinmoq", "auszeyen"],
+      ["der Charakter", "fe’l-atvor", "der karakta"],
+      ["geduldig", "sabrli", "geduldix"],
+      ["freundlich", "xushmuomala", "froyntlix"],
+      ["nebenan", "yonimizda, qo‘shnida", "nebenan"],
+      ["tragen", "kiyib yurmoq", "tragen"]
+    ],
+    "must": [
+      ["die Brille", "ko‘zoynak"],
+      ["der Bart", "soqol"],
+      ["lockig", "jingalak"],
+      ["blond", "och sariq sochli"],
+      ["schlank", "ozg‘in"],
+      ["sportlich", "sportga moyil"],
+      ["zuverlässig", "ishonchli"],
+      ["hilfsbereit", "yordamga tayyor"],
+      ["ehrlich", "halol"],
+      ["schüchtern", "uyatchan"],
+      ["neugierig", "qiziquvchan"],
+      ["gelassen", "xotirjam"],
+      ["ordentlich", "tartibli"],
+      ["aufmerksam", "e’tiborli"],
+      ["die Gesichtszüge", "yuz chizgilari"],
+      ["reinigen", "tozalamoq"],
+      ["der Unterschied", "tafovut"],
+      ["Rücksicht nehmen", "boshqalarni hisobga olmoq"],
+      ["der Ehepartner", "turmush o‘rtog‘i erkak"],
+      ["sich kümmern um", "parvarish bilan shug‘ullanmoq"],
+      ["die Eigenschaft", "xususiyat"],
+      ["das Kompliment", "maqtov gapi"],
+      ["die Ehepartnerin", "turmush o‘rtog‘i ayol"],
+      ["die Verantwortung", "mas’uliyat"],
+      ["der Vogel", "qush"],
+      ["die Bemerkung", "fikr yoki izoh"],
+      ["das Paar", "juftlik"],
+      ["die Pflege", "parvarish"],
+      ["das Meerschweinchen", "dengiz cho‘chqachasi"],
+      ["die Stimmung", "kayfiyat, muhit"]
+    ]
+  },
+  {
+    "title": "Oila, qarindoshlar va munosabatlar",
+    "goal": "Qarindosh yoki tanishni Akkusativdagi nisbiy gap bilan tasvirlang.",
+    "grammar": [
+      ["Ichki gapdagi vazifani toping", "«der Mann, der mich kennt»da erkak meni taniydi. «der Mann, den ich kenne»da tanigan odam «ich», tanilgan erkak esa «den». Demak, «der» ega, «den» to‘ldiruvchi."],
+      ["Shakllar", "Akkusativda erkak jins «den», ayol «die», o‘rta «das», ko‘plik «die». «die Kollegin, die ich oft sehe»da «die» tashqi ko‘rinishda o‘zgarmaydi, lekin ichki gapda to‘ldiruvchi."],
+      ["Vergul va ikkinchi fe’l", "«Der Cousin, den ich oft besuche, wohnt in Bonn»da nisbiy gap ikki vergul orasida. «besuche» ichki gap oxirida, «wohnt» asosiy gapni davom ettiradi."]
+    ],
+    "examples": [
+      ["Das ist der Cousin, den ich oft besuche.", "das ist der kuzen, den ix oft bezuxe", "Bu men tez-tez ko‘rib turadigan amakivachcham."],
+      ["Die Kollegin, die ich oft sehe, wohnt hier.", "di kolegin, di ix oft zeye, vont hir", "Tez-tez ko‘radigan hamkasbim shu yerda yashaydi."],
+      ["Das Kind, das wir kennen, spielt draußen.", "das kint, das vir kenen, shpilt drausen", "Biz taniydigan bola tashqarida o‘ynayapti."],
+      ["Das sind die Freunde, die ich einlade.", "das zint di froynde, di ix aynlade", "Bular men taklif qiladigan do‘stlar."]
+    ],
+    "dialogue": [
+      ["Wer ist der Mann, den du dort grüßt?", "vea ist der man, den du dort gryuust", "Anavi yerda salom bergan erkaging kim?"],
+      ["Das ist mein Onkel, den ich oft besuche.", "das ist mayn onkel, den ix oft bezuxe", "Bu tez-tez ko‘rib turadigan amakim yoki tog‘am."],
+      ["Die Frau, die bei ihm steht, ist meine Tante.", "di frau, di bay im shteyt, ist mayne tante", "Uning yonidagi ayol mening ammam yoki xolam."]
+    ],
+    "pitfalls": [
+      "«der Mann, der ich kenne» o‘rniga «der Mann, den ich kenne».",
+      "«die ich lade ein» o‘rniga «die ich einlade»: ichki gapda ajraladigan fe’l birlashadi."
+    ],
+    "selfCheck": [
+      ["«Bu men taniydigan erkak».", "Das ist der Mann, den ich kenne.", "das ist der man, den ix kene", "Ichki gapning egasi «ich», erkak to‘ldiruvchi «den»."],
+      ["«Bu men taklif qiladigan hamkasb ayol».", "Das ist die Kollegin, die ich einlade.", "das ist di kolegin, di ix aynlade", "«die» to‘ldiruvchi, «einlade» oxirida."],
+      ["Nemischa ayting. «Bular men taklif qiladigan do‘stlar.»", "Das sind die Freunde, die ich einlade.", "das zint di froynde, di ix aynlade", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«der Cousin, ___ ich besuche»", "den", "der", "dem"],
+      ["«die Frau, ___ ich kenne»", "die", "den", "dem"],
+      ["«die Freunde, die ich …»", "einlade", "lade ein", "einladen"]
+    ],
+    "words": [
+      ["der Cousin", "erkak amakivachcha", "der kuzen"],
+      ["die Cousine", "ayol amakivachcha", "di kuzine"],
+      ["die Beziehung", "munosabat", "di betsiyung"],
+      ["jemanden kennen", "kimnidir tanimoq", "yemanden kenen"],
+      ["einladen", "taklif qilmoq", "aynladen"],
+      ["die Verwandten", "qarindoshlar", "di fervanten"]
+    ],
+    "must": [
+      ["der Ehepartner", "turmush o‘rtog‘i erkak"],
+      ["die Ehepartnerin", "turmush o‘rtog‘i ayol"],
+      ["das Paar", "juftlik"],
+      ["die Geschwister", "aka-uka va opa-singillar"],
+      ["der Schwager", "qayin yoki pochcha"],
+      ["die Schwägerin", "qayin singil yoki yanga"],
+      ["die Enkelkinder", "nabiralar"],
+      ["die Bekanntschaft", "tanishuv"],
+      ["die Freundschaft", "do‘stlik"],
+      ["sich verstehen", "til topishmoq"],
+      ["sich streiten", "tortishmoq"],
+      ["sich vertragen", "yarashmoq"],
+      ["die Trennung", "ajralish"],
+      ["der Familienbesuch", "oilaviy tashrif"],
+      ["vertraut", "yaqin, yaxshi tanish"],
+      ["aufmerksam", "e’tiborli"],
+      ["die Verantwortung", "mas’uliyat"],
+      ["der Vogel", "qush"],
+      ["die Bemerkung", "fikr yoki izoh"],
+      ["die Gesichtszüge", "yuz chizgilari"],
+      ["die Pflege", "parvarish"],
+      ["das Meerschweinchen", "dengiz cho‘chqachasi"],
+      ["die Stimmung", "kayfiyat, muhit"],
+      ["die Brille", "ko‘zoynak"],
+      ["die Leine", "hayvon bog‘ichi"],
+      ["der Hamster", "xomyak"],
+      ["die Gastfreundschaft", "mehmondo‘stlik"],
+      ["der Bart", "soqol"],
+      ["der Napf", "hayvon kosasi"],
+      ["der Wellensittich", "to‘lqinsimon to‘ti"]
+    ]
+  },
+  {
+    "title": "Mehmondorchilikda suhbat va muloyim fikr",
+    "goal": "Taklif, maqtov yoki tanqidni vaziyatga mos ohangda ayting.",
+    "grammar": [
+      ["«mal» va «doch»", "«Schau mal!» e’tiborni muloyim tortadi. «Komm doch mit!» dalda beruvchi taklif. «doch» ohangga bog‘liq: «Das ist doch klar!» kuchli urg‘uda sabrsiz eshitilishi mumkin."],
+      ["«für» va «ohne»", "Bu predloglar Akkusativ oladi: «für den Gastgeber», «ohne den Zucker», «für mich». «Ich habe Blumen für dich»da «dich» sen uchun degan qism."],
+      ["Aniq maqtov va muloyim e’tiroz", "«Das Essen schmeckt mir sehr gut» aniq maqtov. «Für mich ist die Musik etwas laut» shaxsiy taassurotni bildiradi. «etwas» tanqid ohangini yumshatishi mumkin."]
+    ],
+    "examples": [
+      ["Komm doch am Samstag mit!", "kom dox am zamstak mit", "Shanba birga kel, bo‘pti!"],
+      ["Schau mal, das ist für dich.", "shau mal, das ist fyur dix", "Qara, bu sen uchun."],
+      ["Für mich ist die Musik etwas laut.", "fyur mix ist di muzik etvas laut", "Menimcha, musiqa sal baland."],
+      ["Ich trinke den Tee ohne Zucker.", "ix trinke den te one tsuka", "Choyni shakarsiz ichaman."]
+    ],
+    "dialogue": [
+      ["Das Essen schmeckt mir sehr gut.", "das esen shmekt mir zea gut", "Ovqat menga juda yoqdi."],
+      ["Danke! Möchtest du noch etwas?", "danke. myoxtest du nox etvas", "Rahmat! Yana biror narsa xohlaysanmi?"],
+      ["Ja, noch einen Tee ohne Zucker, bitte.", "ya, nox aynen te one tsuka, bite", "Ha, yana bitta shakarsiz choy, iltimos."]
+    ],
+    "pitfalls": [
+      "«für dir» o‘rniga «für dich». «für» Akkusativ oladi.",
+      "«mal» doim «bir marta» ma’nosida emas. «Schau mal!» suhbatda e’tibor tortadi."
+    ],
+    "selfCheck": [
+      ["«Bu sen uchun».", "Das ist für dich.", "das ist fyur dix", "«für»dan keyin «dich»."],
+      ["«Menimcha, musiqa sal baland».", "Für mich ist die Musik etwas laut.", "fyur mix ist di muzik etvas laut", "«Für mich» gapni shaxsiy fikrga aylantiradi."],
+      ["Nemischa ayting. «Choyni shakarsiz ichaman.»", "Ich trinke den Tee ohne Zucker.", "ix trinke den te one tsuka", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Das ist für ___.» (sen uchun)", "dich", "dir", "du"],
+      ["«Blumen für ___ Gastgeber»", "den", "dem", "der"],
+      ["«Schau mal!» bu yerda nima qiladi?", "e’tiborni tortadi", "taqiqlaydi", "rasmiy uzr so‘raydi"]
+    ],
+    "words": [
+      ["der Gastgeber", "mezbon erkak", "der gastgeba"],
+      ["loben", "maqtamoq", "loben"],
+      ["die Kritik", "tanqid", "di kritik"],
+      ["für", "… uchun", "fyur"],
+      ["ohne", "…siz", "one"],
+      ["etwas laut", "sal baland", "etvas laut"]
+    ],
+    "must": [
+      ["das Kompliment", "maqtov gapi"],
+      ["die Bemerkung", "fikr yoki izoh"],
+      ["die Stimmung", "kayfiyat, muhit"],
+      ["die Gastfreundschaft", "mehmondo‘stlik"],
+      ["die Unterhaltung", "suhbat"],
+      ["der Anlass", "sabab yoki tadbir"],
+      ["der Blumenstrauß", "guldasta"],
+      ["aufmerksam zuhören", "e’tibor bilan tinglamoq"],
+      ["zustimmen", "fikrga qo‘shilmoq"],
+      ["widersprechen", "qarshi fikr bildirmoq"],
+      ["den Ton senken", "ovozni pasaytirmoq"],
+      ["begeistert", "juda ta’sirlangan"],
+      ["enttäuscht", "hafsalasi pir bo‘lgan"],
+      ["höflich bleiben", "muloyimlikni saqlamoq"],
+      ["Rücksicht nehmen", "boshqalarni hisobga olmoq"],
+      ["vertraut", "yaqin, yaxshi tanish"],
+      ["die Brille", "ko‘zoynak"],
+      ["die Leine", "hayvon bog‘ichi"],
+      ["der Hamster", "xomyak"],
+      ["der Ehepartner", "turmush o‘rtog‘i erkak"],
+      ["der Bart", "soqol"],
+      ["der Napf", "hayvon kosasi"],
+      ["der Wellensittich", "to‘lqinsimon to‘ti"],
+      ["die Ehepartnerin", "turmush o‘rtog‘i ayol"],
+      ["lockig", "jingalak"],
+      ["das Halsband", "bo‘yinbog‘"],
+      ["das Aquarium", "akvarium"],
+      ["das Paar", "juftlik"],
+      ["blond", "och sariq sochli"],
+      ["der Käfig", "qafas"]
+    ]
+  },
+  {
+    "title": "Uyimni jihozlayman",
+    "goal": "Buyum turgan joyni uni qo‘yish yo‘nalishidan ajrating.",
+    "grammar": [
+      ["«wo?» va «wohin?»", "«Wo liegt das Buch?» turgan joyni so‘raydi. «Wohin legst du das Buch?» buyum qayerga ko‘chishini so‘raydi. «auf/in/an» bilan joy Dativ, shu joyga yo‘nalish Akkusativ."],
+      ["Fe’llarni juftlang", "«liegen → legen» yotmoq va yotqizmoq. «stehen → stellen» tik turmoq va tik qo‘ymoq. «Die Lampe steht auf dem Tisch» va «Ich stelle die Lampe auf den Tisch»."],
+      ["Artiklda ko‘rinadigan farq", "«auf dem Tisch → auf den Tisch», «an der Wand → an die Wand», «im Regal → ins Regal». «im» = «in dem», «ins» = «in das». Shkaf ichida harakat qilishning o‘zi «wohin?» bo‘lavermaydi; yangi manzil bormi, tekshiring."]
+    ],
+    "examples": [
+      ["Das Buch liegt auf dem Tisch.", "das bux likt auf dem tish", "Kitob stol ustida yotibdi."],
+      ["Ich lege das Buch auf den Tisch.", "ix lege das bux auf den tish", "Kitobni stol ustiga qo‘yyapman."],
+      ["Die Lampe steht neben dem Sofa.", "di lampe shteyt neben dem zofa", "Chiroq divan yonida turibdi."],
+      ["Wir stellen die Lampe neben das Sofa.", "vir shtelen di lampe neben das zofa", "Chiroqni divan yoniga qo‘yamiz."]
+    ],
+    "dialogue": [
+      ["Wohin hängen wir das Bild?", "vohin hengen vir das bilt", "Rasmni qayerga ilamiz?"],
+      ["An die Wand neben dem Fenster.", "an di vant neben dem fensta", "Deraza yonidagi devorga."],
+      ["Jetzt hängt es an der Wand.", "yetst hengt es an der vant", "Endi u devorda osilib turibdi."]
+    ],
+    "pitfalls": [
+      "«Ich stelle die Lampe auf dem Tisch» bu maqsadda «auf den Tisch» bo‘ladi.",
+      "«liegen» buyumning holati, «legen» uni joylashtirish harakati."
+    ],
+    "selfCheck": [
+      ["«Kitob tokchada».", "Das Buch liegt im Regal.", "das bux likt im regal", "«Wo?» uchun «in dem → im»."],
+      ["«Kitobni tokchaga qo‘yaman».", "Ich lege das Buch ins Regal.", "ix lege das bux ins regal", "«Wohin?» uchun «in das → ins»."],
+      ["Nemischa ayting. «Chiroqni divan yoniga qo‘yamiz.»", "Wir stellen die Lampe neben das Sofa.", "vir shtelen di lampe neben das zofa", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Die Lampe steht auf ___ Tisch.»", "dem", "den", "der"],
+      ["«Ich stelle die Lampe auf ___ Tisch.»", "den", "dem", "der"],
+      ["«Ich lege das Buch ___ Regal.»", "ins", "im", "am"]
+    ],
+    "words": [
+      ["liegen", "yotmoq", "ligen"],
+      ["legen", "yotqizib qo‘ymoq", "legen"],
+      ["stehen", "tik turmoq", "shteyen"],
+      ["stellen", "tik qo‘ymoq", "shtelen"],
+      ["die Wand", "devor", "di vant"],
+      ["das Regal", "tokcha", "das regal"]
+    ],
+    "must": [
+      ["das Möbelstück", "bitta mebel buyumi"],
+      ["der Esstisch", "ovqatlanish stoli"],
+      ["das Bücherregal", "kitob javoni"],
+      ["der Nachttisch", "karavot yonidagi stolcha"],
+      ["die Kommode", "tortmali javon"],
+      ["die Ablagefläche", "buyum qo‘yiladigan sath"],
+      ["der Spiegel", "ko‘zgu"],
+      ["der Sessel", "kreslo"],
+      ["der Vorhang", "parda"],
+      ["der Teppich", "gilam"],
+      ["die Stehlampe", "polga qo‘yiladigan chiroq"],
+      ["einrichten", "jihozlamoq"],
+      ["umstellen", "o‘rnini o‘zgartirmoq"],
+      ["die Raumaufteilung", "xonalarni taqsimlash"],
+      ["der Grundriss", "uy rejasi"],
+      ["die falsche Bestellung", "noto‘g‘ri buyurtma"],
+      ["die Pfanne", "tova"],
+      ["der Möbelwagen", "mebel tashish mashinasi"],
+      ["der Abfluss", "oqova chiqishi"],
+      ["die Wartezeit", "kutish vaqti"],
+      ["das Schneidebrett", "taxta"],
+      ["ausziehen", "uydan ko‘chib chiqmoq"],
+      ["das Leck", "sizib chiqayotgan joy"],
+      ["die Bedienung", "xizmat ko‘rsatuvchi xodim"],
+      ["der Kochlöffel", "ovqat aralashtiruvchi qoshiq"],
+      ["der Nachmieter", "keyingi ijarachi"],
+      ["undicht", "suv yoki havo o‘tkazadigan"],
+      ["die Entschuldigung", "uzr"],
+      ["das Gewürz", "ziravor"],
+      ["die Hausgemeinschaft", "bino aholisi jamoasi"]
+    ]
+  },
+  {
+    "title": "Uyda nosozlik va usta chaqirish",
+    "goal": "Nosozlikni tushuntiring va usta bilan kelishuv tuzing.",
+    "grammar": [
+      ["«zu»li infinitiv", "«Es ist wichtig, das Fenster zu schließen». Birinchi bo‘lak ishning zarurligini, ikkinchisi nima qilish kerakligini bildiradi. «vergessen», «versuchen», «vorhaben» bilan ham «zu»li birikma keladi."],
+      ["Ajraladigan fe’l va modal fe’l", "«anzurufen»da «zu» ajraladigan «an» va «rufen» orasida. «Ich habe vergessen, anzurufen». Modal fe’l bilan esa «Ich muss anrufen» — «zu» qo‘shilmaydi."],
+      ["Ustaga uchta ma’lumot", "Qaysi buyum nosoz, muammo qachondan beri va qachon kira olishi mumkinligini ayting. «Der Hahn tropft seit gestern» va «Können Sie morgen kommen?» kabi qisqa gaplar yetarli."]
+    ],
+    "examples": [
+      ["Der Wasserhahn tropft seit gestern.", "der vasa han tropft zayt gestan", "Jo‘mrak kechadan beri tomchilayapti."],
+      ["Ich habe vergessen, den Termin zu bestätigen.", "ix habe fergesen, den termin tsu beshtetigen", "Uchrashuvni tasdiqlashni unutdim."],
+      ["Ich versuche, den Hausmeister anzurufen.", "ix ferzuxe, den hausmaysta antsurufen", "Bino qarovchisiga telefon qilishga urinayapman."],
+      ["Ich muss den Handwerker anrufen.", "ix mus den hantverka anrufen", "Ustaga qo‘ng‘iroq qilishim kerak."]
+    ],
+    "dialogue": [
+      ["Was ist kaputt?", "vas ist kaput", "Nima buzildi?"],
+      ["Die Heizung funktioniert nicht.", "di haytsung funktsionirt nixt", "Isitish tizimi ishlamayapti."],
+      ["Ich versuche, morgen vorbeizukommen.", "ix ferzuxe, morgen forbaytsukomen", "Ertaga kirib o‘tishga harakat qilaman."]
+    ],
+    "pitfalls": [
+      "«zu anrufen» o‘rniga «anzurufen».",
+      "«Ich muss zu warten» o‘rniga «Ich muss warten»."
+    ],
+    "selfCheck": [
+      ["«Uchrashuvni tasdiqlashni unutdim» ma’nosida uchrashuv haqida ayting.", "Ich habe vergessen, den Termin zu bestätigen.", "ix habe fergesen, den termin tsu beshtetigen", "«vergessen»dan keyingi ish «zu» bilan."],
+      ["«Qo‘ng‘iroq qilishga urinaman».", "Ich versuche, anzurufen.", "ix ferzuxe, antsurufen", "«zu» ajraladigan fe’l ichiga kiradi."],
+      ["Nemischa ayting. «Ustaga qo‘ng‘iroq qilishim kerak.»", "Ich muss den Handwerker anrufen.", "ix mus den hantverka anrufen", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Ich versuche, ___» (anrufen).", "anzurufen", "zu anrufen", "anrufen zu"],
+      ["«Ich muss den Termin ___.»", "bestätigen", "zu bestätigen", "bestätigt"],
+      ["«Die Heizung funktioniert nicht» nimani bildiradi?", "isitish ishlamayapti", "jo‘mrak oqyapti", "eshik yopiq"]
+    ],
+    "words": [
+      ["der Handwerker", "usta", "der hantverka"],
+      ["der Wasserhahn", "suv jo‘mragi", "der vasa han"],
+      ["die Heizung", "isitish tizimi", "di haytsung"],
+      ["tropfen", "tomchilamoq", "tropfen"],
+      ["reparieren", "tuzatmoq", "repariren"],
+      ["versuchen", "urinmoq", "ferzuxen"]
+    ],
+    "must": [
+      ["der Hausmeister", "bino qarovchisi"],
+      ["der Defekt", "nosozlik"],
+      ["das Rohr", "quvur"],
+      ["der Abfluss", "oqova chiqishi"],
+      ["das Leck", "sizib chiqayotgan joy"],
+      ["undicht", "suv yoki havo o‘tkazadigan"],
+      ["verstopft", "tiqilib qolgan"],
+      ["die Reparatur", "ta’mir"],
+      ["der Kostenvoranschlag", "oldindan narx hisob-kitobi"],
+      ["der Notdienst", "navbatchi xizmat"],
+      ["das Ersatzteil", "zaxira detal"],
+      ["der Techniker", "texnik mutaxassis"],
+      ["der Vermieter", "ijaraga beruvchi"],
+      ["die Schadensmeldung", "shikast haqida xabar"],
+      ["austauschen", "yangisiga almashtirmoq"],
+      ["der Esstisch", "ovqatlanish stoli"],
+      ["die Bedienung", "xizmat ko‘rsatuvchi xodim"],
+      ["der Kochlöffel", "ovqat aralashtiruvchi qoshiq"],
+      ["der Nachmieter", "keyingi ijarachi"],
+      ["das Bücherregal", "kitob javoni"],
+      ["die Entschuldigung", "uzr"],
+      ["das Gewürz", "ziravor"],
+      ["die Hausgemeinschaft", "bino aholisi jamoasi"],
+      ["der Nachttisch", "karavot yonidagi stolcha"],
+      ["das Missverständnis", "tushunmovchilik"],
+      ["die Petersilie", "petrushka"],
+      ["der Hinterhof", "orqa hovli"],
+      ["die Kommode", "tortmali javon"],
+      ["die Korrektur", "tuzatish"],
+      ["der Schnittlauch", "ko‘k piyozsimon ko‘kat"]
+    ]
+  },
+  {
+    "title": "Oldingi uyim va ko‘chgan kunim",
+    "goal": "Bir martalik va takrorlangan voqealarni «als» va «wenn» bilan ayting.",
+    "grammar": [
+      ["O‘tmishda bir marta", "«Als ich 2022 umzog, war die Wohnung leer» — o‘tmishdagi aniq ko‘chish. «als» ichidagi «umzog» oxirida. «als ich klein war» bir butun o‘tgan davrni ham bildirishi mumkin."],
+      ["Takrorlangan yoki kelajakdagi vaziyat", "«Wenn wir Besuch hatten, saßen wir im Garten» — har safar takrorlangan. «Wenn wir morgen umziehen, kommt ein Freund» — kelajak. Takrorlanish uchun «immer wenn» aniqlik beradi."],
+      ["Ikki bo‘lak tartibi", "Ichki gap birinchi kelsa, verguldan keyin asosiy fe’l: «Als …, war …». Ichki gap keyin kelsa, «Die Wohnung war leer, als …». Vaqt bog‘lovchisini tanlagach, fe’l joyini tekshiring."]
+    ],
+    "examples": [
+      ["Als ich umzog, war die Wohnung leer.", "als ix umtsok, var di vonung lea", "Ko‘chganimda kvartira bo‘sh edi."],
+      ["Wenn wir Besuch hatten, saßen wir im Garten.", "ven vir bezux haten, zasen vir im garten", "Mehmon kelganida har safar bog‘da o‘tirardik."],
+      ["Als ich klein war, wohnte ich auf dem Land.", "als ix klayn var, vonte ix auf dem lant", "Kichikligimda qishloqda yashardim."],
+      ["Wenn wir morgen umziehen, hilft uns ein Freund.", "ven vir morgen umtsiyen, hilft uns ayn froynt", "Ertaga ko‘chsak, do‘stimiz yordam beradi."]
+    ],
+    "dialogue": [
+      ["Wann bist du umgezogen?", "van bist du umgetsogen", "Qachon ko‘chding?"],
+      ["Im Mai. Als ich einzog, kannte ich niemanden.", "im may. als ix ayntsok, kante ix nimanden", "Mayda. Ko‘chib kelganimda hech kimni tanimasdim."],
+      ["Wenn ich dich besuchte, war der Flur voller Kartons.", "ven ix dix bezuxte, var der flur fola kartons", "Har gal borganimda yo‘lak qutilarga to‘la edi."]
+    ],
+    "pitfalls": [
+      "Aniq bir o‘tgan kun uchun «als», takrorlangan holat uchun «immer wenn».",
+      "«Als ich zog um» o‘rniga «Als ich umzog»."
+    ],
+    "selfCheck": [
+      ["«Ko‘chganimda uy bo‘sh edi».", "Als ich umzog, war die Wohnung leer.", "als ix umtsok, var di vonung lea", "O‘tgan bir safar uchun «als»."],
+      ["«Mehmon bo‘lsa, odatda bog‘da o‘tirardik».", "Immer wenn wir Besuch hatten, saßen wir im Garten.", "ima ven vir bezux haten, zasen vir im garten", "Takrorlangan vaziyat «immer wenn»."],
+      ["Nemischa ayting. «Ertaga ko‘chsak, do‘stimiz yordam beradi.»", "Wenn wir morgen umziehen, hilft uns ein Freund.", "ven vir morgen umtsiyen, hilft uns ayn froynt", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["O‘tmishda bir martalik ko‘chish gapini boshlang.", "Als ich umzog, …", "Immer wenn ich umzog, …", "Obwohl ich umziehe, …"],
+      ["«Wenn wir Besuch ___, saßen wir im Garten.»", "hatten", "wir hatten", "habe"],
+      ["«Als ich einzog, ___ die Wohnung leer.»", "war", "sie war", "gewesen"]
+    ],
+    "words": [
+      ["umziehen", "ko‘chmoq", "umtsiyen"],
+      ["einziehen", "yangi joyga ko‘chib kirmoq", "ayntsiyen"],
+      ["als", "o‘tgan bir holatda … paytda", "als"],
+      ["immer wenn", "har safar …ganda", "ima ven"],
+      ["leer", "bo‘sh", "lea"],
+      ["der Flur", "yo‘lak", "der flur"]
+    ],
+    "must": [
+      ["die frühere Wohnung", "avvalgi kvartira"],
+      ["der Umzugskarton", "ko‘chish qutisi"],
+      ["der Möbelwagen", "mebel tashish mashinasi"],
+      ["ausziehen", "uydan ko‘chib chiqmoq"],
+      ["der Nachmieter", "keyingi ijarachi"],
+      ["die Hausgemeinschaft", "bino aholisi jamoasi"],
+      ["der Hinterhof", "orqa hovli"],
+      ["die Nachbarschaft", "qo‘shnichilik"],
+      ["ländlich", "qishloqqa oid"],
+      ["städtisch", "shaharga oid"],
+      ["sich einleben", "yangi joyga o‘rganmoq"],
+      ["auspacken", "o‘ramdan chiqarmoq"],
+      ["der Eigentümer", "mulk egasi"],
+      ["die Renovierung", "ta’mirlash"],
+      ["damals", "o‘sha davrda"],
+      ["das Rohr", "quvur"],
+      ["der Nachttisch", "karavot yonidagi stolcha"],
+      ["das Missverständnis", "tushunmovchilik"],
+      ["die Petersilie", "petrushka"],
+      ["der Abfluss", "oqova chiqishi"],
+      ["die Kommode", "tortmali javon"],
+      ["die Korrektur", "tuzatish"],
+      ["der Schnittlauch", "ko‘k piyozsimon ko‘kat"],
+      ["das Leck", "sizib chiqayotgan joy"],
+      ["die Ablagefläche", "buyum qo‘yiladigan sath"],
+      ["die Unverträglichkeit", "ovqatni ko‘tara olmaslik"],
+      ["der Esslöffel", "osh qoshig‘i"],
+      ["undicht", "suv yoki havo o‘tkazadigan"],
+      ["der Spiegel", "ko‘zgu"],
+      ["das Trinkgeld", "choychaqa"]
+    ]
+  },
+  {
+    "title": "Ovqatlanish odatlari va retsept",
+    "goal": "Qisqa retseptni o‘qing va ishlarni tartib bilan tushuntiring.",
+    "grammar": [
+      ["Ko‘rsatma shakli", "Rasmiy «Schneiden Sie die Zwiebel»da fe’l boshida. Qisqa yozma retseptda «Zwiebel schneiden» kabi infinitiv ham ishlatiladi. Bittasini tanlab, butun retsept bo‘ylab shu shaklda yozing."],
+      ["Miqdor va vaqt", "«200 Gramm Reis», «ein Liter Wasser», «zehn Minuten kochen». «zuerst», «dann», «zum Schluss» bilan ketma-ketlikni belgilang. «Bei kleiner Hitze» olov kuchini bildiradi."],
+      ["«zu» bilan muhim maslahat", "«Es ist wichtig, das Gemüse zu waschen»dan oldin asosiy ko‘rsatmani ayting. Ajraladigan «hinzufügen» «hinzuzufügen» bo‘ladi, modal gap esa «Sie müssen Wasser hinzufügen» bo‘lib «zu» olmaydi."]
+    ],
+    "examples": [
+      ["Schneiden Sie die Zwiebel klein.", "shnayden zi di tsvibel klayn", "Piyozni mayda to‘g‘rang."],
+      ["Kochen Sie den Reis zehn Minuten.", "koxen zi den rays tseyn minuten", "Guruchni o‘n daqiqa pishiring."],
+      ["Es ist wichtig, das Gemüse zu waschen.", "es ist vixtix, das gemyuze tsu vashen", "Sabzavotni yuvish muhim."],
+      ["Zum Schluss fügen Sie Salz hinzu.", "tsum shlus fyugen zi zalts hintsu", "Oxirida tuz qo‘shing."]
+    ],
+    "dialogue": [
+      ["Wie viel Reis brauchen wir?", "vi fil rays brauxen vir", "Qancha guruch kerak?"],
+      ["Zweihundert Gramm. Zuerst waschen wir den Reis.", "tsvayhundert gram. tsuerst vashen vir den rays", "Ikki yuz gramm. Avval guruchni yuvamiz."],
+      ["Dann kochen wir ihn bei kleiner Hitze.", "dan koxen vir in bay klayna hitse", "Keyin past olovda pishiramiz."]
+    ],
+    "pitfalls": [
+      "«Zuerst wir waschen» o‘rniga «Zuerst waschen wir».",
+      "«Salz zu hinzufügen» o‘rniga «Salz hinzuzufügen»."
+    ],
+    "selfCheck": [
+      ["«Sabzavotni yuving» deb rasmiy ko‘rsatma bering.", "Waschen Sie das Gemüse.", "vashen zi das gemyuze", "Rasmiy ko‘rsatmada fe’l birinchi."],
+      ["«Oxirida tuz qo‘shing».", "Zum Schluss fügen Sie Salz hinzu.", "tsum shlus fyugen zi zalts hintsu", "«hinzu» gap oxirida."],
+      ["Nemischa ayting. «Oxirida tuz qo‘shing.»", "Zum Schluss fügen Sie Salz hinzu.", "tsum shlus fyugen zi zalts hintsu", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["Ko‘rsatmani tanlang.", "Schneiden Sie die Zwiebel.", "Sie schneiden die Zwiebel?", "Die Zwiebel Sie schneiden."],
+      ["«Es ist wichtig, das Gemüse ___ waschen.»", "zu", "um", "am"],
+      ["«bei kleiner Hitze» nimani bildiradi?", "past olovda", "yuqori olovda", "muzlatkichda"]
+    ],
+    "words": [
+      ["das Rezept", "pishirish retsepti", "das retsept"],
+      ["die Zutat", "masalliq", "di tsutat"],
+      ["schneiden", "to‘g‘ramoq", "shnayden"],
+      ["hinzufügen", "qo‘shmoq", "hintsufyugen"],
+      ["bei kleiner Hitze", "past olovda", "bay klayna hitse"],
+      ["zum Schluss", "oxirida", "tsum shlus"]
+    ],
+    "must": [
+      ["der Topf", "qozon"],
+      ["die Pfanne", "tova"],
+      ["das Schneidebrett", "taxta"],
+      ["der Kochlöffel", "ovqat aralashtiruvchi qoshiq"],
+      ["das Gewürz", "ziravor"],
+      ["die Petersilie", "petrushka"],
+      ["der Schnittlauch", "ko‘k piyozsimon ko‘kat"],
+      ["der Esslöffel", "osh qoshig‘i"],
+      ["der Teelöffel", "choy qoshig‘i"],
+      ["die Zubereitungszeit", "tayyorlash vaqti"],
+      ["schälen", "archimoq"],
+      ["umrühren", "aralashtirmoq"],
+      ["anbraten", "yengil qovurmoq"],
+      ["garen", "pishirib yetkazmoq"],
+      ["abschmecken", "ta’mini tekshirib moslamoq"],
+      ["ausziehen", "uydan ko‘chib chiqmoq"],
+      ["das Leck", "sizib chiqayotgan joy"],
+      ["die Ablagefläche", "buyum qo‘yiladigan sath"],
+      ["die Unverträglichkeit", "ovqatni ko‘tara olmaslik"],
+      ["der Nachmieter", "keyingi ijarachi"],
+      ["undicht", "suv yoki havo o‘tkazadigan"],
+      ["der Spiegel", "ko‘zgu"],
+      ["das Trinkgeld", "choychaqa"],
+      ["die Hausgemeinschaft", "bino aholisi jamoasi"],
+      ["verstopft", "tiqilib qolgan"],
+      ["der Sessel", "kreslo"],
+      ["lauwarm", "salgina iliq"],
+      ["der Hinterhof", "orqa hovli"],
+      ["die Reparatur", "ta’mir"],
+      ["der Vorhang", "parda"]
+    ]
+  },
+  {
+    "title": "Restorandagi muammo va uning yechimi",
+    "goal": "Muammoni muloyim ayting va natijani «deshalb» yoki «trotzdem» bilan tushuntiring.",
+    "grammar": [
+      ["«deshalb» — tabiiy natija", "«Die Suppe ist kalt. Deshalb bitte ich um eine neue Suppe». Birinchi gap sabab, ikkinchi gap natija. «Deshalb» birinchi bo‘lak bo‘lsa, tuslangan «bitte» keyin keladi."],
+      ["«trotzdem» — kutilmagan davom", "«Das Essen kam spät. Trotzdem waren wir zufrieden». Kechikish bor, lekin natija ijobiy. «obwohl» bilan bir gapda bog‘lash ham mumkin: «Obwohl das Essen spät kam, waren wir zufrieden»."],
+      ["Xushmuomala yechim", "Muammoni aniq ayting: «Ich habe Reis bestellt, aber ich habe Nudeln bekommen». Keyin «Könnten Sie das bitte prüfen?» bilan yechim so‘rang. Tanqidni taomga yoki buyurtmaga qarating."]
+    ],
+    "examples": [
+      ["Die Suppe ist kalt. Deshalb bestelle ich sie nicht noch einmal.", "di zupe ist kalt. deshalp beshtele ix zi nixt nox aynmal", "Sho‘rva sovuq. Shu sabab uni yana olmayman."],
+      ["Das Essen kam spät. Trotzdem waren wir zufrieden.", "das esen kam shpet. trotsdem varen vir tsufriden", "Ovqat kech keldi. Shunga qaramay mamnun bo‘ldik."],
+      ["Ich habe Reis bestellt, aber Nudeln bekommen.", "ix habe rays beshtelt, aba nudeln bekomen", "Guruch buyurtma qildim, lekin makaron keldi."],
+      ["Könnten Sie das bitte prüfen?", "kyonten zi das bite pryufen", "Iltimos, buni tekshirib bera olasizmi?"]
+    ],
+    "dialogue": [
+      ["Entschuldigung, die Rechnung stimmt nicht.", "entshuldigung, di rexnung shtimt nixt", "Kechirasiz, hisob noto‘g‘ri."],
+      ["Es tut mir leid. Ich prüfe das sofort.", "es tut mir layt. ix pryufe das zofort", "Afsusdaman. Darhol tekshiraman."],
+      ["Danke. Trotzdem hat uns das Essen gut gefallen.", "danke. trotsdem hat uns das esen gut gefalen", "Rahmat. Shunga qaramay ovqat bizga yoqdi."]
+    ],
+    "pitfalls": [
+      "«Deshalb ich bestelle» o‘rniga «Deshalb bestelle ich».",
+      "«trotzdem» natijani kutilmagan qiladi, «deshalb» uni sababdan chiqaradi."
+    ],
+    "selfCheck": [
+      ["«Hisob noto‘g‘ri. Shu sabab uni tekshirtiraman».", "Die Rechnung stimmt nicht. Deshalb lasse ich sie prüfen.", "di rexnung shtimt nixt. deshalp lase ix zi pryufen", "«Deshalb»dan keyin tuslangan fe’l."],
+      ["«Taom kech keldi. Shunga qaramay biz mamnun edik».", "Das Essen kam spät. Trotzdem waren wir zufrieden.", "das esen kam shpet. trotsdem varen vir tsufriden", "Kutilmagan ijobiy natija «trotzdem» bilan."],
+      ["Nemischa ayting. «Iltimos, buni tekshirib bera olasizmi?»", "Könnten Sie das bitte prüfen?", "kyonten zi das bite pryufen", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Es ist kalt. ___ brauche ich eine Jacke.»", "Deshalb", "Obwohl", "Dass"],
+      ["«Trotzdem ___ wir zufrieden.»", "waren", "wir waren", "sein"],
+      ["Muloyim tekshiruvni so‘rang.", "Könnten Sie das bitte prüfen?", "Prüft er das gestern?", "Das müssen Sie jetzt essen."]
+    ],
+    "words": [
+      ["deshalb", "shu sababli", "deshalp"],
+      ["trotzdem", "shunga qaramay", "trotsdem"],
+      ["die Rechnung", "hisob", "di rexnung"],
+      ["die Beschwerde", "shikoyat", "di beshveade"],
+      ["zufrieden", "mamnun", "tsufriden"],
+      ["stimmen", "to‘g‘ri kelmoq", "shtimen"]
+    ],
+    "must": [
+      ["die falsche Bestellung", "noto‘g‘ri buyurtma"],
+      ["die Wartezeit", "kutish vaqti"],
+      ["die Bedienung", "xizmat ko‘rsatuvchi xodim"],
+      ["die Entschuldigung", "uzr"],
+      ["das Missverständnis", "tushunmovchilik"],
+      ["die Korrektur", "tuzatish"],
+      ["die Unverträglichkeit", "ovqatni ko‘tara olmaslik"],
+      ["das Trinkgeld", "choychaqa"],
+      ["lauwarm", "salgina iliq"],
+      ["versalzen", "o‘ta sho‘r"],
+      ["nachfragen", "aniqlashtirib so‘ramoq"],
+      ["zurückgehen lassen", "taomni oshxonaga qaytartirmoq"],
+      ["getrennt bezahlen", "alohida to‘lamoq"],
+      ["sich beschweren", "shikoyat qilmoq"],
+      ["die Portionsgröße", "ulush kattaligi"],
+      ["das Gewürz", "ziravor"],
+      ["die Hausgemeinschaft", "bino aholisi jamoasi"],
+      ["verstopft", "tiqilib qolgan"],
+      ["der Sessel", "kreslo"],
+      ["die Petersilie", "petrushka"],
+      ["der Hinterhof", "orqa hovli"],
+      ["die Reparatur", "ta’mir"],
+      ["der Vorhang", "parda"],
+      ["der Schnittlauch", "ko‘k piyozsimon ko‘kat"],
+      ["die Nachbarschaft", "qo‘shnichilik"],
+      ["der Kostenvoranschlag", "oldindan narx hisob-kitobi"],
+      ["der Teppich", "gilam"],
+      ["der Esslöffel", "osh qoshig‘i"],
+      ["ländlich", "qishloqqa oid"],
+      ["der Notdienst", "navbatchi xizmat"]
+    ]
+  },
+  {
+    "title": "Kundalik yangiliklarni tushunish",
+    "goal": "Qisqa yangilikda nima bo‘layotganini Passiv orqali ajrating.",
+    "grammar": [
+      ["Harakatga urg‘u", "«Die Stadt sperrt die Straße»da kim qilayotgani ma’lum. «Die Straße wird gesperrt»da e’tibor yo‘lga va yopilish ishiga qaratilgan. Kim bajargani ikkinchi darajali yoki ma’lum bo‘lmasligi mumkin."],
+      ["«werden + Partizip II»", "«Die Straße wird gesperrt», «Die Straßen werden gesperrt». «wird/werden» ega soniga moslashadi, «gesperrt» oxirida qoladi. «Heute wird die Brücke geöffnet»da vaqt birinchi bo‘lsa ham «wird» ikkinchi."],
+      ["Jarayon va holat", "«Die Straße wird gesperrt» yopish jarayonini bildiradi. «Die Straße ist gesperrt» hozir yopiq ekanini bildiradi. E’londa sayohat rejangiz uchun qaysi biri muhimligini tekshiring."]
+    ],
+    "examples": [
+      ["Die Straße wird heute gesperrt.", "di shtrase virt hoyte geshpert", "Ko‘cha bugun yopiladi."],
+      ["Die Straßen werden gereinigt.", "di shtrasen verden geraynigt", "Ko‘chalar tozalanadi."],
+      ["Heute wird die Brücke geöffnet.", "hoyte virt di bryuke geyofnet", "Bugun ko‘prik ochiladi."],
+      ["Die Straße ist schon gesperrt.", "di shtrase ist shon geshpert", "Ko‘cha allaqachon yopilgan."]
+    ],
+    "dialogue": [
+      ["Was steht in den Nachrichten?", "vas shteyt in den naxrixten", "Yangiliklarda nima deyilgan?"],
+      ["Die Hauptstraße wird ab Montag gesperrt.", "di hauptshtrase virt ap montak geshpert", "Asosiy ko‘cha dushanbadan yopiladi."],
+      ["Dann fahren wir über die Brücke.", "dan faren vir yuba di bryuke", "Unda ko‘prik orqali boramiz."]
+    ],
+    "pitfalls": [
+      "«Die Straßen wird» o‘rniga «Die Straßen werden».",
+      "«wird geöffnet» jarayon, «ist geöffnet» ochiq turgan holat."
+    ],
+    "selfCheck": [
+      ["«Ko‘prik bugun ochiladi».", "Die Brücke wird heute geöffnet.", "di bryuke virt hoyte geyofnet", "Bitta ko‘prik uchun «wird»."],
+      ["«Ko‘chalar tozalanadi».", "Die Straßen werden gereinigt.", "di shtrasen verden geraynigt", "Ko‘plikda «werden»."],
+      ["Nemischa ayting. «Ko‘cha allaqachon yopilgan.»", "Die Straße ist schon gesperrt.", "di shtrase ist shon geshpert", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Die Brücke ___ geöffnet.»", "wird", "werden", "werde"],
+      ["«Die Straßen werden ___.»", "gereinigt", "reinigen", "gereinigen"],
+      ["Hozirgi yopiq holatni bildiruvchi gap qaysi?", "Die Straße ist gesperrt.", "Die Straße wird morgen gesperrt.", "Die Stadt plant eine Sperrung."]
+    ],
+    "words": [
+      ["die Nachricht", "yangilik yoki xabar", "di naxrixt"],
+      ["die Brücke", "ko‘prik", "di bryuke"],
+      ["sperren", "yopmoq, o‘tishni to‘smoq", "shperen"],
+      ["öffnen", "ochmoq", "yofnen"],
+      ["reinigen", "tozalamoq", "raynigen"],
+      ["die Hauptstraße", "asosiy ko‘cha", "di hauptshtrase"]
+    ],
+    "must": [
+      ["die Schlagzeile", "yangilik sarlavhasi"],
+      ["die Zeitung", "gazeta"],
+      ["die Zeitschrift", "jurnal"],
+      ["die Meldung", "qisqa yangilik xabari"],
+      ["der Artikel", "maqola"],
+      ["die Quelle", "manba"],
+      ["die Redaktion", "tahririyat"],
+      ["die Verkehrsmeldung", "qatnov yangiligi"],
+      ["die Sitzung", "yig‘ilish"],
+      ["der Stadtrat", "shahar kengashi"],
+      ["die Wahl", "saylov"],
+      ["bekannt geben", "e’lon qilmoq"],
+      ["veröffentlichen", "nashr qilmoq"],
+      ["offiziell", "rasmiy"],
+      ["die Bekanntmachung", "rasmiy e’lon"],
+      ["die Lösung", "yechim"],
+      ["die Suchfunktion", "qidiruv funksiyasi"],
+      ["das Kabel", "ulash simi"],
+      ["vermeiden", "oldini olmoq"],
+      ["die Begründung", "asos"],
+      ["herunterladen", "yuklab olmoq"],
+      ["die Fehlermeldung", "xatolik xabari"],
+      ["der Stromverbrauch", "elektr sarfi"],
+      ["der Hinweis", "ko‘rsatma"],
+      ["hochladen", "yuklamoq"],
+      ["neu starten", "qayta ishga tushirmoq"],
+      ["der Umweltschutz", "atrof-muhitni muhofaza qilish"],
+      ["die Auswahlfrage", "variantli savol"],
+      ["installieren", "o‘rnatmoq"],
+      ["aufladen", "to‘liq yoki qayta quvvatlamoq"]
+    ]
+  },
+  {
+    "title": "Atrof-muhit haqida fikr bildirish",
+    "goal": "Ekologik taklif ayting va boshqalarning fikriga javob bering.",
+    "grammar": [
+      ["Fikr va javob qolipi", "«Ich finde, dass …» bilan fikr ayting. «Da stimme ich dir zu» qo‘shilish, «Das sehe ich anders» e’tiroz. «Meiner Meinung nach …» bir bo‘lak: keyingi o‘rinda tuslangan fe’l keladi."],
+      ["Dativ predloglari", "«mit dem Bus», «aus dem Glascontainer», «von der Stadt», «zum Sammelplatz» kabi «mit, aus, von, zu»dan keyin Dativ keladi. «zum» — «zu dem», «zur» — «zu der». «aus Glas»da umumiy material nomi artiklsiz."],
+      ["Taklifni sabab bilan mustahkamlash", "«Wir sollten öfter mit dem Rad fahren, weil …» fikr va sababni birga beradi. Javobda avval suhbatdoshning nuqtasini tan oling, keyin o‘zingizning amaliy taklifingizni ayting."]
+    ],
+    "examples": [
+      ["Meiner Meinung nach sollten wir mehr Müll trennen.", "mayna maynung nax zolten vir mea myul trenen", "Menimcha, chiqindini ko‘proq saralashimiz kerak."],
+      ["Ich fahre mit dem Bus zur Arbeit.", "ix fare mit dem bus tsur arbayt", "Ishga avtobus bilan boraman."],
+      ["Diese Flasche ist aus Glas.", "dize flashe ist aus glas", "Bu shisha idish shishadan yasalgan."],
+      ["Das ist ein Vorschlag von der Stadt.", "das ist ayn forshlak fon der shtat", "Bu shahar ma’muriyatining taklifi."]
+    ],
+    "dialogue": [
+      ["Wir sollten öfter mit dem Rad fahren.", "vir zolten yofta mit dem rat faren", "Velosipedda tez-tez yurishimiz kerak."],
+      ["Da stimme ich dir zu.", "da shtime ix dir tsu", "Bu fikringga qo‘shilaman."],
+      ["Bei schlechtem Wetter fahre ich aber mit dem Bus.", "bay shlextem veta fare ix aba mit dem bus", "Lekin yomon ob-havoda avtobusda boraman."]
+    ],
+    "pitfalls": [
+      "«mit den Bus» o‘rniga «mit dem Bus».",
+      "«Meiner Meinung nach wir sollten …» o‘rniga «Meiner Meinung nach sollten wir …»."
+    ],
+    "selfCheck": [
+      ["«Men ishga avtobusda boraman».", "Ich fahre mit dem Bus zur Arbeit.", "ix fare mit dem bus tsur arbayt", "«mit» Dativ, «zur» — «zu der»."],
+      ["«Fikringga qo‘shilaman».", "Da stimme ich dir zu.", "da shtime ix dir tsu", "«zustimmen» olmosh bilan Dativ: «dir»."],
+      ["Nemischa ayting. «Bu shahar ma’muriyatining taklifi.»", "Das ist ein Vorschlag von der Stadt.", "das ist ayn forshlak fon der shtat", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«mit ___ Bus»", "dem", "den", "der"],
+      ["«von ___ Stadt»", "der", "die", "dem"],
+      ["«Da stimme ich dir zu» nimani bildiradi?", "fikrga qo‘shilish", "e’tiroz", "ruxsat so‘rash"]
+    ],
+    "words": [
+      ["die Umwelt", "atrof-muhit", "di umvelt"],
+      ["Müll trennen", "chiqindini saralamoq", "myul trenen"],
+      ["zustimmen", "fikrga qo‘shilmoq", "tsushtimen"],
+      ["meiner Meinung nach", "menimcha", "mayna maynung nax"],
+      ["das Glas", "shisha, material", "das glas"],
+      ["der Vorschlag", "taklif", "der forshlak"]
+    ],
+    "must": [
+      ["der Abfall", "chiqindi"],
+      ["das Altpapier", "qayta ishlanadigan qog‘oz"],
+      ["der Biomüll", "organik chiqindi"],
+      ["der Glascontainer", "shisha yig‘ish idishi"],
+      ["das Pfand", "idish uchun qaytariladigan garov puli"],
+      ["wiederverwenden", "qayta ishlatmoq"],
+      ["recyceln", "qayta ishlamoq"],
+      ["die Verpackung", "qadoq"],
+      ["vermeiden", "oldini olmoq"],
+      ["der Stromverbrauch", "elektr sarfi"],
+      ["der Umweltschutz", "atrof-muhitni muhofaza qilish"],
+      ["die Luftqualität", "havo sifati"],
+      ["die Maßnahme", "chora-tadbir"],
+      ["unterstützen", "qo‘llab-quvvatlamoq"],
+      ["umweltfreundlich", "ekologik jihatdan qulay"],
+      ["die Redaktion", "tahririyat"],
+      ["der Hinweis", "ko‘rsatma"],
+      ["hochladen", "yuklamoq"],
+      ["neu starten", "qayta ishga tushirmoq"],
+      ["die Verkehrsmeldung", "qatnov yangiligi"],
+      ["die Auswahlfrage", "variantli savol"],
+      ["installieren", "o‘rnatmoq"],
+      ["aufladen", "to‘liq yoki qayta quvvatlamoq"],
+      ["die Sitzung", "yig‘ilish"],
+      ["das Schlüsselwort", "muhim kalit so‘z"],
+      ["aktivieren", "faollashtirmoq"],
+      ["austauschbar", "almashtiriladigan"],
+      ["der Stadtrat", "shahar kengashi"],
+      ["das Antwortfeld", "javob maydoni"],
+      ["deaktivieren", "o‘chirib qo‘ymoq"]
+    ]
+  },
+  {
+    "title": "Qurilma yo‘riqnomasi va texnik muammo",
+    "goal": "Jarayonni Passiv orqali tushuning va nosozlikni qisqa tasvirlang.",
+    "grammar": [
+      ["Faol gapdan Passivga o‘ting", "«Man lädt den Akku» bajaruvchini noaniq ko‘rsatadi. «Der Akku wird geladen»da «den Akku» Nominativdagi «der Akku»ga aylanadi. «wird» tuslanadi, «geladen» oxirida."],
+      ["Yo‘riqnomadagi ketma-ketlik", "«Zuerst wird das Gerät ausgeschaltet. Danach wird das Kabel angeschlossen». Ajraladigan «ausschalten → ausgeschaltet», «anschließen → angeschlossen». «zuerst» va «danach»dan ham keyin «wird» keladi."],
+      ["Xizmat xodimiga aniq ma’lumot", "Qurilma nomini, nima ishlamayotganini va qanday xabar chiqqanini ayting. «Das Display bleibt schwarz» holatni, «Der Akku wird nicht geladen» ishlamayotgan jarayonni bildiradi."]
+    ],
+    "examples": [
+      ["Der Akku wird geladen.", "der aku virt geladen", "Akkumulyator quvvatlanadi."],
+      ["Zuerst wird das Gerät ausgeschaltet.", "tsuerst virt das geret ausgeschaltet", "Avval qurilma o‘chiriladi."],
+      ["Danach wird das Kabel angeschlossen.", "danax virt das kabel angeschlosen", "Keyin kabel ulanadi."],
+      ["Das Display bleibt schwarz.", "das displey blaypt shvarts", "Ekran qora bo‘lib qoladi."]
+    ],
+    "dialogue": [
+      ["Was passiert beim Laden?", "vas pasirt baym laden", "Quvvatlash paytida nima bo‘ladi?"],
+      ["Das Gerät startet, aber der Akku wird nicht geladen.", "das geret shtartet, aba der aku virt nixt geladen", "Qurilma yoqiladi, lekin batareya quvvatlanmaydi."],
+      ["Dann prüfen wir das Kabel.", "dan pryufen vir das kabel", "Unda kabelni tekshiramiz."]
+    ],
+    "pitfalls": [
+      "«Der Akku wird laden» o‘rniga «Der Akku wird geladen».",
+      "«Zuerst das Gerät wird» o‘rniga «Zuerst wird das Gerät»."
+    ],
+    "selfCheck": [
+      ["«Avval qurilma o‘chiriladi».", "Zuerst wird das Gerät ausgeschaltet.", "tsuerst virt das geret ausgeschaltet", "«wird» ikkinchi, «ausgeschaltet» oxirida."],
+      ["«Kabel ulanadi».", "Das Kabel wird angeschlossen.", "das kabel virt angeschlosen", "«anschließen»ning Partizipi «angeschlossen»."],
+      ["Nemischa ayting. «Ekran qora bo‘lib qoladi.»", "Das Display bleibt schwarz.", "das displey blaypt shvarts", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Der Akku wird ___.»", "geladen", "laden", "lädt"],
+      ["«Zuerst ___ das Gerät ausgeschaltet.»", "wird", "werden", "ist wird"],
+      ["«Danach wird das Kabel ___.»", "angeschlossen", "anschließen", "schließt an"]
+    ],
+    "words": [
+      ["das Gerät", "qurilma", "das geret"],
+      ["der Akku", "qayta quvvatlanadigan batareya", "der aku"],
+      ["laden", "quvvatlamoq", "laden"],
+      ["anschließen", "ulamoq", "anshlisen"],
+      ["ausschalten", "o‘chirmoq", "ausshalten"],
+      ["das Display", "ekran", "das displey"]
+    ],
+    "must": [
+      ["die Bedienungsanleitung", "foydalanish yo‘riqnomasi"],
+      ["der Netzstecker", "elektr vilkasi"],
+      ["das Ladegerät", "quvvatlagich"],
+      ["die Batterie", "batareya"],
+      ["die Fernbedienung", "pult"],
+      ["der Schalter", "o‘chirgich"],
+      ["die Leuchte", "indikator chirog‘i"],
+      ["das Kabel", "ulash simi"],
+      ["die Fehlermeldung", "xatolik xabari"],
+      ["neu starten", "qayta ishga tushirmoq"],
+      ["aufladen", "to‘liq yoki qayta quvvatlamoq"],
+      ["austauschbar", "almashtiriladigan"],
+      ["die Garantie", "kafolat"],
+      ["der Defekt", "nosozlik"],
+      ["die Seriennummer", "seriya raqami"],
+      ["die Verpackung", "qadoq"],
+      ["die Sitzung", "yig‘ilish"],
+      ["das Schlüsselwort", "muhim kalit so‘z"],
+      ["aktivieren", "faollashtirmoq"],
+      ["vermeiden", "oldini olmoq"],
+      ["der Stadtrat", "shahar kengashi"],
+      ["das Antwortfeld", "javob maydoni"],
+      ["deaktivieren", "o‘chirib qo‘ymoq"],
+      ["der Stromverbrauch", "elektr sarfi"],
+      ["die Wahl", "saylov"],
+      ["die Zeitangabe", "vaqt ifodasi"],
+      ["digital", "raqamli"],
+      ["der Umweltschutz", "atrof-muhitni muhofaza qilish"],
+      ["bekannt geben", "e’lon qilmoq"],
+      ["die Gesprächsnotiz", "suhbat qaydi"]
+    ]
+  },
+  {
+    "title": "Qurilmadan nima maqsadda foydalanamiz?",
+    "goal": "Asbobdan foydalanish maqsadini «um … zu» bilan tushuntiring.",
+    "grammar": [
+      ["«wozu?» — nima maqsadda?", "«Ich nutze die App, um Wörter zu lernen»da harakat ilovadan foydalanish, maqsad so‘z o‘rganish. «um … zu»dan avval vergul, oxirida «zu lernen»."],
+      ["Ega bir xil bo‘lganda", "Ikkala harakatni ham bir odam qilsa «um … zu» yetarli. «Ich erkläre es dir, damit du die App benutzen kannst»da egalar turli: men tushuntiraman, sen foydalanasan. «damit»ni farqni ko‘rish uchun namunada tanib oling."],
+      ["Ajraladigan fe’l bilan", "«um das Gerät einzuschalten»da «zu» fe’l ichida: «ein-zu-schalten». «weil» sabab aytadi, «um … zu» maqsad. «Ich lade den Akku, um länger zu telefonieren» — nimaga erishmoqchiman?"]
+    ],
+    "examples": [
+      ["Ich nutze die App, um Wörter zu lernen.", "ix nutse di ap, um vyorta tsu lernen", "So‘z o‘rganish uchun ilovadan foydalanaman."],
+      ["Drücken Sie hier, um das Gerät einzuschalten.", "dryuken zi hir, um das geret ayn tsushalten", "Qurilmani yoqish uchun bu yerni bosing."],
+      ["Ich speichere die Datei, um sie später zu lesen.", "ix shpayxere di datay, um zi shpeta tsu lezen", "Faylni keyin o‘qish uchun saqlayman."],
+      ["Ich erkläre es dir, damit du die App benutzen kannst.", "ix erklere es dir, damit du di ap benutzen kanst", "Ilovani ishlata olishing uchun senga tushuntiraman."]
+    ],
+    "dialogue": [
+      ["Wozu brauchst du das Tablet?", "votsu brauxst du das teblet", "Planshet senga nima uchun kerak?"],
+      ["Ich benutze es, um Filme anzusehen.", "ix benutse es, um filme antsuzeyen", "Film ko‘rish uchun undan foydalanaman."],
+      ["Ich nutze es auch, um Vokabeln zu üben.", "ix nutse es aux, um vokabeln tsu yuben", "Men ham undan so‘z mashq qilish uchun foydalanaman."]
+    ],
+    "pitfalls": [
+      "«um ich Wörter lerne» o‘rniga «um Wörter zu lernen».",
+      "«um das Gerät zu einschalten» o‘rniga «um das Gerät einzuschalten»."
+    ],
+    "selfCheck": [
+      ["«So‘z o‘rganish uchun ilovadan foydalanaman».", "Ich nutze die App, um Wörter zu lernen.", "ix nutse di ap, um vyorta tsu lernen", "Ikkala harakat egasi «ich», maqsad «um … zu» bilan."],
+      ["«Qurilmani yoqish uchun» birikmasini tuzing.", "um das Gerät einzuschalten", "um das geret ayn tsushalten", "«zu» ajraladigan fe’l ichida."],
+      ["Nemischa ayting. «Ilovani ishlata olishing uchun senga tushuntiraman.»", "Ich erkläre es dir, damit du die App benutzen kannst.", "ix erklere es dir, damit du di ap benutzen kanst", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["«Ich nutze die App, ___ Wörter zu lernen.»", "um", "weil", "ob"],
+      ["«um das Gerät …»", "einzuschalten", "zu einschalten", "einschalten zu"],
+      ["Qaysi savol maqsadni so‘raydi?", "Wozu brauchst du das?", "Wo ist das?", "Wann ist das angekommen?"]
+    ],
+    "words": [
+      ["wozu", "nima maqsadda", "votsu"],
+      ["benutzen", "foydalanmoq", "benutsen"],
+      ["speichern", "saqlamoq", "shpayxern"],
+      ["die App", "ilova", "di ap"],
+      ["die Funktion", "funksiya", "di funktsion"],
+      ["um … zu", "… qilish uchun", "um … tsu"]
+    ],
+    "must": [
+      ["der Zweck", "maqsad"],
+      ["das Ziel", "ko‘zlangan natija"],
+      ["das Hilfsmittel", "yordamchi vosita"],
+      ["die Anwendung", "qo‘llanish yoki dastur"],
+      ["das Werkzeug", "asbob"],
+      ["die Einstellung", "sozlama"],
+      ["die Suchfunktion", "qidiruv funksiyasi"],
+      ["herunterladen", "yuklab olmoq"],
+      ["hochladen", "yuklamoq"],
+      ["installieren", "o‘rnatmoq"],
+      ["aktivieren", "faollashtirmoq"],
+      ["deaktivieren", "o‘chirib qo‘ymoq"],
+      ["digital", "raqamli"],
+      ["praktisch", "amaliy va qulay"],
+      ["effizient", "samarali"],
+      ["die Fehlermeldung", "xatolik xabari"],
+      ["der Stromverbrauch", "elektr sarfi"],
+      ["die Wahl", "saylov"],
+      ["die Zeitangabe", "vaqt ifodasi"],
+      ["neu starten", "qayta ishga tushirmoq"],
+      ["der Umweltschutz", "atrof-muhitni muhofaza qilish"],
+      ["bekannt geben", "e’lon qilmoq"],
+      ["die Gesprächsnotiz", "suhbat qaydi"],
+      ["aufladen", "to‘liq yoki qayta quvvatlamoq"],
+      ["die Luftqualität", "havo sifati"],
+      ["veröffentlichen", "nashr qilmoq"],
+      ["der Probetest", "sinov testi"],
+      ["austauschbar", "almashtiriladigan"],
+      ["die Maßnahme", "chora-tadbir"],
+      ["offiziell", "rasmiy"]
+    ]
+  },
+  {
+    "title": "A2 yakuniy amaliy dars",
+    "goal": "E’lonni o‘qing, e’lon dialogini tinglang, rasmiy xabar yozing va reja kelishing.",
+    "grammar": [
+      ["O‘qish va tinglash", "E’lon: «Technikmuseum: Samstag, 14 Uhr, Führung auf Deutsch. Treffpunkt: Haupteingang. Anmeldung bis Freitag». Matndan joy, vaqt va muddatni ajrating. Pastdagi suhbatni avval nemischa jumlalarni bosib tinglang, keyin tarjimani tekshiring. O‘zgarish bo‘lsa eski va yangi vaqtni yozing."],
+      ["Yozma vaziyat", "Muzeyga yozing: shanbadagi yo‘riqli ekskursiyaga yozilmoqchisiz, ikki kishiga joy kerak va uchrashuv joyini bilmoqchisiz. Salom, maqsad, «Können Sie mir sagen, wo …?» va yakunlovchi ibora ishlating."],
+      ["Gapirish va tekshirish", "Sherigingiz shanba bandligini aytadi. Yakshanba uchun yangi reja kelishing: taklif, «weil» bilan sabab va yakuniy tasdiq. Ichki gapda fe’l oxiriga borganini, sana va soat oldidagi predlogni alohida tekshiring."]
+    ],
+    "examples": [
+      ["Die Anmeldung ist bis Freitag möglich.", "di anmeldung ist bis fraytak myoglix", "Jumagacha ro‘yxatdan o‘tish mumkin."],
+      ["Können Sie mir sagen, wo die Führung beginnt?", "kyonen zi mir zagen, vo di fyurung begint", "Ekskursiya qayerdan boshlanishini ayta olasizmi?"],
+      ["Ich kann am Samstag nicht kommen, weil ich arbeiten muss.", "ix kan am zamstak nixt komen, vayl ix arbayten mus", "Ishlashim kerakligi uchun shanba kuni bora olmayman."],
+      ["Dann treffen wir uns am Sonntag vor dem Museum.", "dan trefen vir uns am zontak for dem muzeum", "Unda yakshanba muzey oldida uchrashamiz."]
+    ],
+    "dialogue": [
+      ["Die Führung beginnt heute nicht um vierzehn Uhr.", "di fyurung begint hoyte nixt um firtseyn ua", "Ekskursiya bugun soat o‘n to‘rtda boshlanmaydi."],
+      ["Wann beginnt sie dann?", "van begint zi dan", "Unda qachon boshlanadi?"],
+      ["Um fünfzehn Uhr, am Haupteingang.", "um fyunftseyn ua, am haupt ayngang", "Soat o‘n beshda, asosiy kirish joyida."]
+    ],
+    "pitfalls": [
+      "E’londagi «bis Freitag» oxirgi ro‘yxatdan o‘tish kuni. «am Samstag» — ekskursiya kuni.",
+      "Bilvosita savolda «wo beginnt die Führung» o‘rniga «wo die Führung beginnt»."
+    ],
+    "selfCheck": [
+      ["Tinglangan suhbat bo‘yicha yangi vaqt va joyni ayting.", "Um fünfzehn Uhr, am Haupteingang.", "um fyunftseyn ua, am haupt ayngang", "Suhbatda eski 14:00 o‘rniga 15:00 aytildi."],
+      ["«Ikki kishini ro‘yxatdan o‘tkazmoqchiman».", "Ich möchte zwei Personen anmelden.", "ix myoxte tsvay perzonen anmelden", "Xat maqsadini modal fe’l va oxiridagi infinitiv bilan aniq ayting."],
+      ["Nemischa ayting. «Unda yakshanba muzey oldida uchrashamiz.»", "Dann treffen wir uns am Sonntag vor dem Museum.", "dan trefen vir uns am zontak for dem muzeum", "Gapni o‘zingiz aytib bo‘lgach, namuna bilan solishtiring. Tuslangan fe’l va qolgan bo‘laklarning o‘rniga qarang."]
+    ],
+    "questions": [
+      ["E’londa ro‘yxatdan o‘tishning oxirgi kuni qaysi?", "juma", "shanba", "yakshanba"],
+      ["Tinglangan suhbatda yangi vaqt qaysi?", "15:00", "14:00", "16:00"],
+      ["Bilvosita savolni to‘ldiring: «Können Sie sagen, wo die Führung ___?»", "beginnt", "beginnen", "hat beginnen"]
+    ],
+    "words": [
+      ["sich anmelden", "ro‘yxatdan o‘tmoq", "zix anmelden"],
+      ["der Treffpunkt", "uchrashuv joyi", "der trefpunkt"],
+      ["die Führung", "gid bilan ekskursiya", "di fyurung"],
+      ["der Haupteingang", "asosiy kirish joyi", "der haupt ayngang"],
+      ["die Anmeldung", "ro‘yxatdan o‘tish", "di anmeldung"],
+      ["die Teilnahme", "ishtirok", "di taylname"]
+    ],
+    "must": [
+      ["die Leseaufgabe", "o‘qish topshirig‘i"],
+      ["der Hörtext", "tinglash matni"],
+      ["die Schreibaufgabe", "yozish topshirig‘i"],
+      ["das Rollenspiel", "rolli suhbat"],
+      ["die Aufgabenstellung", "topshiriq sharti"],
+      ["die Lösung", "yechim"],
+      ["die Begründung", "asos"],
+      ["der Hinweis", "ko‘rsatma"],
+      ["die Auswahlfrage", "variantli savol"],
+      ["das Schlüsselwort", "muhim kalit so‘z"],
+      ["das Antwortfeld", "javob maydoni"],
+      ["die Zeitangabe", "vaqt ifodasi"],
+      ["die Gesprächsnotiz", "suhbat qaydi"],
+      ["der Probetest", "sinov testi"],
+      ["selbstständig überprüfen", "mustaqil tekshirmoq"],
+      ["installieren", "o‘rnatmoq"],
+      ["aufladen", "to‘liq yoki qayta quvvatlamoq"],
+      ["die Luftqualität", "havo sifati"],
+      ["veröffentlichen", "nashr qilmoq"],
+      ["aktivieren", "faollashtirmoq"],
+      ["austauschbar", "almashtiriladigan"],
+      ["die Maßnahme", "chora-tadbir"],
+      ["offiziell", "rasmiy"],
+      ["deaktivieren", "o‘chirib qo‘ymoq"],
+      ["die Garantie", "kafolat"],
+      ["unterstützen", "qo‘llab-quvvatlamoq"],
+      ["die Bekanntmachung", "rasmiy e’lon"],
+      ["digital", "raqamli"],
+      ["der Defekt", "nosozlik"],
+      ["umweltfreundlich", "ekologik jihatdan qulay"]
+    ]
+  }
+]
+</script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
 // Yangilanish manzili: GitHub Pages’dagi content.json. Hozircha bo‘sh.
@@ -2645,47 +5610,50 @@ quiz:QZ([
 words:[['der Klimawandel','iqlim o‘zgarishi'],['die Erderwärmung','global isish'],['die Eindämmung','cheklash, oldini olish'],['die Anpassung','moslashish'],['der Kipppunkt','burilish nuqtasi'],['unumkehrbar','qaytarib bo‘lmaydigan'],['der Schwellenwert','chegaraviy qiymat'],['der Eisschild','muz qatlami'],['der Meeresspiegel','dengiz sathi'],['die Dürre','qurg‘oqchilik'],['der Starkregen','kuchli yomg‘ir'],['die Hitzewelle','issiqlik to‘lqini'],['die Abholzung','o‘rmonlarni kesish'],['die Verbrennung','yoqish'],['der fossile Energieträger','qazilma energiya manbai'],['die erneuerbaren Energien','qayta tiklanadigan energiya'],['der Emissionshandel','emissiya savdosi'],['die Bepreisung','narx belgilash'],['einsparen','tejab qolmoq'],['verstärken','kuchaytirmoq'],['freisetzen','ajratib chiqarmoq'],['abscheiden','ajratib olmoq'],['die Speicherung','saqlash'],['die Entnahme','olib tashlash'],['aufschieben','kechiktirmoq'],['energieintensiv','ko‘p energiya talab qiladigan'],['erproben','sinab ko‘rmoq'],['das Abkommen','bitim, kelishuv'],['die Unterzeichnerstaaten','imzolagan davlatlar'],['verpflichten','majburiyat yuklamoq'],['die Kluft','tafovut'],['der Sanktionsmechanismus','jazo mexanizmi'],['bemängeln','kamchilik sifatida ko‘rsatmoq'],['überfordern','imkoniyatidan ortiq yuk bo‘lmoq'],['vernichten','yo‘q qilmoq'],['besorgniserregend','tashvishli'],['maßgeblich','hal qiluvchi, asosiy'],['unstrittig','bahssiz'],['überproportional','nomutanosib darajada ko‘p'],['einkommensschwach','kam daromadli'],['der Ausgleich','kompensatsiya'],['die Klimagerechtigkeit','iqlim adolati'],['der Globale Süden','Global Janub'],['die Schäden und Verluste','zarar va yo‘qotishlar'],['der Fußabdruck','ekologik iz'],['abwälzen','(mas‘uliyatni) yuklab qo‘ymoq'],['verkürzt','haddan ortiq soddalashtirilgan'],['die Rahmenbedingungen','shart-sharoitlar'],['die Subvention','subsidiya'],['die Bewältigung','uddasidan chiqish, engish']]}]};
 function QZ(a){return a.map(function(x){return {q:x[0],o:x.slice(1)}})}
 BUILTIN.C1[0].quiz.forEach(function(q){q.sq=q.q});
-function a1SpokenGerman(text){
-  return '<button type="button" class="a1-audio" lang="de"><span class="c1">'+esc(text)+'</span></button>';
+function lessonSpokenGerman(text){
+  return '<button type="button" class="lesson-audio" lang="de"><span class="c1">'+esc(text)+'</span></button>';
 }
-function a1ReadingRows(rows){
+function lessonReadingRows(rows){
   return rows.map(function(row){
     return [
-      a1SpokenGerman(row[0]),
+      lessonSpokenGerman(row[0]),
       '<span class="c2" translate="no">['+esc(row[1])+']</span>',
       esc(row[2])
     ];
   });
 }
-function a1LessonDoc(lesson){
+function courseLessonDoc(lesson){
   var headings = ["Nemischa","Talaffuzi","O‘zbekcha"];
   var doc = [
     ["h","Dars maqsadi"], ["p",esc(lesson.goal)+"."],
-    ["h","Qisqacha qoida"], ["n",esc(lesson.explanation)],
-    ["h","Grammatika va qo‘llanish"]
   ];
+  if(lesson.explanation) doc.push(["h","Qisqacha qoida"],["n",esc(lesson.explanation)]);
+  doc.push(["h","Grammatika va qo‘llanish"]);
   lesson.grammar.forEach(function(section){
     doc.push(["h2",section[0]],["p",esc(section[1])]);
   });
   doc.push(
     ["h","Namuna gaplar"],
     ["p","Qavs ichida nemischa so‘z va gaplarning o‘zbekcha harflar bilan taxminiy talaffuzi berilgan."],
-    ["t",[headings,a1ReadingRows(lesson.examples)]],
+    ["t",[headings,lessonReadingRows(lesson.examples)]],
     ["h","Namunaviy suhbat"],
-    ["t",[headings,a1ReadingRows(lesson.dialogue)]],
+    ["t",[headings,lessonReadingRows(lesson.dialogue)]],
     ["h","Ko‘p uchraydigan xatolar"]
   );
   lesson.pitfalls.forEach(function(tip){ doc.push(["n",esc(tip)]); });
   doc.push(
     ["h","Darsdagi asosiy so‘z va iboralar"],
-    ["t",[headings,a1ReadingRows(lesson.words.map(function(row){return [row[0],row[2],row[1]]}))]],
-    ["h","Mustaqil mashq"], ["p",esc(lesson.practice)],
+    ["t",[headings,lessonReadingRows(lesson.words.map(function(row){return [row[0],row[2],row[1]]}))]],
+    ["h","Mustaqil mashq"]
+  );
+  if(lesson.practice) doc.push(["p",esc(lesson.practice)]);
+  doc.push(
     ["h2","O‘zingizni tekshiring"], ["p","Avval javobni ayting yoki yozing. Keyin savolni bosib, yechim va izohni oching."],
-    ["a1Checks",lesson.selfCheck]
+    ["courseChecks",lesson.selfCheck]
   );
   return doc;
 }
-BUILTIN.A1 = JSON.parse(document.getElementById("a1Course").textContent).map(function(lesson){
+function courseLesson(lesson){
   var questions = lesson.questions.map(function(row){ return {q:row[0],o:row.slice(1)}; });
   lesson.examples.forEach(function(row,i){
     questions.push({
@@ -2696,10 +5664,12 @@ BUILTIN.A1 = JSON.parse(document.getElementById("a1Course").textContent).map(fun
   });
   return {
     title:lesson.title, lesson:lesson.goal, v7:true,
-    doc:a1LessonDoc(lesson),
+    doc:courseLessonDoc(lesson),
     words:lesson.words, must:lesson.must, ex:questions
   };
-});
+}
+BUILTIN.A1 = JSON.parse(document.getElementById("a1Course").textContent).map(courseLesson);
+BUILTIN.A2 = JSON.parse(document.getElementById("a2Course").textContent).map(courseLesson);
 function VQ(w){
   var uz=w.map(function(x){return x[1]}), de=w.map(function(x){return x[0]});
   function pick(pool,ok){var r=[];pool.slice().sort(function(){return Math.random()-.5}).forEach(function(v){if(r.length<3&&v!==ok&&r.indexOf(v)<0)r.push(v)});return r}
@@ -2758,9 +5728,10 @@ function speak(t, queue, force){
     toast('Ovozni ijro etishda xato yuz berdi.');
   }
 }
-// A1 darslari yangi tartibda: avvalgi belgilar boshqa mavzuga o‘tmasligi uchun yangi kalit ishlatiladi.
+// Eski mavzularning natijalari to‘liq kursdagi boshqa darsga biriktirilmaydi.
+var COURSE_PROGRESS_VERSIONS={A1:'a1v2',A2:'a2v1'};
 function lessonProgressKey(prefix,id,i,suffix){
-  return prefix+':'+id+':'+i+(id==='A1'?'a1v2':'')+(suffix||'');
+  return prefix+':'+id+':'+i+(COURSE_PROGRESS_VERSIONS[id]||'')+(suffix||'');
 }
 function isProgressKey(k){return /^(?:done:|exdone:|att:)/.test(k)}
 function isAccountKey(k){return k==='act'||k==='srv'||isProgressKey(k)}
@@ -2836,7 +5807,7 @@ function planClass(plan){return plan==='free'?'':' plan-'+plan}
 function avKey(){ return "avatar:"+((user&&(user.uid||user.email))||"guest"); }
 function getMergedLessons(id,noRemote){
   var base;
-  if(id === "A1") base = BUILTIN.A1.slice();
+  if(id === "A1" || id === "A2") base = BUILTIN[id].slice();
   else {
     base = (content && content.levels && content.levels[id]) ? content.levels[id].slice() : (BUILTIN[id] ? BUILTIN[id].slice() : []);
     (customLessons[id] || []).forEach(function(item){
@@ -4785,9 +7756,9 @@ function doc(id,i,t,automatic){
     else if(k=='h2')h+='<h4 class="dh">'+esc(c)+'</h4>';
     else if(k=='p')h+='<p class="dp">'+c+'</p>';
     else if(k=='n')h+='<div class="nt">'+c+'</div>';
-    else if(k==='a1Checks')h+=c.map(function(row){
-      return '<details class="card a1-check"><summary>'+esc(row[0])+'</summary><p>'+
-        a1SpokenGerman(row[1])+' <span class="c2" translate="no">['+esc(row[2])+']</span></p><p>'+esc(row[3])+'</p></details>';
+    else if(k==='courseChecks')h+=c.map(function(row){
+      return '<details class="card lesson-check"><summary>'+esc(row[0])+'</summary><p>'+
+        lessonSpokenGerman(row[1])+' <span class="c2" translate="no">['+esc(row[2])+']</span></p><p>'+esc(row[3])+'</p></details>';
     }).join('');
     else h+='<div class="tb"><table><thead><tr>'+c[0].map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+c[1].map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
   });
@@ -4802,7 +7773,7 @@ function nz(a){ return a&&a.length?a.length:0 }
 function shuf(a){ return a.slice().sort(function(){return Math.random()-.5}) }
 // Umumiy test: 30 savol. Admin "final" bergan bo‘lsa shundan, aks holda mavzu testi + so‘zlar + majburiy so‘zlardan aralash tuziladi.
 function finalPool(t,id){
-  if(id==='A1'){
+  if(id==='A1'||id==='A2'){
     var questions=t.ex.concat(VQ(t.words));
     return shuf(questions.concat(VQ(t.must).slice(0,30-questions.length)));
   }
@@ -4913,7 +7884,7 @@ $("#vz").onclick=function(){
 };
 document.addEventListener('click',function(e){
   if(!VOICE)return; var el=e.target; if(!el.closest)return;
-  var spoken=el.closest('.a1-audio');
+  var spoken=el.closest('.lesson-audio');
   if(spoken){speak(spoken.textContent,false,true);return}
   var w=el.closest('.w'); if(w){var b0=w.querySelector('b'); if(b0)speak(b0.textContent); return}
   var a=el.closest('.art'); if(a){speak(a.textContent.replace(/^\d+\.\s*/,'')); return}
