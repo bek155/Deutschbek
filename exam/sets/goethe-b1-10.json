@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 10 · Lesen · Ehrenamt",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Mein erster Abend beim Lerntreff\n\nDer Aufruf für den Lerntreff hing an der Tür meiner Bibliothek. Ich dachte zunächst, man müsse Lehrerin sein, doch beim Informationsabend erfuhr ich, dass Geduld wichtiger war. In der ersten Woche saß ich neben einer erfahrenen Helferin. Meine Aufgabe war zunächst nur, die Materialien vorzubereiten. Eine Woche später erklärte ich einem Jugendlichen einen Fahrplan. Er fand selbst heraus, wann er umsteigen musste. Für die Prüfung übten wir danach immer donnerstags. Im Sommer hörte er beim Treff auf, weil er eine Ausbildung begann. Ich blieb und helfe jetzt bei der Einführung neuer Freiwilliger.",
+        "questions": [
+          {
+            "text": "Der Aufruf hing an der Bibliothek.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Der Aufruf für den Lerntreff hing an der Tür meiner Bibliothek."
+          },
+          {
+            "text": "Man brauchte eine Ausbildung als Lehrkraft.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Ich dachte zunächst, man müsse Lehrerin sein, doch beim Informationsabend erfuhr ich, dass Geduld wichtiger war."
+          },
+          {
+            "text": "Zu Beginn bereitete die Person Material vor.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Meine Aufgabe war zunächst nur, die Materialien vorzubereiten."
+          },
+          {
+            "text": "Der Jugendliche fand die Lösung selbst.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Er fand selbst heraus, wann er umsteigen musste."
+          },
+          {
+            "text": "Sie übten immer mittwochs.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Für die Prüfung übten wir danach immer donnerstags."
+          },
+          {
+            "text": "Die Person hilft inzwischen neuen Freiwilligen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Ich blieb und helfe jetzt bei der Einführung neuer Freiwilliger."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Besuche im Seniorenheim\n\nEin Heim sucht Menschen, die zweimal im Monat vorlesen. Die Termine werden nach einem kurzen Kennenlernen vereinbart. Vorlesen kann man im Aufenthaltsraum oder im Garten. Bücher dürfen die Freiwilligen selbst auswählen, vorher fragen sie die Bewohner nach ihren Wünschen. Das Heim übernimmt die Fahrtkosten nach Vorlage eines Tickets.\n\nText B · Freude am Garten\n\nEine Jugendgruppe pflegt Gemüsebeete hinter dem Rathaus. Neue Mitglieder können beim ersten Termin zuschauen und müssen noch nichts mitbringen. Das Werkzeug bleibt im Schuppen. Geerntet wird gemeinsam, ein Teil geht an eine Suppenküche. Bei Regen trifft sich die Gruppe zum Planen im Werkraum.",
+        "questions": [
+          {
+            "text": "A: Wie oft wird Hilfe gesucht?",
+            "options": [
+              "Zweimal im Monat",
+              "Nur einmal im Jahr",
+              "Jeden Werktag"
+            ],
+            "answer": 0,
+            "clue": "Zweimal im Monat."
+          },
+          {
+            "text": "A: Wer bestimmt die Bücher mit?",
+            "options": [
+              "Eine Buchhandlung",
+              "Die Bewohner",
+              "Die Busfahrer"
+            ],
+            "answer": 1,
+            "clue": "Die Bewohner."
+          },
+          {
+            "text": "A: Wann übernimmt das Heim die Fahrtkosten?",
+            "options": [
+              "Nur bei einem Taxi",
+              "Automatisch für alle Besucher",
+              "Nach Vorlage eines Tickets"
+            ],
+            "answer": 2,
+            "clue": "Nach Vorlage eines Tickets."
+          },
+          {
+            "text": "B: Was können neue Mitglieder zuerst tun?",
+            "options": [
+              "Werkzeug kaufen",
+              "Zuschauen",
+              "Sofort allein ernten"
+            ],
+            "answer": 1,
+            "clue": "Zuschauen."
+          },
+          {
+            "text": "B: Wohin geht ein Teil der Ernte?",
+            "options": [
+              "An eine Suppenküche",
+              "An ein Sportgeschäft",
+              "An die Gemeindeverwaltung"
+            ],
+            "answer": 0,
+            "clue": "An eine Suppenküche."
+          },
+          {
+            "text": "B: Was macht die Gruppe bei Regen?",
+            "options": [
+              "Sie fällt immer aus",
+              "Sie plant im Werkraum",
+              "Sie verkauft die Pflanzen"
+            ],
+            "answer": 1,
+            "clue": "Sie plant im Werkraum."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Frühstück vor sechs\nDas Bahnhofscafé öffnet werktags um fünf Uhr. Sandwiches können am Vortag zur Abholung bestellt werden.\n\nB · Lesen im Krankenhaus\nEin mobiler Dienst bringt Zeitschriften und Krimis auf die Stationen. Patienten bestellen morgens telefonisch.\n\nC · Fahrradanhänger leihen\nDie Radstation verleiht Anhänger für Einkäufe, tageweise und auch sonntags. Ein Ausweis ist nötig.\n\nD · Sonnenstrom zu Hause\nDie Beratung erklärt Mietern kleine Solarmodule für Balkone. Terminvereinbarung telefonisch, Beratung auch per Video.\n\nE · Computer ohne Vorkenntnisse\nAn vier Montagvormittagen üben Senioren den Umgang mit Maus und Tastatur. Die Geräte werden gestellt.\n\nF · Kostüme nähen für Gruppen\nEin Atelier bringt mitgebrachte Kostüme auf die richtige Größe. Schulklassen bekommen für große Mengen einen Rabatt.\n\nG · Schreibtreff am Abend\nAlle zwei Wochen lesen Erwachsene eigene Kurzgeschichten vor und geben sich Rückmeldungen. Treffen: Dienstag um 19 Uhr.\n\nH · Deutsch im Job üben\nDer Verein vermittelt ehrenamtliche Partner für Menschen, die kurze Arbeitsgespräche üben möchten. Treffen finden nach siebzehn Uhr im Bürgerhaus statt.\n\nI · Dolmetschen beim Amt\nDer Verein vermittelt auf Anfrage ehrenamtliche Dolmetscher für Termine im Bürgerbüro. Bitte mindestens eine Woche vorher melden.\n\nJ · Telefon für kurze Gespräche\nDer Besuchsdienst sucht Menschen, die einmal pro Woche von zu Hause mit alleinlebenden Senioren telefonieren. Zeiten können frei vereinbart werden.",
+        "questions": [
+          {
+            "text": "Eine Frau möchte ältere Menschen unterstützen, kann aber kaum das Haus verlassen und hätte Zeit für Anrufe.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 9,
+            "clue": "J · Telefon für kurze Gespräche. Der Besuchsdienst sucht Menschen, die einmal pro Woche von zu Hause mit alleinlebenden Senioren telefonieren. Zeiten können frei vereinbart werden."
+          },
+          {
+            "text": "Eine Klasse möchte vorhandene Bühnenkostüme anpassen lassen und sucht einen Gruppenpreis.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 5,
+            "clue": "F · Kostüme nähen für Gruppen. Ein Atelier bringt mitgebrachte Kostüme auf die richtige Größe. Schulklassen bekommen für große Mengen einen Rabatt."
+          },
+          {
+            "text": "Ein Mann benötigt nächste Woche bei einem Behördentermin sprachliche Hilfe und kann jetzt noch eine Anfrage stellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 8,
+            "clue": "I · Dolmetschen beim Amt. Der Verein vermittelt auf Anfrage ehrenamtliche Dolmetscher für Termine im Bürgerbüro. Bitte mindestens eine Woche vorher melden."
+          },
+          {
+            "text": "Ein Kind unter sechs Jahren möchte regelmäßig nachts bei der Feuerwehr helfen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Eine Pendlerin möchte werktags vor sechs Uhr ein vorbestelltes Sandwich am Bahnhof abholen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 0,
+            "clue": "A · Frühstück vor sechs. Das Bahnhofscafé öffnet werktags um fünf Uhr. Sandwiches können am Vortag zur Abholung bestellt werden."
+          },
+          {
+            "text": "Ein Auszubildender möchte nach Feierabend typische Gespräche am Arbeitsplatz auf Deutsch üben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 7,
+            "clue": "H · Deutsch im Job üben. Der Verein vermittelt ehrenamtliche Partner für Menschen, die kurze Arbeitsgespräche üben möchten. Treffen finden nach siebzehn Uhr im Bürgerhaus statt."
+          },
+          {
+            "text": "Eine Patientin möchte sich einen Kriminalroman direkt ins Krankenzimmer liefern lassen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 1,
+            "clue": "B · Lesen im Krankenhaus. Ein mobiler Dienst bringt Zeitschriften und Krimis auf die Stationen. Patienten bestellen morgens telefonisch."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Sollte ehrenamtliche Arbeit an Schulen anerkannt werden?\n\nJens: Hilfe sollte freiwillig bleiben und nicht in der Schule bewertet werden.\n\nBruno: Nicht alle haben nach Unterricht und Familie gleich viel freie Zeit.\n\nOlga: Ich würde das lieber direkt vom Verein bescheinigen lassen.\n\nRami: Auch kleine Beiträge könnte man dokumentieren, ohne Noten zu geben.\n\nTarek: Die Schule könnte Möglichkeiten in der Nähe vermitteln und die Mitarbeit anerkennen.\n\nGreta: Eine Bestätigung könnte bei Bewerbungen nützlich sein.\n\nKatja: Ein Zeugnis könnte zeigen, was Jugendliche dabei lernen.",
+        "questions": [
+          {
+            "text": "Jens ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Hilfe sollte freiwillig bleiben und nicht in der Schule bewertet werden."
+          },
+          {
+            "text": "Bruno ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Nicht alle haben nach Unterricht und Familie gleich viel freie Zeit."
+          },
+          {
+            "text": "Olga ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Ich würde das lieber direkt vom Verein bescheinigen lassen."
+          },
+          {
+            "text": "Rami ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Auch kleine Beiträge könnte man dokumentieren, ohne Noten zu geben."
+          },
+          {
+            "text": "Tarek ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Die Schule könnte Möglichkeiten in der Nähe vermitteln und die Mitarbeit anerkennen."
+          },
+          {
+            "text": "Greta ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Eine Bestätigung könnte bei Bewerbungen nützlich sein."
+          },
+          {
+            "text": "Katja ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ein Zeugnis könnte zeigen, was Jugendliche dabei lernen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Werkraum des Vereins\n\nMaterial im grünen Schrank steht Mitgliedern kostenlos zur Verfügung. Neue Werkzeuge benutzt man erst nach einer Einweisung. Gäste melden sich am Empfang. Abfälle aus Holz und Metall werden getrennt gesammelt. Nach zwanzig Uhr darf die Kreissäge nicht mehr laufen.",
+        "questions": [
+          {
+            "text": "Welches Material ist kostenlos?",
+            "options": [
+              "Das im grünen Schrank",
+              "Alles im Außenlager",
+              "Nur Material für Gäste"
+            ],
+            "answer": 0,
+            "clue": "Das im grünen Schrank."
+          },
+          {
+            "text": "Was ist vor neuen Werkzeugen nötig?",
+            "options": [
+              "Ein eigenes Ersatzteil",
+              "Eine Einweisung",
+              "Eine Prüfung in der Schule"
+            ],
+            "answer": 1,
+            "clue": "Eine Einweisung."
+          },
+          {
+            "text": "Wo melden sich Gäste?",
+            "options": [
+              "Am Empfang",
+              "Im grünen Raum",
+              "An der Werkbank"
+            ],
+            "answer": 0,
+            "clue": "Am Empfang."
+          },
+          {
+            "text": "Wann endet die Nutzung der Kreissäge?",
+            "options": [
+              "Um einundzwanzig Uhr",
+              "Um neunzehn Uhr",
+              "Um zwanzig Uhr"
+            ],
+            "answer": 2,
+            "clue": "Um zwanzig Uhr."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 10 · Hören · Ehrenamt",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-10/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt endet vor der üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Kulturzentrum. Die Linie 6 fährt heute nur bis Gemeindehaus. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Blumenladen. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "der Ersatzbus am Blumenladen",
+                  "Mit einem Taxi vor dem Haupteingang",
+                  "Mit einer anderen Bahn am selben Gleis"
+                ],
+                "answer": 0,
+                "clue": "der Ersatzbus am Blumenladen."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Kulturzentrum. Die Linie 6 fährt heute nur bis Gemeindehaus. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Blumenladen. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-10/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Das Treffen findet zur ursprünglich vereinbarten Uhrzeit statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Hallo, ich bin es, Anna. Ich rufe wegen unseres Termins an: Besuchsdienst. Wir können uns halb vier statt vier Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Pforte. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "den Parkplatz gegenüber",
+                  "die Bushaltestelle an der Ecke",
+                  "die Pforte"
+                ],
+                "answer": 2,
+                "clue": "die Pforte."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Anna. Ich rufe wegen unseres Termins an: Besuchsdienst. Wir können uns halb vier statt vier Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Pforte. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-10/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Auch morgen ändern sich die Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag, hier spricht das Team von Vereinsbüro. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um siebzehn Uhr. Der Grund dafür ist die Mitgliederversammlung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung an der Sporthalle. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "die Mitgliederversammlung",
+                  "der Beginn der Ferien",
+                  "eine wichtige Lieferung, die noch nicht da ist"
+                ],
+                "answer": 0,
+                "clue": "die Mitgliederversammlung."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Vereinsbüro. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um siebzehn Uhr. Der Grund dafür ist die Mitgliederversammlung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung an der Sporthalle. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-10/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Man braucht dem Büro keine Unterlagen zu schicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Erstgespräch. In unserem Kalender steht bisher: die Beratung am Donnerstag. Den Termin müssen wir leider verschieben. Frei wäre Freitag um halb zehn. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis zwölf Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "einen persönlichen Besuch am selben Abend",
+                  "eine Nachricht bis zwölf Uhr",
+                  "eine Bestätigung am ursprünglichen Termin"
+                ],
+                "answer": 1,
+                "clue": "eine Nachricht bis zwölf Uhr."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Erstgespräch. In unserem Kalender steht bisher: die Beratung am Donnerstag. Den Termin müssen wir leider verschieben. Frei wäre Freitag um halb zehn. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis zwölf Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-10/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die übrigen Bereiche sind weiterhin geöffnet.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Jugendtreff. Heute ist der Hauptraum vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis neunzehn Uhr. Als Alternative können Sie Folgendes nutzen: die Terrasse hinter dem Haus. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "die Bushaltestelle auf der anderen Straßenseite",
+                  "die Terrasse hinter dem Haus",
+                  "die Fläche vor dem Rathaus"
+                ],
+                "answer": 1,
+                "clue": "die Terrasse hinter dem Haus."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Jugendtreff. Heute ist der Hauptraum vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis neunzehn Uhr. Als Alternative können Sie Folgendes nutzen: die Terrasse hinter dem Haus. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-10/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "ein Umbau",
+                  "ein auslaufender Mietvertrag",
+                  "der Wunsch nach weniger Parkplätzen"
+                ],
+                "answer": 0,
+                "clue": "Die Beratung zog wegen eines Umbaus ins Theater."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "Dienstag",
+                  "Sonntag",
+                  "an jedem Werktag"
+                ],
+                "answer": 0,
+                "clue": "Die Info für Neulinge ist dienstags möglich."
+              },
+              {
+                "text": "Wer kann den genannten Raum öffnen?",
+                "options": [
+                  "das Reinigungsteam",
+                  "die Koordinatorin",
+                  "ein Gast mit einem Besucherausweis"
+                ],
+                "answer": 1,
+                "clue": "Den Schlüsselraum öffnet nur die Koordinatorin."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "in der Cafeteria",
+                  "am Parkplatz",
+                  "der kleine Saal"
+                ],
+                "answer": 2,
+                "clue": "Heute beginnt der Empfang im kleinen Saal."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "die Besucher selbst",
+                  "eine Versicherung",
+                  "ein Förderverein"
+                ],
+                "answer": 2,
+                "clue": "Die Schulung bezahlt ein Förderverein."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Freiwilligenbüro. Zuerst ein Wort zum Standort. Die Beratung zog wegen eines Umbaus ins Theater. Für die nächste Woche gibt es schon einen Termin. Die Info für Neulinge ist dienstags möglich. Bitte gehen Sie nicht allein in die Räume. Den Schlüsselraum öffnet nur die Koordinatorin. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute beginnt der Empfang im kleinen Saal. Eine Frage zu den Kosten kommt oft. Die Schulung bezahlt ein Förderverein. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-10/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Die Veranstaltung findet an einem anderen Ort statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja, wir müssen wegen der Hitze in die Aula. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um elf Uhr.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Samstag bleibt gleich. Wir beginnen um elf Uhr."
+              },
+              {
+                "text": "Man kann alles bereits am Vortag erledigen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Freitag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt Handschuhe mit."
+              },
+              {
+                "text": "Jede Person bringt Handschuhe mit.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Leider nicht. Es gibt am Freitag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt Handschuhe mit."
+              },
+              {
+                "text": "Über einen Treffpunkt einigen sich Julia und David nicht.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Das schreibe ich dazu. Sollen wir uns an der Treppe treffen?"
+              },
+              {
+                "text": "Ein Programmpunkt wurde gestrichen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Noch etwas zum Programm: Das Konzert im Hof fällt aus."
+              },
+              {
+                "text": "Ab vierzehn Uhr hilft Mara am Infostand.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Ab vierzehn Uhr hilft Mara am Infostand. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Hilfstag. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen der Hitze in die Aula. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Samstag bleibt gleich. Wir beginnen um elf Uhr.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Es gibt am Freitag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt Handschuhe mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns an der Treppe treffen?\n\nJulia: Ja. Noch etwas zum Programm: Das Konzert im Hof fällt aus.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab vierzehn Uhr hilft Mara am Infostand. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-10/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer nennt gleich am Anfang eine Kontaktmöglichkeit?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Die Mailadresse der Sendung nenne ich gleich zu Beginn."
+              },
+              {
+                "text": "Wer begleitet eine Nachbarin bei rutschigem Wetter?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ich begleite eine Nachbarin zur Bibliothek, wenn die Wege glatt sind."
+              },
+              {
+                "text": "Wer plant Hilfe mit einem Kalender, den alle nutzen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Bei uns gibt es einen gemeinsamen Kalender für Helfer."
+              },
+              {
+                "text": "Wer spricht später mit jemandem vom Land?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Später spreche ich mit einem Gast aus einer ländlichen Gemeinde."
+              },
+              {
+                "text": "Wer möchte eher selten helfen und dafür mehr Zeit einplanen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ich helfe lieber einmal im Monat länger als jede Woche kurz."
+              },
+              {
+                "text": "Wer hält für ein erstes Treffen einen öffentlichen Platz für sinnvoll?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Für ein erstes Treffen empfehle ich einen öffentlichen Ort."
+              },
+              {
+                "text": "Wer geht zum Schluss auf eine Frage zum Schutz im Ehrenamt ein?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Zum Abschluss lese ich eine Frage zum Versicherungsschutz vor."
+              },
+              {
+                "text": "Wer möchte bei der Mitarbeit etwas Neues lernen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Beim Ehrenamt möchte ich selbst neue Fähigkeiten lernen."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Hilfe im Viertel. Die Mailadresse der Sendung nenne ich gleich zu Beginn.\n\nDavid: Danke für die Einladung. Ich begleite eine Nachbarin zur Bibliothek, wenn die Wege glatt sind.\n\nJulia: Ich mache das etwas anders. Bei uns gibt es einen gemeinsamen Kalender für Helfer.\n\nModerator: Danke für eure Beispiele. Später spreche ich mit einem Gast aus einer ländlichen Gemeinde.\n\nDavid: Dazu fällt mir noch etwas aus meinem Alltag ein. Ich helfe lieber einmal im Monat länger als jede Woche kurz.\n\nJulia: Für mich spielt auch noch ein anderer Punkt eine Rolle. Für ein erstes Treffen empfehle ich einen öffentlichen Ort.\n\nModerator: Wir sind schon fast am Ende der Sendung. Zum Abschluss lese ich eine Frage zum Versicherungsschutz vor.\n\nDavid: Ich möchte zum Abschluss noch eine Sache sagen. Beim Ehrenamt möchte ich selbst neue Fähigkeiten lernen."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 10 · Schreiben · Ehrenamt",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: einen Besuch im Lerntreff. Schreiben Sie Dana eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (einen Fahrplan erklärt und danach mit den Helfern gegessen).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: einen gemeinsamen Besuch im Jugendzentrum.",
+        "model": "Hallo Dana,\n\nschade, dass du nicht mitkommen konntest! Ich habe einen Fahrplan erklärt und danach mit den Helfern gegessen. Besonders schön war, als ein Jugendlicher die richtige Verbindung schließlich allein fand und einem anderen erklären konnte.\n\nHast du am Montag um fünf Zeit, mit mir das Jugendzentrum zu besuchen? Dort gibt es vorher eine kurze Führung. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Brauchen Unternehmen einen freien Tag für ehrenamtliche Arbeit?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Ein freier Tag könnte mehr Menschen die Mitarbeit ermöglichen. In meinem Betrieb hat ein Team einmal einen Spielplatz gestrichen.\n\nAllerdings muss man auch die andere Seite sehen. Kleine Unternehmen können nicht alle Angestellten am gleichen Tag freistellen. Ein Betrieb könnte die Termine auf mehrere Wochen und kleinere Teams verteilen. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: eine Einführung im Gartenverein. Sie können nicht kommen. Grund dafür: einen Schultermin. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Montagvormittag.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich einen Schultermin wahrnehmen muss. Ich bitte Sie um Entschuldigung. Wäre Montagvormittag ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 10 · Sprechen · Ehrenamt",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: einen Büchertag im Seniorenheim. Sprechen Sie über diese Punkte:\n• Datum\n• Auswahl\n• Aufgaben\n• Ankündigung\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Wir könnten kurze Geschichten in großer Schrift suchen. Was passt für die zweite Hälfte?",
+        "model": "A: Wie wäre es mit Donnerstag um fünf?\nB: Gern. Wir bringen kurze Geschichten in großer Schrift mit.\nA: Dann sollten wir noch eine Sache klären. Eine Person liest vor, die andere hilft beim Platznehmen.\nB: Einverstanden. Ich bitte das Heim, das Treffen beim Mittagessen anzukündigen.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-10/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Sollten Jugendliche sich in einem Verein engagieren?",
+          "B": "Braucht ehrenamtliche Hilfe eine Schulung?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sollten Jugendliche sich in einem Verein engagieren? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch habe gelernt, bei Veranstaltungen mit fremden Menschen zu sprechen. Bei uns vermitteln Schulen gelegentlich freiwillige Projekte im Stadtteil.\n\nDie Mitarbeit schafft Kontakte und gibt Jugendlichen Verantwortung. Allerdings gibt es auch eine Schwierigkeit. Wer lange zur Schule fährt, hat weniger Zeit fürs Ehrenamt. Kurze Aufgaben am Wochenende fände ich leicht zugänglich. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Braucht ehrenamtliche Hilfe eine Schulung? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nVor meinem ersten Besuch waren klare Regeln für mich beruhigend. Viele Vereine in meiner Region stellen neue Helfer direkt vor Ort ein.\n\nEine Einführung schützt sowohl die Freiwilligen als auch die Menschen, denen sie helfen. Allerdings gibt es auch eine Schwierigkeit. Eine lange Schulung kann Interessierte abschrecken. Bei der Betreuung anderer sollte eine praktische Einführung dazugehören. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Welche Aufgabe könntest du Jugendlichen empfehlen?",
+          "B": "Danke für die Präsentation. Bei welcher Aufgabe wäre eine Schulung besonders wichtig?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche Aufgabe könntest du Jugendlichen empfehlen?\nA: Die Mithilfe bei einem Fest ist gut geeignet, weil man erst einmal einen einzelnen Termin vereinbart.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Bei welcher Aufgabe wäre eine Schulung besonders wichtig?\nA: Beim Besuch älterer Menschen ist eine Einführung in Datenschutz und Notfälle besonders wichtig."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-10/10.mp3",
+          "B": "exam/audio/goethe-b1-10/11.mp3"
+        }
+      }
+    ]
+  }
+}

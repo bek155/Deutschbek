@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 11 · Lesen · Ausbildung",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Ein Praktikum zur Orientierung\n\nMeine Bewerbung für eine Ausbildung war fast fertig, als ein Lehrer mir zuerst ein Praktikum in einer Druckerei empfahl. Ich wollte eigentlich im Verkauf arbeiten, entschied mich aber für zwei Tage in der Produktion. Am ersten Morgen zeigte mir ein Mitarbeiter, wie Farben gemischt werden. Danach durfte ich mit einer Schablone Etiketten drucken. Ich machte einige Fehler, aber niemand musste die Etiketten wegwerfen. Am zweiten Tag lernte ich die Kundenberatung kennen. Dort gefiel mir, dass Technik und Gespräche zusammengehören. Schließlich schickte ich meine Bewerbung nicht an das Kaufhaus, sondern an die Druckerei.",
+        "questions": [
+          {
+            "text": "Ein Lehrer empfahl das Praktikum.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Meine Bewerbung für eine Ausbildung war fast fertig, als ein Lehrer mir zuerst ein Praktikum in einer Druckerei empfahl."
+          },
+          {
+            "text": "Das Praktikum dauerte zwei Wochen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Ich wollte eigentlich im Verkauf arbeiten, entschied mich aber für zwei Tage in der Produktion."
+          },
+          {
+            "text": "Die Person stellte Etiketten her.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Danach durfte ich mit einer Schablone Etiketten drucken."
+          },
+          {
+            "text": "Alle Etiketten mussten entsorgt werden.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Ich machte einige Fehler, aber niemand musste die Etiketten wegwerfen."
+          },
+          {
+            "text": "Am zweiten Tag lernte die Person Kundenberatung kennen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Am zweiten Tag lernte ich die Kundenberatung kennen."
+          },
+          {
+            "text": "Die Bewerbung ging an das Kaufhaus.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Schließlich schickte ich meine Bewerbung nicht an das Kaufhaus, sondern an die Druckerei."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Offene Lehrwerkstatt\n\nDie Berufsschule öffnet am letzten Samstag im Mai ihre Werkstätten. In kleinen Gruppen bauen Interessierte einen Schalter auf. Wer die Übung machen will, muss feste Schuhe tragen und online einen Termin wählen. Die Führungen beginnen jede volle Stunde. Für Führungen braucht man keine Reservierung.\n\nText B · Bewerbung ohne Foto\n\nEine Firma testet eine Bewerbung ohne Namen und Fotos in der ersten Runde. Das Team liest Angaben zu Ausbildung und Erfahrungen. Wer weiterkommt, bekommt eine Einladung zu einem kurzen Gespräch. Ab dann kennt die Firma auch Namen und Kontaktdaten. Die Auswertung findet erst nach dem nächsten Ausbildungsjahr statt.",
+        "questions": [
+          {
+            "text": "A: Was bauen Interessierte?",
+            "options": [
+              "Ein Möbelstück",
+              "Ein Fahrrad",
+              "Einen Schalter"
+            ],
+            "answer": 2,
+            "clue": "Einen Schalter."
+          },
+          {
+            "text": "A: Was ist für die praktische Übung nötig?",
+            "options": [
+              "Nur eine Eintrittskarte",
+              "Feste Schuhe und ein Termin",
+              "Erfahrung als Elektriker"
+            ],
+            "answer": 1,
+            "clue": "Feste Schuhe und ein Termin."
+          },
+          {
+            "text": "A: Wann beginnen Führungen?",
+            "options": [
+              "Zu jeder vollen Stunde",
+              "Nur mittags",
+              "Alle zehn Minuten"
+            ],
+            "answer": 0,
+            "clue": "Zu jeder vollen Stunde."
+          },
+          {
+            "text": "B: Was liest das Team zuerst?",
+            "options": [
+              "Die Namen der Familien",
+              "Angaben zur Ausbildung",
+              "Soziale Netzwerke"
+            ],
+            "answer": 1,
+            "clue": "Angaben zur Ausbildung."
+          },
+          {
+            "text": "B: Was bekommen passende Bewerber?",
+            "options": [
+              "Eine Einladung zum Gespräch",
+              "Sofort einen Vertrag",
+              "Eine Aufgabe für zu Hause"
+            ],
+            "answer": 0,
+            "clue": "Eine Einladung zum Gespräch."
+          },
+          {
+            "text": "B: Wann wird das Verfahren ausgewertet?",
+            "options": [
+              "Vor der ersten Einladung",
+              "Schon in der ersten Woche",
+              "Nach dem nächsten Ausbildungsjahr"
+            ],
+            "answer": 2,
+            "clue": "Nach dem nächsten Ausbildungsjahr."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Technisches Zeichnen für Azubis\nEin sechswöchiger Abendkurs erklärt technische Zeichnungen. Teilnehmende bringen das aktuelle Projekt aus ihrem Ausbildungsbetrieb mit.\n\nB · Leichte Tour am Fluss\nGemütliche Wanderung am Sonntag, sechs Kilometer auf ebenem Weg. Hunde sind erlaubt. Bitte Wasser mitbringen.\n\nC · Nähen mit Maschine\nSamstags lernen Anfänger, einen Rock zu kürzen. Nähmaschinen stehen kostenlos bereit; Stoffreste bitte selbst mitbringen.\n\nD · Instrumente mieten\nDas Musikgeschäft vermietet Trompeten für mindestens vier Wochen. Eine Reparatur ist während der Miete im Preis enthalten.\n\nE · Lesen im Krankenhaus\nEin mobiler Dienst bringt Zeitschriften und Krimis auf die Stationen. Patienten bestellen morgens telefonisch.\n\nF · Chor am Mittwoch\nEin gemischter Chor probt mittwochs um 19 Uhr. Auch Menschen ohne Notenkenntnisse sind willkommen. Das erste Treffen ist kostenlos.\n\nG · Mathe zu Hause\nEine Studentin unterstützt Kinder der Klassen 5 und 6 bei Mathematik. Sie kommt am Donnerstagnachmittag nach Hause.\n\nH · Offene Küche für Berufswahl\nAm Mittwoch dürfen Schülerinnen und Schüler Speisen in einer Großküche vorbereiten. Plätze erhalten auch Jugendliche ohne Kocherfahrung.\n\nI · Ausstellung im Dunkeln\nGeführte Museumsbesuche für Erwachsene und Jugendliche ab 14 Jahren. Alle Bereiche sind mit einem Rollstuhl erreichbar.\n\nJ · Nachtschicht am Empfang\nEin kleines Hotel sucht für Freitag und Samstag von 22 bis 6 Uhr eine Aushilfe. Gute Deutschkenntnisse sind nötig. Berufserfahrung ist nicht erforderlich.",
+        "questions": [
+          {
+            "text": "Eltern suchen für ihren Sohn in der fünften Klasse Unterstützung beim Rechnen in der eigenen Wohnung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 6,
+            "clue": "G · Mathe zu Hause. Eine Studentin unterstützt Kinder der Klassen 5 und 6 bei Mathematik. Sie kommt am Donnerstagnachmittag nach Hause."
+          },
+          {
+            "text": "Ein älterer Mann sucht eine kurze Wanderung ohne Steigungen, zu der er seinen Hund mitnehmen darf.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 1,
+            "clue": "B · Leichte Tour am Fluss. Gemütliche Wanderung am Sonntag, sechs Kilometer auf ebenem Weg. Hunde sind erlaubt. Bitte Wasser mitbringen."
+          },
+          {
+            "text": "Ein Auszubildender kann Zeichnungen aus seinem Betrieb schlecht lesen und sucht dafür Hilfe nach der Arbeit.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 0,
+            "clue": "A · Technisches Zeichnen für Azubis. Ein sechswöchiger Abendkurs erklärt technische Zeichnungen. Teilnehmende bringen das aktuelle Projekt aus ihrem Ausbildungsbetrieb mit."
+          },
+          {
+            "text": "Eine Berufstätige möchte mittwochabends mit anderen singen, obwohl sie keine Noten lesen kann.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 5,
+            "clue": "F · Chor am Mittwoch. Ein gemischter Chor probt mittwochs um 19 Uhr. Auch Menschen ohne Notenkenntnisse sind willkommen. Das erste Treffen ist kostenlos."
+          },
+          {
+            "text": "Eine Schülerin ohne Erfahrung möchte vor der Berufswahl in einer Großküche selbst eine Aufgabe ausprobieren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 7,
+            "clue": "H · Offene Küche für Berufswahl. Am Mittwoch dürfen Schülerinnen und Schüler Speisen in einer Großküche vorbereiten. Plätze erhalten auch Jugendliche ohne Kocherfahrung."
+          },
+          {
+            "text": "Eine Person ohne Erfahrung sucht einen Nebenjob, den sie nachts am Wochenende machen kann.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 9,
+            "clue": "J · Nachtschicht am Empfang. Ein kleines Hotel sucht für Freitag und Samstag von 22 bis 6 Uhr eine Aushilfe. Gute Deutschkenntnisse sind nötig. Berufserfahrung ist nicht erforderlich."
+          },
+          {
+            "text": "Eine Erwachsene sucht einen anerkannten Abschluss in Tierpflege, den sie vollständig online machen kann.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Sollte jede Ausbildung ein Praktikum in einer anderen Abteilung enthalten?\n\nMia: Ich möchte eine solche Erfahrung lieber selbst wählen.\n\nTarek: Besonders am Anfang wäre ein kurzer Wechsel sinnvoll.\n\nElif: In meiner Firma hätten mehrere Abteilungen genug Aufgaben.\n\nJens: Ein Wechsel könnte neue Interessen wecken.\n\nFarid: Zwei Wochen in der eigenen Abteilung fehlen später beim Lernen.\n\nGreta: Für kleine Betriebe gibt es oft gar keine Auswahl.\n\nDaniel: Man versteht Entscheidungen besser, wenn man die andere Seite kennt.",
+        "questions": [
+          {
+            "text": "Mia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Ich möchte eine solche Erfahrung lieber selbst wählen."
+          },
+          {
+            "text": "Tarek ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Besonders am Anfang wäre ein kurzer Wechsel sinnvoll."
+          },
+          {
+            "text": "Elif ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "In meiner Firma hätten mehrere Abteilungen genug Aufgaben."
+          },
+          {
+            "text": "Jens ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ein Wechsel könnte neue Interessen wecken."
+          },
+          {
+            "text": "Farid ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Zwei Wochen in der eigenen Abteilung fehlen später beim Lernen."
+          },
+          {
+            "text": "Greta ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Für kleine Betriebe gibt es oft gar keine Auswahl."
+          },
+          {
+            "text": "Daniel ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Man versteht Entscheidungen besser, wenn man die andere Seite kennt."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Schulungswerkstatt für Auszubildende\n\nWer an die Maschinen geht, bindet lange Haare zusammen. Private Taschen bleiben im Schrank. Projektteile werden mit Namen versehen. Gegenstände aus Metall gibt man am Ende in den grauen Behälter. Defekte Werkzeuge meldet man bei der Ausbilderin.",
+        "questions": [
+          {
+            "text": "Was ist bei langen Haaren Pflicht?",
+            "options": [
+              "Sie mit einem Tuch zu bedecken",
+              "Eine Mütze zu tragen",
+              "Sie zusammenzubinden"
+            ],
+            "answer": 2,
+            "clue": "Sie zusammenzubinden."
+          },
+          {
+            "text": "Wohin kommen Taschen?",
+            "options": [
+              "Auf den Boden",
+              "In den Schrank",
+              "Unter die Maschine"
+            ],
+            "answer": 1,
+            "clue": "In den Schrank."
+          },
+          {
+            "text": "Wie kennzeichnet man Projektteile?",
+            "options": [
+              "Mit einem farbigen Band",
+              "Nur mit der Uhrzeit",
+              "Mit Namen"
+            ],
+            "answer": 2,
+            "clue": "Mit Namen."
+          },
+          {
+            "text": "Wem meldet man kaputte Werkzeuge?",
+            "options": [
+              "Der Ausbilderin",
+              "Dem Busfahrer",
+              "Dem Schulsekretariat"
+            ],
+            "answer": 0,
+            "clue": "Der Ausbilderin."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 11 · Hören · Ausbildung",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-11/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt endet vor der üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Berufsschule. Die Linie 3 fährt heute nur bis Gewerbepark. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus an der Mensa. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "der Ersatzbus an der Mensa",
+                  "Mit einem Taxi vor dem Haupteingang",
+                  "Mit einer anderen Bahn am selben Gleis"
+                ],
+                "answer": 0,
+                "clue": "der Ersatzbus an der Mensa."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Berufsschule. Die Linie 3 fährt heute nur bis Gewerbepark. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus an der Mensa. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-11/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Uhrzeit für das Treffen wurde geändert.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Hallo, ich bin es, Lukas. Ich rufe wegen unseres Termins an: Infogespräch. Wir können uns halb zehn statt zehn Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Werkstatttür. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "den Parkplatz gegenüber",
+                  "die Bushaltestelle an der Ecke",
+                  "die Werkstatttür"
+                ],
+                "answer": 2,
+                "clue": "die Werkstatttür."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Lukas. Ich rufe wegen unseres Termins an: Infogespräch. Wir können uns halb zehn statt zehn Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Werkstatttür. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-11/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Ab morgen gelten wieder die üblichen Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag, hier spricht das Team von Schulkantine. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um vierzehn Uhr. Der Grund dafür ist ein neuer Kühlschrank. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Fenster. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "der Beginn der Ferien",
+                  "eine wichtige Lieferung, die noch nicht da ist",
+                  "ein neuer Kühlschrank"
+                ],
+                "answer": 2,
+                "clue": "ein neuer Kühlschrank."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Schulkantine. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um vierzehn Uhr. Der Grund dafür ist ein neuer Kühlschrank. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Fenster. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-11/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Für den neuen Termin soll man Unterlagen zuschicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Laufbahnberatung. In unserem Kalender steht bisher: die Beratung am Dienstag. Den Termin müssen wir leider verschieben. Frei wäre Mittwoch um zwölf. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis neun Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "einen persönlichen Besuch am selben Abend",
+                  "eine Bestätigung am ursprünglichen Termin",
+                  "eine Nachricht bis neun Uhr"
+                ],
+                "answer": 2,
+                "clue": "eine Nachricht bis neun Uhr."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Laufbahnberatung. In unserem Kalender steht bisher: die Beratung am Dienstag. Den Termin müssen wir leider verschieben. Frei wäre Mittwoch um zwölf. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis neun Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-11/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die übrigen Bereiche sind weiterhin geöffnet.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Lehrwerkstatt. Heute ist der Computerraum vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis dreizehn Uhr. Als Alternative können Sie Folgendes nutzen: der Saal im Altbau. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "der Saal im Altbau",
+                  "die Bushaltestelle auf der anderen Straßenseite",
+                  "die Fläche vor dem Rathaus"
+                ],
+                "answer": 0,
+                "clue": "der Saal im Altbau."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Lehrwerkstatt. Heute ist der Computerraum vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis dreizehn Uhr. Als Alternative können Sie Folgendes nutzen: der Saal im Altbau. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-11/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "der Wunsch nach weniger Parkplätzen",
+                  "ein auslaufender Mietvertrag",
+                  "Bauarbeiten"
+                ],
+                "answer": 2,
+                "clue": "Die Stelle zog wegen Bauarbeiten ins Bürgerhaus."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "Sonntag",
+                  "Freitag",
+                  "an jedem Werktag"
+                ],
+                "answer": 1,
+                "clue": "Die Beratung zur Bewerbung ist freitags möglich."
+              },
+              {
+                "text": "Wer kann den genannten Raum öffnen?",
+                "options": [
+                  "das Reinigungsteam",
+                  "die Ausbilderin",
+                  "ein Gast mit einem Besucherausweis"
+                ],
+                "answer": 1,
+                "clue": "Das Labor öffnet nur die Ausbilderin."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "am Parkplatz",
+                  "in der Cafeteria",
+                  "die Garderobe"
+                ],
+                "answer": 2,
+                "clue": "Heute beginnt die Führung an der Garderobe."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "die Besucher selbst",
+                  "die Handwerkskammer",
+                  "eine Versicherung"
+                ],
+                "answer": 1,
+                "clue": "Die Notebooks bezahlt die Handwerkskammer."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Berufsinformation im Stadtteil. Zuerst ein Wort zum Standort. Die Stelle zog wegen Bauarbeiten ins Bürgerhaus. Für die nächste Woche gibt es schon einen Termin. Die Beratung zur Bewerbung ist freitags möglich. Bitte gehen Sie nicht allein in die Räume. Das Labor öffnet nur die Ausbilderin. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute beginnt die Führung an der Garderobe. Eine Frage zu den Kosten kommt oft. Die Notebooks bezahlt die Handwerkskammer. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-11/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Die Veranstaltung findet an einem anderen Ort statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja, wir müssen wegen der Sanierung in die Stadthalle. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um halb neun.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Montag bleibt gleich. Wir beginnen um halb neun."
+              },
+              {
+                "text": "Man kann alles bereits am Vortag erledigen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Sonntag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt einen Stift mit."
+              },
+              {
+                "text": "Die Teilnehmer brauchen selbst nichts mitzubringen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Sonntag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt einen Stift mit."
+              },
+              {
+                "text": "Über einen Treffpunkt einigen sich Julia und David nicht.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Das schreibe ich dazu. Sollen wir uns am Seiteneingang treffen?"
+              },
+              {
+                "text": "Ein Programmpunkt wurde gestrichen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Noch etwas zum Programm: Die Besichtigung des Lagers fällt aus."
+              },
+              {
+                "text": "Ab elf Uhr hilft Tom beim Mittagessen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Ab elf Uhr hilft Tom beim Mittagessen. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Tag für neue Azubis. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen der Sanierung in die Stadthalle. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Montag bleibt gleich. Wir beginnen um halb neun.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Es gibt am Sonntag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt einen Stift mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns am Seiteneingang treffen?\n\nJulia: Ja. Noch etwas zum Programm: Die Besichtigung des Lagers fällt aus.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab elf Uhr hilft Tom beim Mittagessen. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-11/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer hat einen Gast mit einem frischen Berufswechsel?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Heute sprechen wir auch mit jemandem, der gerade den Beruf gewechselt hat."
+              },
+              {
+                "text": "Wer plant Schule und Betrieb mit einer Übersicht?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ein Wochenplan hilft mir, Schule und Betrieb zu verbinden."
+              },
+              {
+                "text": "Wer lernt am meisten aus eigenen Korrekturen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Am meisten lerne ich, wenn ich einen Fehler selbst korrigiere."
+              },
+              {
+                "text": "Wer berichtet über eine Befragung in mehreren Gegenden?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Unsere Redaktion hat Betriebe in drei Regionen befragt."
+              },
+              {
+                "text": "Wer hätte gern mehr gemeinsames Lernen für Prüfungen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Für Prüfungen würde ich gern öfter im Team üben."
+              },
+              {
+                "text": "Wer macht nach Feierabend erst eine kurze Pause?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Nach der Arbeit brauche ich zuerst eine halbe Stunde Pause."
+              },
+              {
+                "text": "Wer kündigt Hinweise auf Bewerbungshilfe an?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Später erklären wir, wo man Unterstützung bei einer Bewerbung findet."
+              },
+              {
+                "text": "Wer sammelt regelmäßig schwierige Fachwörter?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Einmal im Monat schreibe ich mir schwierige Wörter aus der Werkstatt auf."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Praxis und Schule. Heute sprechen wir auch mit jemandem, der gerade den Beruf gewechselt hat.\n\nDavid: Danke für die Einladung. Ein Wochenplan hilft mir, Schule und Betrieb zu verbinden.\n\nJulia: Ich mache das etwas anders. Am meisten lerne ich, wenn ich einen Fehler selbst korrigiere.\n\nModerator: Danke für eure Beispiele. Unsere Redaktion hat Betriebe in drei Regionen befragt.\n\nDavid: Dazu fällt mir noch etwas aus meinem Alltag ein. Für Prüfungen würde ich gern öfter im Team üben.\n\nJulia: Für mich spielt auch noch ein anderer Punkt eine Rolle. Nach der Arbeit brauche ich zuerst eine halbe Stunde Pause.\n\nModerator: Wir sind schon fast am Ende der Sendung. Später erklären wir, wo man Unterstützung bei einer Bewerbung findet.\n\nDavid: Ich möchte zum Abschluss noch eine Sache sagen. Einmal im Monat schreibe ich mir schwierige Wörter aus der Werkstatt auf."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 11 · Schreiben · Ausbildung",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: ein Praktikum. Schreiben Sie Ali eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (mit einem Techniker gearbeitet und ein Schild gedruckt).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: einen Besuch beim Berufsinformationstag.",
+        "model": "Hallo Ali,\n\nschade, dass du nicht mitkommen konntest! Ich habe mit einem Techniker gearbeitet und ein Schild gedruckt. Mich hat überrascht, wie oft der Techniker während eines Auftrags mit den Kunden sprechen musste. Genau das hat mir gefallen.\n\nMöchtest du Samstag um zehn mit mir zum Berufsinformationstag gehen? Wir können zuerst den Stand der Druckerei besuchen. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Sollten Schüler verschiedene Berufe ausprobieren?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Wer einen Beruf erlebt, kann besser entscheiden, ob er zu ihm passt. Ich dachte zuerst nur an Verkauf, bis ich eine Aufgabe in der Werkstatt sah.\n\nAllerdings muss man auch die andere Seite sehen. Nicht jeder Betrieb kann viele kurze Praktika begleiten. Eine kurze gemeinsame Einführung würde den Aufwand für Handwerksbetriebe begrenzen. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: ein Vorstellungsgespräch. Sie können nicht kommen. Grund dafür: eine Abschlussprüfung in der Schule. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Dienstagnachmittag.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich in der Schule eine Abschlussprüfung schreibe. Ich bitte Sie um Entschuldigung. Wäre Dienstagnachmittag ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 11 · Sprechen · Ausbildung",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: eine Berufsmesse für die Klasse. Sprechen Sie über diese Punkte:\n• Berufe\n• Stände\n• Gäste\n• Werbung\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Können wir auch einen Stand für kreative Berufe einplanen?",
+        "model": "A: Wir laden eine Tischlerin, einen Grafikdesigner und einen Pfleger ein.\nB: Gern. Die Stände kommen in die Aula, jeweils mit einem Tisch.\nA: Dann sollten wir noch eine Sache klären. Jeder Gast bekommt Platz für eine kleine praktische Aufgabe.\nB: Einverstanden. Ich bitte die Klassenleitungen, den Termin früh zu verteilen.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-11/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Ist Lernen im Betrieb leichter als Lernen in der Schule?",
+          "B": "Soll man bei einer Ausbildung weit von zu Hause wegziehen?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Ist Lernen im Betrieb leichter als Lernen in der Schule? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch verstehe technische Abläufe besser, wenn ich sie selbst sehe. In vielen regionalen Betrieben wechseln Auszubildende zwischen Schule und Betrieb.\n\nPraktische Aufgaben zeigen schnell, ob man eine Erklärung verstanden hat. Allerdings gibt es auch eine Schwierigkeit. Beim Ausprobieren bleibt manchmal zu wenig Zeit für Erklärungen. Ich würde eine Stunde Theorie mit einer Übung am selben Tag kombinieren. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Soll man bei einer Ausbildung weit von zu Hause wegziehen? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch habe durch einen Ortswechsel selbstständiger planen gelernt. In meiner Region liegen einige Ausbildungsbetriebe weit außerhalb der Stadt.\n\nEin Umzug kann Zugänge zu Berufen schaffen, die es vor Ort nicht gibt. Allerdings gibt es auch eine Schwierigkeit. Hohe Mieten sind für viele Auszubildende ein Problem. Ich würde vor dem Umzug Miete, Fahrtzeit und Unterstützung vergleichen. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Welche Themen lernt man am besten im Klassenzimmer?",
+          "B": "Danke für die Präsentation. Was hilft am Anfang in einer neuen Stadt?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche Themen lernt man am besten im Klassenzimmer?\nA: Grundlagen zu Werkzeugen und Sicherheit kann man gemeinsam in Ruhe besprechen.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Was hilft am Anfang in einer neuen Stadt?\nA: Die Miete steht an erster Stelle, weil sie sich jeden Monat auf mein Budget auswirkt."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-11/10.mp3",
+          "B": "exam/audio/goethe-b1-11/11.mp3"
+        }
+      }
+    ]
+  }
+}

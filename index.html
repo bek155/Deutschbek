@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 243;
+var APP_VERSION = 244;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":244,"notes":["Goethe B1 sinovlarining 2–15-variantlari qo‘shildi. To‘rtta bo‘limning har birida 15 ta variant tayyor.","Yangi variantlarda 30 tadan Lesen va Hören savoli, audio, yozma javob namunalari va gapirish mashqlari bor."]},
   {"version":243,"notes":["Goethe-Zertifikat B1 uchun to‘liq sinov varianti qo‘shildi: Lesen, Hören, Schreiben va Sprechen.","Lesen va Hören 30 tadan savol, yozma namunalar, audio va gapirish mashqlari bilan."]},
   {"version":242,"notes":["Marra bo‘limi ketma-ket 7 faol kundan keyin ochiladi. Har faol kun uchun kamida 5 daqiqa kerak.","Qulflangan ekranda kerakli kunlar va bugungi vaqt ko‘rinadi. Admin uchun Marra ochiq."]},
   {"version":241,"notes":["B1 darajasiga ketma-ket 50 ta dars qo‘shildi.","Nemischa o‘qish matnlari, o‘zbekcha tarjima, namunaviy fikr va talaffuzli grammatika mashqlari berildi.","Har B1 darsida 30 ta alohida majburiy so‘z bor."]},
@@ -10180,6 +10181,31 @@ var EXAM_ITEMS = {
 if(typeof GOETHE_B1_EXAM!=="undefined")Object.keys(GOETHE_B1_EXAM).forEach(function(skill){
   EXAM_ITEMS["goethe|B1|"+skill+"|0"]=GOETHE_B1_EXAM[skill];
 });
+var goetheB1Skills=["lesen","hoeren","schreiben","sprechen"];
+for(var goetheSlot=1;goetheSlot<EXAM_TOPICS;goetheSlot++){
+  goetheB1Skills.forEach(function(skill){
+    EXAM_ITEMS[exKey("goethe","B1",skill,goetheSlot)]={
+      format:"goethe-b1",
+      pack:"exam/sets/goethe-b1-"+String(goetheSlot+1).padStart(2,"0")+".json"
+    };
+  });
+}
+var goetheB1Pending=new Map();
+function loadGoetheB1(slot,path){
+  if(!goetheB1Pending.has(slot)){
+    goetheB1Pending.set(slot,fetch(path).then(function(response){
+      if(!response.ok) throw new Error("HTTP "+response.status);
+      return response.json();
+    }).then(function(pack){
+      if(!pack||!goetheB1Skills.every(function(skill){
+        var item=pack[skill], parts=skill==="lesen"||skill==="hoeren"?"parts":"tasks";
+        return item&&item.format==="goethe-b1"&&item.title&&Array.isArray(item[parts])&&item[parts].length;
+      })) throw new Error("Incomplete Goethe B1 pack");
+      goetheB1Skills.forEach(function(skill){ EXAM_ITEMS[exKey("goethe","B1",skill,slot)]=pack[skill]; });
+    }).finally(function(){ goetheB1Pending.delete(slot); }));
+  }
+  return goetheB1Pending.get(slot);
+}
 var EX = {t:null, mode:store.get("exmode")||"practice", rec:null, au:null, variantCleanup:null};
 function exKey(e,l,s,i){ return e+"|"+(l||"-")+"|"+s+"|"+i; }
 function exStop(){ if(EX.variantCleanup){EX.variantCleanup();EX.variantCleanup=null} if(EX.t){clearInterval(EX.t);EX.t=null} if(EX.au){ try{EX.au.pause()}catch(x){} EX.au=null; } try{ if(window.speechSynthesis) speechSynthesis.cancel() }catch(x){} if(EX.rec&&EX.rec.state==="recording"){ try{EX.rec.stop()}catch(x){} } }
@@ -10216,7 +10242,8 @@ function examSkills(eid,lv){
 function examTopics(eid,lv,sk){
   exStop(); var s=EX_SKILLS.filter(function(x){return x.id===sk})[0];
   var pref=eid+"|"+(lv||"-")+"|"+sk;
-  var h='<button class="back" id="bk">‹ Bo‘limlar</button><h2 translate="no">'+s.ic+' '+s.name+'</h2><p class="m">Mavzuni tanlang. Bo‘sh mavzular admin tomonidan to‘ldiriladi.</p><div class="grid" data-ex="'+esc(pref)+'">';
+  var description=eid==="goethe"&&lv==="B1"?"15 ta sinov variantidan birini tanlang.":"Mavzuni tanlang. Bo‘sh mavzular admin tomonidan to‘ldiriladi.";
+  var h='<button class="back" id="bk">‹ Bo‘limlar</button><h2 translate="no">'+s.ic+' '+s.name+'</h2><p class="m">'+description+'</p><div class="grid" data-ex="'+esc(pref)+'">';
   for(var i=0;i<EXAM_TOPICS;i++){ var k=exKey(eid,lv,sk,i); h+='<button class="tp'+(store.get("exdone:"+k)!=null?" done":"")+(getExamItem(k)?"":" lk")+'" data-i="'+i+'">'+(i+1)+'</button>'; }
   $("#view").innerHTML=h+'</div><p class="msg m" id="tm" aria-live="polite"></p>'; $("#bk").onclick=function(){ examSkills(eid,lv) };
   document.querySelectorAll(".tp").forEach(function(b){ b.onclick=function(){ var k=exKey(eid,lv,sk,+b.dataset.i); if(!getExamItem(k)){ $("#tm").textContent="Bu mavzu hali yuklanmagan."; return; } examStart(eid,lv,sk,+b.dataset.i); }; });
@@ -10225,8 +10252,24 @@ function examTopics(eid,lv,sk){
 function examStart(eid,lv,sk,i){
   exStop(); var k=exKey(eid,lv,sk,i), it=getExamItem(k);
   if(!it){ examTopics(eid,lv,sk); return; }
+  if(it.pack&&eid==="goethe"&&lv==="B1"){
+    $("#view").innerHTML='<button class="back" id="bk">‹ Variantlar</button><h2>'+(i+1)+'-variant</h2>'+
+      '<p class="m" id="goethe-load" role="status">Variant yuklanmoqda…</p>'+
+      '<button class="btn" type="button" id="goethe-retry" hidden>Qayta yuklash</button>';
+    $("#bk").onclick=function(){ examTopics(eid,lv,sk); };
+    var loading=$("#goethe-load"), retry=$("#goethe-retry");
+    retry.onclick=function(){ examStart(eid,lv,sk,i); };
+    loadGoetheB1(i,it.pack).then(function(){
+      if(loading.isConnected) examStart(eid,lv,sk,i);
+    }).catch(function(){
+      if(!loading.isConnected) return;
+      loading.textContent="Variantni yuklab bo‘lmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring.";
+      retry.hidden=false;
+    });
+    return;
+  }
   var complete=it.format==="goethe-b1";
-  var h='<button class="back" id="bk">‹ Mavzular</button><h2 lang="de">'+esc(it.title)+'</h2>'+
+  var h='<button class="back" id="bk">‹ '+(complete?"Variantlar":"Mavzular")+'</button><h2 lang="de">'+esc(it.title)+'</h2>'+
    (complete?'<p class="m">Deutschbek tayyorlagan mustaqil mashq varianti · '+it.mins+' daqiqa.'+
       (sk==="hoeren"?' Audio sun’iy ovozda.':sk==="sprechen"?' Tayyorgarlik uchun yana 15 daqiqa.':'')+'</p>':'')+
    '<p class="m">Rejimni tanlang.</p>'+
@@ -10854,8 +10897,11 @@ function admExamSetup(){
     syncLoadBtn();
   }
   function syncLoadBtn(){
-    var c=cur(), has=!!getExamItem(exKey(c.eid,c.lv,c.sk,c.sl)), b=$("#exAdmLoad");
-    if(b) b.disabled=!has;
+    var c=cur(), item=getExamItem(exKey(c.eid,c.lv,c.sk,c.sl)), b=$("#exAdmLoad");
+    if(b){
+      b.disabled=!item||item.format==="goethe-b1";
+      b.title=item&&item.format==="goethe-b1"?"To‘liq variant fayllari GitHub orqali tahrirlanadi.":"";
+    }
   }
   function drawFields(data){
     var sk=skSel.value, d=data||{};

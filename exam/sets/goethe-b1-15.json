@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 15 · Lesen · Sport",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Eine Radtour mit Umweg\n\nFür die erste Radtour des Jahres suchte ich eine Strecke ohne viele Steigungen aus. Zwei Freunde wollten mitfahren, aber einer musste am Morgen arbeiten. Wir starteten deshalb zu zweit. Nach einer Stunde war der Uferweg gesperrt, weil Bäume auf dem Weg lagen. Eine Anwohnerin zeigte uns eine andere Route durch den Wald. Dort gab es eine kurze Steigung und wir schoben ein Stück. Statt an der geplanten Gaststätte hielten wir an einem kleinen Imbiss. Am Ziel wartete unser Freund am Bahnhof auf uns. Für die nächste Tour will ich nicht nur das Wetter, sondern auch Sperrungen prüfen.",
+        "questions": [
+          {
+            "text": "Am Anfang fuhren zwei Personen los.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Wir starteten deshalb zu zweit."
+          },
+          {
+            "text": "Der Uferweg war wegen Hochwasser gesperrt.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Nach einer Stunde war der Uferweg gesperrt, weil Bäume auf dem Weg lagen."
+          },
+          {
+            "text": "Eine Anwohnerin empfahl einen Waldweg.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Eine Anwohnerin zeigte uns eine andere Route durch den Wald."
+          },
+          {
+            "text": "Die neue Route war durchgehend flach.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Dort gab es eine kurze Steigung und wir schoben ein Stück."
+          },
+          {
+            "text": "Die Gruppe machte an einem Imbiss Pause.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Statt an der geplanten Gaststätte hielten wir an einem kleinen Imbiss."
+          },
+          {
+            "text": "Die Person will künftig auch Sperrungen prüfen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Für die nächste Tour will ich nicht nur das Wetter, sondern auch Sperrungen prüfen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Bouldern ausprobieren\n\nEine Halle bietet am Montagabend ein Schnuppertraining für Erwachsene an. Schuhe kann man vor Ort ausleihen. Eine Anmeldung ist nötig, weil nur acht Personen teilnehmen. Die Stunde beginnt mit einer Einführung in sicheres Fallen. Wer danach selbstständig üben möchte, kann mit demselben Ticket bis zur Schließung bleiben.\n\nText B · Sportplatz mit Licht\n\nBis Ende Oktober beleuchtet die Gemeinde den Platz dienstags und donnerstags. Vereine nutzen zuerst die Hälfte neben der Straße. Auf der anderen Seite können Einzelpersonen ohne Anmeldung trainieren. Nach einundzwanzig Uhr gehen die Lichter aus. Bei Regen bleibt die Anlage geöffnet, es sei denn, die Gemeinde warnt vor Gewitter.",
+        "questions": [
+          {
+            "text": "A: Was leiht man in der Halle aus?",
+            "options": [
+              "Fahrräder",
+              "Trikots",
+              "Schuhe"
+            ],
+            "answer": 2,
+            "clue": "Schuhe."
+          },
+          {
+            "text": "A: Warum meldet man sich an?",
+            "options": [
+              "Wegen einer Prüfung",
+              "Wegen geschlossener Kassen",
+              "Wegen der kleinen Gruppe"
+            ],
+            "answer": 2,
+            "clue": "Wegen der kleinen Gruppe."
+          },
+          {
+            "text": "A: Womit beginnt die Stunde?",
+            "options": [
+              "Mit einer Filmvorführung",
+              "Mit einer Erklärung zum sicheren Fallen",
+              "Mit einem Wettbewerb"
+            ],
+            "answer": 1,
+            "clue": "Mit einer Erklärung zum sicheren Fallen."
+          },
+          {
+            "text": "B: An welchen Tagen gibt es Licht?",
+            "options": [
+              "Dienstags und donnerstags",
+              "Täglich",
+              "Montags und freitags"
+            ],
+            "answer": 0,
+            "clue": "Dienstags und donnerstags."
+          },
+          {
+            "text": "B: Welche Fläche ist für Einzelpersonen frei?",
+            "options": [
+              "Die Hälfte abseits der Straße",
+              "Nur der Parkplatz",
+              "Die Hälfte neben der Straße"
+            ],
+            "answer": 0,
+            "clue": "Die Hälfte abseits der Straße."
+          },
+          {
+            "text": "B: Wann kann trotz geplanter Öffnung geschlossen werden?",
+            "options": [
+              "Bei Gewitterwarnung",
+              "Bei leichtem Regen",
+              "Wenn Vereine trainieren"
+            ],
+            "answer": 0,
+            "clue": "Bei Gewitterwarnung."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Tierbetreuung in den Ferien\nWir kommen während Ihres Urlaubs täglich nach Hause und versorgen Katzen. Buchbar ab drei Tagen.\n\nB · Frühstück vor sechs\nDas Bahnhofscafé öffnet werktags um fünf Uhr. Sandwiches können am Vortag zur Abholung bestellt werden.\n\nC · Französische Bücher\nDer Laden am Rathaus kauft gebrauchte französischsprachige Romane. Mittwochs bringt man höchstens zehn Stück vorbei.\n\nD · Sonnenstrom zu Hause\nDie Beratung erklärt Mietern kleine Solarmodule für Balkone. Terminvereinbarung telefonisch, Beratung auch per Video.\n\nE · Konzertkarten tauschen\nWer eine Karte für Freitag besitzt, kann sie am Schalter gegen eine Karte für Samstag tauschen, solange Plätze frei sind.\n\nF · Computer ohne Vorkenntnisse\nAn vier Montagvormittagen üben Senioren den Umgang mit Maus und Tastatur. Die Geräte werden gestellt.\n\nG · Einführung ins Orientierungslaufen\nAm Sonntag lernen Anfänger im Wald die Grundlagen der Navigation mit Karte und Kompass. Das Material wird gestellt.\n\nH · Tischtennis in der Mittagspause\nDer Betriebssport öffnet mittwochs von zwölf bis vierzehn Uhr auch für Gäste. Schläger und Bälle sind vorhanden.\n\nI · Nähen mit Maschine\nSamstags lernen Anfänger, einen Rock zu kürzen. Nähmaschinen stehen kostenlos bereit; Stoffreste bitte selbst mitbringen.\n\nJ · Bewerbung ohne Kosten\nFreitags prüft eine Ehrenamtliche Lebensläufe für Ausbildungssuchende. Bitte den Entwurf auf Papier mitbringen.",
+        "questions": [
+          {
+            "text": "Eine Person möchte am Wochenende lernen, sich beim Laufen im Wald mit einem Kompass zu orientieren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 6,
+            "clue": "G · Einführung ins Orientierungslaufen. Am Sonntag lernen Anfänger im Wald die Grundlagen der Navigation mit Karte und Kompass. Das Material wird gestellt."
+          },
+          {
+            "text": "Eine junge Frau hat keine Nähmaschine und möchte am Samstag lernen, Kleidung zu kürzen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 8,
+            "clue": "I · Nähen mit Maschine. Samstags lernen Anfänger, einen Rock zu kürzen. Nähmaschinen stehen kostenlos bereit; Stoffreste bitte selbst mitbringen."
+          },
+          {
+            "text": "Eine Familie sucht im Winter einen offenen Eislaufplatz, der Schlittschuhe für Dreijährige vermietet.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Ein Paar fährt für eine Woche weg und sucht jemanden, der seine Katze zu Hause füttert.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 0,
+            "clue": "A · Tierbetreuung in den Ferien. Wir kommen während Ihres Urlaubs täglich nach Hause und versorgen Katzen. Buchbar ab drei Tagen."
+          },
+          {
+            "text": "Eine Person möchte sechs französische Romane am Mittwoch gegen Geld abgeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 2,
+            "clue": "C · Französische Bücher. Der Laden am Rathaus kauft gebrauchte französischsprachige Romane. Mittwochs bringt man höchstens zehn Stück vorbei."
+          },
+          {
+            "text": "Ein Jugendlicher sucht kostenlose Rückmeldung zu seinem Lebenslauf für eine Ausbildungsstelle.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 9,
+            "clue": "J · Bewerbung ohne Kosten. Freitags prüft eine Ehrenamtliche Lebensläufe für Ausbildungssuchende. Bitte den Entwurf auf Papier mitbringen."
+          },
+          {
+            "text": "Eine Angestellte hat am Mittwoch mittags Zeit und möchte Tischtennis ausprobieren, ohne selbst Ausrüstung zu kaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 7,
+            "clue": "H · Tischtennis in der Mittagspause. Der Betriebssport öffnet mittwochs von zwölf bis vierzehn Uhr auch für Gäste. Schläger und Bälle sind vorhanden."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Sollten öffentliche Sportplätze kostenlos sein?\n\nFarid: Die Stadt könnte für private Turniere eine Gebühr nehmen.\n\nRami: Wer einen Platz reserviert, sollte meiner Meinung nach immer zahlen.\n\nHannes: Für kurze spontane Übungen sollte es keine Gebühr geben.\n\nSelin: Bei uns zahlt die Stadt schon für den Park und dort kann jeder Sport treiben.\n\nGreta: Ich würde lieber einen kleinen Betrag für saubere Plätze bezahlen.\n\nKatja: Dann können auch Menschen mit kleinem Budget trainieren.\n\nMia: Ohne Beiträge fehlt Geld für die Pflege.",
+        "questions": [
+          {
+            "text": "Farid ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Die Stadt könnte für private Turniere eine Gebühr nehmen."
+          },
+          {
+            "text": "Rami ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Wer einen Platz reserviert, sollte meiner Meinung nach immer zahlen."
+          },
+          {
+            "text": "Hannes ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Für kurze spontane Übungen sollte es keine Gebühr geben."
+          },
+          {
+            "text": "Selin ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Bei uns zahlt die Stadt schon für den Park und dort kann jeder Sport treiben."
+          },
+          {
+            "text": "Greta ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Ich würde lieber einen kleinen Betrag für saubere Plätze bezahlen."
+          },
+          {
+            "text": "Katja ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Dann können auch Menschen mit kleinem Budget trainieren."
+          },
+          {
+            "text": "Mia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Ohne Beiträge fehlt Geld für die Pflege."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Sporthalle am Ring\n\nStraßenschuhe bleiben vor der Halle. Umkleiden werden zehn Minuten nach Ende der Stunde abgeschlossen. Bälle aus dem Geräteraum gibt die Aufsicht aus. Glasflaschen sind nur im Vorraum erlaubt. Bei Verletzungen meldet man sich an der Rezeption.",
+        "questions": [
+          {
+            "text": "Wo bleiben Straßenschuhe?",
+            "options": [
+              "Im Geräteraum",
+              "Vor der Halle",
+              "Auf der Tribüne"
+            ],
+            "answer": 1,
+            "clue": "Vor der Halle."
+          },
+          {
+            "text": "Wer gibt Bälle aus?",
+            "options": [
+              "Jeder Besucher",
+              "Die Aufsicht",
+              "Die Hausverwaltung am Telefon"
+            ],
+            "answer": 1,
+            "clue": "Die Aufsicht."
+          },
+          {
+            "text": "Wo sind Glasflaschen erlaubt?",
+            "options": [
+              "Im Vorraum",
+              "Am Spielfeld",
+              "In der Umkleide"
+            ],
+            "answer": 0,
+            "clue": "Im Vorraum."
+          },
+          {
+            "text": "Wo meldet man eine Verletzung?",
+            "options": [
+              "An der Rezeption",
+              "Beim Parkplatz",
+              "Am Getränkeautomaten"
+            ],
+            "answer": 0,
+            "clue": "An der Rezeption."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 15 · Hören · Sport",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-15/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt endet vor der üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Sportpark. Die Linie 11 fährt heute nur bis Nordtor. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Imbiss. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "der Ersatzbus am Imbiss",
+                  "Mit einem Taxi vor dem Haupteingang",
+                  "Mit einer anderen Bahn am selben Gleis"
+                ],
+                "answer": 0,
+                "clue": "der Ersatzbus am Imbiss."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Sportpark. Die Linie 11 fährt heute nur bis Nordtor. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Imbiss. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-15/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Uhrzeit für das Treffen wurde geändert.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Hallo, ich bin es, Finn. Ich rufe wegen unseres Termins an: Training. Wir können uns siebzehn statt achtzehn Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Kleine Halle. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "die kleine Halle",
+                  "die Bushaltestelle an der Ecke",
+                  "den Parkplatz gegenüber"
+                ],
+                "answer": 0,
+                "clue": "die kleine Halle."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Finn. Ich rufe wegen unseres Termins an: Training. Wir können uns siebzehn statt achtzehn Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Kleine Halle. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-15/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Ab morgen gelten wieder die üblichen Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag, hier spricht das Team von Radwerkstatt. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um siebzehn Uhr. Der Grund dafür ist eine Teamschulung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Rolltor. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "der Beginn der Ferien",
+                  "eine Teamschulung",
+                  "eine wichtige Lieferung, die noch nicht da ist"
+                ],
+                "answer": 1,
+                "clue": "eine Teamschulung."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Radwerkstatt. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um siebzehn Uhr. Der Grund dafür ist eine Teamschulung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Rolltor. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-15/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Man braucht dem Büro keine Unterlagen zu schicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Trainingsberatung. In unserem Kalender steht bisher: die Beratung am Mittwoch. Den Termin müssen wir leider verschieben. Frei wäre Freitag um neun. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis vierzehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "einen persönlichen Besuch am selben Abend",
+                  "eine Nachricht bis vierzehn Uhr",
+                  "eine Bestätigung am ursprünglichen Termin"
+                ],
+                "answer": 1,
+                "clue": "eine Nachricht bis vierzehn Uhr."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Trainingsberatung. In unserem Kalender steht bisher: die Beratung am Mittwoch. Den Termin müssen wir leider verschieben. Frei wäre Freitag um neun. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis vierzehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-15/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die übrigen Bereiche sind weiterhin geöffnet.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Stadion. Heute ist die Südtribüne vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis achtzehn Uhr. Als Alternative können Sie Folgendes nutzen: die Plätze an der Westseite. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "die Bushaltestelle auf der anderen Straßenseite",
+                  "die Fläche vor dem Rathaus",
+                  "die Plätze an der Westseite"
+                ],
+                "answer": 2,
+                "clue": "die Plätze an der Westseite."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Stadion. Heute ist die Südtribüne vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis achtzehn Uhr. Als Alternative können Sie Folgendes nutzen: die Plätze an der Westseite. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-15/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "eine Baustelle",
+                  "der Wunsch nach weniger Parkplätzen",
+                  "ein auslaufender Mietvertrag"
+                ],
+                "answer": 0,
+                "clue": "Der Geräteverleih zog wegen einer Baustelle in die Schule."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "Sonntag",
+                  "Donnerstag",
+                  "an jedem Werktag"
+                ],
+                "answer": 1,
+                "clue": "Die Einführung ist donnerstags möglich."
+              },
+              {
+                "text": "Wer kann den genannten Raum öffnen?",
+                "options": [
+                  "der Platzwart",
+                  "das Reinigungsteam",
+                  "ein Gast mit einem Besucherausweis"
+                ],
+                "answer": 0,
+                "clue": "Den Keller öffnet nur der Platzwart."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "in der Cafeteria",
+                  "am Parkplatz",
+                  "vor der Umkleide"
+                ],
+                "answer": 2,
+                "clue": "Heute beginnt die Führung vor der Umkleide."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "eine Versicherung",
+                  "ein örtlicher Betrieb",
+                  "die Besucher selbst"
+                ],
+                "answer": 1,
+                "clue": "Die neuen Bälle bezahlt ein örtlicher Betrieb."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Vereinszentrum. Zuerst ein Wort zum Standort. Der Geräteverleih zog wegen einer Baustelle in die Schule. Für die nächste Woche gibt es schon einen Termin. Die Einführung ist donnerstags möglich. Bitte gehen Sie nicht allein in die Räume. Den Keller öffnet nur der Platzwart. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute beginnt die Führung vor der Umkleide. Eine Frage zu den Kosten kommt oft. Die neuen Bälle bezahlt ein örtlicher Betrieb. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-15/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Der Ort bleibt wie zuerst geplant.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja, wir müssen wegen Starkregens in die Halle am Ring. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um halb elf.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Sonntag bleibt gleich. Wir beginnen um halb elf."
+              },
+              {
+                "text": "Man kann alles bereits am Vortag erledigen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt ein Trikot mit."
+              },
+              {
+                "text": "Jede Person bringt ein Trikot mit.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt ein Trikot mit."
+              },
+              {
+                "text": "Die Gruppe trifft sich vor der Umkleide.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das schreibe ich dazu. Sollen wir uns vor der Umkleide treffen?"
+              },
+              {
+                "text": "Alle geplanten Programmpunkte finden statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Noch etwas zum Programm: Die zweite Runde draußen fällt aus."
+              },
+              {
+                "text": "Die beiden erwarten später keine weitere Hilfe.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Ab dreizehn Uhr hilft Max beim Ergebnisdienst. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Turnier im Park. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen Starkregens in die Halle am Ring. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Sonntag bleibt gleich. Wir beginnen um halb elf.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt ein Trikot mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns vor der Umkleide treffen?\n\nJulia: Ja. Noch etwas zum Programm: Die zweite Runde draußen fällt aus.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab dreizehn Uhr hilft Max beim Ergebnisdienst. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-15/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer bittet die Gäste um einen Rat für Neulinge?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Ich bitte heute beide Gäste um einen Tipp für den ersten Trainingstag."
+              },
+              {
+                "text": "Wer hat am Anfang nur wöchentlich geübt?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ich habe zu Beginn nur einmal pro Woche trainiert."
+              },
+              {
+                "text": "Wer bittet bei ungewohnten Bewegungen um eine Vorführung?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Bei einer neuen Übung lasse ich mir die Haltung zeigen."
+              },
+              {
+                "text": "Wer spricht in der Mitte der Sendung über Geld im Verein?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Im Mittelteil der Sendung geht es um die Kosten im Verein."
+              },
+              {
+                "text": "Wer möchte am Anfang keine Ausrüstung kaufen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Für den Anfang leihe ich Geräte lieber aus."
+              },
+              {
+                "text": "Wer bleibt mithilfe einer gemeinsamen Verabredung beim Training?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Mich motiviert ein fester Termin mit einer Freundin."
+              },
+              {
+                "text": "Wer empfiehlt am Ende ein Angebot zum Ausprobieren?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Am Ende nenne ich einen Kurs, den Hörer ausprobieren können."
+              },
+              {
+                "text": "Wer steigert nach einer Unterbrechung die Belastung allmählich?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Nach einer Pause fange ich lieber langsam wieder an."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Sport für Anfänger. Ich bitte heute beide Gäste um einen Tipp für den ersten Trainingstag.\n\nDavid: Danke für die Einladung. Ich habe zu Beginn nur einmal pro Woche trainiert.\n\nJulia: Ich mache das etwas anders. Bei einer neuen Übung lasse ich mir die Haltung zeigen.\n\nModerator: Danke für eure Beispiele. Im Mittelteil der Sendung geht es um die Kosten im Verein.\n\nDavid: Dazu fällt mir noch etwas aus meinem Alltag ein. Für den Anfang leihe ich Geräte lieber aus.\n\nJulia: Für mich spielt auch noch ein anderer Punkt eine Rolle. Mich motiviert ein fester Termin mit einer Freundin.\n\nModerator: Wir sind schon fast am Ende der Sendung. Am Ende nenne ich einen Kurs, den Hörer ausprobieren können.\n\nDavid: Ich möchte zum Abschluss noch eine Sache sagen. Nach einer Pause fange ich lieber langsam wieder an."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 15 · Schreiben · Sport",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: ein kleines Turnier. Schreiben Sie Jule eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (als Ersatz mitgespielt und in der Pause Wasser verteilt).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: einen Besuch beim nächsten Spiel.",
+        "model": "Hallo Jule,\n\nschade, dass du nicht mitkommen konntest! Ich habe als Ersatz mitgespielt und in der Pause Wasser verteilt. Am besten fand ich die letzte Runde. Als unsere Kräfte nachließen, haben uns sogar die Leute aus dem anderen Team angefeuert.\n\nHast du am Samstag um zwei Zeit, mit mir zum nächsten Spiel zu gehen? Wir könnten uns an der großen Uhr treffen. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Brauchen Städte mehr frei zugängliche Sportplätze?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Sport in der Nähe kostet weniger Zeit und erreicht mehr Menschen. In meinem Viertel kommen Familien nach der Schule zur freien Wiese.\n\nAllerdings muss man auch die andere Seite sehen. Ohne regelmäßige Pflege werden Plätze schnell unbrauchbar. Die Gemeinde und die Vereine könnten sich bei Kontrolle und Reinigung abwechseln. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: einen Termin für ein Probetraining. Sie können nicht kommen. Grund dafür: eine familiäre Verpflichtung. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Mittwochabend.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich für einen Angehörigen da sein muss. Ich bitte Sie um Entschuldigung. Wäre Mittwochabend ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 15 · Sprechen · Sport",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: einen Fahrradausflug für Anfänger. Sprechen Sie über diese Punkte:\n• Route\n• Start\n• Ausrüstung\n• Pausen\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Können wir eine Strecke wählen, auf der man jederzeit mit dem Zug zurückfahren kann?",
+        "model": "A: Wir fahren am Fluss entlang und bleiben in der Nähe der Bahn.\nB: Gern. Wir starten um zehn vor der Radstation.\nA: Dann sollten wir noch eine Sache klären. Jeder hat einen Helm, Wasser und möglichst einen Ersatzschlauch dabei.\nB: Einverstanden. Nach acht Kilometern machen wir am Rastplatz eine Pause.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-15/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Sind Sportvereine für Kinder sinnvoll?",
+          "B": "Sport im Freien oder in der Halle?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sind Sportvereine für Kinder sinnvoll? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nBeim Mannschaftssport lernte ich, auf andere zu achten. Viele Kinder in meiner Gegend spielen in Fußballvereinen oder gehen zum Turnen.\n\nEin Verein bietet Bewegung und regelmäßige Kontakte. Allerdings gibt es auch eine Schwierigkeit. Beiträge und Fahrten können Eltern viel kosten. Die Kinder sollten erst einmal unverbindlich mitmachen können. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sport im Freien oder in der Halle? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch bewege mich draußen gern, weil ich eine andere Umgebung sehe. Hier laufen viele Menschen im Park, während die Hallen im Winter voll sind.\n\nIm Freien braucht man oft weniger Geräte. Allerdings gibt es auch eine Schwierigkeit. Bei Glätte oder großer Hitze ist die Halle manchmal sicherer. Ich würde nach Wetter und Sportart entscheiden und beides nutzen. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Wie könnten Vereine Familien bei den Kosten helfen?",
+          "B": "Danke für die Präsentation. Für welche Sportarten würdest du eine Halle wählen?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Wie könnten Vereine Familien bei den Kosten helfen?\nA: Ein Verein könnte günstig gewordene gebrauchte Schuhe verleihen und die Beiträge nach Einkommen staffeln.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Für welche Sportarten würdest du eine Halle wählen?\nA: Volleyball spiele ich gern in der Halle, weil Wind und nasser Boden draußen oft stören."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-15/10.mp3",
+          "B": "exam/audio/goethe-b1-15/11.mp3"
+        }
+      }
+    ]
+  }
+}

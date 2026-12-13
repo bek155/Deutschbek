@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 12 · Lesen · Familie",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Der gemeinsame Kalender\n\nBei uns standen früher alle Termine auf kleinen Notizzetteln. Als ich eines Tages gleichzeitig meine Tochter abholen und auf den Handwerker warten sollte, fehlte mir der Überblick. Mein Bruder schlug eine App vor. Meine Mutter benutzt aber kein Smartphone, deshalb hängten wir einen großen Papierkalender in die Küche. Jedes Familienmitglied bekam eine andere Farbe. Zuerst schrieb meine Tochter auch ihre Wünsche für das Wochenende hinein. Später vereinbarten wir, dafür einen separaten Zettel zu verwenden. Seitdem erwischen wir nur noch selten einen Termin doppelt. Für nächsten Monat hat meine Mutter bereits zwei Tage für einen Ausflug markiert.",
+        "questions": [
+          {
+            "text": "Die Familie benutzte am Anfang einzelne Zettel.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Bei uns standen früher alle Termine auf kleinen Notizzetteln."
+          },
+          {
+            "text": "Der Bruder empfahl einen Papierkalender.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Mein Bruder schlug eine App vor."
+          },
+          {
+            "text": "Die Mutter nutzt kein Smartphone.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Meine Mutter benutzt aber kein Smartphone, deshalb hängten wir einen großen Papierkalender in die Küche."
+          },
+          {
+            "text": "Alle verwenden dieselbe Farbe.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Jedes Familienmitglied bekam eine andere Farbe."
+          },
+          {
+            "text": "Für Wünsche gibt es inzwischen einen eigenen Zettel.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Später vereinbarten wir, dafür einen separaten Zettel zu verwenden."
+          },
+          {
+            "text": "Die Mutter hat einen Ausflug eingetragen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Für nächsten Monat hat meine Mutter bereits zwei Tage für einen Ausflug markiert."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Offenes Frühstück\n\nEine Familienberatungsstelle bietet jeden zweiten Sonntag ein Frühstück an. Eltern und Kinder bringen eine Kleinigkeit zum Essen mit, Getränke stehen bereit. Fragen zur Betreuung beantwortet eine Fachkraft in einem Nebenraum. Ab einem Alter von fünf Jahren können Kinder an einem Basteltisch mitmachen. Eine Anmeldung ist nur für Gruppen ab sechs erforderlich.\n\nText B · Lesepaten mit Enkeln\n\nEin Verein sucht Erwachsene, die mit einem Kind gemeinsam als Lesepaten auftreten. Einmal im Monat lesen die Paare im Pflegeheim vor. Für den ersten Besuch probt das Team einen kurzen Text in der Bibliothek. Welche Bücher beim Besuch gelesen werden, entscheiden die Bewohner gemeinsam mit den Paten. Für Materialien entstehen den Familien keine Kosten.",
+        "questions": [
+          {
+            "text": "A: Was stellt die Beratungsstelle bereit?",
+            "options": [
+              "Getränke",
+              "Spielzeug für zu Hause",
+              "Ein warmes Mittagessen"
+            ],
+            "answer": 0,
+            "clue": "Getränke."
+          },
+          {
+            "text": "A: Wo spricht man über Betreuung?",
+            "options": [
+              "Am Basteltisch",
+              "Im Nebenraum",
+              "Vor dem Gebäude"
+            ],
+            "answer": 1,
+            "clue": "Im Nebenraum."
+          },
+          {
+            "text": "A: Wer meldet sich vorher an?",
+            "options": [
+              "Gruppen ab sechs",
+              "Alle Familien",
+              "Nur einzelne Erwachsene"
+            ],
+            "answer": 0,
+            "clue": "Gruppen ab sechs."
+          },
+          {
+            "text": "B: Wer bildet ein Paar?",
+            "options": [
+              "Zwei Bewohner",
+              "Ein Erwachsener und ein Kind",
+              "Zwei Vereinsmitglieder ohne Kind"
+            ],
+            "answer": 1,
+            "clue": "Ein Erwachsener und ein Kind."
+          },
+          {
+            "text": "B: Wo ist die erste Probe?",
+            "options": [
+              "Im Pflegeheim",
+              "In einem Laden",
+              "In der Bibliothek"
+            ],
+            "answer": 2,
+            "clue": "In der Bibliothek."
+          },
+          {
+            "text": "B: Wer beteiligt sich an der Buchauswahl?",
+            "options": [
+              "Ein Buchhändler",
+              "Die Bewohner und die Paten",
+              "Nur die Bibliotheksleitung"
+            ],
+            "answer": 1,
+            "clue": "Die Bewohner und die Paten."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Gartenhelfer gesucht\nEin Schulgarten braucht Hilfe beim Pflanzen, jeweils Samstag vormittags. Handschuhe und Werkzeuge werden gestellt.\n\nB · Spielplatz gestalten\nDie Gemeinde lädt Jugendliche ab zwölf zu einem Workshop ein. Am Freitag werden Ideen für neue Spielgeräte gesammelt.\n\nC · Schreibtreff am Abend\nAlle zwei Wochen lesen Erwachsene eigene Kurzgeschichten vor und geben sich Rückmeldungen. Treffen: Dienstag um 19 Uhr.\n\nD · Küche leihen\nIm Jugendhaus kann man sonntags die Küche für private Kochgruppen bis acht Personen mieten. Geräte sind vorhanden.\n\nE · Nähen mit Maschine\nSamstags lernen Anfänger, einen Rock zu kürzen. Nähmaschinen stehen kostenlos bereit; Stoffreste bitte selbst mitbringen.\n\nF · Sport im Sitzen\nIm Bürgerhaus gibt es dienstags leichte Übungen auf Stühlen. Auch mit eingeschränkter Beweglichkeit kann man teilnehmen.\n\nG · Kuchen ohne Milch\nDie Bäckerei am Ufer verkauft samstags Gebäck ohne Milchprodukte. Große Bestellungen bitte bis Donnerstag telefonisch anmelden.\n\nH · Haare schneiden mit Kind\nDer Salon hat donnerstags offene Termine für Eltern mit Kleinkind. Während die Eltern bedient werden, gibt es Spielzeug in Sichtweite.\n\nI · Familienweg im Tierpark\nDer kurze Rundgang am Samstag eignet sich für Kinderwagen. Am Start werden kleine Hefte mit Aufgaben für Geschwister ausgegeben.\n\nJ · Kamera für Einsteiger\nAm Freitag lernen Erwachsene, mit der eigenen Digitalkamera bewegte Personen zu fotografieren. Beginn: 18 Uhr.",
+        "questions": [
+          {
+            "text": "Eine Gruppe von sechs Freunden sucht am Sonntag einen Raum mit Herd und Töpfen zum gemeinsamen Kochen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 3,
+            "clue": "D · Küche leihen. Im Jugendhaus kann man sonntags die Küche für private Kochgruppen bis acht Personen mieten. Geräte sind vorhanden."
+          },
+          {
+            "text": "Eltern suchen einen Platz, an dem ihr zweijähriges Kind am Sonntag über Nacht betreut wird.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Eine Person mit Knieproblemen sucht ein Training, bei dem sie nicht stehen muss.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 5,
+            "clue": "F · Sport im Sitzen. Im Bürgerhaus gibt es dienstags leichte Übungen auf Stühlen. Auch mit eingeschränkter Beweglichkeit kann man teilnehmen."
+          },
+          {
+            "text": "Ein Mann möchte am Wochenende freiwillig im Garten helfen und besitzt keine Geräte.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 0,
+            "clue": "A · Gartenhelfer gesucht. Ein Schulgarten braucht Hilfe beim Pflanzen, jeweils Samstag vormittags. Handschuhe und Werkzeuge werden gestellt."
+          },
+          {
+            "text": "Eine Erwachsene möchte freitagabends üben, mit ihrer Kamera Menschen in Bewegung aufzunehmen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 9,
+            "clue": "J · Kamera für Einsteiger. Am Freitag lernen Erwachsene, mit der eigenen Digitalkamera bewegte Personen zu fotografieren. Beginn: 18 Uhr."
+          },
+          {
+            "text": "Eltern möchten mit einem Baby im Kinderwagen und einem Schulkind am Samstag gemeinsam einen Tierpark besuchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 8,
+            "clue": "I · Familienweg im Tierpark. Der kurze Rundgang am Samstag eignet sich für Kinderwagen. Am Start werden kleine Hefte mit Aufgaben für Geschwister ausgegeben."
+          },
+          {
+            "text": "Eine Mutter sucht einen Friseurtermin, bei dem ihr Kind in der Nähe spielen kann.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 7,
+            "clue": "H · Haare schneiden mit Kind. Der Salon hat donnerstags offene Termine für Eltern mit Kleinkind. Während die Eltern bedient werden, gibt es Spielzeug in Sichtweite."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Sollten Familien feste gemeinsame Essenszeiten vereinbaren?\n\nTarek: Dann hätten wir im Alltag wenigstens einmal Zeit für Gespräche.\n\nAmira: Meine Kinder essen nach dem Training später, das passt für uns.\n\nOlga: Ich finde spontane Treffen angenehmer als eine weitere Pflicht.\n\nRami: Ein gemeinsames Frühstück am Sonntag ist bei uns leicht zu planen.\n\nPia: Auch zwei vereinbarte Abende pro Woche wären ein Anfang.\n\nMia: Meine Schichten ändern sich jede Woche, feste Zeiten wären unrealistisch.\n\nHannes: Mit einem Kalender kann man einen Termin finden, an dem alle da sind.",
+        "questions": [
+          {
+            "text": "Tarek ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Dann hätten wir im Alltag wenigstens einmal Zeit für Gespräche."
+          },
+          {
+            "text": "Amira ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Meine Kinder essen nach dem Training später, das passt für uns."
+          },
+          {
+            "text": "Olga ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Ich finde spontane Treffen angenehmer als eine weitere Pflicht."
+          },
+          {
+            "text": "Rami ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ein gemeinsames Frühstück am Sonntag ist bei uns leicht zu planen."
+          },
+          {
+            "text": "Pia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Auch zwei vereinbarte Abende pro Woche wären ein Anfang."
+          },
+          {
+            "text": "Mia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Meine Schichten ändern sich jede Woche, feste Zeiten wären unrealistisch."
+          },
+          {
+            "text": "Hannes ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Mit einem Kalender kann man einen Termin finden, an dem alle da sind."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Familienzentrum am See\n\nKinderwagen bleiben im Flur vor dem Spielzimmer. Getränke dürfen im Spielzimmer nur in Bechern mit Deckel stehen. Für die Ausleihe von Spielen braucht man einen Ausweis. Am Freitag schließt das Büro eine Stunde früher. Fundsachen bleiben vier Wochen in der Garderobe.",
+        "questions": [
+          {
+            "text": "Wo stehen Kinderwagen?",
+            "options": [
+              "Im Spielzimmer",
+              "Im Flur",
+              "Im Garten"
+            ],
+            "answer": 1,
+            "clue": "Im Flur."
+          },
+          {
+            "text": "Welche Becher sind erlaubt?",
+            "options": [
+              "Offene Glasbecher",
+              "Nur Metallbecher",
+              "Becher mit Deckel"
+            ],
+            "answer": 2,
+            "clue": "Becher mit Deckel."
+          },
+          {
+            "text": "Was braucht man zum Ausleihen?",
+            "options": [
+              "Einen Ausweis",
+              "Eine Jahreskarte fürs Schwimmbad",
+              "Eine Reservierungsnummer"
+            ],
+            "answer": 0,
+            "clue": "Einen Ausweis."
+          },
+          {
+            "text": "Wie lange bleiben Fundsachen dort?",
+            "options": [
+              "Vier Tage",
+              "Bis zum Ende des Jahres",
+              "Vier Wochen"
+            ],
+            "answer": 2,
+            "clue": "Vier Wochen."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 12 · Hören · Familie",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-12/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt endet vor der üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Familienbad. Die Linie 4 fährt heute nur bis Parkschule. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus vor dem Spielplatz. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "Mit einem Taxi vor dem Haupteingang",
+                  "Mit einer anderen Bahn am selben Gleis",
+                  "der Ersatzbus vor dem Spielplatz"
+                ],
+                "answer": 2,
+                "clue": "der Ersatzbus vor dem Spielplatz."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Familienbad. Die Linie 4 fährt heute nur bis Parkschule. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus vor dem Spielplatz. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-12/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Uhrzeit für das Treffen wurde geändert.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Hallo, ich bin es, Eva. Ich rufe wegen unseres Termins an: Familienfoto. Wir können uns fünfzehn statt sechzehn Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Hotellobby. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "den Parkplatz gegenüber",
+                  "die Bushaltestelle an der Ecke",
+                  "die Hotellobby"
+                ],
+                "answer": 2,
+                "clue": "die Hotellobby."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Eva. Ich rufe wegen unseres Termins an: Familienfoto. Wir können uns fünfzehn statt sechzehn Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Hotellobby. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-12/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Ab morgen gelten wieder die üblichen Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag, hier spricht das Team von Kinderladen. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um siebzehn Uhr. Der Grund dafür ist ein Telefonanschluss, der repariert wird. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Lagerfenster. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "ein Telefonanschluss, der repariert wird",
+                  "eine wichtige Lieferung, die noch nicht da ist",
+                  "der Beginn der Ferien"
+                ],
+                "answer": 0,
+                "clue": "ein Telefonanschluss, der repariert wird."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Kinderladen. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um siebzehn Uhr. Der Grund dafür ist ein Telefonanschluss, der repariert wird. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Lagerfenster. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-12/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Für den neuen Termin soll man Unterlagen zuschicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Betreuungsberatung. In unserem Kalender steht bisher: die Beratung am Dienstag. Den Termin müssen wir leider verschieben. Frei wäre Donnerstag um vierzehn. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis elf Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "eine Bestätigung am ursprünglichen Termin",
+                  "einen persönlichen Besuch am selben Abend",
+                  "eine Nachricht bis elf Uhr"
+                ],
+                "answer": 2,
+                "clue": "eine Nachricht bis elf Uhr."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Betreuungsberatung. In unserem Kalender steht bisher: die Beratung am Dienstag. Den Termin müssen wir leider verschieben. Frei wäre Donnerstag um vierzehn. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis elf Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-12/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die ganze Anlage bleibt geschlossen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Schulhof. Heute ist die Rutsche vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis sechzehn Uhr. Als Alternative können Sie Folgendes nutzen: der Platz neben der Turnhalle. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "der Platz neben der Turnhalle",
+                  "die Fläche vor dem Rathaus",
+                  "die Bushaltestelle auf der anderen Straßenseite"
+                ],
+                "answer": 0,
+                "clue": "der Platz neben der Turnhalle."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Schulhof. Heute ist die Rutsche vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis sechzehn Uhr. Als Alternative können Sie Folgendes nutzen: der Platz neben der Turnhalle. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-12/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "der Wunsch nach weniger Parkplätzen",
+                  "ein auslaufender Mietvertrag",
+                  "mehr Platz"
+                ],
+                "answer": 2,
+                "clue": "Der Treff zog wegen mehr Platz in die alte Post."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "Sonntag",
+                  "an jedem Werktag",
+                  "Montag"
+                ],
+                "answer": 2,
+                "clue": "Die offene Beratung ist montags möglich."
+              },
+              {
+                "text": "Wer kann den genannten Raum öffnen?",
+                "options": [
+                  "ein Gast mit einem Besucherausweis",
+                  "die Gruppenleitung",
+                  "das Reinigungsteam"
+                ],
+                "answer": 1,
+                "clue": "Die Spielekammer öffnet nur die Gruppenleitung."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "am Parkplatz",
+                  "in der Cafeteria",
+                  "das Infobrett"
+                ],
+                "answer": 2,
+                "clue": "Heute beginnt die Führung am Infobrett."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "der Elternverein",
+                  "die Besucher selbst",
+                  "eine Versicherung"
+                ],
+                "answer": 0,
+                "clue": "Das Spielmaterial bezahlt der Elternverein."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Treff für Eltern. Zuerst ein Wort zum Standort. Der Treff zog wegen mehr Platz in die alte Post. Für die nächste Woche gibt es schon einen Termin. Die offene Beratung ist montags möglich. Bitte gehen Sie nicht allein in die Räume. Die Spielekammer öffnet nur die Gruppenleitung. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute beginnt die Führung am Infobrett. Eine Frage zu den Kosten kommt oft. Das Spielmaterial bezahlt der Elternverein. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-12/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Die Veranstaltung findet an einem anderen Ort statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja, wir müssen wegen Gewittergefahr in die Sporthalle. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um zwölf Uhr.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Sonntag bleibt gleich. Wir beginnen um zwölf Uhr."
+              },
+              {
+                "text": "Man kann alles bereits am Vortag erledigen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt einen Teller mit."
+              },
+              {
+                "text": "Die Teilnehmer brauchen selbst nichts mitzubringen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt einen Teller mit."
+              },
+              {
+                "text": "Über einen Treffpunkt einigen sich Julia und David nicht.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Das schreibe ich dazu. Sollen wir uns vor dem Geräteraum treffen?"
+              },
+              {
+                "text": "Alle geplanten Programmpunkte finden statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Noch etwas zum Programm: Das Fußballspiel fällt aus."
+              },
+              {
+                "text": "Die beiden erwarten später keine weitere Hilfe.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Ab vierzehn Uhr hilft Paul beim Basteln. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Familienpicknick. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen Gewittergefahr in die Sporthalle. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Sonntag bleibt gleich. Wir beginnen um zwölf Uhr.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt einen Teller mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns vor dem Geräteraum treffen?\n\nJulia: Ja. Noch etwas zum Programm: Das Fußballspiel fällt aus.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab vierzehn Uhr hilft Paul beim Basteln. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-12/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer hat ein Beispiel für eine Terminübersicht mitgebracht?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Im Studio liegt heute ein Kalender mit eingetragenen Terminen."
+              },
+              {
+                "text": "Wer reserviert freitags Zeit für ein kurzes Spiel?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ich spiele mit meinen Kindern jeden Freitag ein kurzes Spiel."
+              },
+              {
+                "text": "Wer hängt Termine an ein Küchengerät?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Unsere wichtigsten Termine hängen an der Kühlschranktür."
+              },
+              {
+                "text": "Wer spricht danach über den Weg zur Arbeit?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Gleich frage ich die Gäste nach ihrem Arbeitsweg."
+              },
+              {
+                "text": "Wer kündigt Verspätungen rechtzeitig an?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ich sage im Voraus Bescheid, wenn ich später nach Hause komme."
+              },
+              {
+                "text": "Wer teilt sich Besorgungen für einen Angehörigen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Meine Schwester und ich wechseln uns beim Einkaufen für unseren Vater ab."
+              },
+              {
+                "text": "Wer stellt ein Urlaubsthema für den Teil nach der Musik vor?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Nach der Musik geht es um gemeinsame Ferien."
+              },
+              {
+                "text": "Wer möchte die Familie im Sommer lieber draußen treffen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Wir treffen uns im Sommer lieber im Garten als in der Wohnung."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Zeit für die Familie. Im Studio liegt heute ein Kalender mit eingetragenen Terminen.\n\nJulia: Danke für die Einladung. Ich spiele mit meinen Kindern jeden Freitag ein kurzes Spiel.\n\nDavid: Ich mache das etwas anders. Unsere wichtigsten Termine hängen an der Kühlschranktür.\n\nModerator: Danke für eure Beispiele. Gleich frage ich die Gäste nach ihrem Arbeitsweg.\n\nJulia: Dazu fällt mir noch etwas aus meinem Alltag ein. Ich sage im Voraus Bescheid, wenn ich später nach Hause komme.\n\nDavid: Für mich spielt auch noch ein anderer Punkt eine Rolle. Meine Schwester und ich wechseln uns beim Einkaufen für unseren Vater ab.\n\nModerator: Wir sind schon fast am Ende der Sendung. Nach der Musik geht es um gemeinsame Ferien.\n\nJulia: Ich möchte zum Abschluss noch eine Sache sagen. Wir treffen uns im Sommer lieber im Garten als in der Wohnung."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 12 · Schreiben · Familie",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: ein Familienpicknick. Schreiben Sie Mina eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (einen Salat vorbereitet und mit den Kindern gebastelt).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: einen gemeinsamen Spielnachmittag.",
+        "model": "Hallo Mina,\n\nschade, dass du nicht mitkommen konntest! Ich habe einen Salat vorbereitet und mit den Kindern gebastelt. Die Kinder hatten ganz verschiedene Ideen für die Papierfiguren. Am Schluss entstanden daraus viele Tiere für ein kleines Theater.\n\nHast du am Sonntag um drei Zeit für einen Spielnachmittag? Bei Regen können wir bei uns in der Küche spielen. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Brauchen Familien jeden Tag gemeinsame Zeit?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Schon eine kurze gemeinsame Mahlzeit kann Raum für Gespräche schaffen. Bei uns erzählen die Kinder am Frühstückstisch oft, was sie beschäftigt.\n\nAllerdings muss man auch die andere Seite sehen. Schichtarbeit kann tägliche Treffen erschweren. Ein wöchentliches gemeinsames Frühstück kann ein Termin sein, den alle rechtzeitig kennen. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: eine Betreuungsberatung. Sie können nicht kommen. Grund dafür: die Betreuung meines Kindes zu Hause. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Mittwochmittag.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich zu Hause mein Kind betreuen muss. Ich bitte Sie um Entschuldigung. Wäre Mittwochmittag ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 12 · Sprechen · Familie",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: einen Spielnachmittag für Familien. Sprechen Sie über diese Punkte:\n• Alter der Kinder\n• Spiele\n• Ort\n• Pausen\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Ein Spiel soll auch ohne Lesen funktionieren. Hast du dafür eine Idee?",
+        "model": "A: Wir planen Spiele für Kinder von fünf bis zehn Jahren.\nB: Gern. Ein Spiel mit Farben funktioniert auch ohne Lesen.\nA: Dann sollten wir noch eine Sache klären. Wir fragen für Samstag beim Familienzentrum an.\nB: Einverstanden. Nach einer halben Stunde machen wir eine gemeinsame Trinkpause.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-12/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Sollen Kinder zu Hause regelmäßig helfen?",
+          "B": "Ist ein Haustier gut für eine Familie?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sollen Kinder zu Hause regelmäßig helfen? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch durfte früher vor dem Essen die Gläser aufstellen. Bei uns helfen viele Kinder mit kleinen Aufgaben im Haushalt.\n\nKinder können Verantwortung lernen und merken, wie Arbeit verteilt wird. Allerdings gibt es auch eine Schwierigkeit. Schwierige Aufgaben können kleine Kinder überfordern. Ich würde zusammen mit dem Kind eine passende Aufgabe auswählen. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Ist ein Haustier gut für eine Familie? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nMit unserem Hund bin ich als Kind öfter draußen gewesen. In meiner Gegend leben viele Familien in Wohnungen ohne eigenen Garten.\n\nEin gemeinsames Tier kann Kinder an regelmäßige Aufgaben gewöhnen. Allerdings gibt es auch eine Schwierigkeit. Die Versorgung kostet Zeit und Geld. Vor der Anschaffung wären für mich ein Zeitplan und die Zustimmung aller wichtig. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Welche Aufgabe passt gut zum Grundschulalter?",
+          "B": "Danke für die Präsentation. Wie könnte die Familie die Aufgaben gerecht verteilen?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche Aufgabe passt gut zum Grundschulalter?\nA: Nach dem Essen kann ein Grundschulkind den eigenen Teller abräumen und die Servietten verteilen.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Wie könnte die Familie die Aufgaben gerecht verteilen?\nA: Wir könnten einen Wochenplan machen und kurze Aufgaben nach der Schule verteilen."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-12/10.mp3",
+          "B": "exam/audio/goethe-b1-12/11.mp3"
+        }
+      }
+    ]
+  }
+}

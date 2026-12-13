@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 8 · Lesen · Medien",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Eine Woche mit Papier\n\nIch verbrachte die Mittagspause früher fast immer mit dem Telefon. Eine Freundin lieh mir einen kurzen Kriminalroman und ich ließ das Telefon eine Woche lang während des Essens in der Tasche. Am ersten Tag vergaß ich das Buch und hörte den Gesprächen am Tisch zu. Am Dienstag las ich fünfzehn Seiten, am Mittwoch kam eine Kollegin dazu und wir gingen spazieren. Freitags musste ich einen Anruf erwarten und nahm das Telefon heraus. Nach der Woche las ich den Roman am Sonntag zu Ende. Seitdem entscheide ich jeden Morgen, ob ich ein Buch einpacke.",
+        "questions": [
+          {
+            "text": "Eine Freundin lieh der Person einen Roman.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Eine Freundin lieh mir einen kurzen Kriminalroman und ich ließ das Telefon eine Woche lang während des Essens in der Tasche."
+          },
+          {
+            "text": "Am ersten Tag hatte die Person das Buch dabei.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Am ersten Tag vergaß ich das Buch und hörte den Gesprächen am Tisch zu."
+          },
+          {
+            "text": "Am Dienstag las die Person fünfzehn Seiten.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Am Dienstag las ich fünfzehn Seiten, am Mittwoch kam eine Kollegin dazu und wir gingen spazieren."
+          },
+          {
+            "text": "Am Mittwoch ging die Person allein spazieren.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Am Dienstag las ich fünfzehn Seiten, am Mittwoch kam eine Kollegin dazu und wir gingen spazieren."
+          },
+          {
+            "text": "Am Freitag wartete die Person auf einen Anruf.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Freitags musste ich einen Anruf erwarten und nahm das Telefon heraus."
+          },
+          {
+            "text": "Die Person beendete den Roman erst am Sonntag.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Nach der Woche las ich den Roman am Sonntag zu Ende."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Radio von Jugendlichen\n\nIm Stadtmuseum entsteht ein Beitrag über Geräusche aus dem Viertel. Jugendliche zwischen zwölf und sechzehn nehmen kurze Interviews auf. Ein eigenes Aufnahmegerät brauchen sie nicht. Bevor jemand veröffentlicht wird, fragt die Gruppe die betreffende Person um Erlaubnis. Der fertige Beitrag läuft im Juni im lokalen Radio. Die Teilnahme ist kostenlos.\n\nText B · Digitale Leihfrist\n\nDie Stadtbibliothek verlängert die Frist für digitale Hörbücher von zwei auf drei Wochen. Ist ein Titel verliehen, kann man ihn im Konto vormerken. Sobald er frei wird, haben Nutzer zwei Tage Zeit, ihn auszuleihen. Die App meldet das automatisch. Wer keinen Bibliotheksausweis besitzt, kann sich vor Ort anmelden.",
+        "questions": [
+          {
+            "text": "A: Wer kann mitmachen?",
+            "options": [
+              "Nur ausgebildete Journalisten",
+              "Jugendliche von zwölf bis sechzehn",
+              "Alle Museumsbesucher"
+            ],
+            "answer": 1,
+            "clue": "Jugendliche von zwölf bis sechzehn."
+          },
+          {
+            "text": "A: Wie geht die Gruppe mit Interviews um?",
+            "options": [
+              "Sie veröffentlicht alle sofort",
+              "Sie fragt vor Veröffentlichung um Erlaubnis",
+              "Sie nimmt ausschließlich im Studio auf"
+            ],
+            "answer": 1,
+            "clue": "Sie fragt vor Veröffentlichung um Erlaubnis."
+          },
+          {
+            "text": "A: Wo läuft der fertige Beitrag?",
+            "options": [
+              "Im lokalen Radio",
+              "Nur im Museum",
+              "Im landesweiten Fernsehen"
+            ],
+            "answer": 0,
+            "clue": "Im lokalen Radio."
+          },
+          {
+            "text": "B: Was wird geändert?",
+            "options": [
+              "Die Ausleihdauer für digitale Hörbücher",
+              "Der Preis aller Ausweise",
+              "Die Öffnungszeit der Bibliothek"
+            ],
+            "answer": 0,
+            "clue": "Die Ausleihdauer für digitale Hörbücher."
+          },
+          {
+            "text": "B: Wie lange bleibt ein freier Titel reserviert?",
+            "options": [
+              "Drei Wochen",
+              "Zwei Tage",
+              "Zwei Wochen"
+            ],
+            "answer": 1,
+            "clue": "Zwei Tage."
+          },
+          {
+            "text": "B: Wo meldet man sich ohne Ausweis an?",
+            "options": [
+              "In einem Buchladen",
+              "In der Bibliothek",
+              "Im Radio"
+            ],
+            "answer": 1,
+            "clue": "In der Bibliothek."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Mietfragen unterwegs\nEin Beratungsbus hält am Dienstag auf dem Bahnhofsvorplatz und erklärt ohne Termin die Nebenkostenabrechnung.\n\nB · Frühstück vor sechs\nDas Bahnhofscafé öffnet werktags um fünf Uhr. Sandwiches können am Vortag zur Abholung bestellt werden.\n\nC · Zeitung im Großdruck\nDie Bibliothek hält eine regionale Wochenzeitung mit großer Schrift bereit. Vorlesen findet jeden Dienstag statt; für die Leihe genügt ein kostenloser Ausweis.\n\nD · Schnittkurs für Interviewaufnahmen\nFreitags lernen Sie, Pausen und Störgeräusche aus Audiointerviews zu schneiden. Eigene Dateien sind willkommen, Computer sind vorhanden.\n\nE · Schach vor der Schule\nIn der Grundschule spielen Kinder ab sieben Jahren freitags um acht Uhr. Figuren und Bretter sind vorhanden.\n\nF · Balkonpflanzen retten\nDie Pflanzenbörse nimmt gesunde Pflanzen an, die jemand aus Platzgründen abgeben möchte. Helfer organisieren ein neues Zuhause.\n\nG · Schwimmen für Erwachsene\nIm Lehrschwimmbecken lernen Erwachsene ohne Erfahrung am Montagabend die Grundlagen. Anmeldung im Bad.\n\nH · Kinderbetreuung am Samstag\nDie Familieninitiative betreut Kinder von drei bis sechs Jahren von neun bis dreizehn Uhr. Anmeldung bis Donnerstag.\n\nI · Tierbetreuung in den Ferien\nWir kommen während Ihres Urlaubs täglich nach Hause und versorgen Katzen. Buchbar ab drei Tagen.\n\nJ · Instrumente mieten\nDas Musikgeschäft vermietet Trompeten für mindestens vier Wochen. Eine Reparatur ist während der Miete im Preis enthalten.",
+        "questions": [
+          {
+            "text": "Ein Erwachsener kann nicht schwimmen und sucht einen Anfängerkurs nach Feierabend.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 6,
+            "clue": "G · Schwimmen für Erwachsene. Im Lehrschwimmbecken lernen Erwachsene ohne Erfahrung am Montagabend die Grundlagen. Anmeldung im Bad."
+          },
+          {
+            "text": "Ein Leser mit schwachen Augen sucht lokale Nachrichten in großer Schrift zum Ausleihen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 2,
+            "clue": "C · Zeitung im Großdruck. Die Bibliothek hält eine regionale Wochenzeitung mit großer Schrift bereit. Vorlesen findet jeden Dienstag statt; für die Leihe genügt ein kostenloser Ausweis."
+          },
+          {
+            "text": "Eine Person zieht in eine kleinere Wohnung und möchte ihre gesunden Balkonpflanzen kostenlos abgeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 5,
+            "clue": "F · Balkonpflanzen retten. Die Pflanzenbörse nimmt gesunde Pflanzen an, die jemand aus Platzgründen abgeben möchte. Helfer organisieren ein neues Zuhause."
+          },
+          {
+            "text": "Eine Anfängerin möchte für einen Monat eine Trompete ausprobieren, ohne eine zu kaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 9,
+            "clue": "J · Instrumente mieten. Das Musikgeschäft vermietet Trompeten für mindestens vier Wochen. Eine Reparatur ist während der Miete im Preis enthalten."
+          },
+          {
+            "text": "Zwei Jugendliche möchten samstagabends im Freien einen stillen Schwarzweißfilm mit Live-Musik sehen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Ein achtjähriges Kind möchte vor dem Unterricht mit anderen Schach spielen und kein Brett mitnehmen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 4,
+            "clue": "E · Schach vor der Schule. In der Grundschule spielen Kinder ab sieben Jahren freitags um acht Uhr. Figuren und Bretter sind vorhanden."
+          },
+          {
+            "text": "Eine Person hat ein Toninterview und möchte störende Geräusche entfernen lernen. Einen Computer kann sie nicht mitbringen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 3,
+            "clue": "D · Schnittkurs für Interviewaufnahmen. Freitags lernen Sie, Pausen und Störgeräusche aus Audiointerviews zu schneiden. Eigene Dateien sind willkommen, Computer sind vorhanden."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Soll an Schulen im Unterricht regelmäßig mit Podcasts gearbeitet werden?\n\nMia: Auch die Klasse könnte selbst eine Folge aufnehmen.\n\nElif: Ich verstehe Inhalte oft besser, wenn ich sie hören kann.\n\nOlga: Ich möchte Audio nur für besondere Projekte verwenden.\n\nNils: Man könnte kurze Folgen besprechen und dazu Fragen stellen.\n\nLeo: Im Klassenzimmer fehlt bereits Zeit für Gespräche.\n\nSelin: Nicht jedes Thema lässt sich ohne Bilder ausreichend erklären.\n\nAmira: Wer etwas nicht versteht, kann einzelne Stellen erneut hören.",
+        "questions": [
+          {
+            "text": "Mia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Auch die Klasse könnte selbst eine Folge aufnehmen."
+          },
+          {
+            "text": "Elif ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ich verstehe Inhalte oft besser, wenn ich sie hören kann."
+          },
+          {
+            "text": "Olga ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Ich möchte Audio nur für besondere Projekte verwenden."
+          },
+          {
+            "text": "Nils ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Man könnte kurze Folgen besprechen und dazu Fragen stellen."
+          },
+          {
+            "text": "Leo ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Im Klassenzimmer fehlt bereits Zeit für Gespräche."
+          },
+          {
+            "text": "Selin ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Nicht jedes Thema lässt sich ohne Bilder ausreichend erklären."
+          },
+          {
+            "text": "Amira ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Wer etwas nicht versteht, kann einzelne Stellen erneut hören."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Studio im Jugendhaus\n\nTermine bucht man am Empfang. Essen ist nur im Vorraum erlaubt. Aufnahmen speichert man auf einem eigenen USB-Stick. Die Mikrofone bleiben an den Haltern. Gruppen ab fünf Personen müssen eine Betreuungsperson benennen.",
+        "questions": [
+          {
+            "text": "Wo bucht man?",
+            "options": [
+              "Im Vorraum",
+              "Im Aufnahmeraum",
+              "Am Empfang"
+            ],
+            "answer": 2,
+            "clue": "Am Empfang."
+          },
+          {
+            "text": "Wohin darf man Essen mitnehmen?",
+            "options": [
+              "An den Mischpultplatz",
+              "Direkt ans Mikrofon",
+              "In den Vorraum"
+            ],
+            "answer": 2,
+            "clue": "In den Vorraum."
+          },
+          {
+            "text": "Worauf werden persönliche Aufnahmen gespeichert?",
+            "options": [
+              "Auf einem Papierbogen",
+              "Auf einem gemeinsam genutzten Telefon",
+              "Auf einem eigenen USB-Stick"
+            ],
+            "answer": 2,
+            "clue": "Auf einem eigenen USB-Stick."
+          },
+          {
+            "text": "Ab wann muss eine Gruppe eine Betreuungsperson benennen?",
+            "options": [
+              "Ab zwei Personen",
+              "Ab zehn Personen",
+              "Ab fünf Personen"
+            ],
+            "answer": 2,
+            "clue": "Ab fünf Personen."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 8 · Hören · Medien",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-08/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt endet vor der üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Medienmeile. Die Linie 2 fährt heute nur bis Funkhaus. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Zeitungskiosk. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "der Ersatzbus am Zeitungskiosk",
+                  "Mit einem Taxi vor dem Haupteingang",
+                  "Mit einer anderen Bahn am selben Gleis"
+                ],
+                "answer": 0,
+                "clue": "der Ersatzbus am Zeitungskiosk."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Medienmeile. Die Linie 2 fährt heute nur bis Funkhaus. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Zeitungskiosk. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-08/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Uhrzeit für das Treffen wurde geändert.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Hallo, ich bin es, Maja. Ich rufe wegen unseres Termins an: Interview. Wir können uns zehn statt elf Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Studiovorraum. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "den Parkplatz gegenüber",
+                  "den Studiovorraum",
+                  "die Bushaltestelle an der Ecke"
+                ],
+                "answer": 1,
+                "clue": "den Studiovorraum."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Maja. Ich rufe wegen unseres Termins an: Interview. Wir können uns zehn statt elf Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Studiovorraum. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-08/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Auch morgen ändern sich die Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag, hier spricht das Team von Fotoladen. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um achtzehn Uhr. Der Grund dafür ist die Umstellung der Drucker. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung an der Rezeption. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "der Beginn der Ferien",
+                  "eine wichtige Lieferung, die noch nicht da ist",
+                  "die Umstellung der Drucker"
+                ],
+                "answer": 2,
+                "clue": "die Umstellung der Drucker."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Fotoladen. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um achtzehn Uhr. Der Grund dafür ist die Umstellung der Drucker. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung an der Rezeption. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-08/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Für den neuen Termin soll man Unterlagen zuschicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Technikberatung. In unserem Kalender steht bisher: die Beratung am Dienstag. Den Termin müssen wir leider verschieben. Frei wäre Montag um zwölf. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis zehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "eine Bestätigung am ursprünglichen Termin",
+                  "einen persönlichen Besuch am selben Abend",
+                  "eine Nachricht bis zehn Uhr"
+                ],
+                "answer": 2,
+                "clue": "eine Nachricht bis zehn Uhr."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Technikberatung. In unserem Kalender steht bisher: die Beratung am Dienstag. Den Termin müssen wir leider verschieben. Frei wäre Montag um zwölf. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis zehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-08/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die übrigen Bereiche sind weiterhin geöffnet.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Museum. Heute ist der Medienraum vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis sechzehn Uhr. Als Alternative können Sie Folgendes nutzen: das Foyer im Neubau. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "die Fläche vor dem Rathaus",
+                  "die Bushaltestelle auf der anderen Straßenseite",
+                  "das Foyer im Neubau"
+                ],
+                "answer": 2,
+                "clue": "das Foyer im Neubau."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Museum. Heute ist der Medienraum vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis sechzehn Uhr. Als Alternative können Sie Folgendes nutzen: das Foyer im Neubau. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-08/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "Feuchtigkeit",
+                  "ein auslaufender Mietvertrag",
+                  "der Wunsch nach weniger Parkplätzen"
+                ],
+                "answer": 0,
+                "clue": "Die Bücherei zog wegen Feuchtigkeit in ein Jugendhaus."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "Sonntag",
+                  "Mittwoch",
+                  "an jedem Werktag"
+                ],
+                "answer": 1,
+                "clue": "Die Einführung in die App ist mittwochs möglich."
+              },
+              {
+                "text": "Wer kann den genannten Raum öffnen?",
+                "options": [
+                  "die Bibliotheksleitung",
+                  "das Reinigungsteam",
+                  "ein Gast mit einem Besucherausweis"
+                ],
+                "answer": 0,
+                "clue": "Das Medienarchiv öffnet nur die Bibliotheksleitung."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "am Parkplatz",
+                  "der Infotisch",
+                  "in der Cafeteria"
+                ],
+                "answer": 1,
+                "clue": "Heute beginnt die Führung am Infotisch."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "eine Versicherung",
+                  "die Besucher selbst",
+                  "das Land"
+                ],
+                "answer": 2,
+                "clue": "Die Computer finanziert das Land."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Bücherei im Bahnhofsviertel. Zuerst ein Wort zum Standort. Die Bücherei zog wegen Feuchtigkeit in ein Jugendhaus. Für die nächste Woche gibt es schon einen Termin. Die Einführung in die App ist mittwochs möglich. Bitte gehen Sie nicht allein in die Räume. Das Medienarchiv öffnet nur die Bibliotheksleitung. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute beginnt die Führung am Infotisch. Eine Frage zu den Kosten kommt oft. Die Computer finanziert das Land. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-08/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Die Veranstaltung findet an einem anderen Ort statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja, wir müssen wegen einer Veranstaltung in die Fußgängerzone. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um acht Uhr.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Samstag bleibt gleich. Wir beginnen um acht Uhr."
+              },
+              {
+                "text": "Die Vorbereitung am Vortag ist an dieser Stelle nicht möglich.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Leider nicht. Es gibt am Freitag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt Kopfhörer mit."
+              },
+              {
+                "text": "Jede Person bringt Kopfhörer mit.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Leider nicht. Es gibt am Freitag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt Kopfhörer mit."
+              },
+              {
+                "text": "Die Gruppe trifft sich am Taxistand.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das schreibe ich dazu. Sollen wir uns am Taxistand treffen?"
+              },
+              {
+                "text": "Ein Programmpunkt wurde gestrichen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Noch etwas zum Programm: Die Szene mit dem Fahrrad fällt aus."
+              },
+              {
+                "text": "Die beiden erwarten später keine weitere Hilfe.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Ab elf Uhr hilft Erik beim Ton. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Dreh im Stadtpark. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen einer Veranstaltung in die Fußgängerzone. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Samstag bleibt gleich. Wir beginnen um acht Uhr.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Es gibt am Freitag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt Kopfhörer mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns am Taxistand treffen?\n\nJulia: Ja. Noch etwas zum Programm: Die Szene mit dem Fahrrad fällt aus.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab elf Uhr hilft Erik beim Ton. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-08/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer fragt nach der Häufigkeit des Nachrichtenkonsums?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Ich frage meine Gäste heute, wie oft sie Nachrichten lesen."
+              },
+              {
+                "text": "Wer informiert sich morgens beim Radfahren?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Morgens höre ich die wichtigsten Meldungen auf dem Rad."
+              },
+              {
+                "text": "Wer nutzt für einen Vergleich zwei gedruckte Quellen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Am liebsten vergleiche ich zwei Zeitungen zum selben Thema."
+              },
+              {
+                "text": "Wer spielt Aussagen von Passanten vor?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: In der Mitte der Sendung spiele ich Stimmen aus der Fußgängerzone ein."
+              },
+              {
+                "text": "Wer schaltet Meldungen vor Arbeitsbeginn ab?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Push-Nachrichten schalte ich vor der Arbeit aus."
+              },
+              {
+                "text": "Wer informiert sich, wer für eine Website verantwortlich ist?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Bei unbekannten Seiten achte ich auf die Angaben zur Redaktion."
+              },
+              {
+                "text": "Wer kündigt Tipps zum Schreiben an eine Redaktion an?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Später klären wir, wie man Leserbriefe schreiben kann."
+              },
+              {
+                "text": "Wer liest längere Texte vor allem an freien Tagen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Für lange Berichte nehme ich mir erst am Wochenende Zeit."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Nachrichten im Alltag. Ich frage meine Gäste heute, wie oft sie Nachrichten lesen.\n\nJulia: Danke für die Einladung. Morgens höre ich die wichtigsten Meldungen auf dem Rad.\n\nDavid: Ich mache das etwas anders. Am liebsten vergleiche ich zwei Zeitungen zum selben Thema.\n\nModerator: Danke für eure Beispiele. In der Mitte der Sendung spiele ich Stimmen aus der Fußgängerzone ein.\n\nJulia: Dazu fällt mir noch etwas aus meinem Alltag ein. Push-Nachrichten schalte ich vor der Arbeit aus.\n\nDavid: Für mich spielt auch noch ein anderer Punkt eine Rolle. Bei unbekannten Seiten achte ich auf die Angaben zur Redaktion.\n\nModerator: Wir sind schon fast am Ende der Sendung. Später klären wir, wie man Leserbriefe schreiben kann.\n\nJulia: Ich möchte zum Abschluss noch eine Sache sagen. Für lange Berichte nehme ich mir erst am Wochenende Zeit."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 8 · Schreiben · Medien",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: einen Besuch im Radiostudio. Schreiben Sie Noah eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (ein Geräusch aufgenommen und beim Schnitt zugesehen).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: ein Interview über den Schulweg.",
+        "model": "Hallo Noah,\n\nschade, dass du nicht mitkommen konntest! Ich habe ein Geräusch aufgenommen und beim Schnitt zugesehen. Im fertigen Beitrag war kaum zu hören, wie laut die Straße neben dem Studio wirklich war. Das hat mich überrascht.\n\nSollen wir am Freitag nach dem Kurs ein kurzes Interview über den Schulweg aufnehmen? Ich kann ein Mikrofon ausleihen. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Sollen Jugendliche Nachrichten über soziale Medien lesen?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Kurze Meldungen können Interesse an Nachrichten wecken. Ich habe über eine App von einem Streik erfahren und den Fahrplan geprüft.\n\nAllerdings muss man auch die andere Seite sehen. Falsche Behauptungen verbreiten sich in sozialen Medien schnell. Die Schule könnte zeigen, wie man eine Meldung mit einer zweiten verlässlichen Quelle überprüft. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: eine Einführung in die Bibliotheks-App. Sie können nicht kommen. Grund dafür: eine kurzfristige Prüfung. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Mittwochvormittag.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich kurzfristig an einer Prüfung teilnehmen muss. Ich bitte Sie um Entschuldigung. Wäre Mittwochvormittag ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 8 · Sprechen · Medien",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: eine kurze Podcastfolge über das Viertel. Sprechen Sie über diese Punkte:\n• Thema\n• Stimmen\n• Aufnahmeort\n• Schnitt\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Ich würde gern auf dem Markt aufnehmen. Wie vermeiden wir dort laute Nebengeräusche?",
+        "model": "A: Wir sprechen über das Leben auf dem Wochenmarkt.\nB: Gern. Wir bitten zwei Händler um ein kurzes Interview.\nA: Dann sollten wir noch eine Sache klären. Für klare Stimmen gehen wir zum Marktende in eine ruhigere Seitenstraße.\nB: Einverstanden. Am Sonntag schneide ich die Aufnahmen auf fünf Minuten.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-08/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Sollten Schulen Smartphones in Pausen verbieten?",
+          "B": "Hörbücher oder gedruckte Bücher?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sollten Schulen Smartphones in Pausen verbieten? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIn meiner Klasse spielten wir öfter Karten, als Handys in der Tasche blieben. In meiner Umgebung haben Schulen sehr unterschiedliche Handyregeln.\n\nWeniger Handys können persönliche Gespräche in der Pause fördern. Allerdings gibt es auch eine Schwierigkeit. Manche müssen erreichbar sein, etwa für ihre Familie. Ich würde klare Bereiche oder Zeiten für die Handynutzung festlegen. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Hörbücher oder gedruckte Bücher? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIm Bus höre ich lieber zu, weil mir beim Lesen schlecht wird. In meiner Heimatstadt bietet die Bibliothek inzwischen beide Formen an.\n\nHörbücher sind bequem, wenn man nebenbei unterwegs ist. Allerdings gibt es auch eine Schwierigkeit. Beim Hören übersehe ich manchmal wichtige Namen. Für Lernmaterial mit Tabellen bevorzuge ich Papier. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Welche Ausnahmen wären sinnvoll?",
+          "B": "Danke für die Präsentation. Für welche Texte ist ein gedrucktes Buch besonders praktisch?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche Ausnahmen wären sinnvoll?\nA: Wer auf einen wichtigen Anruf aus der Familie wartet, sollte im Sekretariat erreichbar bleiben.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Für welche Texte ist ein gedrucktes Buch besonders praktisch?\nA: Bei Texten mit Abbildungen markiere ich gern Stellen und blättere zurück. Dafür nehme ich Papier."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-08/10.mp3",
+          "B": "exam/audio/goethe-b1-08/11.mp3"
+        }
+      }
+    ]
+  }
+}

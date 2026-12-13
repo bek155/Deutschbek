@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 6 · Lesen · Nachhaltigkeit",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Mein Monat ohne neue Kleidung\n\nIm Frühjahr beschloss ich, vier Wochen lang keine neue Kleidung zu kaufen. Auslöser war ein voller Schrank, nicht ein knappes Budget. Zuerst sortierte ich am Küchentisch, was ich seit einem Jahr nicht getragen hatte. Neun Stücke nahm ich zu einem Tauschtag mit. Eine Jacke gefiel einer Besucherin besonders, und ich bekam dafür einen Schal. Ein Paar kaputte Schuhe brachte ich zum Schuster. Die Reparatur war günstiger als gedacht. Nur am letzten Freitag musste ich mir für eine Hochzeit ein Hemd leihen. Nach dem Versuch beschloss ich, vor jedem Kauf zuerst zu Hause nachzusehen.",
+        "questions": [
+          {
+            "text": "Geldmangel war der Grund für den Versuch.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Auslöser war ein voller Schrank, nicht ein knappes Budget."
+          },
+          {
+            "text": "Die Person begann mit dem Sortieren.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Zuerst sortierte ich am Küchentisch, was ich seit einem Jahr nicht getragen hatte."
+          },
+          {
+            "text": "Beim Tauschtag bekam die Person einen Schal.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Eine Jacke gefiel einer Besucherin besonders, und ich bekam dafür einen Schal."
+          },
+          {
+            "text": "Die Schuhe wurden weggeworfen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Ein Paar kaputte Schuhe brachte ich zum Schuster."
+          },
+          {
+            "text": "Die Reparatur war überraschend preiswert.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Die Reparatur war günstiger als gedacht."
+          },
+          {
+            "text": "Für die Hochzeit kaufte die Person ein Hemd.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Nur am letzten Freitag musste ich mir für eine Hochzeit ein Hemd leihen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Gemüse am Abholpunkt\n\nAuf einem Hof bei Celle können Haushalte eine Kiste pro Woche bestellen. Enthalten ist nur Gemüse der Saison. Abholen kann man die Kiste donnerstags an einem Laden, eine Lieferung nach Hause ist nicht vorgesehen. Wer verreist, muss seine Pause spätestens am Montag eintragen. Für Einsteiger gibt es eine Probekiste ohne Vertrag.\n\nText B · Alte Geräte reparieren\n\nIm Bürgerhaus sitzen jeden zweiten Samstag Freiwillige an drei Arbeitstischen. Besucher bringen defekte Lampen oder kleine Haushaltsgeräte mit. Die Freiwilligen zeigen, wie man einen Fehler findet, führen aber keine gewerbliche Reparatur durch. Ersatzteile zahlen die Besucher selbst. Direkt vor Ort kann man keinen Termin für ein späteres Treffen reservieren.",
+        "questions": [
+          {
+            "text": "A: Was enthält die Kiste?",
+            "options": [
+              "Gemüse der Jahreszeit",
+              "Importiertes Obst",
+              "Gefrorene Fertiggerichte"
+            ],
+            "answer": 0,
+            "clue": "Gemüse der Jahreszeit."
+          },
+          {
+            "text": "A: Wo bekommen Kunden die Kiste?",
+            "options": [
+              "Am Bahnhof",
+              "An einem Laden",
+              "Vorm Wohnhaus"
+            ],
+            "answer": 1,
+            "clue": "An einem Laden."
+          },
+          {
+            "text": "A: Wann meldet man die Urlaubspause spätestens?",
+            "options": [
+              "Am Montag",
+              "Am Donnerstag",
+              "Am Mittwoch"
+            ],
+            "answer": 0,
+            "clue": "Am Montag."
+          },
+          {
+            "text": "B: Was tun die Freiwilligen?",
+            "options": [
+              "Geräte gewerblich reparieren",
+              "Bei der Fehlersuche helfen",
+              "Elektrogeräte verkaufen"
+            ],
+            "answer": 1,
+            "clue": "Bei der Fehlersuche helfen."
+          },
+          {
+            "text": "B: Wer zahlt für Ersatzteile?",
+            "options": [
+              "Die Hersteller",
+              "Das Bürgerhaus",
+              "Die Besucher"
+            ],
+            "answer": 2,
+            "clue": "Die Besucher."
+          },
+          {
+            "text": "B: Was geht direkt vor Ort nicht?",
+            "options": [
+              "Einen späteren Termin reservieren",
+              "Eine Lampe mitbringen",
+              "Mit jemandem den Fehler suchen"
+            ],
+            "answer": 0,
+            "clue": "Einen späteren Termin reservieren."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Schach vor der Schule\nIn der Grundschule spielen Kinder ab sieben Jahren freitags um acht Uhr. Figuren und Bretter sind vorhanden.\n\nB · Nähen mit Maschine\nSamstags lernen Anfänger, einen Rock zu kürzen. Nähmaschinen stehen kostenlos bereit; Stoffreste bitte selbst mitbringen.\n\nC · Französische Bücher\nDer Laden am Rathaus kauft gebrauchte französischsprachige Romane. Mittwochs bringt man höchstens zehn Stück vorbei.\n\nD · Bewerbung ohne Kosten\nFreitags prüft eine Ehrenamtliche Lebensläufe für Ausbildungssuchende. Bitte den Entwurf auf Papier mitbringen.\n\nE · Kinderbetreuung am Samstag\nDie Familieninitiative betreut Kinder von drei bis sechs Jahren von neun bis dreizehn Uhr. Anmeldung bis Donnerstag.\n\nF · Sonnenstrom zu Hause\nDie Beratung erklärt Mietern kleine Solarmodule für Balkone. Terminvereinbarung telefonisch, Beratung auch per Video.\n\nG · Schreibtreff am Abend\nAlle zwei Wochen lesen Erwachsene eigene Kurzgeschichten vor und geben sich Rückmeldungen. Treffen: Dienstag um 19 Uhr.\n\nH · Gießen ohne Trinkwasser\nEin Betrieb berät sonntags bei Gartenausstellungen zu Regentonnen für kleine Grundstücke. Bringen Sie einen Plan Ihres Gartens mit.\n\nI · Alte Bettwäsche für Nähgruppen\nDer Verein nimmt bis Freitag saubere Stoffe aus Baumwolle für wiederverwendbare Taschen an. Die Abgabe erfolgt am Hintereingang der Schule.\n\nJ · Tierbetreuung in den Ferien\nWir kommen während Ihres Urlaubs täglich nach Hause und versorgen Katzen. Buchbar ab drei Tagen.",
+        "questions": [
+          {
+            "text": "Eine Person möchte sechs französische Romane am Mittwoch gegen Geld abgeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 2,
+            "clue": "C · Französische Bücher. Der Laden am Rathaus kauft gebrauchte französischsprachige Romane. Mittwochs bringt man höchstens zehn Stück vorbei."
+          },
+          {
+            "text": "Eine Frau möchte wissen, wie sie in ihrem kleinen Garten Regen zum Gießen sammeln kann.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 7,
+            "clue": "H · Gießen ohne Trinkwasser. Ein Betrieb berät sonntags bei Gartenausstellungen zu Regentonnen für kleine Grundstücke. Bringen Sie einen Plan Ihres Gartens mit."
+          },
+          {
+            "text": "Eine junge Frau hat keine Nähmaschine und möchte am Samstag lernen, Kleidung zu kürzen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 1,
+            "clue": "B · Nähen mit Maschine. Samstags lernen Anfänger, einen Rock zu kürzen. Nähmaschinen stehen kostenlos bereit; Stoffreste bitte selbst mitbringen."
+          },
+          {
+            "text": "Eine Firma sucht einen Dienst, der samstags giftige Abfälle in einem Kühllaster abholt.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Jemand hat saubere Bettwäsche aus Baumwolle übrig und möchte, dass sie für neue Produkte verwendet wird.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 8,
+            "clue": "I · Alte Bettwäsche für Nähgruppen. Der Verein nimmt bis Freitag saubere Stoffe aus Baumwolle für wiederverwendbare Taschen an. Die Abgabe erfolgt am Hintereingang der Schule."
+          },
+          {
+            "text": "Ein Paar fährt für eine Woche weg und sucht jemanden, der seine Katze zu Hause füttert.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 9,
+            "clue": "J · Tierbetreuung in den Ferien. Wir kommen während Ihres Urlaubs täglich nach Hause und versorgen Katzen. Buchbar ab drei Tagen."
+          },
+          {
+            "text": "Ein Jugendlicher sucht kostenlose Rückmeldung zu seinem Lebenslauf für eine Ausbildungsstelle.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 3,
+            "clue": "D · Bewerbung ohne Kosten. Freitags prüft eine Ehrenamtliche Lebensläufe für Ausbildungssuchende. Bitte den Entwurf auf Papier mitbringen."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Sollten Stadtfeste nur Mehrweggeschirr nutzen?\n\nKatja: Zuerst sollte man das nur bei großen Festen probieren.\n\nPia: Viele Vereine haben weder Spülmaschine noch Personal.\n\nJens: Wenn alle dieselben Becher benutzen, geht die Rückgabe schnell.\n\nLeo: Die Stadt könnte gemeinsame Rückgabestellen einrichten.\n\nDaniel: Ein Pfand hat bei unserem Straßenfest gut funktioniert.\n\nHannes: Die Abfalleimer wären am Ende des Abends weniger voll.\n\nCeyda: Ehrenamtliche hätten durch die Rückgabe noch mehr Arbeit.",
+        "questions": [
+          {
+            "text": "Katja ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Zuerst sollte man das nur bei großen Festen probieren."
+          },
+          {
+            "text": "Pia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Viele Vereine haben weder Spülmaschine noch Personal."
+          },
+          {
+            "text": "Jens ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Wenn alle dieselben Becher benutzen, geht die Rückgabe schnell."
+          },
+          {
+            "text": "Leo ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Die Stadt könnte gemeinsame Rückgabestellen einrichten."
+          },
+          {
+            "text": "Daniel ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ein Pfand hat bei unserem Straßenfest gut funktioniert."
+          },
+          {
+            "text": "Hannes ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Die Abfalleimer wären am Ende des Abends weniger voll."
+          },
+          {
+            "text": "Ceyda ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Ehrenamtliche hätten durch die Rückgabe noch mehr Arbeit."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Containerplatz am Mühlenweg\n\nDer Platz öffnet samstags um acht Uhr. Kinder bleiben während der Abgabe im Auto. Kartons müssen zusammengefaltet sein. Farben bringt man zum mobilen Sammelwagen am Rathaus. Möbel werden nur zerlegt angenommen.",
+        "questions": [
+          {
+            "text": "Wann öffnet der Platz am Samstag?",
+            "options": [
+              "Um zehn",
+              "Um neun",
+              "Um acht"
+            ],
+            "answer": 2,
+            "clue": "Um acht."
+          },
+          {
+            "text": "Wo bleiben Kinder während der Abgabe?",
+            "options": [
+              "Am Schalter",
+              "Neben dem Container",
+              "Im Auto"
+            ],
+            "answer": 2,
+            "clue": "Im Auto."
+          },
+          {
+            "text": "Wie gibt man Kartons ab?",
+            "options": [
+              "Zusammengefaltet",
+              "Mit Klebeband verschlossen",
+              "In Plastiktüten"
+            ],
+            "answer": 0,
+            "clue": "Zusammengefaltet."
+          },
+          {
+            "text": "Wohin gehören Farben?",
+            "options": [
+              "Zum Möbelcontainer",
+              "Zum Glasbehälter",
+              "Zum Sammelwagen am Rathaus"
+            ],
+            "answer": 2,
+            "clue": "Zum Sammelwagen am Rathaus."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 6 · Hören · Nachhaltigkeit",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-06/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt geht bis zur üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Regionalbahnhof. Die Linie 7 fährt heute nur bis Mühle. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Kiosk. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "Mit einer anderen Bahn am selben Gleis",
+                  "der Ersatzbus am Kiosk",
+                  "Mit einem Taxi vor dem Haupteingang"
+                ],
+                "answer": 1,
+                "clue": "der Ersatzbus am Kiosk."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Regionalbahnhof. Die Linie 7 fährt heute nur bis Mühle. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Kiosk. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-06/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Uhrzeit für das Treffen wurde geändert.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Hallo, ich bin es, Anja. Ich rufe wegen unseres Termins an: Tauschbörse. Wir können uns elf statt zwölf Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Schulhof. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "die Bushaltestelle an der Ecke",
+                  "den Parkplatz gegenüber",
+                  "den Schulhof"
+                ],
+                "answer": 2,
+                "clue": "den Schulhof."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Anja. Ich rufe wegen unseres Termins an: Tauschbörse. Wir können uns elf statt zwölf Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Schulhof. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-06/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Ab morgen gelten wieder die üblichen Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag, hier spricht das Team von Unverpacktladen. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um sechzehn Uhr. Der Grund dafür ist die Lieferung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Seitentor. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "die Lieferung",
+                  "der Beginn der Ferien",
+                  "eine wichtige Lieferung, die noch nicht da ist"
+                ],
+                "answer": 0,
+                "clue": "die Lieferung."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Unverpacktladen. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um sechzehn Uhr. Der Grund dafür ist die Lieferung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Seitentor. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-06/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Man braucht dem Büro keine Unterlagen zu schicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Abfallberatung. In unserem Kalender steht bisher: die Beratung am Mittwoch. Den Termin müssen wir leider verschieben. Frei wäre Donnerstag um zehn. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis dreizehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "eine Nachricht bis dreizehn Uhr",
+                  "eine Bestätigung am ursprünglichen Termin",
+                  "einen persönlichen Besuch am selben Abend"
+                ],
+                "answer": 0,
+                "clue": "eine Nachricht bis dreizehn Uhr."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Abfallberatung. In unserem Kalender steht bisher: die Beratung am Mittwoch. Den Termin müssen wir leider verschieben. Frei wäre Donnerstag um zehn. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis dreizehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-06/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die übrigen Bereiche sind weiterhin geöffnet.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Wertstoffhof. Heute ist der Papiercontainer vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis siebzehn Uhr. Als Alternative können Sie Folgendes nutzen: die Sammelstelle an der Brücke. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "die Fläche vor dem Rathaus",
+                  "die Sammelstelle an der Brücke",
+                  "die Bushaltestelle auf der anderen Straßenseite"
+                ],
+                "answer": 1,
+                "clue": "die Sammelstelle an der Brücke."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Wertstoffhof. Heute ist der Papiercontainer vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis siebzehn Uhr. Als Alternative können Sie Folgendes nutzen: die Sammelstelle an der Brücke. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-06/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "ein auslaufender Mietvertrag",
+                  "hohe Miete",
+                  "der Wunsch nach weniger Parkplätzen"
+                ],
+                "answer": 1,
+                "clue": "Das Lager zog wegen hoher Miete in einen alten Busbahnhof."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "an jedem Werktag",
+                  "Sonntag",
+                  "Samstag"
+                ],
+                "answer": 2,
+                "clue": "Die Einführung ist samstags möglich."
+              },
+              {
+                "text": "Wer kann den genannten Raum öffnen?",
+                "options": [
+                  "das Reinigungsteam",
+                  "ein Gast mit einem Besucherausweis",
+                  "der technische Dienst"
+                ],
+                "answer": 2,
+                "clue": "Den Geräteraum öffnet nur der technische Dienst."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "der Südeingang",
+                  "am Parkplatz",
+                  "in der Cafeteria"
+                ],
+                "answer": 0,
+                "clue": "Heute beginnt die Führung am Südeingang."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "eine Stiftung",
+                  "die Besucher selbst",
+                  "eine Versicherung"
+                ],
+                "answer": 0,
+                "clue": "Die neuen Regale bezahlt eine Stiftung."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Zentrale für Leihgeräte. Zuerst ein Wort zum Standort. Das Lager zog wegen hoher Miete in einen alten Busbahnhof. Für die nächste Woche gibt es schon einen Termin. Die Einführung ist samstags möglich. Bitte gehen Sie nicht allein in die Räume. Den Geräteraum öffnet nur der technische Dienst. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute beginnt die Führung am Südeingang. Eine Frage zu den Kosten kommt oft. Die neuen Regale bezahlt eine Stiftung. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-06/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Die Veranstaltung findet an einem anderen Ort statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja, wir müssen wegen starken Regens in die Markthalle. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um zehn Uhr.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Samstag bleibt gleich. Wir beginnen um zehn Uhr."
+              },
+              {
+                "text": "Man kann alles bereits am Vortag erledigen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Freitag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt ein Preisschild mit."
+              },
+              {
+                "text": "Die Teilnehmer brauchen selbst nichts mitzubringen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Freitag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt ein Preisschild mit."
+              },
+              {
+                "text": "Die Gruppe trifft sich an der Laderampe.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das schreibe ich dazu. Sollen wir uns an der Laderampe treffen?"
+              },
+              {
+                "text": "Alle geplanten Programmpunkte finden statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Noch etwas zum Programm: Der Stand für Pflanzen fällt aus."
+              },
+              {
+                "text": "Ab zwölf Uhr hilft Timo an der Kasse.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Ab zwölf Uhr hilft Timo an der Kasse. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Gebrauchtmarkt. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen starken Regens in die Markthalle. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Samstag bleibt gleich. Wir beginnen um zehn Uhr.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Es gibt am Freitag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt ein Preisschild mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns an der Laderampe treffen?\n\nJulia: Ja. Noch etwas zum Programm: Der Stand für Pflanzen fällt aus.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab zwölf Uhr hilft Timo an der Kasse. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-06/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer liest Fragen von Menschen vor, die außerhalb der Stadt wohnen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Im Studio lese ich heute Fragen von Kundinnen aus dem Umland vor."
+              },
+              {
+                "text": "Wer friert Brot vom Vortag ein?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Zu Hause friere ich übrig gebliebenes Brot ein."
+              },
+              {
+                "text": "Wer wünscht sich, dass Läden Überschüsse regelmäßig weitergeben dürfen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ein Geschäft sollte unverkaufte Lebensmittel täglich anbieten dürfen."
+              },
+              {
+                "text": "Wer erwähnt besonders hohe Abfallmengen nach Festtagen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Unsere Statistik zeigt besonders viel Abfall nach Feiertagen."
+              },
+              {
+                "text": "Wer kauft öfter kleine Mengen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ich kaufe lieber öfter ein, dafür kleinere Mengen."
+              },
+              {
+                "text": "Wer achtet darauf, dass Produkte beim Abholen kalt bleiben?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Bei einem Abholprojekt brauchen wir klare Kühlregeln."
+              },
+              {
+                "text": "Wer nennt zum Schluss eine Telefonnummer?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Gegen Ende gebe ich die Nummer unseres Infotelefons durch."
+              },
+              {
+                "text": "Wer prüft vor der Entsorgung Aussehen und Geruch?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Joghurt prüfe ich vor dem Wegwerfen erst mit den Augen und der Nase."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Lebensmittel retten. Im Studio lese ich heute Fragen von Kundinnen aus dem Umland vor.\n\nDavid: Danke für die Einladung. Zu Hause friere ich übrig gebliebenes Brot ein.\n\nJulia: Ich mache das etwas anders. Ein Geschäft sollte unverkaufte Lebensmittel täglich anbieten dürfen.\n\nModerator: Danke für eure Beispiele. Unsere Statistik zeigt besonders viel Abfall nach Feiertagen.\n\nDavid: Dazu fällt mir noch etwas aus meinem Alltag ein. Ich kaufe lieber öfter ein, dafür kleinere Mengen.\n\nJulia: Für mich spielt auch noch ein anderer Punkt eine Rolle. Bei einem Abholprojekt brauchen wir klare Kühlregeln.\n\nModerator: Wir sind schon fast am Ende der Sendung. Gegen Ende gebe ich die Nummer unseres Infotelefons durch.\n\nDavid: Ich möchte zum Abschluss noch eine Sache sagen. Joghurt prüfe ich vor dem Wegwerfen erst mit den Augen und der Nase."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 6 · Schreiben · Nachhaltigkeit",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: einen Tauschtag. Schreiben Sie Sara eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (eine Lampe abgegeben und dafür zwei Bücher gefunden).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: einen gemeinsamen Reparaturabend.",
+        "model": "Hallo Sara,\n\nschade, dass du nicht mitkommen konntest! Ich habe eine Lampe abgegeben und dafür zwei Bücher gefunden. An einem Tisch konnte man lernen, wie man lockere Schrauben und Kabel überprüft. Das hatte ich dort gar nicht erwartet.\n\nWie wäre es mit einem gemeinsamen Reparaturabend am Freitag um sieben bei mir? Wir könnten zuerst deine Lampe prüfen. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Soll Kleidung in der Schule getauscht werden?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Ein Tausch spart Geld und gibt Sachen ein zweites Leben. Meine Cousine fand beim Schulfest einen Wintermantel.\n\nAllerdings muss man auch die andere Seite sehen. Die Kleidung muss sauber sein und die Organisation braucht Platz. Eine Schule kann einen kleinen Tauschbereich einrichten und feste Abgabetage vereinbaren. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: eine Gebührenberatung am Wertstoffhof. Sie können nicht kommen. Grund dafür: die Betreuung meines Neffen. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Freitagvormittag.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich meinen Neffen betreuen muss. Ich bitte Sie um Entschuldigung. Wäre Freitagvormittag ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 6 · Sprechen · Nachhaltigkeit",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: einen Tauschstand für Schulmaterial. Sprechen Sie über diese Punkte:\n• Platz\n• Regeln\n• Helfer\n• Werbung\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Wie können wir dafür sorgen, dass auch neue Schüler vom Stand erfahren?",
+        "model": "A: Wir stellen den Tisch am Freitag neben die Aula.\nB: Gern. Wir nehmen saubere Hefte und noch brauchbare Stifte an.\nA: Dann sollten wir noch eine Sache klären. Zwei Personen sortieren die Sachen, eine Person begrüßt die Besucher.\nB: Einverstanden. Ich bitte das Schulbüro um eine Ankündigung für neue Schüler.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-06/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Sollten Supermärkte kleinere Packungen anbieten?",
+          "B": "Braucht jede Stadt ein Reparaturcafé?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sollten Supermärkte kleinere Packungen anbieten? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch kaufe in kleinen Mengen und verbrauche dadurch mehr. Viele Läden in meinem Heimatort verkaufen Obst bereits einzeln.\n\nKleine Portionen können verhindern, dass Essen im Müll landet. Allerdings gibt es auch eine Schwierigkeit. Kleine Packungen erzeugen manchmal mehr Abfall. Ich würde kleine Portionen vor allem bei empfindlichen Lebensmitteln anbieten. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Braucht jede Stadt ein Reparaturcafé? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch habe dort gelernt, den Schalter einer Lampe zu wechseln. In meiner Heimatstadt hat bisher nur ein Verein eine offene Werkstatt.\n\nReparaturen verlängern das Leben von Geräten und können Geld sparen. Allerdings gibt es auch eine Schwierigkeit. Für einige Geräte fehlen Ersatzteile. Ein Angebot pro Monat wäre für den Anfang ausreichend. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Für welche Lebensmittel wären kleine Packungen sinnvoll?",
+          "B": "Danke für die Präsentation. Wie würdest du Freiwillige finden?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Für welche Lebensmittel wären kleine Packungen sinnvoll?\nA: Sehr kleine Packungen wären bei frischen Kräutern sinnvoll, weil man oft nur wenig davon braucht.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Wie würdest du Freiwillige finden?\nA: Ich würde in Betrieben und Berufsschulen fragen, ob jemand einmal im Monat Zeit hat."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-06/10.mp3",
+          "B": "exam/audio/goethe-b1-06/11.mp3"
+        }
+      }
+    ]
+  }
+}

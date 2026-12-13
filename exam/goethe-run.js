@@ -1,4 +1,4 @@
-// Deutschbek's original practice variant, using the Goethe B1 module structure.
+// Deutschbek's original practice exams, using the Goethe B1 module structure.
 function runGoetheB1(item, skill, key, back) {
   var practice=EX.mode==="practice";
   var objective=skill==="lesen"||skill==="hoeren";
@@ -23,7 +23,8 @@ function runGoetheB1(item, skill, key, back) {
     }
     return '<fieldset class="exq goethe-question" data-answer="'+i+'"><legend><b>'+label+'</b></legend>'+
       question.options.map(function(option,j){
-        return '<label><input type="radio" name="goethe-'+i+'" value="'+j+'"> <span>'+esc(option)+'</span></label>';
+        var text=question.options.length===3&&!/^[ABC] · /.test(option)?"ABC"[j]+" · "+option:option;
+        return '<label><input type="radio" name="goethe-'+i+'" value="'+j+'"> <span>'+esc(text)+'</span></label>';
       }).join("")+'</fieldset>';
   }
 
@@ -82,7 +83,7 @@ function runGoetheB1(item, skill, key, back) {
   }
 
   view.innerHTML='<section id="goethe-run">'+
-    '<button type="button" class="back" id="goethe-back">‹ Mavzular</button><div class="mt"><h2 lang="de">'+esc(item.title)+'</h2>'+
+    '<button type="button" class="back" id="goethe-back">‹ Variantlar</button><div class="mt"><h2 lang="de">'+esc(item.title)+'</h2>'+
     '<b class="extm" id="goethe-time"></b></div><p class="m">'+(practice?"Mashq rejimi":"Imtihon rejimi")+'</p>'+
     (speaking?'<div class="card"><p id="goethe-prep"></p><button type="button" class="btn alt" id="goethe-speak">Gapirishni boshlash</button></div>':'')+
     (objective?objectiveHtml():speaking?speakingHtml():writingHtml())+

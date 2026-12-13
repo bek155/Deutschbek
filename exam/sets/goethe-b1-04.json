@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 4 · Lesen · Stadtmobilität",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Eine Woche ohne Auto\n\nUnser Auto musste im April in die Werkstatt. Ich dachte, eine Woche ohne Auto wäre vor allem wegen der Einkäufe kompliziert. Deshalb schrieb ich am Montag eine Liste und nahm nur das Nötigste mit dem Bus mit. Am Mittwoch regnete es, und ich kam zu spät in den Sprachkurs. Dafür entdeckte ich am Freitag einen kürzeren Weg durch den Park, auf dem ich mit dem Fahrrad schneller war als mit dem Auto. Am Wochenende mieteten wir für einen größeren Einkauf ein Lastenrad. Seit das Auto wieder funktioniert, benutze ich es hauptsächlich für Ausflüge. Den Weg zum Sprachkurs fahre ich bei gutem Wetter weiterhin mit dem Rad.",
+        "questions": [
+          {
+            "text": "Das Auto war wegen einer Reparatur nicht verfügbar.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Es musste in die Werkstatt."
+          },
+          {
+            "text": "Am Montag kaufte die Person mehr ein als gewöhnlich.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Sie nahm nur das Nötigste mit."
+          },
+          {
+            "text": "Am Mittwoch kam sie verspätet zum Kurs.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Der Regen führte an diesem Tag zur Verspätung."
+          },
+          {
+            "text": "Der Radweg durch den Park war langsamer als die Autofahrt.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Mit dem Rad war sie dort schneller."
+          },
+          {
+            "text": "Für den großen Einkauf lieh sie ein Auto.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Sie mietete ein Lastenrad."
+          },
+          {
+            "text": "Auch nach der Reparatur benutzt sie das Fahrrad für bestimmte Wege.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Bei gutem Wetter fährt sie damit zum Kurs."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Leihfahrräder am Bahnhof\n\nAm Südbahnhof wurden zwölf Leihfahrräder aufgestellt. Freischalten kann man sie mit einer Karte aus dem Informationsbüro oder mit einer App. Die ersten zwanzig Minuten kosten nichts. Anders als bei anderen Stationen können die Räder hier auch am Marktplatz zurückgegeben werden. Im Winter bleibt das Angebot bestehen, solange die Wege nicht vereist sind. Die Stadt sammelt Rückmeldungen, bevor sie weitere Räder bestellt.\n\nText B · Straßenraum vor der Schule\n\nVor einer Grundschule ist die Zufahrt seit dieser Woche von sieben Uhr dreißig bis acht Uhr dreißig für Autos gesperrt. Lieferwagen dürfen danach wieder fahren. Die Schule hofft, dass mehr Kinder zu Fuß kommen. Während des ersten Monats helfen freiwillige Eltern dabei, den Fußweg an zwei Kreuzungen zu sichern. Danach soll geprüft werden, ob die Straßensperre dauerhaft nötig ist.",
+        "questions": [
+          {
+            "text": "A: Was ist außer einer App möglich?",
+            "options": [
+              "Mit Bargeld am Fahrrad bezahlen",
+              "Nur einen Schlüssel zu Hause holen",
+              "Eine Karte vom Informationsbüro verwenden"
+            ],
+            "answer": 2,
+            "clue": "Eine Karte vom Informationsbüro verwenden."
+          },
+          {
+            "text": "A: Wie lange ist die Fahrt zunächst kostenlos?",
+            "options": [
+              "Einen ganzen Tag",
+              "Zwanzig Minuten",
+              "Eine Stunde"
+            ],
+            "answer": 1,
+            "clue": "Zwanzig Minuten."
+          },
+          {
+            "text": "A: Wo darf ein Rad außerdem zurückgegeben werden?",
+            "options": [
+              "An jeder privaten Garage",
+              "Am Marktplatz",
+              "Nur im Rathaus"
+            ],
+            "answer": 1,
+            "clue": "Am Marktplatz."
+          },
+          {
+            "text": "B: Wie lange dauert die morgendliche Sperre?",
+            "options": [
+              "Den ganzen Vormittag",
+              "Einen halben Tag",
+              "Eine Stunde"
+            ],
+            "answer": 2,
+            "clue": "Eine Stunde."
+          },
+          {
+            "text": "B: Wer hilft im ersten Monat?",
+            "options": [
+              "Fahrer von Lieferwagen",
+              "Freiwillige Eltern",
+              "Nur die Schulleitung"
+            ],
+            "answer": 1,
+            "clue": "Freiwillige Eltern."
+          },
+          {
+            "text": "B: Was ist noch nicht entschieden?",
+            "options": [
+              "Wann die Schule morgens beginnt",
+              "Wo die beiden Straßen liegen",
+              "Ob die Sperre dauerhaft bleibt"
+            ],
+            "answer": 2,
+            "clue": "Ob die Sperre dauerhaft bleibt."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Sonnenstrom zu Hause\nDie Beratung erklärt Mietern kleine Solarmodule für Balkone. Terminvereinbarung telefonisch, Beratung auch per Video.\n\nB · Lastenrad aus dem Kiosk\nDas elektrische Lastenrad mit zwei Kindersitzen kann ab Freitag telefonisch gebucht werden. Abholung an der Haltestelle Westring.\n\nC · Probe für den Beruf\nEin Friseursalon bietet an Dienstagen ein eintägiges Praktikum für Jugendliche ab 15 an. Bewerbung per E-Mail.\n\nD · Ausstellung im Dunkeln\nGeführte Museumsbesuche für Erwachsene und Jugendliche ab 14 Jahren. Alle Bereiche sind mit einem Rollstuhl erreichbar.\n\nE · Fahrtraining für den Rollator\nDer Verein übt mit Erwachsenen das Einsteigen in Busse mit Rollator. Der Termin ist dienstags um elf am Betriebshof, ohne Gebühr.\n\nF · Schach vor der Schule\nIn der Grundschule spielen Kinder ab sieben Jahren freitags um acht Uhr. Figuren und Bretter sind vorhanden.\n\nG · Computer ohne Vorkenntnisse\nAn vier Montagvormittagen üben Senioren den Umgang mit Maus und Tastatur. Die Geräte werden gestellt.\n\nH · Kuchen ohne Milch\nDie Bäckerei am Ufer verkauft samstags Gebäck ohne Milchprodukte. Große Bestellungen bitte bis Donnerstag telefonisch anmelden.\n\nI · Kinderbetreuung am Samstag\nDie Familieninitiative betreut Kinder von drei bis sechs Jahren von neun bis dreizehn Uhr. Anmeldung bis Donnerstag.\n\nJ · Konzertkarten tauschen\nWer eine Karte für Freitag besitzt, kann sie am Schalter gegen eine Karte für Samstag tauschen, solange Plätze frei sind.",
+        "questions": [
+          {
+            "text": "Eine sechzehnjährige Schülerin möchte einen Arbeitstag in einem Friseursalon erleben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 2,
+            "clue": "C · Probe für den Beruf. Ein Friseursalon bietet an Dienstagen ein eintägiges Praktikum für Jugendliche ab 15 an. Bewerbung per E-Mail."
+          },
+          {
+            "text": "Eine ältere Frau möchte kostenlos lernen, mit ihrer Gehhilfe selbstständig in einen Bus zu steigen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 4,
+            "clue": "E · Fahrtraining für den Rollator. Der Verein übt mit Erwachsenen das Einsteigen in Busse mit Rollator. Der Termin ist dienstags um elf am Betriebshof, ohne Gebühr."
+          },
+          {
+            "text": "Eine Rentnerin ohne Laptop möchte morgens den Umgang mit einem Computer lernen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 6,
+            "clue": "G · Computer ohne Vorkenntnisse. An vier Montagvormittagen üben Senioren den Umgang mit Maus und Tastatur. Die Geräte werden gestellt."
+          },
+          {
+            "text": "Eine Familie sucht am Samstag einen kostenlosen Kleinbus mit Fahrer für eine Fahrt ins Ausland.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Ein Vater arbeitet samstags bis mittags und braucht Betreuung für seinen vierjährigen Sohn.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 8,
+            "clue": "I · Kinderbetreuung am Samstag. Die Familieninitiative betreut Kinder von drei bis sechs Jahren von neun bis dreizehn Uhr. Anmeldung bis Donnerstag."
+          },
+          {
+            "text": "Ein Vater möchte für einen Ausflug mit zwei kleinen Kindern ein elektrisches Lastenrad reservieren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 1,
+            "clue": "B · Lastenrad aus dem Kiosk. Das elektrische Lastenrad mit zwei Kindersitzen kann ab Freitag telefonisch gebucht werden. Abholung an der Haltestelle Westring."
+          },
+          {
+            "text": "Ein Jugendlicher im Rollstuhl möchte mit seiner erwachsenen Schwester eine Ausstellung besuchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 3,
+            "clue": "D · Ausstellung im Dunkeln. Geführte Museumsbesuche für Erwachsene und Jugendliche ab 14 Jahren. Alle Bereiche sind mit einem Rollstuhl erreichbar."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Sollte der öffentliche Verkehr sonntags kostenlos sein?\n\nMia: Auch an einem einzigen freien Tag könnte man sehen, wie viele Menschen umsteigen.\n\nKatja: So könnten Menschen ohne eigenes Auto öfter Ausflüge machen.\n\nOlga: Ein kostenloser Sonntag wäre ein guter Versuch für Familien.\n\nElif: Die Fahrpreise sind schon niedrig; das Geld wäre anderswo sinnvoller.\n\nRami: Ich würde besonders gerne kurze Wege einmal mit dem Bus ausprobieren.\n\nLeo: Mehr Busse wären mir wichtiger als ein kostenloser Tarif.\n\nTarek: Wenn die Gemeinde damit die Abendlinien kürzt, überzeugt mich der Vorschlag nicht.",
+        "questions": [
+          {
+            "text": "Mia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Auch an einem einzigen freien Tag könnte man sehen, wie viele Menschen umsteigen."
+          },
+          {
+            "text": "Katja ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "So könnten Menschen ohne eigenes Auto öfter Ausflüge machen."
+          },
+          {
+            "text": "Olga ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ein kostenloser Sonntag wäre ein guter Versuch für Familien."
+          },
+          {
+            "text": "Elif ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Die Fahrpreise sind schon niedrig; das Geld wäre anderswo sinnvoller."
+          },
+          {
+            "text": "Rami ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ich würde besonders gerne kurze Wege einmal mit dem Bus ausprobieren."
+          },
+          {
+            "text": "Leo ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Mehr Busse wären mir wichtiger als ein kostenloser Tarif."
+          },
+          {
+            "text": "Tarek ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Wenn die Gemeinde damit die Abendlinien kürzt, überzeugt mich der Vorschlag nicht."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Leihstation · Lastenrad\n\nEin Lastenrad darf maximal vierundzwanzig Stunden ausgeliehen werden. Vor der Fahrt sind Licht und Bremsen zu prüfen. Wenn ein Defekt auffällt, melden Sie ihn sofort über die Station. Kinder dürfen nur angeschnallt auf dem vorgesehenen Sitz mitfahren. Für die Rückgabe muss das Rad eingerastet und der Bildschirm auf „Rückgabe beendet“ kontrolliert werden. Bei Problemen hilft die Hotline bis zwanzig Uhr.",
+        "questions": [
+          {
+            "text": "Wie lange darf man das Rad höchstens behalten?",
+            "options": [
+              "Eine Woche",
+              "Zwei Tage",
+              "Einen Tag"
+            ],
+            "answer": 2,
+            "clue": "Einen Tag."
+          },
+          {
+            "text": "Was prüft man vor der Fahrt?",
+            "options": [
+              "Die Telefonnummer des letzten Nutzers",
+              "Licht und Bremsen",
+              "Den Preis der Räder"
+            ],
+            "answer": 1,
+            "clue": "Licht und Bremsen."
+          },
+          {
+            "text": "Wie dürfen Kinder mitfahren?",
+            "options": [
+              "Stehend in der Box",
+              "Angeschnallt auf dem vorgesehenen Sitz",
+              "Auf dem Gepäckträger ohne Gurt"
+            ],
+            "answer": 1,
+            "clue": "Angeschnallt auf dem vorgesehenen Sitz."
+          },
+          {
+            "text": "Was bestätigt die Rückgabe?",
+            "options": [
+              "Das Ausrichten des Vorderrads",
+              "Die Anzeige „Rückgabe beendet“",
+              "Ein Anruf am folgenden Tag"
+            ],
+            "answer": 1,
+            "clue": "Die Anzeige „Rückgabe beendet“."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 4 · Hören · Stadtmobilität",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-04/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt endet vor der üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Straßenbahn. Die Linie 8 fährt nur bis Markt. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: ein Bus vor dem Rathaus. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "ein Bus vor dem Rathaus",
+                  "Mit einem Taxi vor dem Haupteingang",
+                  "Mit einer anderen Bahn am selben Gleis"
+                ],
+                "answer": 0,
+                "clue": "ein Bus vor dem Rathaus."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Straßenbahn. Die Linie 8 fährt nur bis Markt. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: ein Bus vor dem Rathaus. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-04/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Uhrzeit für das Treffen wurde geändert.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Hallo, ich bin es, Robin. Ich rufe wegen unseres Termins an: Fahrradausflug. Wir können uns schon um neun Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Brücke westlich vom Park. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "die Brücke westlich vom Park",
+                  "den Parkplatz gegenüber",
+                  "die Bushaltestelle an der Ecke"
+                ],
+                "answer": 0,
+                "clue": "die Brücke westlich vom Park."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Robin. Ich rufe wegen unseres Termins an: Fahrradausflug. Wir können uns schon um neun Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Brücke westlich vom Park. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-04/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Ab morgen gelten wieder die üblichen Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag, hier spricht das Team von Fahrkartenbüro. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um sechzehn Uhr. Der Grund dafür ist ein technisches Update. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: den Automaten am Bahnsteig. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "der Beginn der Ferien",
+                  "ein technisches Update",
+                  "eine wichtige Lieferung, die noch nicht da ist"
+                ],
+                "answer": 1,
+                "clue": "ein technisches Update."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Fahrkartenbüro. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um sechzehn Uhr. Der Grund dafür ist ein technisches Update. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: den Automaten am Bahnsteig. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-04/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Man braucht dem Büro keine Unterlagen zu schicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Fahrradinspektion. In unserem Kalender steht bisher: der Termin am Montag. Den Termin müssen wir leider verschieben. Frei wäre Mittwoch um halb vier. Wenn Sie diesen Termin möchten, brauche ich eine Bestätigung bis morgen früh. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "einen persönlichen Besuch am selben Abend",
+                  "eine Bestätigung bis morgen früh",
+                  "eine Bestätigung am ursprünglichen Termin"
+                ],
+                "answer": 1,
+                "clue": "eine Bestätigung bis morgen früh."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Fahrradinspektion. In unserem Kalender steht bisher: der Termin am Montag. Den Termin müssen wir leider verschieben. Frei wäre Mittwoch um halb vier. Wenn Sie diesen Termin möchten, brauche ich eine Bestätigung bis morgen früh. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-04/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die ganze Anlage bleibt geschlossen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Unterführung. Heute ist der Fußgängertunnel vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis achtzehn Uhr. Als Alternative können Sie Folgendes nutzen: die Wege über den Platz. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "die Wege über den Platz",
+                  "die Fläche vor dem Rathaus",
+                  "die Bushaltestelle auf der anderen Straßenseite"
+                ],
+                "answer": 0,
+                "clue": "die Wege über den Platz."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Unterführung. Heute ist der Fußgängertunnel vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis achtzehn Uhr. Als Alternative können Sie Folgendes nutzen: die Wege über den Platz. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-04/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum gibt es das neue Angebot?",
+                "options": [
+                  "zu viele haltende Autos",
+                  "der Wunsch nach weniger Parkplätzen",
+                  "ein auslaufender Mietvertrag"
+                ],
+                "answer": 0,
+                "clue": "Die Station entstand, weil vor der Schule zu viele Autos hielten."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "Sonntag",
+                  "Mittwoch",
+                  "an jedem Werktag"
+                ],
+                "answer": 1,
+                "clue": "Am Mittwoch erklärt eine Frau die Fahrräder kostenlos."
+              },
+              {
+                "text": "Was muss man vorher machen, um das Angebot nutzen zu können?",
+                "options": [
+                  "einen Antrag schreiben",
+                  "eine Karte kaufen",
+                  "eine Einweisung"
+                ],
+                "answer": 2,
+                "clue": "Ein Lastenrad bekommt man nur nach einer kurzen Einweisung."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "am Parkplatz",
+                  "der Wartebereich",
+                  "in der Cafeteria"
+                ],
+                "answer": 1,
+                "clue": "Heute führt der erste Weg zum neuen Wartebereich."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "die Besucher selbst",
+                  "eine Versicherung",
+                  "die Gemeinde"
+                ],
+                "answer": 2,
+                "clue": "Die Umbaukosten trägt die Gemeinde."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Neue Mobilitätsstation. Zuerst ein Wort zum Standort. Die Station entstand, weil vor der Schule zu viele Autos hielten. Für die nächste Woche gibt es schon einen Termin. Am Mittwoch erklärt eine Frau die Fahrräder kostenlos. Bitte gehen Sie nicht allein in die Räume. Ein Lastenrad bekommt man nur nach einer kurzen Einweisung. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute führt der erste Weg zum neuen Wartebereich. Eine Frage zu den Kosten kommt oft. Die Umbaukosten trägt die Gemeinde. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-04/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Die Veranstaltung findet an einem anderen Ort statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja, wir müssen wegen der gesperrten Brücke auf dem Uferweg. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um zehn.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Samstag bleibt gleich. Wir beginnen um zehn."
+              },
+              {
+                "text": "Man kann alles bereits am Vortag erledigen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Die Räder können am Freitag nicht ausgeliehen werden. Sag bitte auch Bescheid: Jede Person nimmt Wasser mit."
+              },
+              {
+                "text": "Jede Person nimmt Wasser mit.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Leider nicht. Die Räder können am Freitag nicht ausgeliehen werden. Sag bitte auch Bescheid: Jede Person nimmt Wasser mit."
+              },
+              {
+                "text": "Über einen Treffpunkt einigen sich Julia und David nicht.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Das schreibe ich dazu. Sollen wir uns am Brunnen neben dem Bahnhof treffen?"
+              },
+              {
+                "text": "Alle geplanten Programmpunkte finden statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Noch etwas zum Programm: Die Strecke durch den Wald entfällt."
+              },
+              {
+                "text": "Ab vierzehn Uhr hilft Nele beim Aufräumen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Ab vierzehn Uhr hilft Nele beim Aufräumen. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Gemeinsame Radtour. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen der gesperrten Brücke auf dem Uferweg. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Samstag bleibt gleich. Wir beginnen um zehn.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Die Räder können am Freitag nicht ausgeliehen werden. Sag bitte auch Bescheid: Jede Person nimmt Wasser mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns am Brunnen neben dem Bahnhof treffen?\n\nJulia: Ja. Noch etwas zum Programm: Die Strecke durch den Wald entfällt.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab vierzehn Uhr hilft Nele beim Aufräumen. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-04/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer fragt nach dem täglichen Weg über den Markt?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Zuerst möchte ich wissen, wer täglich am Marktplatz vorbeifährt."
+              },
+              {
+                "text": "Wer sieht in breiten Radwegen einen Vorteil für Eltern?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ein breiter Radweg würde den Eltern an unserer Schule helfen."
+              },
+              {
+                "text": "Wer muss morgens mit schweren Lieferungen in die Straße?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ich liefere schwere Ware und brauche morgens eine kurze Zufahrt."
+              },
+              {
+                "text": "Wer möchte nur über die jüngste Testphase sprechen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Mich interessieren ausschließlich die Erfahrungen der vergangenen Testwoche."
+              },
+              {
+                "text": "Wer findet den Schutz an Kreuzungen wichtiger als Farbe auf der Straße?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Eine sichere Kreuzung ist wichtiger als eine zusätzliche rote Markierung."
+              },
+              {
+                "text": "Wer wäre mit festen Zeiten für Lieferungen einverstanden?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ich könnte zeitlich begrenzte Lieferfenster akzeptieren."
+              },
+              {
+                "text": "Wer kündigt die Veröffentlichung von Rückmeldungen an?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Am Freitag stelle ich alle Rückmeldungen ins Stadtforum."
+              },
+              {
+                "text": "Wer möchte zuerst den Weg zum Bahnhof ändern?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ich würde zuerst die Strecke bis zum Bahnhof umbauen."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Radwege im Zentrum. Zuerst möchte ich wissen, wer täglich am Marktplatz vorbeifährt.\n\nJulia: Danke für die Einladung. Ein breiter Radweg würde den Eltern an unserer Schule helfen.\n\nDavid: Ich mache das etwas anders. Ich liefere schwere Ware und brauche morgens eine kurze Zufahrt.\n\nModerator: Danke für eure Beispiele. Mich interessieren ausschließlich die Erfahrungen der vergangenen Testwoche.\n\nJulia: Dazu fällt mir noch etwas aus meinem Alltag ein. Eine sichere Kreuzung ist wichtiger als eine zusätzliche rote Markierung.\n\nDavid: Für mich spielt auch noch ein anderer Punkt eine Rolle. Ich könnte zeitlich begrenzte Lieferfenster akzeptieren.\n\nModerator: Wir sind schon fast am Ende der Sendung. Am Freitag stelle ich alle Rückmeldungen ins Stadtforum.\n\nJulia: Ich möchte zum Abschluss noch eine Sache sagen. Ich würde zuerst die Strecke bis zum Bahnhof umbauen."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 4 · Schreiben · Stadtmobilität",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: eine Fahrradtour. Schreiben Sie Jan eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (einen neuen Weg am Fluss ausprobiert).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: nächsten Sonntag gemeinsam am Bahnhof starten.",
+        "model": "Hallo Jan,\n\nschade, dass du nicht mitkommen konntest! Ich habe einen neuen Weg am Fluss ausprobiert und bin das letzte Stück am Wasser entlanggefahren. Der Weg war fast leer. An der alten Brücke haben wir eine Pause gemacht, weil der Blick auf das Wasser dort besonders schön war.\n\nHast du Lust, nächsten Sonntag um zehn mit mir am Bahnhof zu starten? Wir könnten am Fluss eine Pause machen. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Sollten kurze Wege in der Stadt überwiegend zu Fuß zurückgelegt werden?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Viele kurze Wege sind ohne Auto sogar schneller. In meiner Straße warten Autos an drei Ampeln, während man zu Fuß direkt zum Laden kommt.\n\nAllerdings muss man auch die andere Seite sehen. Menschen mit eingeschränkter Mobilität brauchen weiterhin passende Möglichkeiten. Sichere Gehwege und erreichbare Haltestellen können verschiedene Bedürfnisse berücksichtigen. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: eine Fahrsicherheitsstunde. Sie können nicht kommen. Grund dafür: einen Arbeitstermin. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Freitag am frühen Abend.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich einen Arbeitstermin wahrnehmen muss. Ich bitte Sie um Entschuldigung. Wäre Freitag am frühen Abend ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 4 · Sprechen · Stadtmobilität",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: einen Ausflug ohne Auto. Sprechen Sie über diese Punkte:\n• Verkehrsmittel\n• Treffpunkt\n• Kosten\n• Plan bei Regen\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Der Zug um neun ist günstig. Was machen wir, falls er ausfällt?",
+        "model": "A: Wir fahren mit dem Zug um neun und gehen das letzte Stück zu Fuß.\nB: Gern. Treffpunkt ist die Uhr in der Bahnhofshalle.\nA: Dann sollten wir noch eine Sache klären. Wir teilen uns ein Gruppenticket und rechnen die Kosten später ab.\nB: Einverstanden. Bei Regen besuchen wir das Museum neben dem Zielbahnhof.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-04/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Sollten Busse auf kurzen Strecken öfter fahren?",
+          "B": "Ist ein Leihfahrrad besser als ein eigenes Rad?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sollten Busse auf kurzen Strecken öfter fahren? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nMein Abendbus fährt nur einmal pro Stunde und ist oft voll. In meiner Stadt wohnen viele Beschäftigte nah am Zentrum, aber abends gibt es wenige Busse.\n\nEin dichterer Fahrplan könnte auch den Autoverkehr senken. Allerdings gibt es auch eine Schwierigkeit. Häufigere Fahrten kosten der Gemeinde zusätzliches Geld. Ich würde zuerst die Fahrten nach Schichtende verbessern. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Ist ein Leihfahrrad besser als ein eigenes Rad? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nAuf Reisen benutze ich gern Leihfahrräder, zu Hause habe ich mein eigenes. Leihräder stehen in großen Städten oft an Bahnhöfen.\n\nEin geliehenes Rad muss man weder zu Hause abstellen noch reparieren. Allerdings gibt es auch eine Schwierigkeit. Nicht überall sind Leihräder zuverlässig verfügbar. Für tägliche lange Wege würde ich ein eigenes Rad wählen. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Welche Linie sollte zuerst häufiger fahren?",
+          "B": "Danke für die Präsentation. Wie könnte man auch kleine Orte gut versorgen?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche Linie sollte zuerst häufiger fahren?\nA: Die Linie zum Krankenhaus sollte später und häufiger fahren, weil auch dort Schichten abends enden.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Wie könnte man auch kleine Orte gut versorgen?\nA: Eine Station am Bahnhof und eine am Rathaus würden mehrere Wohngebiete erreichen."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-04/10.mp3",
+          "B": "exam/audio/goethe-b1-04/11.mp3"
+        }
+      }
+    ]
+  }
+}

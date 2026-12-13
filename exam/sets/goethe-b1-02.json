@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 2 · Lesen · Nachbarschaft",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Das Fest im Hinterhof\n\nIn unserem Haus kannte ich anfangs nur die Nachbarin aus dem Erdgeschoss. Als die Hausverwaltung einen Brief über ein Hofprojekt verschickte, rechnete ich mit einer langen Sitzung. Tatsächlich trafen wir uns am folgenden Samstag nur eine halbe Stunde. Wir entschieden, ein kleines Fest zu organisieren. Zuerst wollten wir Essen bestellen, aber mehrere Familien boten an, etwas zu kochen. Also kauften wir nur Getränke. Am Festtag regnete es morgens. Trotzdem fand das Fest draußen statt, denn gegen Mittag wurde der Himmel klar. Besonders gut gefiel mir, dass auch Menschen kamen, die sonst wenig Kontakt miteinander haben. Für nächstes Jahr planen wir einen Büchertausch. Das Fest soll diesmal schon im Mai stattfinden.",
+        "questions": [
+          {
+            "text": "Die Verfasserin kannte am Anfang viele Personen im Haus.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Anfangs kannte sie nur die Nachbarin im Erdgeschoss."
+          },
+          {
+            "text": "Die Sitzung dauerte ungefähr dreißig Minuten.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Das Treffen dauerte nur eine halbe Stunde."
+          },
+          {
+            "text": "Die Gruppe bestellte das Essen bei einem Restaurant.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Die Familien kochten selbst; nur Getränke wurden gekauft."
+          },
+          {
+            "text": "Das Fest wurde wegen des Regens abgesagt.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Am Mittag wurde das Wetter besser und es fand draußen statt."
+          },
+          {
+            "text": "Das Fest brachte Nachbarn miteinander ins Gespräch.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Es kamen auch Menschen, die sonst wenig Kontakt hatten."
+          },
+          {
+            "text": "Beim nächsten Fest ist ein Büchertausch geplant.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Für nächstes Jahr ist ein Büchertausch vorgesehen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Treff am Nordplatz\n\nEin leerer Raum am Nordplatz wird ab September als Nachbarschaftstreff genutzt. Statt regelmäßiger Kurse bietet die Stadt zunächst nur offene Stunden an. Am Montag erklären Freiwillige, wie man Anträge online ausfüllt. Am Mittwoch kann jeder Brettspiele mitbringen. Die Teilnahme ist kostenlos. Wer aber den Raum für eine private Feier nutzen möchte, muss eine Gebühr zahlen. Einen Schlüssel erhalten nur Personen, die einen Nutzungstermin vereinbart haben.\n\nText B · Paketfach am Rathaus\n\nVor dem Rathaus steht seit einer Woche ein öffentliches Paketfach. Anders als bei einem Paketshop können Bewohner die Sendungen dort auch spät abends abholen. Um das Fach zu nutzen, muss man sich einmal persönlich im Rathaus registrieren. Danach erhält man für jedes Paket einen neuen Code. Päckchen mit Lebensmitteln werden nicht angenommen. Die Stadt prüft nach sechs Monaten, ob sich ein zweiter Standort am Bahnhof lohnt.",
+        "questions": [
+          {
+            "text": "A: Wie beginnt das Angebot im September?",
+            "options": [
+              "Mit täglichen Sprachkursen",
+              "Nur mit privaten Feiern",
+              "Mit offenen Stunden"
+            ],
+            "answer": 2,
+            "clue": "Mit offenen Stunden."
+          },
+          {
+            "text": "A: Was machen Freiwillige am Montag?",
+            "options": [
+              "Sie helfen bei Onlineformularen",
+              "Sie verkaufen Brettspiele",
+              "Sie organisieren einen Ausflug"
+            ],
+            "answer": 0,
+            "clue": "Sie helfen bei Onlineformularen."
+          },
+          {
+            "text": "A: Wann fällt eine Gebühr an?",
+            "options": [
+              "Beim Nutzen eines Brettspiels",
+              "Beim Besuch der offenen Stunden",
+              "Bei einer privaten Feier"
+            ],
+            "answer": 2,
+            "clue": "Bei einer privaten Feier."
+          },
+          {
+            "text": "B: Was ist ein Vorteil des Paketfachs?",
+            "options": [
+              "Es braucht keinen Code",
+              "Auch spätes Abholen ist möglich",
+              "Lebensmittel werden gekühlt"
+            ],
+            "answer": 1,
+            "clue": "Auch spätes Abholen ist möglich."
+          },
+          {
+            "text": "B: Was muss man zuerst machen?",
+            "options": [
+              "Am Bahnhof einen Schlüssel kaufen",
+              "Ein Paket an die Stadt schicken",
+              "Sich im Rathaus registrieren"
+            ],
+            "answer": 2,
+            "clue": "Sich im Rathaus registrieren."
+          },
+          {
+            "text": "B: Was passiert nach sechs Monaten?",
+            "options": [
+              "Alle Fächer werden geschlossen",
+              "Ein weiterer Standort wird geprüft",
+              "Die Codes werden abgeschafft"
+            ],
+            "answer": 1,
+            "clue": "Ein weiterer Standort wird geprüft."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Chor am Mittwoch\nEin gemischter Chor probt mittwochs um 19 Uhr. Auch Menschen ohne Notenkenntnisse sind willkommen. Das erste Treffen ist kostenlos.\n\nB · Mathe zu Hause\nEine Studentin unterstützt Kinder der Klassen 5 und 6 bei Mathematik. Sie kommt am Donnerstagnachmittag nach Hause.\n\nC · Küche leihen\nIm Jugendhaus kann man sonntags die Küche für private Kochgruppen bis acht Personen mieten. Geräte sind vorhanden.\n\nD · Leichte Tour am Fluss\nGemütliche Wanderung am Sonntag, sechs Kilometer auf ebenem Weg. Hunde sind erlaubt. Bitte Wasser mitbringen.\n\nE · Hofrunde für neue Bewohner\nNeue Mieter treffen am Montag um sieben im Hof ihre Ansprechpartner. Mitgebrachte Kleinkinder können während des Gesprächs in der Spielecke bleiben.\n\nF · Spielplatz gestalten\nDie Gemeinde lädt Jugendliche ab zwölf zu einem Workshop ein. Am Freitag werden Ideen für neue Spielgeräte gesammelt.\n\nG · Sprachspaziergang\nUnterwegs durch den Stadtpark sprechen Erwachsene donnerstags Deutsch. Niveau B1, ohne Anmeldung, auch bei leichtem Regen.\n\nH · Sport im Sitzen\nIm Bürgerhaus gibt es dienstags leichte Übungen auf Stühlen. Auch mit eingeschränkter Beweglichkeit kann man teilnehmen.\n\nI · Rasenmäher im Block\nDie Hausgemeinschaft leiht einen Akkumäher an Bewohner der Gartenstraße aus. Abholung ein Mal im Monat samstags, nur mit Pfand.\n\nJ · Nachtschicht am Empfang\nEin kleines Hotel sucht für Freitag und Samstag von 22 bis 6 Uhr eine Aushilfe. Gute Deutschkenntnisse sind nötig. Berufserfahrung ist nicht erforderlich.",
+        "questions": [
+          {
+            "text": "Eine Person ohne Erfahrung sucht einen Nebenjob, den sie nachts am Wochenende machen kann.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 9,
+            "clue": "J · Nachtschicht am Empfang. Ein kleines Hotel sucht für Freitag und Samstag von 22 bis 6 Uhr eine Aushilfe. Gute Deutschkenntnisse sind nötig. Berufserfahrung ist nicht erforderlich."
+          },
+          {
+            "text": "Eine Bewohnerin der Gartenstraße möchte ihren kleinen Rasen samstags mähen, ohne ein Gerät zu kaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 8,
+            "clue": "I · Rasenmäher im Block. Die Hausgemeinschaft leiht einen Akkumäher an Bewohner der Gartenstraße aus. Abholung ein Mal im Monat samstags, nur mit Pfand."
+          },
+          {
+            "text": "Eine Berufstätige möchte mittwochabends mit anderen singen, obwohl sie keine Noten lesen kann.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 0,
+            "clue": "A · Chor am Mittwoch. Ein gemischter Chor probt mittwochs um 19 Uhr. Auch Menschen ohne Notenkenntnisse sind willkommen. Das erste Treffen ist kostenlos."
+          },
+          {
+            "text": "Ein Vater ist neu im Haus und möchte am Montag mit seinem kleinen Kind zu einem Kennenlerntermin kommen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 4,
+            "clue": "E · Hofrunde für neue Bewohner. Neue Mieter treffen am Montag um sieben im Hof ihre Ansprechpartner. Mitgebrachte Kleinkinder können während des Gesprächs in der Spielecke bleiben."
+          },
+          {
+            "text": "Eine Eigentümerin sucht für Montag einen kostenlosen Rechtsvortrag über Mietverträge in spanischer Sprache.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Ein älterer Mann sucht eine kurze Wanderung ohne Steigungen, zu der er seinen Hund mitnehmen darf.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 3,
+            "clue": "D · Leichte Tour am Fluss. Gemütliche Wanderung am Sonntag, sechs Kilometer auf ebenem Weg. Hunde sind erlaubt. Bitte Wasser mitbringen."
+          },
+          {
+            "text": "Eltern suchen für ihren Sohn in der fünften Klasse Unterstützung beim Rechnen in der eigenen Wohnung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 1,
+            "clue": "B · Mathe zu Hause. Eine Studentin unterstützt Kinder der Klassen 5 und 6 bei Mathematik. Sie kommt am Donnerstagnachmittag nach Hause."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Sollen Nachbarn Gemeinschaftsräume abends länger nutzen dürfen?\n\nRami: Für spätere Treffen gibt es Cafés und andere Orte. Der Hausraum sollte seine gewohnte Schließzeit behalten.\n\nSelin: Ich würde es probeweise einen Monat erlauben und danach die Nachbarn fragen.\n\nDaniel: Viele kommen erst nach der Arbeit nach Hause. Eine Stunde mehr würde ihnen helfen.\n\nMia: Die Reinigung beginnt früh. Für die Hausgemeinschaft wäre eine Verlängerung auf Dauer schwierig.\n\nCeyda: Wenn ab zehn nur noch leise gesprochen wird, könnte der Raum offen bleiben.\n\nJens: In meinem Schlafzimmer hört man jedes Stühlerücken. Die bisherigen Zeiten sind völlig ausreichend.\n\nHannes: Bei Veranstaltungen am Freitag finde ich längere Zeiten sinnvoll. Am Samstag können die meisten länger schlafen.",
+        "questions": [
+          {
+            "text": "Rami ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Für spätere Treffen gibt es Cafés und andere Orte. Der Hausraum sollte seine gewohnte Schließzeit behalten."
+          },
+          {
+            "text": "Selin ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ich würde es probeweise einen Monat erlauben und danach die Nachbarn fragen."
+          },
+          {
+            "text": "Daniel ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Viele kommen erst nach der Arbeit nach Hause. Eine Stunde mehr würde ihnen helfen."
+          },
+          {
+            "text": "Mia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Die Reinigung beginnt früh. Für die Hausgemeinschaft wäre eine Verlängerung auf Dauer schwierig."
+          },
+          {
+            "text": "Ceyda ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Wenn ab zehn nur noch leise gesprochen wird, könnte der Raum offen bleiben."
+          },
+          {
+            "text": "Jens ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "In meinem Schlafzimmer hört man jedes Stühlerücken. Die bisherigen Zeiten sind völlig ausreichend."
+          },
+          {
+            "text": "Hannes ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Bei Veranstaltungen am Freitag finde ich längere Zeiten sinnvoll. Am Samstag können die meisten länger schlafen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Gemeinschaftsraum · Nutzung\n\nReservierungen nimmt das Hausbüro bis spätestens Donnerstag für die folgende Woche an. Der Schlüssel kann am Nutzungstag ab sechzehn Uhr abgeholt werden. Bei einer Feier muss man die Tische selbst aufstellen und wieder an ihren Platz stellen. Der Hof darf für Gespräche genutzt werden, Musik im Freien ist jedoch verboten. Der Schlüssel ist am nächsten Morgen vor neun Uhr in den Briefkasten des Hausbüros zu werfen.",
+        "questions": [
+          {
+            "text": "Bis wann reserviert man für die nächste Woche?",
+            "options": [
+              "Bis Freitagabend",
+              "Bis zum Nutzungstag",
+              "Bis Donnerstag"
+            ],
+            "answer": 2,
+            "clue": "Bis Donnerstag."
+          },
+          {
+            "text": "Ab wann bekommt man den Schlüssel?",
+            "options": [
+              "Am Vortag",
+              "Ab sechzehn Uhr",
+              "Ab vierzehn Uhr"
+            ],
+            "answer": 1,
+            "clue": "Ab sechzehn Uhr."
+          },
+          {
+            "text": "Was ist im Hof erlaubt?",
+            "options": [
+              "Sich zu unterhalten",
+              "Musik abzuspielen",
+              "Lautsprecher aufzustellen"
+            ],
+            "answer": 0,
+            "clue": "Sich zu unterhalten."
+          },
+          {
+            "text": "Wohin kommt der Schlüssel zurück?",
+            "options": [
+              "Zum Hausmeister nach Hause",
+              "Auf einen Tisch im Hof",
+              "In den Briefkasten des Hausbüros"
+            ],
+            "answer": 2,
+            "clue": "In den Briefkasten des Hausbüros."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 2 · Hören · Nachbarschaft",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-02/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt endet vor der üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Bahnhof. Die Linie 4 fährt heute nur bis Rathaus. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Hintereingang. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "Mit einem Taxi vor dem Haupteingang",
+                  "Mit einer anderen Bahn am selben Gleis",
+                  "der Ersatzbus am Hintereingang"
+                ],
+                "answer": 2,
+                "clue": "der Ersatzbus am Hintereingang."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Bahnhof. Die Linie 4 fährt heute nur bis Rathaus. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Hintereingang. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-02/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Das Treffen findet zur ursprünglich vereinbarten Uhrzeit statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Hallo, ich bin es, Emma. Ich rufe wegen unseres Termins an: Praktische Umzugshilfe. Wir können uns schon zehn statt elf Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Seiteneingang. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "die Bushaltestelle an der Ecke",
+                  "den Parkplatz gegenüber",
+                  "den Seiteneingang"
+                ],
+                "answer": 2,
+                "clue": "den Seiteneingang."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Emma. Ich rufe wegen unseres Termins an: Praktische Umzugshilfe. Wir können uns schon zehn statt elf Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Seiteneingang. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-02/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Ab morgen gelten wieder die üblichen Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag, hier spricht das Team von Quartierladen. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um achtzehn Uhr. Der Grund dafür ist die Inventur. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Schließfach. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "eine wichtige Lieferung, die noch nicht da ist",
+                  "die Inventur",
+                  "der Beginn der Ferien"
+                ],
+                "answer": 1,
+                "clue": "die Inventur."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Quartierladen. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um achtzehn Uhr. Der Grund dafür ist die Inventur. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Schließfach. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-02/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Für den neuen Termin soll man Unterlagen zuschicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Stadtteiltermin. In unserem Kalender steht bisher: die Beratung am Freitag. Den Termin müssen wir leider verschieben. Frei wäre Montag um halb drei. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis zwölf. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "eine Nachricht bis zwölf",
+                  "eine Bestätigung am ursprünglichen Termin",
+                  "einen persönlichen Besuch am selben Abend"
+                ],
+                "answer": 0,
+                "clue": "eine Nachricht bis zwölf."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Stadtteiltermin. In unserem Kalender steht bisher: die Beratung am Freitag. Den Termin müssen wir leider verschieben. Frei wäre Montag um halb drei. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis zwölf. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-02/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die übrigen Bereiche sind weiterhin geöffnet.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Innenhof. Heute ist der Spielplatz vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis sechzehn Uhr. Als Alternative können Sie Folgendes nutzen: die Sitzbänke am Eingang. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "die Bushaltestelle auf der anderen Straßenseite",
+                  "die Sitzbänke am Eingang",
+                  "die Fläche vor dem Rathaus"
+                ],
+                "answer": 1,
+                "clue": "die Sitzbänke am Eingang."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Innenhof. Heute ist der Spielplatz vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis sechzehn Uhr. Als Alternative können Sie Folgendes nutzen: die Sitzbänke am Eingang. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-02/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "der Wunsch nach weniger Parkplätzen",
+                  "ein auslaufender Mietvertrag",
+                  "Platzmangel"
+                ],
+                "answer": 2,
+                "clue": "Der Treff zog aus Platzgründen in ein leer stehendes Geschäft."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "an jedem Werktag",
+                  "Dienstag",
+                  "Sonntag"
+                ],
+                "answer": 1,
+                "clue": "Die Beratung am Dienstag ist ohne Anmeldung möglich."
+              },
+              {
+                "text": "Wer kann den genannten Raum öffnen?",
+                "options": [
+                  "das Reinigungsteam",
+                  "ein Gast mit einem Besucherausweis",
+                  "die Aufsicht"
+                ],
+                "answer": 2,
+                "clue": "Den Werkzeugschrank öffnet nur die Aufsicht."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "in der Cafeteria",
+                  "der Hinterhof",
+                  "am Parkplatz"
+                ],
+                "answer": 1,
+                "clue": "Heute beginnt der Rundgang im Hinterhof."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "eine Versicherung",
+                  "die Stadt",
+                  "die Besucher selbst"
+                ],
+                "answer": 1,
+                "clue": "Die Miete bezahlt im ersten Jahr die Stadt."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Projektbüro im Wohnviertel. Zuerst ein Wort zum Standort. Der Treff zog aus Platzgründen in ein leer stehendes Geschäft. Für die nächste Woche gibt es schon einen Termin. Die Beratung am Dienstag ist ohne Anmeldung möglich. Bitte gehen Sie nicht allein in die Räume. Den Werkzeugschrank öffnet nur die Aufsicht. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute beginnt der Rundgang im Hinterhof. Eine Frage zu den Kosten kommt oft. Die Miete bezahlt im ersten Jahr die Stadt. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-02/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Der Ort bleibt wie zuerst geplant.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja, wir müssen wegen des Windes in die Turnhalle. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um elf.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Sonntag bleibt gleich. Wir beginnen um elf."
+              },
+              {
+                "text": "Die Vorbereitung am Vortag ist an dieser Stelle nicht möglich.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt Kleingeld mit."
+              },
+              {
+                "text": "Die Teilnehmer brauchen selbst nichts mitzubringen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt Kleingeld mit."
+              },
+              {
+                "text": "Die Gruppe trifft sich am Haupteingang.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das schreibe ich dazu. Sollen wir uns am Haupteingang treffen?"
+              },
+              {
+                "text": "Alle geplanten Programmpunkte finden statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Noch etwas zum Programm: Den Fahrradstand gibt es aus Platzgründen nicht."
+              },
+              {
+                "text": "Ab dreizehn Uhr hilft Mia am Kuchenstand.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Ab dreizehn Uhr hilft Mia am Kuchenstand. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Flohmarkt im Viertel. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen des Windes in die Turnhalle. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Sonntag bleibt gleich. Wir beginnen um elf.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt Kleingeld mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns am Haupteingang treffen?\n\nJulia: Ja. Noch etwas zum Programm: Den Fahrradstand gibt es aus Platzgründen nicht.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab dreizehn Uhr hilft Mia am Kuchenstand. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-02/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer möchte zuerst die Gründe für das Teilen erfahren?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Ich frage zuerst nach, warum Nachbarn überhaupt Dinge teilen möchten."
+              },
+              {
+                "text": "Wer hat zu Hause zu wenig Stauraum?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Bei mir zu Hause fehlt Platz für selten benutzte Geräte."
+              },
+              {
+                "text": "Wer hält regelmäßige Kontrollen für nötig?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ein Regal braucht eine Person, die es regelmäßig kontrolliert."
+              },
+              {
+                "text": "Wer interessiert sich besonders für große Wohnhäuser?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Mich interessieren vor allem Erfahrungen aus großen Häusern."
+              },
+              {
+                "text": "Wer würde kaputte Dinge sofort aus dem Regal nehmen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Defekte Gegenstände müssen nach meiner Meinung sofort aussortiert werden."
+              },
+              {
+                "text": "Wer findet ein System mit Nummern einfacher?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Eine Namensliste wäre mir zu aufwendig, lieber nutzen wir Nummern."
+              },
+              {
+                "text": "Wer will zum Ende Ideen aus dem Publikum hören?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Am Schluss sammle ich noch Vorschläge aus der Hörerschaft."
+              },
+              {
+                "text": "Wer würde zuerst Bücher zum Teilen anbieten?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ich würde mit Büchern beginnen, weil dabei wenig kaputtgeht."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Leihregal im Wohnhaus. Ich frage zuerst nach, warum Nachbarn überhaupt Dinge teilen möchten.\n\nJulia: Danke für die Einladung. Bei mir zu Hause fehlt Platz für selten benutzte Geräte.\n\nDavid: Ich mache das etwas anders. Ein Regal braucht eine Person, die es regelmäßig kontrolliert.\n\nModerator: Danke für eure Beispiele. Mich interessieren vor allem Erfahrungen aus großen Häusern.\n\nJulia: Dazu fällt mir noch etwas aus meinem Alltag ein. Defekte Gegenstände müssen nach meiner Meinung sofort aussortiert werden.\n\nDavid: Für mich spielt auch noch ein anderer Punkt eine Rolle. Eine Namensliste wäre mir zu aufwendig, lieber nutzen wir Nummern.\n\nModerator: Wir sind schon fast am Ende der Sendung. Am Schluss sammle ich noch Vorschläge aus der Hörerschaft.\n\nJulia: Ich möchte zum Abschluss noch eine Sache sagen. Ich würde mit Büchern beginnen, weil dabei wenig kaputtgeht."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 2 · Schreiben · Nachbarschaft",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: ein Hoffest. Schreiben Sie Alina eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (beim Aufbau geholfen und Nachbarn kennengelernt).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: ein gemeinsames Frühstück im Hof.",
+        "model": "Hallo Alina,\n\nschade, dass du nicht mitkommen konntest! Ich habe beim Aufbau geholfen und Nachbarn kennengelernt. Besonders schön fand ich, dass Nachbarn, die sich bisher nur vom Sehen kannten, lange an einem Tisch saßen.\n\nHast du am Sonntag um zehn Lust auf ein Frühstück im Hof? Ich bringe frische Brötchen mit. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Sollten Nachbarn Geräte teilen?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Nicht jeder braucht für seltene Arbeiten eine eigene Bohrmaschine. In unserem Haus benutzen drei Familien dieselbe Leiter und tragen Termine in einen Kalender ein.\n\nAllerdings muss man auch die andere Seite sehen. Wenn etwas kaputtgeht, muss geklärt sein, wer es repariert. Ein einfacher Plan mit Regeln für Reparaturen und Termine könnte helfen. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: eine Beratung im Hausbüro. Sie können nicht kommen. Grund dafür: eine wichtige Besprechung. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Donnerstagvormittag.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich eine wichtige Besprechung leiten muss. Ich bitte Sie um Entschuldigung. Wäre Donnerstagvormittag ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 2 · Sprechen · Nachbarschaft",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: einen Büchertausch im Hof. Sprechen Sie über diese Punkte:\n• Termin\n• Ort\n• Annahme der Bücher\n• Werbung\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Aus meiner Sicht wäre der Samstagnachmittag günstig. Welche Bücher sollen zugelassen werden?",
+        "model": "A: Am Samstag ab drei haben viele Nachbarn Zeit.\nB: Gern. Wir nehmen gut erhaltene Bücher für Erwachsene und Kinder.\nA: Dann sollten wir noch eine Sache klären. Wir stellen zwei Tische unter das Vordach im Hof.\nB: Einverstanden. Ich hänge eine Einladung am Hauseingang auf.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-02/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Soll jedes Wohnhaus einen Gemeinschaftsraum haben?",
+          "B": "Sind private Autos im Stadtzentrum nötig?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Soll jedes Wohnhaus einen Gemeinschaftsraum haben? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch habe erlebt, wie ein gemeinsamer Raum neue Nachbarn zusammenbringt. Viele Mietshäuser bei uns haben keinen Raum für private Treffen.\n\nEin günstiger Raum ermöglicht Feiern für Menschen mit wenig Platz. Allerdings gibt es auch eine Schwierigkeit. Der Raum braucht klare Regeln, sonst gibt es Streit über Lärm. Ein Raum für mehrere Häuser wäre für mich ein guter Anfang. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sind private Autos im Stadtzentrum nötig? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch fahre meist mit der Bahn, brauche aber für schwere Einkäufe manchmal ein Auto. In meiner Heimatstadt sind einige Läden nur zu Fuß schlecht erreichbar.\n\nWeniger Verkehr im Zentrum macht die Straßen sicherer. Allerdings gibt es auch eine Schwierigkeit. Weniger Autos schaffen Platz, doch manche Personen benötigen Ausnahmen. Ich wünsche mir gute Lieferzonen und erlaubte Fahrten zu Arztpraxen. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Welche Regel würdest du an erster Stelle vereinbaren?",
+          "B": "Danke für die Präsentation. Für wen sollte eine Ausnahme gelten?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche Regel würdest du an erster Stelle vereinbaren?\nA: Für Musik und Aufräumen würde ich feste Zeiten vereinbaren.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Für wen sollte eine Ausnahme gelten?\nA: Menschen mit eingeschränkter Mobilität und Lieferdienste sollten bestimmte Straßen weiter benutzen dürfen."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-02/10.mp3",
+          "B": "exam/audio/goethe-b1-02/11.mp3"
+        }
+      }
+    ]
+  }
+}

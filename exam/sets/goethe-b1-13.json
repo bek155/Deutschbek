@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 13 · Lesen · Kultur",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Die Premiere im kleinen Kino\n\nIm Kulturkalender stand, dass das alte Kino nach einer Renovierung wieder öffnet. Online gab es keine Karten mehr, doch an der Abendkasse wurden noch fünf verkauft. Ich wartete zwanzig Minuten und bekam die letzte. Vor dem Film sprach die Regisseurin über ihre Arbeit, weil der Ton im Saal zunächst nicht funktionierte. Der Film begann deshalb später. Nach der Vorführung blieb ich noch zu einem Gespräch mit Gästen. Auf dem Heimweg nahm ich kein Taxi, sondern wartete auf den Nachtbus. Die nächste Vorstellung habe ich sofort online gebucht.",
+        "questions": [
+          {
+            "text": "Das Kino war renoviert worden.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Im Kulturkalender stand, dass das alte Kino nach einer Renovierung wieder öffnet."
+          },
+          {
+            "text": "Online waren am selben Tag noch viele Karten frei.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Online gab es keine Karten mehr, doch an der Abendkasse wurden noch fünf verkauft."
+          },
+          {
+            "text": "Die Person bekam die letzte Karte an der Abendkasse.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Ich wartete zwanzig Minuten und bekam die letzte."
+          },
+          {
+            "text": "Der Film begann wegen eines technischen Problems später.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Der Film begann deshalb später."
+          },
+          {
+            "text": "Die Person verließ das Kino sofort nach dem Film.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Nach der Vorführung blieb ich noch zu einem Gespräch mit Gästen."
+          },
+          {
+            "text": "Die nächste Karte wurde online gebucht.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Die nächste Vorstellung habe ich sofort online gebucht."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Kunst auf dem Marktplatz\n\nFünf Künstler stellen im Juni Skulpturen auf dem Markt auf. Besucher dürfen die Werke berühren, sollen aber nicht darauf klettern. Samstags finden am Vormittag Kurzführungen statt. Wer den Aufbau sehen will, kann am Freitag ab sechzehn Uhr vorbeikommen. Die Ausstellung endet mit einem Konzert im Rathaus.\n\nText B · Sitzkissen mitbringen\n\nDas Theater zeigt seine Sommerkomödie auf einer Wiese. Es gibt einige Bänke, die ohne Reservierung genutzt werden können. Wer später kommt, sollte ein Sitzkissen mitbringen. Bei Gewitter wechselt das Stück in die Aula. Bereits gekaufte Karten gelten auch dort. Speisen dürfen mitgebracht werden, Glasflaschen aber nicht.",
+        "questions": [
+          {
+            "text": "A: Was dürfen Besucher mit den Werken machen?",
+            "options": [
+              "Sie berühren",
+              "Darauf klettern",
+              "Sie ausleihen"
+            ],
+            "answer": 0,
+            "clue": "Sie berühren."
+          },
+          {
+            "text": "A: Wann gibt es Führungen?",
+            "options": [
+              "Samstags vormittags",
+              "Freitags abends",
+              "Täglich um sechzehn Uhr"
+            ],
+            "answer": 0,
+            "clue": "Samstags vormittags."
+          },
+          {
+            "text": "A: Was findet zum Ende statt?",
+            "options": [
+              "Ein Verkauf auf dem Markt",
+              "Ein Konzert im Rathaus",
+              "Eine Führung im Museum"
+            ],
+            "answer": 1,
+            "clue": "Ein Konzert im Rathaus."
+          },
+          {
+            "text": "B: Was empfiehlt das Theater späten Gästen?",
+            "options": [
+              "Einen eigenen Klappstuhl als Pflicht",
+              "Eine Glasflasche",
+              "Ein Sitzkissen"
+            ],
+            "answer": 2,
+            "clue": "Ein Sitzkissen."
+          },
+          {
+            "text": "B: Wo findet das Stück bei Gewitter statt?",
+            "options": [
+              "Unter den Bäumen",
+              "In der Aula",
+              "Im Rathaus"
+            ],
+            "answer": 1,
+            "clue": "In der Aula."
+          },
+          {
+            "text": "B: Was gilt für vorhandene Karten?",
+            "options": [
+              "Sie gelten auch in der Aula",
+              "Sie werden ungültig",
+              "Sie gelten nur für eine spätere Woche"
+            ],
+            "answer": 0,
+            "clue": "Sie gelten auch in der Aula."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Kuchen ohne Milch\nDie Bäckerei am Ufer verkauft samstags Gebäck ohne Milchprodukte. Große Bestellungen bitte bis Donnerstag telefonisch anmelden.\n\nB · Computer ohne Vorkenntnisse\nAn vier Montagvormittagen üben Senioren den Umgang mit Maus und Tastatur. Die Geräte werden gestellt.\n\nC · Licht für die kleine Bühne\nDas Theater bietet Ehrenamtlichen eine Einweisung in die Beleuchtung an. Nächster Termin: Donnerstag, keine Bühnenerfahrung nötig.\n\nD · Ausstellung im Dunkeln\nGeführte Museumsbesuche für Erwachsene und Jugendliche ab 14 Jahren. Alle Bereiche sind mit einem Rollstuhl erreichbar.\n\nE · Kinderbetreuung am Samstag\nDie Familieninitiative betreut Kinder von drei bis sechs Jahren von neun bis dreizehn Uhr. Anmeldung bis Donnerstag.\n\nF · Museum mit Gebärdensprache\nEine Führung durch die Textilausstellung findet am Sonntag in deutscher Gebärdensprache statt. Plätze müssen bis Freitag reserviert werden.\n\nG · Probe für den Beruf\nEin Friseursalon bietet an Dienstagen ein eintägiges Praktikum für Jugendliche ab 15 an. Bewerbung per E-Mail.\n\nH · Frühstück vor sechs\nDas Bahnhofscafé öffnet werktags um fünf Uhr. Sandwiches können am Vortag zur Abholung bestellt werden.\n\nI · Sport im Sitzen\nIm Bürgerhaus gibt es dienstags leichte Übungen auf Stühlen. Auch mit eingeschränkter Beweglichkeit kann man teilnehmen.\n\nJ · Transport für große Möbel\nEin kleiner Lieferdienst fährt auch sonntagabends. Zwei Personen tragen schwere Möbel bis in die Wohnung.",
+        "questions": [
+          {
+            "text": "Ein Schüler möchte am Montag kostenlos ein Klavier mieten und nach Hause liefern lassen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Eine Rentnerin ohne Laptop möchte morgens den Umgang mit einem Computer lernen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 1,
+            "clue": "B · Computer ohne Vorkenntnisse. An vier Montagvormittagen üben Senioren den Umgang mit Maus und Tastatur. Die Geräte werden gestellt."
+          },
+          {
+            "text": "Ein Jugendlicher im Rollstuhl möchte mit seiner erwachsenen Schwester eine Ausstellung besuchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 3,
+            "clue": "D · Ausstellung im Dunkeln. Geführte Museumsbesuche für Erwachsene und Jugendliche ab 14 Jahren. Alle Bereiche sind mit einem Rollstuhl erreichbar."
+          },
+          {
+            "text": "Eine sechzehnjährige Schülerin möchte einen Arbeitstag in einem Friseursalon erleben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 6,
+            "clue": "G · Probe für den Beruf. Ein Friseursalon bietet an Dienstagen ein eintägiges Praktikum für Jugendliche ab 15 an. Bewerbung per E-Mail."
+          },
+          {
+            "text": "Eine Person möchte bei Theateraufführungen die Lampen bedienen und sucht dafür eine Einführung für Anfänger.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 2,
+            "clue": "C · Licht für die kleine Bühne. Das Theater bietet Ehrenamtlichen eine Einweisung in die Beleuchtung an. Nächster Termin: Donnerstag, keine Bühnenerfahrung nötig."
+          },
+          {
+            "text": "Ein Vater arbeitet samstags bis mittags und braucht Betreuung für seinen vierjährigen Sohn.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 4,
+            "clue": "E · Kinderbetreuung am Samstag. Die Familieninitiative betreut Kinder von drei bis sechs Jahren von neun bis dreizehn Uhr. Anmeldung bis Donnerstag."
+          },
+          {
+            "text": "Zwei gehörlose Besucher möchten sich am Sonntag historische Kleidung erklären lassen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 5,
+            "clue": "F · Museum mit Gebärdensprache. Eine Führung durch die Textilausstellung findet am Sonntag in deutscher Gebärdensprache statt. Plätze müssen bis Freitag reserviert werden."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Sollten Museen einmal pro Woche kostenlos öffnen?\n\nOlga: An einem kostenlosen Tag wäre es im Museum sehr voll.\n\nGreta: Gezielte Rabatte für Jugendliche würden mir genügen.\n\nCeyda: Die Stadt könnte einen Teil der Kosten übernehmen.\n\nMia: Das Museum verliert Einnahmen und müsste Angebote kürzen.\n\nTarek: Ein langer kostenloser Abend würde Beschäftigten entgegenkommen.\n\nSelin: So könnten Familien öfter spontan kommen.\n\nElif: Wer das Haus noch nicht kennt, würde es ohne Eintritt eher ausprobieren.",
+        "questions": [
+          {
+            "text": "Olga ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "An einem kostenlosen Tag wäre es im Museum sehr voll."
+          },
+          {
+            "text": "Greta ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Gezielte Rabatte für Jugendliche würden mir genügen."
+          },
+          {
+            "text": "Ceyda ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Die Stadt könnte einen Teil der Kosten übernehmen."
+          },
+          {
+            "text": "Mia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Das Museum verliert Einnahmen und müsste Angebote kürzen."
+          },
+          {
+            "text": "Tarek ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ein langer kostenloser Abend würde Beschäftigten entgegenkommen."
+          },
+          {
+            "text": "Selin ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "So könnten Familien öfter spontan kommen."
+          },
+          {
+            "text": "Elif ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Wer das Haus noch nicht kennt, würde es ohne Eintritt eher ausprobieren."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Galerie am Fluss\n\nGroße Taschen gibt man in der Garderobe ab. Fotos ohne Blitz sind in Raum eins erlaubt. Führungen beginnen neben der Kasse. Gruppen dürfen im Innenhof essen. Sonntags kann man bis sechzehn Uhr Karten kaufen.",
+        "questions": [
+          {
+            "text": "Wo bleiben große Taschen?",
+            "options": [
+              "Neben dem Kunstwerk",
+              "In der Garderobe",
+              "Vor dem Haus"
+            ],
+            "answer": 1,
+            "clue": "In der Garderobe."
+          },
+          {
+            "text": "Wo darf man ohne Blitz fotografieren?",
+            "options": [
+              "In Raum eins",
+              "In allen Räumen",
+              "Nur in der Garderobe"
+            ],
+            "answer": 0,
+            "clue": "In Raum eins."
+          },
+          {
+            "text": "Wo beginnen Führungen?",
+            "options": [
+              "Auf dem Dach",
+              "Neben der Kasse",
+              "Im Innenhof"
+            ],
+            "answer": 1,
+            "clue": "Neben der Kasse."
+          },
+          {
+            "text": "Bis wann gibt es sonntags Karten?",
+            "options": [
+              "Bis siebzehn Uhr",
+              "Bis sechzehn Uhr",
+              "Bis achtzehn Uhr"
+            ],
+            "answer": 1,
+            "clue": "Bis sechzehn Uhr."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 13 · Hören · Kultur",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-13/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt geht bis zur üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Theaterplatz. Die Linie 6 fährt heute nur bis Oper. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Bühneneingang. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "der Ersatzbus am Bühneneingang",
+                  "Mit einer anderen Bahn am selben Gleis",
+                  "Mit einem Taxi vor dem Haupteingang"
+                ],
+                "answer": 0,
+                "clue": "der Ersatzbus am Bühneneingang."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Theaterplatz. Die Linie 6 fährt heute nur bis Oper. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Bühneneingang. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-13/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Uhrzeit für das Treffen wurde geändert.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Hallo, ich bin es, Pia. Ich rufe wegen unseres Termins an: Chorprobe. Wir können uns achtzehn statt neunzehn Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Garderobe. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "die Bushaltestelle an der Ecke",
+                  "den Parkplatz gegenüber",
+                  "die Garderobe"
+                ],
+                "answer": 2,
+                "clue": "die Garderobe."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Pia. Ich rufe wegen unseres Termins an: Chorprobe. Wir können uns achtzehn statt neunzehn Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Garderobe. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-13/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Ab morgen gelten wieder die üblichen Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag, hier spricht das Team von Kartenbüro. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um sechzehn Uhr. Der Grund dafür ist eine technische Umstellung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Portierfenster. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "eine wichtige Lieferung, die noch nicht da ist",
+                  "der Beginn der Ferien",
+                  "eine technische Umstellung"
+                ],
+                "answer": 2,
+                "clue": "eine technische Umstellung."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Kartenbüro. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um sechzehn Uhr. Der Grund dafür ist eine technische Umstellung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Portierfenster. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-13/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Für den neuen Termin soll man Unterlagen zuschicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Museumsgespräch. In unserem Kalender steht bisher: die Beratung am Donnerstag. Den Termin müssen wir leider verschieben. Frei wäre Freitag um zehn. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis siebzehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "eine Bestätigung am ursprünglichen Termin",
+                  "einen persönlichen Besuch am selben Abend",
+                  "eine Nachricht bis siebzehn Uhr"
+                ],
+                "answer": 2,
+                "clue": "eine Nachricht bis siebzehn Uhr."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Museumsgespräch. In unserem Kalender steht bisher: die Beratung am Donnerstag. Den Termin müssen wir leider verschieben. Frei wäre Freitag um zehn. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis siebzehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-13/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die übrigen Bereiche sind weiterhin geöffnet.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Stadttheater. Heute ist der obere Saal vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis fünfzehn Uhr. Als Alternative können Sie Folgendes nutzen: das Foyer an der Kasse. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "die Bushaltestelle auf der anderen Straßenseite",
+                  "die Fläche vor dem Rathaus",
+                  "das Foyer an der Kasse"
+                ],
+                "answer": 2,
+                "clue": "das Foyer an der Kasse."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Stadttheater. Heute ist der obere Saal vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis fünfzehn Uhr. Als Alternative können Sie Folgendes nutzen: das Foyer an der Kasse. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-13/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "ein auslaufender Mietvertrag",
+                  "Renovierung",
+                  "der Wunsch nach weniger Parkplätzen"
+                ],
+                "answer": 1,
+                "clue": "Die Werkstatt zog wegen Renovierung ins Hinterhaus."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "Mittwoch",
+                  "an jedem Werktag",
+                  "Sonntag"
+                ],
+                "answer": 0,
+                "clue": "Die Einführung ist mittwochs möglich."
+              },
+              {
+                "text": "Wer kann den genannten Raum öffnen?",
+                "options": [
+                  "der Techniker",
+                  "ein Gast mit einem Besucherausweis",
+                  "das Reinigungsteam"
+                ],
+                "answer": 0,
+                "clue": "Den Lagerraum öffnet nur der Techniker."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "die Kasse",
+                  "am Parkplatz",
+                  "in der Cafeteria"
+                ],
+                "answer": 0,
+                "clue": "Heute beginnt die Führung an der Kasse."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "ein Freundeskreis",
+                  "die Besucher selbst",
+                  "eine Versicherung"
+                ],
+                "answer": 0,
+                "clue": "Die Programmhefte bezahlt ein Freundeskreis."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Stadtgalerie. Zuerst ein Wort zum Standort. Die Werkstatt zog wegen Renovierung ins Hinterhaus. Für die nächste Woche gibt es schon einen Termin. Die Einführung ist mittwochs möglich. Bitte gehen Sie nicht allein in die Räume. Den Lagerraum öffnet nur der Techniker. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute beginnt die Führung an der Kasse. Eine Frage zu den Kosten kommt oft. Die Programmhefte bezahlt ein Freundeskreis. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-13/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Die Veranstaltung findet an einem anderen Ort statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja, wir müssen wegen der Kälte ins Bürgerhaus. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um achtzehn Uhr.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Freitag bleibt gleich. Wir beginnen um achtzehn Uhr."
+              },
+              {
+                "text": "Man kann alles bereits am Vortag erledigen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Donnerstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt einen Notenständer mit."
+              },
+              {
+                "text": "Jede Person bringt einen Notenständer mit.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Leider nicht. Es gibt am Donnerstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt einen Notenständer mit."
+              },
+              {
+                "text": "Die Gruppe trifft sich an der Seitentreppe.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das schreibe ich dazu. Sollen wir uns an der Seitentreppe treffen?"
+              },
+              {
+                "text": "Ein Programmpunkt wurde gestrichen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Noch etwas zum Programm: Die Probe auf dem Platz fällt aus."
+              },
+              {
+                "text": "Die beiden erwarten später keine weitere Hilfe.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Ab neunzehn Uhr hilft Pia am Eingang. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Konzert der Musikschule. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen der Kälte ins Bürgerhaus. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Freitag bleibt gleich. Wir beginnen um achtzehn Uhr.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Es gibt am Donnerstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt einen Notenständer mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns an der Seitentreppe treffen?\n\nJulia: Ja. Noch etwas zum Programm: Die Probe auf dem Platz fällt aus.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab neunzehn Uhr hilft Pia am Eingang. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-13/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer nennt Plätze, an denen ohne feste Gruppe aufgetreten werden kann?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Zu Beginn der Sendung nenne ich Orte mit freien Bühnen."
+              },
+              {
+                "text": "Wer würde ein leer stehendes Gebäude für Musikveranstaltungen öffnen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ich würde eine leere Halle für Konzerte nutzen."
+              },
+              {
+                "text": "Wer wünscht gemeinsame Theaterprojekte mit dem Unterricht?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ein Theater sollte mit Schulen gemeinsame Projekte machen."
+              },
+              {
+                "text": "Wer kündigt ein Hörbeispiel nach der Unterbrechung an?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Nach der Pause hören wir einen kurzen Ausschnitt aus einer Probe."
+              },
+              {
+                "text": "Wer kann nach späten Konzerten schlecht mit dem Bus heimfahren?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Für Konzerte am Abend fehlt mir ein später Bus."
+              },
+              {
+                "text": "Wer berichtet von einem Angebot für kostenloses Arbeitsmaterial?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: In meiner Stadt können Künstler Material kostenlos ausleihen."
+              },
+              {
+                "text": "Wer geht später auf Fragen zu Veranstaltungsterminen ein?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Danach beantworten wir Fragen zum Kulturkalender."
+              },
+              {
+                "text": "Wer wünscht Kunst, die man vom Gehweg aus sehen kann?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ich hätte gern mehr Ausstellungen in Schaufenstern."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Kultur in kleinen Städten. Zu Beginn der Sendung nenne ich Orte mit freien Bühnen.\n\nJulia: Danke für die Einladung. Ich würde eine leere Halle für Konzerte nutzen.\n\nDavid: Ich mache das etwas anders. Ein Theater sollte mit Schulen gemeinsame Projekte machen.\n\nModerator: Danke für eure Beispiele. Nach der Pause hören wir einen kurzen Ausschnitt aus einer Probe.\n\nJulia: Dazu fällt mir noch etwas aus meinem Alltag ein. Für Konzerte am Abend fehlt mir ein später Bus.\n\nDavid: Für mich spielt auch noch ein anderer Punkt eine Rolle. In meiner Stadt können Künstler Material kostenlos ausleihen.\n\nModerator: Wir sind schon fast am Ende der Sendung. Danach beantworten wir Fragen zum Kulturkalender.\n\nJulia: Ich möchte zum Abschluss noch eine Sache sagen. Ich hätte gern mehr Ausstellungen in Schaufenstern."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 13 · Schreiben · Kultur",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: eine Kinopremiere. Schreiben Sie Leyla eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (an der Abendkasse gewartet und die Regisseurin gehört).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: einen Besuch im Freiluftkino.",
+        "model": "Hallo Leyla,\n\nschade, dass du nicht mitkommen konntest! Ich habe an der Abendkasse gewartet und die Regisseurin gehört. Mir gefiel besonders, wie offen die Regisseurin über eine Szene sprach, die erst beim letzten Versuch funktioniert hatte.\n\nHast du am Freitag um acht Lust aufs Freiluftkino? Ich könnte vorher zwei Plätze reservieren. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Soll es mehr günstige Kulturangebote geben?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Kleine Preise erleichtern jungen Menschen den ersten Besuch. Ich ging während meiner Ausbildung oft am ermäßigten Dienstag ins Theater.\n\nAllerdings muss man auch die andere Seite sehen. Die Veranstalter müssen trotzdem Personal und Technik bezahlen. Ein günstiger Nachmittag pro Monat wäre für Besucher und Veranstalter leichter planbar. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: einen Termin für eine Museumsführung. Sie können nicht kommen. Grund dafür: eine Schicht im Betrieb. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Samstagnachmittag.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich im Betrieb eine Schicht übernehmen muss. Ich bitte Sie um Entschuldigung. Wäre Samstagnachmittag ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 13 · Sprechen · Kultur",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: einen Filmabend im Sprachkurs. Sprechen Sie über diese Punkte:\n• Film\n• Sprache\n• Raum\n• kurze Diskussion\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Können wir einen Film mit deutschen Untertiteln auswählen?",
+        "model": "A: Ich schlage eine kurze Komödie über einen Umzug vor.\nB: Gern. Deutsche Untertitel helfen den Teilnehmern beim Zuhören.\nA: Dann sollten wir noch eine Sache klären. Wir buchen den Raum mit dem Projektor für Freitag.\nB: Einverstanden. Nach dem Film sammelt jede Gruppe Fragen zu einer Szene.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-13/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Soll man im Museum Führungen nutzen?",
+          "B": "Soll Kultur auch in Parks angeboten werden?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Soll man im Museum Führungen nutzen? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nBei einer Führung verstand ich, warum ein Bild mehrfach übermalt wurde. In meiner Heimatstadt gibt es am Wochenende Führungen in mehreren Museen.\n\nEin Guide kann auf Details hinweisen und Rückfragen beantworten. Allerdings gibt es auch eine Schwierigkeit. Ich möchte bei manchen Werken selbst entscheiden, wie lange ich bleibe. Ich würde nur den ersten Teil geführt ansehen und danach selbst weitergehen. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Soll Kultur auch in Parks angeboten werden? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nBei uns hat ein Konzert im Park Menschen erreicht, die selten ins Theater gehen. In meiner Stadt gibt es im Sommer einige Veranstaltungen auf Wiesen und Plätzen.\n\nKonzerte draußen machen Kultur leichter zugänglich. Allerdings gibt es auch eine Schwierigkeit. Regen und Lärm sind dort schwer planbar. Die Stadt sollte vorher Ort, Lautstärke und eine Regenlösung festlegen. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Welche Informationen helfen vor einem Museumsbesuch?",
+          "B": "Danke für die Präsentation. Wie würdest du die Anwohner einbeziehen?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche Informationen helfen vor einem Museumsbesuch?\nA: Ein Plan mit Öffnungszeiten und einem Hinweis auf die wichtigsten Werke würde mir helfen.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Wie würdest du die Anwohner einbeziehen?\nA: Ich würde Nachbarn früh informieren und sie bei der Wahl der Endzeit mitreden lassen."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-13/10.mp3",
+          "B": "exam/audio/goethe-b1-13/11.mp3"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 9 · Lesen · Reisen",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Ein Wochenende ohne Auto\n\nFür einen Kurzurlaub buchte ich zuerst ein Hotel direkt am Bahnhof, obwohl Freunde mir ein günstigeres Haus außerhalb empfohlen hatten. Am Samstag wollte ich zum See fahren, aber der erste Bus fiel aus. Eine Mitarbeiterin am Bahnhof riet mir, zuerst die Altstadt zu besuchen. Dort blieb ich bis mittags und aß auf dem Markt. Nachmittags fuhr ich mit einem geliehenen Fahrrad zum See. Es war weiter als erwartet. Für den Rückweg durfte ich das Rad kostenlos in der Regionalbahn mitnehmen. Am Sonntag regnete es. Statt einer Wanderung besuchte ich ein kleines Museum. Das nächste Mal möchte ich die Fahrradroute vor der Reise ansehen.",
+        "questions": [
+          {
+            "text": "Das Hotel lag direkt am Bahnhof.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Für einen Kurzurlaub buchte ich zuerst ein Hotel direkt am Bahnhof, obwohl Freunde mir ein günstigeres Haus außerhalb empfohlen hatten."
+          },
+          {
+            "text": "Der erste Bus zum See kam pünktlich.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Am Samstag wollte ich zum See fahren, aber der erste Bus fiel aus."
+          },
+          {
+            "text": "Eine Mitarbeiterin empfahl zunächst die Altstadt.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Eine Mitarbeiterin am Bahnhof riet mir, zuerst die Altstadt zu besuchen."
+          },
+          {
+            "text": "Die Person fuhr mit dem eigenen Rad.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Nachmittags fuhr ich mit einem geliehenen Fahrrad zum See."
+          },
+          {
+            "text": "Die Bahn verlangte für das Rad einen Aufpreis.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Für den Rückweg durfte ich das Rad kostenlos in der Regionalbahn mitnehmen."
+          },
+          {
+            "text": "Am Sonntag ging die Person ins Museum.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Statt einer Wanderung besuchte ich ein kleines Museum."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Wanderbus in der Region\n\nIm Juli fährt am Wochenende ein zusätzlicher Bus vom Bahnhof zum Naturpark. Wer Fahrräder mitnehmen will, reserviert bis Freitag online. Für Fußgänger genügt die normale Tageskarte. Bei Unwetter fällt der Bus aus, was morgens auf der Website steht. Die letzte Fahrt zurück beginnt um achtzehn Uhr am Besucherzentrum.\n\nText B · Ferienhaus mit Frühstück\n\nEin Ferienhof vermietet ab April drei renovierte Zimmer. Das Frühstück wird auf Wunsch in einem Korb vor die Tür gestellt. Gäste melden den Wunsch bis achtzehn Uhr am Vorabend an. Für einen längeren Aufenthalt kann man die Gemeinschaftsküche nutzen. Bettwäsche ist im Zimmerpreis enthalten, für Handtücher zahlt man bei Bedarf extra.",
+        "questions": [
+          {
+            "text": "A: Wann fährt der Zusatzbus?",
+            "options": [
+              "Nur freitags",
+              "Täglich im Winter",
+              "Am Wochenende"
+            ],
+            "answer": 2,
+            "clue": "Am Wochenende."
+          },
+          {
+            "text": "A: Wer reserviert bis Freitag?",
+            "options": [
+              "Alle Fußgänger",
+              "Nur Familien",
+              "Reisende mit Fahrrad"
+            ],
+            "answer": 2,
+            "clue": "Reisende mit Fahrrad."
+          },
+          {
+            "text": "A: Wo startet die letzte Rückfahrt?",
+            "options": [
+              "An der Bergstation",
+              "Am Besucherzentrum",
+              "Am Bahnhof"
+            ],
+            "answer": 1,
+            "clue": "Am Besucherzentrum."
+          },
+          {
+            "text": "B: Wie bestellt man das Frühstück?",
+            "options": [
+              "Bei der Abreise",
+              "Bis zum Vorabend",
+              "Direkt am Morgen nach neun"
+            ],
+            "answer": 1,
+            "clue": "Bis zum Vorabend."
+          },
+          {
+            "text": "B: Welche Möglichkeit haben Gäste bei längeren Aufenthalten?",
+            "options": [
+              "Einen Koch buchen",
+              "Im Stall kochen",
+              "Die Gemeinschaftsküche nutzen"
+            ],
+            "answer": 2,
+            "clue": "Die Gemeinschaftsküche nutzen."
+          },
+          {
+            "text": "B: Was wird bei Bedarf extra bezahlt?",
+            "options": [
+              "Handtücher",
+              "Zimmerschlüssel",
+              "Bettwäsche"
+            ],
+            "answer": 0,
+            "clue": "Handtücher."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Mit dem Paddelboot unterwegs\nDer Verleih bietet Sonntagstouren für Anfänger an. Schwimmwesten und eine Erklärung der Strecke sind im Preis enthalten.\n\nB · Spielplatz gestalten\nDie Gemeinde lädt Jugendliche ab zwölf zu einem Workshop ein. Am Freitag werden Ideen für neue Spielgeräte gesammelt.\n\nC · Nachtschicht am Empfang\nEin kleines Hotel sucht für Freitag und Samstag von 22 bis 6 Uhr eine Aushilfe. Gute Deutschkenntnisse sind nötig. Berufserfahrung ist nicht erforderlich.\n\nD · Gartenhelfer gesucht\nEin Schulgarten braucht Hilfe beim Pflanzen, jeweils Samstag vormittags. Handschuhe und Werkzeuge werden gestellt.\n\nE · Kinderbetreuung am Samstag\nDie Familieninitiative betreut Kinder von drei bis sechs Jahren von neun bis dreizehn Uhr. Anmeldung bis Donnerstag.\n\nF · Reisen mit kurzer Führung\nEin Guide zeigt samstags in 45 Minuten die Altstadt. Die Führung findet auf Deutsch und Englisch statt.\n\nG · Wanderhütte mit Spätanreise\nUnsere Hütte ist abends auch nach einundzwanzig Uhr erreichbar. Nach Anmeldung erhalten Sie ein Schließfach mit dem Zimmerschlüssel.\n\nH · Ersatzteile für Lampen\nDie Werkstatt verkauft gebrauchte Fassungen und Kabel. Besucher dürfen alte Tischlampen für eine kostenlose Prüfung mitbringen.\n\nI · Mietfragen unterwegs\nEin Beratungsbus hält am Dienstag auf dem Bahnhofsvorplatz und erklärt ohne Termin die Nebenkostenabrechnung.\n\nJ · Sonnenstrom zu Hause\nDie Beratung erklärt Mietern kleine Solarmodule für Balkone. Terminvereinbarung telefonisch, Beratung auch per Video.",
+        "questions": [
+          {
+            "text": "Ein dreizehnjähriges Kind möchte bei der Auswahl neuer Spielgeräte im Viertel mitreden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 1,
+            "clue": "B · Spielplatz gestalten. Die Gemeinde lädt Jugendliche ab zwölf zu einem Workshop ein. Am Freitag werden Ideen für neue Spielgeräte gesammelt."
+          },
+          {
+            "text": "Jemand möchte eine defekte Tischlampe gratis überprüfen lassen und gegebenenfalls ein Ersatzkabel kaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 7,
+            "clue": "H · Ersatzteile für Lampen. Die Werkstatt verkauft gebrauchte Fassungen und Kabel. Besucher dürfen alte Tischlampen für eine kostenlose Prüfung mitbringen."
+          },
+          {
+            "text": "Ein Paar sucht eine mehrtägige Schiffsreise mit Übernachtung und polnischsprachiger Begleitung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Zwei Gäste haben am Samstag nur eine Stunde und suchen eine englischsprachige Stadtführung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 5,
+            "clue": "F · Reisen mit kurzer Führung. Ein Guide zeigt samstags in 45 Minuten die Altstadt. Die Führung findet auf Deutsch und Englisch statt."
+          },
+          {
+            "text": "Eine Wandergruppe kommt erst nach neun Uhr abends an und braucht eine Unterkunft mit Schlüsselbox.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 6,
+            "clue": "G · Wanderhütte mit Spätanreise. Unsere Hütte ist abends auch nach einundzwanzig Uhr erreichbar. Nach Anmeldung erhalten Sie ein Schließfach mit dem Zimmerschlüssel."
+          },
+          {
+            "text": "Zwei Erwachsene möchten am Sonntag zum ersten Mal paddeln und haben keine Schwimmwesten.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 0,
+            "clue": "A · Mit dem Paddelboot unterwegs. Der Verleih bietet Sonntagstouren für Anfänger an. Schwimmwesten und eine Erklärung der Strecke sind im Preis enthalten."
+          },
+          {
+            "text": "Ein Mieter möchte am Dienstag ohne Buchung seine Abrechnung besprechen und kommt mit dem Zug.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 8,
+            "clue": "I · Mietfragen unterwegs. Ein Beratungsbus hält am Dienstag auf dem Bahnhofsvorplatz und erklärt ohne Termin die Nebenkostenabrechnung."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Sollten beliebte Wanderwege eine Reservierung verlangen?\n\nDaniel: Ich entscheide mich nach dem Wetter und möchte spontan losgehen.\n\nLeo: Eine feste Zahl von Besuchern würde die Natur schützen.\n\nIda: Am Wochenende brauchen die überfüllten Wege besondere Regeln.\n\nFarid: Ein kompliziertes System würde viele Gäste ausschließen.\n\nVera: Für besonders enge Wege kann ein Zeitfenster Unfälle verhindern.\n\nPia: Mehr Busse zu anderen Startpunkten wären mir lieber als eine Reservierung.\n\nRami: Mit kostenlosen Plätzen wäre das für mich fair.",
+        "questions": [
+          {
+            "text": "Daniel ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Ich entscheide mich nach dem Wetter und möchte spontan losgehen."
+          },
+          {
+            "text": "Leo ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Eine feste Zahl von Besuchern würde die Natur schützen."
+          },
+          {
+            "text": "Ida ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Am Wochenende brauchen die überfüllten Wege besondere Regeln."
+          },
+          {
+            "text": "Farid ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Ein kompliziertes System würde viele Gäste ausschließen."
+          },
+          {
+            "text": "Vera ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Für besonders enge Wege kann ein Zeitfenster Unfälle verhindern."
+          },
+          {
+            "text": "Pia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Mehr Busse zu anderen Startpunkten wären mir lieber als eine Reservierung."
+          },
+          {
+            "text": "Rami ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Mit kostenlosen Plätzen wäre das für mich fair."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Unterkunft an der Brücke\n\nDie Rezeption schließt um zwanzig Uhr. Späte Gäste erhalten nach vorheriger Nachricht einen Code. Nasse Schuhe bleiben im Keller. Geschirr muss bis zum nächsten Morgen gespült sein. Die Kurtaxe bezahlt man ausschließlich bar.",
+        "questions": [
+          {
+            "text": "Bis wann ist jemand an der Rezeption?",
+            "options": [
+              "Bis zweiundzwanzig Uhr",
+              "Bis siebzehn Uhr",
+              "Bis zwanzig Uhr"
+            ],
+            "answer": 2,
+            "clue": "Bis zwanzig Uhr."
+          },
+          {
+            "text": "Wer bekommt bei später Anreise einen Code?",
+            "options": [
+              "Jeder spontan ankommende Gast",
+              "Gäste, die vorher Bescheid sagen",
+              "Nur Gäste mit nassen Schuhen"
+            ],
+            "answer": 1,
+            "clue": "Gäste, die vorher Bescheid sagen."
+          },
+          {
+            "text": "Wohin kommen nasse Schuhe?",
+            "options": [
+              "Ins Zimmer",
+              "In den Frühstücksraum",
+              "In den Keller"
+            ],
+            "answer": 2,
+            "clue": "In den Keller."
+          },
+          {
+            "text": "Wie bezahlt man die Kurtaxe?",
+            "options": [
+              "Nur mit Karte",
+              "Per Überweisung",
+              "Bar"
+            ],
+            "answer": 2,
+            "clue": "Bar."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 9 · Hören · Reisen",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-09/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt endet vor der üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Talstation. Die Linie 9 fährt heute nur bis Markt. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Hotelparkplatz. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "Mit einer anderen Bahn am selben Gleis",
+                  "Mit einem Taxi vor dem Haupteingang",
+                  "der Ersatzbus am Hotelparkplatz"
+                ],
+                "answer": 2,
+                "clue": "der Ersatzbus am Hotelparkplatz."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Talstation. Die Linie 9 fährt heute nur bis Markt. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Hotelparkplatz. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-09/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Das Treffen findet zur ursprünglich vereinbarten Uhrzeit statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Hallo, ich bin es, Ralf. Ich rufe wegen unseres Termins an: Wandergruppe. Wir können uns acht statt neun Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Infotafel. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "den Parkplatz gegenüber",
+                  "die Bushaltestelle an der Ecke",
+                  "die Infotafel"
+                ],
+                "answer": 2,
+                "clue": "die Infotafel."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Ralf. Ich rufe wegen unseres Termins an: Wandergruppe. Wir können uns acht statt neun Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Infotafel. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-09/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Ab morgen gelten wieder die üblichen Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag, hier spricht das Team von Fahrradverleih. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um siebzehn Uhr. Der Grund dafür ist die Reparatur der Eingangstür. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung an der Bergbahn. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "eine wichtige Lieferung, die noch nicht da ist",
+                  "der Beginn der Ferien",
+                  "die Reparatur der Eingangstür"
+                ],
+                "answer": 2,
+                "clue": "die Reparatur der Eingangstür."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Fahrradverleih. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um siebzehn Uhr. Der Grund dafür ist die Reparatur der Eingangstür. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung an der Bergbahn. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-09/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Man braucht dem Büro keine Unterlagen zu schicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Reiseberatung. In unserem Kalender steht bisher: die Beratung am Montag. Den Termin müssen wir leider verschieben. Frei wäre Dienstag um neun. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis fünfzehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "eine Bestätigung am ursprünglichen Termin",
+                  "einen persönlichen Besuch am selben Abend",
+                  "eine Nachricht bis fünfzehn Uhr"
+                ],
+                "answer": 2,
+                "clue": "eine Nachricht bis fünfzehn Uhr."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Reiseberatung. In unserem Kalender steht bisher: die Beratung am Montag. Den Termin müssen wir leider verschieben. Frei wäre Dienstag um neun. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis fünfzehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-09/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die übrigen Bereiche sind weiterhin geöffnet.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Aussichtspark. Heute ist die Holzbrücke vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis vierzehn Uhr. Als Alternative können Sie Folgendes nutzen: der Weg über die Wiese. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "der Weg über die Wiese",
+                  "die Bushaltestelle auf der anderen Straßenseite",
+                  "die Fläche vor dem Rathaus"
+                ],
+                "answer": 0,
+                "clue": "der Weg über die Wiese."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Aussichtspark. Heute ist die Holzbrücke vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis vierzehn Uhr. Als Alternative können Sie Folgendes nutzen: der Weg über die Wiese. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-09/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "ein auslaufender Mietvertrag",
+                  "der Wunsch nach weniger Parkplätzen",
+                  "Hochwasser"
+                ],
+                "answer": 2,
+                "clue": "Die Ausstellung zog wegen Hochwasser ins Rathaus."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "Donnerstag",
+                  "Sonntag",
+                  "an jedem Werktag"
+                ],
+                "answer": 0,
+                "clue": "Die Kinderführung findet donnerstags statt."
+              },
+              {
+                "text": "Wer kann den genannten Raum öffnen?",
+                "options": [
+                  "das Reinigungsteam",
+                  "die Aufsicht",
+                  "ein Gast mit einem Besucherausweis"
+                ],
+                "answer": 1,
+                "clue": "Den Filmraum öffnet nur die Aufsicht."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "der Stadtplan",
+                  "in der Cafeteria",
+                  "am Parkplatz"
+                ],
+                "answer": 0,
+                "clue": "Heute beginnt die Führung am Stadtplan."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "eine Versicherung",
+                  "der Landkreis",
+                  "die Besucher selbst"
+                ],
+                "answer": 1,
+                "clue": "Die Karten für Schulgruppen bezahlt der Landkreis."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Besucherzentrum im Tal. Zuerst ein Wort zum Standort. Die Ausstellung zog wegen Hochwasser ins Rathaus. Für die nächste Woche gibt es schon einen Termin. Die Kinderführung findet donnerstags statt. Bitte gehen Sie nicht allein in die Räume. Den Filmraum öffnet nur die Aufsicht. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute beginnt die Führung am Stadtplan. Eine Frage zu den Kosten kommt oft. Die Karten für Schulgruppen bezahlt der Landkreis. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-09/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Der Ort bleibt wie zuerst geplant.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja, wir müssen wegen des hohen Wassers zum Schloss. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um neun Uhr.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Sonntag bleibt gleich. Wir beginnen um neun Uhr."
+              },
+              {
+                "text": "Man kann alles bereits am Vortag erledigen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt eine Regenjacke mit."
+              },
+              {
+                "text": "Die Teilnehmer brauchen selbst nichts mitzubringen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt eine Regenjacke mit."
+              },
+              {
+                "text": "Über einen Treffpunkt einigen sich Julia und David nicht.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Das schreibe ich dazu. Sollen wir uns an der großen Uhr treffen?"
+              },
+              {
+                "text": "Ein Programmpunkt wurde gestrichen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Noch etwas zum Programm: Die Bootsfahrt fällt aus."
+              },
+              {
+                "text": "Die beiden erwarten später keine weitere Hilfe.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Ab zwölf Uhr hilft Nina am Infostand. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Ausflug zum Fluss. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen des hohen Wassers zum Schloss. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Sonntag bleibt gleich. Wir beginnen um neun Uhr.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Es gibt am Samstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt eine Regenjacke mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns an der großen Uhr treffen?\n\nJulia: Ja. Noch etwas zum Programm: Die Bootsfahrt fällt aus.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab zwölf Uhr hilft Nina am Infostand. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-09/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer bringt Beiträge von Familien aus der Gegend mit?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Ich habe heute zwei kurze Berichte von Familien aus dem Umland."
+              },
+              {
+                "text": "Wer wählt gern eine Unterkunft nahe am Zug?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ich suche meist Unterkünfte in der Nähe eines Bahnhofs."
+              },
+              {
+                "text": "Wer orientiert sich unterwegs gern ohne Handy?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Mir gefällt es, auf Reisen mit einer Karte aus Papier unterwegs zu sein."
+              },
+              {
+                "text": "Wer vergleicht Busverbindungen vor der Pause?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Vor der Pause vergleichen wir Busangebote für Wochenendausflüge."
+              },
+              {
+                "text": "Wer lernt einen Urlaubsort durch eine frühe Führung kennen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Eine Führung am ersten Tag hilft mir bei der Orientierung."
+              },
+              {
+                "text": "Wer lässt bewusst einen halben Tag frei?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ich plane grundsätzlich einen Nachmittag ohne festes Programm."
+              },
+              {
+                "text": "Wer geht am Ende auf Fragen zu Fahrrädern im Verkehrsmittel ein?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Zum Abschluss beantworte ich Fragen zur Fahrradmitnahme."
+              },
+              {
+                "text": "Wer zieht bei schlechtem Wetter ein kulturelles Ziel vor?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ich besuche im Regen lieber ein Museum als ein Einkaufszentrum."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Reisen in der Region. Ich habe heute zwei kurze Berichte von Familien aus dem Umland.\n\nDavid: Danke für die Einladung. Ich suche meist Unterkünfte in der Nähe eines Bahnhofs.\n\nJulia: Ich mache das etwas anders. Mir gefällt es, auf Reisen mit einer Karte aus Papier unterwegs zu sein.\n\nModerator: Danke für eure Beispiele. Vor der Pause vergleichen wir Busangebote für Wochenendausflüge.\n\nDavid: Dazu fällt mir noch etwas aus meinem Alltag ein. Eine Führung am ersten Tag hilft mir bei der Orientierung.\n\nJulia: Für mich spielt auch noch ein anderer Punkt eine Rolle. Ich plane grundsätzlich einen Nachmittag ohne festes Programm.\n\nModerator: Wir sind schon fast am Ende der Sendung. Zum Abschluss beantworte ich Fragen zur Fahrradmitnahme.\n\nDavid: Ich möchte zum Abschluss noch eine Sache sagen. Ich besuche im Regen lieber ein Museum als ein Einkaufszentrum."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 9 · Schreiben · Reisen",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: ein Wochenende am See. Schreiben Sie Ben eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (mit einer Fähre gefahren und auf dem Markt gegessen).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: einen gemeinsamen Ausflug im Herbst.",
+        "model": "Hallo Ben,\n\nschade, dass du nicht mitkommen konntest! Ich habe mit einer Fähre gefahren und auf dem Markt gegessen. Am besten gefiel mir die Fahrt auf dem Wasser. Vom Boot aus sah der kleine Ort ganz anders aus als vom Markt aus.\n\nWollen wir im Herbst zusammen hinfahren? Ich würde den ersten Samstag im Oktober vorschlagen. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Sollten Urlauber häufiger mit der Bahn reisen?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Bei manchen Strecken ist die Bahn entspannter als die Fahrt mit dem Auto. Letztes Jahr begann mein Urlaub schon im Zug, weil wir dort zusammen frühstückten.\n\nAllerdings muss man auch die andere Seite sehen. Wer in kleinen Orten übernachtet, braucht verlässliche Anschlüsse. Mehr Busse am Wochenende würden die Fahrt auch ohne eigenes Auto möglich machen. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: einen Termin in der Touristeninformation. Sie können nicht kommen. Grund dafür: einen verspäteten Zug. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Donnerstagnachmittag.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil mein Zug Verspätung hat. Ich bitte Sie um Entschuldigung. Wäre Donnerstagnachmittag ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 9 · Sprechen · Reisen",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: einen Ausflug für den Deutschkurs. Sprechen Sie über diese Punkte:\n• Ziel\n• Anreise\n• Kosten\n• Alternative bei Regen\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Beim Termin bin ich flexibel. Welches Ziel erreichen wir ohne Auto?",
+        "model": "A: Wir besuchen die Ausstellung im Naturpark.\nB: Gern. Wir nehmen den Bus um zehn und treffen uns an der Schule.\nA: Dann sollten wir noch eine Sache klären. Mit einem Gruppenticket kosten Fahrt und Eintritt weniger.\nB: Einverstanden. Bei Regen bleiben wir länger in der Ausstellung und lassen die Wanderung aus.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-09/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Sind Stadtführungen im Urlaub sinnvoll?",
+          "B": "Soll man Urlaub in der eigenen Region machen?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sind Stadtführungen im Urlaub sinnvoll? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIn einer Führung habe ich einen Innenhof entdeckt, den ich allein übersehen hätte. In meiner Stadt kann man Gruppenführungen in mehreren Sprachen buchen.\n\nEine Führung gibt Überblick und erklärt die Geschichte eines Ortes. Allerdings gibt es auch eine Schwierigkeit. Die Gruppe muss auf Leute warten, die langsamer gehen. Ich würde eine kurze Führung mit freier Zeit danach verbinden. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Soll man Urlaub in der eigenen Region machen? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch habe in meiner Gegend einen alten Bahnhof als Museum entdeckt. Viele aus meiner Umgebung fahren im Urlaub ans Meer, auch wenn es in der Nähe schöne Orte gibt.\n\nIn der Region spart man Zeit und Kosten für die Anreise. Allerdings gibt es auch eine Schwierigkeit. Manchen fehlt dabei das Gefühl, weit weg zu sein. Ich möchte beides machen und jedes Jahr einen neuen Ort in meiner Gegend sehen. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Welche Art von Führung würdest du wählen?",
+          "B": "Danke für die Präsentation. Welches Ziel in deiner Gegend kannst du empfehlen?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche Art von Führung würdest du wählen?\nA: Ich würde eine kurze Führung in kleiner Gruppe wählen, damit ich Fragen stellen kann.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welches Ziel in deiner Gegend kannst du empfehlen?\nA: Ich würde das alte Bahnhofsmuseum empfehlen, weil man dort in einen historischen Zug steigen darf."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-09/10.mp3",
+          "B": "exam/audio/goethe-b1-09/11.mp3"
+        }
+      }
+    ]
+  }
+}

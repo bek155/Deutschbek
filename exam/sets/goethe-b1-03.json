@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 3 · Lesen · Berufsalltag",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Der erste Tag im neuen Betrieb\n\nAls ich im November meine neue Stelle antrat, wollte ich möglichst schnell zeigen, dass ich selbstständig arbeiten kann. Meine Chefin bat mich jedoch, die ersten beiden Tage nur zuzusehen und Fragen aufzuschreiben. Erst hielt ich das für Zeitverschwendung. Am Donnerstag durfte ich dann den Empfang übernehmen. Ein Besucher kam eine Stunde zu früh. Weil ich die Abläufe inzwischen kannte, fand ich ohne Stress einen Platz für ihn. Am Freitag sprach ich mit meiner Chefin über die Woche. Sie meinte, gute Einarbeitung brauche Zeit. Als ich später eine neue Kollegin einarbeitete, plante ich für sie ebenfalls zuerst Zeit zum Beobachten ein.",
+        "questions": [
+          {
+            "text": "Die Chefin verlangte am ersten Tag selbstständige Arbeit.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Sie bat zunächst um Beobachtung und Fragen."
+          },
+          {
+            "text": "An zwei Tagen sollte die Person Fragen notieren.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Für die ersten beiden Tage galt die Anweisung."
+          },
+          {
+            "text": "Die Person war sofort vom Plan überzeugt.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Zuerst hielt sie den Plan für Zeitverschwendung."
+          },
+          {
+            "text": "Ein Besucher hatte sich in der Uhrzeit geirrt oder kam zu früh.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Er kam eine Stunde früher als vorgesehen."
+          },
+          {
+            "text": "Die Person konnte dem Besucher nicht helfen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Sie fand ohne Stress einen Platz."
+          },
+          {
+            "text": "Bei einer neuen Kollegin verwendete sie später eine ähnliche Methode.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Auch die Kollegin erhielt Zeit zum Beobachten."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Arbeitszeit nach Wunsch\n\nDie Firma Kern testet flexible Anfangszeiten. Angestellte können zwischen sieben und zehn Uhr anfangen. Von zehn bis fünfzehn Uhr sollen jedoch alle erreichbar sein. Die Regelung gilt zunächst für das Büro, weil die Produktion feste Schichten benötigt. Der Versuch dauert drei Monate. Während dieser Zeit sollen die Teams notieren, ob Absprachen mit Kunden schwieriger werden. Über eine dauerhafte Regel wird erst nach der Auswertung entschieden.\n\nText B · Berufe zum Anfassen\n\nBeim Ausbildungstag in Marburg dürfen Jugendliche kurze praktische Aufgaben ausprobieren. In einer Werkstatt bearbeiten sie Holz, in einer anderen programmieren sie eine Lampe. Beratung gibt es ohne Anmeldung, für die praktischen Stationen bucht man jedoch vor Ort einen Platz. Eltern können bis zum Ende zuschauen, dürfen die Aufgaben aber nicht selbst machen. Wer später Fragen hat, findet nach der Veranstaltung eine Liste mit Ansprechpartnern im Internet.",
+        "questions": [
+          {
+            "text": "A: Wann müssen die Mitarbeitenden erreichbar sein?",
+            "options": [
+              "Nur vor sieben Uhr",
+              "Von zehn bis fünfzehn Uhr",
+              "Nur nachmittags ab fünfzehn Uhr"
+            ],
+            "answer": 1,
+            "clue": "Von zehn bis fünfzehn Uhr."
+          },
+          {
+            "text": "A: Wer darf zunächst flexibel anfangen?",
+            "options": [
+              "Die Beschäftigten in der Produktion",
+              "Alle Kunden",
+              "Die Menschen im Büro"
+            ],
+            "answer": 2,
+            "clue": "Die Menschen im Büro."
+          },
+          {
+            "text": "A: Was wollen die Teams beobachten?",
+            "options": [
+              "Wie hoch der Lohn im Nachbarbetrieb ist",
+              "Ob Kundengespräche schwieriger zu organisieren sind",
+              "Ob das Gebäude wärmer wird"
+            ],
+            "answer": 1,
+            "clue": "Ob Kundengespräche schwieriger zu organisieren sind."
+          },
+          {
+            "text": "B: Was kann man ohne vorherige Reservierung nutzen?",
+            "options": [
+              "Eine der Holzmaschinen zu Hause",
+              "Einen garantierten Platz am Computer",
+              "Die Beratung"
+            ],
+            "answer": 2,
+            "clue": "Die Beratung."
+          },
+          {
+            "text": "B: Was dürfen Eltern tun?",
+            "options": [
+              "Die Aufgabe übernehmen",
+              "Die Maschinen selbst einstellen",
+              "Zuschauen"
+            ],
+            "answer": 2,
+            "clue": "Zuschauen."
+          },
+          {
+            "text": "B: Wo findet man später Kontakte?",
+            "options": [
+              "Im Internet",
+              "Nur im Klassenbuch",
+              "Auf einem Paket"
+            ],
+            "answer": 0,
+            "clue": "Im Internet."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Kamera für Einsteiger\nAm Freitag lernen Erwachsene, mit der eigenen Digitalkamera bewegte Personen zu fotografieren. Beginn: 18 Uhr.\n\nB · Werkstattvertretung für zwei Wochen\nEine Werkstatt sucht in den Ferien eine Vertretung. Gearbeitet wird werktags von sieben bis elf, eine abgeschlossene Metallausbildung ist erforderlich.\n\nC · Mails am Arbeitsplatz\nDer zweistündige Workshop für Berufstätige zeigt, wie man Reklamationen von Kunden freundlich beantwortet. Mittwoch ab siebzehn Uhr per Video.\n\nD · Küche leihen\nIm Jugendhaus kann man sonntags die Küche für private Kochgruppen bis acht Personen mieten. Geräte sind vorhanden.\n\nE · Nachtschicht am Empfang\nEin kleines Hotel sucht für Freitag und Samstag von 22 bis 6 Uhr eine Aushilfe. Gute Deutschkenntnisse sind nötig. Berufserfahrung ist nicht erforderlich.\n\nF · Sport im Sitzen\nIm Bürgerhaus gibt es dienstags leichte Übungen auf Stühlen. Auch mit eingeschränkter Beweglichkeit kann man teilnehmen.\n\nG · Gartenhelfer gesucht\nEin Schulgarten braucht Hilfe beim Pflanzen, jeweils Samstag vormittags. Handschuhe und Werkzeuge werden gestellt.\n\nH · Sprachspaziergang\nUnterwegs durch den Stadtpark sprechen Erwachsene donnerstags Deutsch. Niveau B1, ohne Anmeldung, auch bei leichtem Regen.\n\nI · Schwimmen für Erwachsene\nIm Lehrschwimmbecken lernen Erwachsene ohne Erfahrung am Montagabend die Grundlagen. Anmeldung im Bad.\n\nJ · Ersatzteile für Lampen\nDie Werkstatt verkauft gebrauchte Fassungen und Kabel. Besucher dürfen alte Tischlampen für eine kostenlose Prüfung mitbringen.",
+        "questions": [
+          {
+            "text": "Eine ausgebildete Metallarbeiterin sucht während der Ferien für kurze Zeit Arbeit am Vormittag.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 1,
+            "clue": "B · Werkstattvertretung für zwei Wochen. Eine Werkstatt sucht in den Ferien eine Vertretung. Gearbeitet wird werktags von sieben bis elf, eine abgeschlossene Metallausbildung ist erforderlich."
+          },
+          {
+            "text": "Eine Person mit Knieproblemen sucht ein Training, bei dem sie nicht stehen muss.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 5,
+            "clue": "F · Sport im Sitzen. Im Bürgerhaus gibt es dienstags leichte Übungen auf Stühlen. Auch mit eingeschränkter Beweglichkeit kann man teilnehmen."
+          },
+          {
+            "text": "Eine Gruppe von sechs Freunden sucht am Sonntag einen Raum mit Herd und Töpfen zum gemeinsamen Kochen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 3,
+            "clue": "D · Küche leihen. Im Jugendhaus kann man sonntags die Küche für private Kochgruppen bis acht Personen mieten. Geräte sind vorhanden."
+          },
+          {
+            "text": "Eine Erwachsene möchte freitagabends üben, mit ihrer Kamera Menschen in Bewegung aufzunehmen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 0,
+            "clue": "A · Kamera für Einsteiger. Am Freitag lernen Erwachsene, mit der eigenen Digitalkamera bewegte Personen zu fotografieren. Beginn: 18 Uhr."
+          },
+          {
+            "text": "Ein Mann möchte am Wochenende freiwillig im Garten helfen und besitzt keine Geräte.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 6,
+            "clue": "G · Gartenhelfer gesucht. Ein Schulgarten braucht Hilfe beim Pflanzen, jeweils Samstag vormittags. Handschuhe und Werkzeuge werden gestellt."
+          },
+          {
+            "text": "Ein Verkäufer sucht abends von zu Hause Hilfe beim Schreiben höflicher Antworten auf Kundenbeschwerden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 2,
+            "clue": "C · Mails am Arbeitsplatz. Der zweistündige Workshop für Berufstätige zeigt, wie man Reklamationen von Kunden freundlich beantwortet. Mittwoch ab siebzehn Uhr per Video."
+          },
+          {
+            "text": "Ein Mann möchte mittwochnachts einen bezahlten Nebenjob im Labor annehmen und dabei zu Hause arbeiten.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Sollte ein Betrieb für alle einen festen Tag im Homeoffice einführen?\n\nPia: Verschiedene Teams haben unterschiedliche Aufgaben. Ich würde die Wahl den Teams überlassen.\n\nKatja: Die Produktion muss vor Ort bleiben. Ein einheitlicher Tag ist für meinen Betrieb unrealistisch.\n\nElif: Mit einem planbaren Tag können Kunden die Sprechzeiten besser im Voraus kennen.\n\nVera: Ich habe zu Hause keinen ruhigen Platz. Eine verbindliche Regel würde meine Arbeit erschweren.\n\nGreta: Ich wäre für einen Test mit einem festen Mittwoch, solange Ausnahmen möglich bleiben.\n\nRami: Eine feste Regel hilft mir, die Betreuung meiner Kinder zuverlässig zu organisieren.\n\nIda: Wenn alle denselben Tag zu Hause arbeiten, kann die Firma an diesem Tag ein Stockwerk schließen.",
+        "questions": [
+          {
+            "text": "Pia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Verschiedene Teams haben unterschiedliche Aufgaben. Ich würde die Wahl den Teams überlassen."
+          },
+          {
+            "text": "Katja ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Die Produktion muss vor Ort bleiben. Ein einheitlicher Tag ist für meinen Betrieb unrealistisch."
+          },
+          {
+            "text": "Elif ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Mit einem planbaren Tag können Kunden die Sprechzeiten besser im Voraus kennen."
+          },
+          {
+            "text": "Vera ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Ich habe zu Hause keinen ruhigen Platz. Eine verbindliche Regel würde meine Arbeit erschweren."
+          },
+          {
+            "text": "Greta ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ich wäre für einen Test mit einem festen Mittwoch, solange Ausnahmen möglich bleiben."
+          },
+          {
+            "text": "Rami ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Eine feste Regel hilft mir, die Betreuung meiner Kinder zuverlässig zu organisieren."
+          },
+          {
+            "text": "Ida ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Wenn alle denselben Tag zu Hause arbeiten, kann die Firma an diesem Tag ein Stockwerk schließen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Werkzeugausgabe im Ausbildungszentrum\n\nDie Ausgabe ist montags bis freitags von acht bis fünfzehn Uhr geöffnet. Für die Ausleihe muss ein Ausweis des Ausbildungszentrums vorgelegt werden. Verbrauchsmaterial wie Klebstoff wird nicht zurückgegeben, sondern direkt bezahlt. Defekte Geräte dürfen nicht selbst geöffnet werden; bringen Sie sie unmittelbar zur Aufsicht. Was am Freitag ausgeliehen wurde, muss spätestens am folgenden Montag bis zwölf Uhr zurück sein.",
+        "questions": [
+          {
+            "text": "Was braucht man für die Ausleihe?",
+            "options": [
+              "Eine Rechnung",
+              "Den Ausweis des Zentrums",
+              "Einen Führerschein"
+            ],
+            "answer": 1,
+            "clue": "Den Ausweis des Zentrums."
+          },
+          {
+            "text": "Wie geht man mit Klebstoff um?",
+            "options": [
+              "Man bringt ihn nach einer Woche zurück",
+              "Man bezahlt ihn direkt",
+              "Man darf ihn nur fotografieren"
+            ],
+            "answer": 1,
+            "clue": "Man bezahlt ihn direkt."
+          },
+          {
+            "text": "Wohin gehört ein defektes Gerät?",
+            "options": [
+              "In den Restmüll",
+              "Nach Hause zur Reparatur",
+              "Zur Aufsicht"
+            ],
+            "answer": 2,
+            "clue": "Zur Aufsicht."
+          },
+          {
+            "text": "Wann endet die Frist für Geräte vom Freitag?",
+            "options": [
+              "Dienstagabend",
+              "Freitag um fünfzehn",
+              "Montag um zwölf"
+            ],
+            "answer": 2,
+            "clue": "Montag um zwölf."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 3 · Hören · Berufsalltag",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-03/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt geht bis zur üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Firmenbus. Der Bus um sieben fährt nur bis Tor Zwei. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Parkplatz hinter dem Lager. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "Mit einer anderen Bahn am selben Gleis",
+                  "Mit einem Taxi vor dem Haupteingang",
+                  "der Parkplatz hinter dem Lager"
+                ],
+                "answer": 2,
+                "clue": "der Parkplatz hinter dem Lager."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Firmenbus. Der Bus um sieben fährt nur bis Tor Zwei. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Parkplatz hinter dem Lager. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-03/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Uhrzeit für das Treffen wurde geändert.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Hallo, ich bin es, Sophie. Ich rufe wegen unseres Termins an: Empfang am Montag. Wir können uns um Viertel nach acht treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Rampe am Neubau. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "die Bushaltestelle an der Ecke",
+                  "den Parkplatz gegenüber",
+                  "die Rampe am Neubau"
+                ],
+                "answer": 2,
+                "clue": "die Rampe am Neubau."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Sophie. Ich rufe wegen unseres Termins an: Empfang am Montag. Wir können uns um Viertel nach acht treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Rampe am Neubau. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-03/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Auch morgen ändern sich die Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag, hier spricht das Team von Kantine. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon schon um vierzehn Uhr. Der Grund dafür ist die Reinigung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die kalte Theke im ersten Stock. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "eine wichtige Lieferung, die noch nicht da ist",
+                  "der Beginn der Ferien",
+                  "die Reinigung"
+                ],
+                "answer": 2,
+                "clue": "die Reinigung."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Kantine. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon schon um vierzehn Uhr. Der Grund dafür ist die Reinigung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die kalte Theke im ersten Stock. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-03/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Für den neuen Termin soll man Unterlagen zuschicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Bewerbungsgespräch. In unserem Kalender steht bisher: der Termin am Montag. Den Termin müssen wir leider verschieben. Frei wäre Dienstag um drei. Wenn Sie diesen Termin möchten, brauche ich eine Antwort bis morgen. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "eine Antwort bis morgen",
+                  "eine Bestätigung am ursprünglichen Termin",
+                  "einen persönlichen Besuch am selben Abend"
+                ],
+                "answer": 0,
+                "clue": "eine Antwort bis morgen."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Bewerbungsgespräch. In unserem Kalender steht bisher: der Termin am Montag. Den Termin müssen wir leider verschieben. Frei wäre Dienstag um drei. Wenn Sie diesen Termin möchten, brauche ich eine Antwort bis morgen. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-03/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die ganze Anlage bleibt geschlossen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Ausbildungsmesse. Heute ist der große Saal vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis elf Uhr. Als Alternative können Sie Folgendes nutzen: die Beratung im Foyer. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "die Bushaltestelle auf der anderen Straßenseite",
+                  "die Beratung im Foyer",
+                  "die Fläche vor dem Rathaus"
+                ],
+                "answer": 1,
+                "clue": "die Beratung im Foyer."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Ausbildungsmesse. Heute ist der große Saal vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis elf Uhr. Als Alternative können Sie Folgendes nutzen: die Beratung im Foyer. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-03/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "Platzmangel",
+                  "der Wunsch nach weniger Parkplätzen",
+                  "ein auslaufender Mietvertrag"
+                ],
+                "answer": 0,
+                "clue": "Die Werkstatt wurde wegen des Platzbedarfs verlegt."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "an jedem Werktag",
+                  "Sonntag",
+                  "Freitag"
+                ],
+                "answer": 2,
+                "clue": "Die Kurzberatung am Freitag ist kostenlos."
+              },
+              {
+                "text": "Was muss man vorher machen, um das Angebot nutzen zu können?",
+                "options": [
+                  "einen Antrag schreiben",
+                  "eine Karte kaufen",
+                  "die Einführung"
+                ],
+                "answer": 2,
+                "clue": "Ein Gerät darf nur nach einer Einführung eingeschaltet werden."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "am Parkplatz",
+                  "das Werkzeuglager",
+                  "in der Cafeteria"
+                ],
+                "answer": 1,
+                "clue": "Der Rundgang startet am Werkzeuglager."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "eine Versicherung",
+                  "die Besucher selbst",
+                  "der Betrieb"
+                ],
+                "answer": 2,
+                "clue": "Die Schutzbrillen bezahlt der Betrieb."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Werkstattführung. Zuerst ein Wort zum Standort. Die Werkstatt wurde wegen des Platzbedarfs verlegt. Für die nächste Woche gibt es schon einen Termin. Die Kurzberatung am Freitag ist kostenlos. Bitte gehen Sie nicht allein in die Räume. Ein Gerät darf nur nach einer Einführung eingeschaltet werden. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Der Rundgang startet am Werkzeuglager. Eine Frage zu den Kosten kommt oft. Die Schutzbrillen bezahlt der Betrieb. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-03/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Die Veranstaltung findet an einem anderen Ort statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja, wir müssen wegen des defekten Beamers ins Schulungszentrum. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um neun.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Mittwoch bleibt gleich. Wir beginnen um neun."
+              },
+              {
+                "text": "Man kann alles bereits am Vortag erledigen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Die Formulare können am Vorabend nicht abgegeben werden. Sag bitte auch Bescheid: Jede Person bringt den Firmenausweis mit."
+              },
+              {
+                "text": "Die Teilnehmer brauchen selbst nichts mitzubringen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Die Formulare können am Vorabend nicht abgegeben werden. Sag bitte auch Bescheid: Jede Person bringt den Firmenausweis mit."
+              },
+              {
+                "text": "Über einen Treffpunkt einigen sich Julia und David nicht.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Das schreibe ich dazu. Sollen wir uns am Eingang beim Aufzug treffen?"
+              },
+              {
+                "text": "Alle geplanten Programmpunkte finden statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Noch etwas zum Programm: Die lange Präsentation entfällt."
+              },
+              {
+                "text": "Ab zwölf Uhr hilft Mina bei der Anmeldung.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Ab zwölf Uhr hilft Mina bei der Anmeldung. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Teamtag. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen des defekten Beamers ins Schulungszentrum. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Mittwoch bleibt gleich. Wir beginnen um neun.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Die Formulare können am Vorabend nicht abgegeben werden. Sag bitte auch Bescheid: Jede Person bringt den Firmenausweis mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns am Eingang beim Aufzug treffen?\n\nJulia: Ja. Noch etwas zum Programm: Die lange Präsentation entfällt.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab zwölf Uhr hilft Mina bei der Anmeldung. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-03/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer fragt nach Treffen ohne klares Ziel?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Als Erstes frage ich, wie oft eine Sitzung ohne klares Ziel beginnt."
+              },
+              {
+                "text": "Wer spart mit einer schriftlichen Planung Zeit?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Eine schriftliche Tagesordnung spart meinem Team oft zehn Minuten."
+              },
+              {
+                "text": "Wer empfiehlt höchstens zwanzig Minuten?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ich halte eine feste Grenze von zwanzig Minuten für sinnvoll."
+              },
+              {
+                "text": "Wer interessiert sich für Rückfragen neuer Kollegen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Mich interessiert, wie neue Mitarbeitende Rückfragen stellen können."
+              },
+              {
+                "text": "Wer würde bei schwierigen Themen mehr Zeit einplanen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Für schwierige Entscheidungen brauchen wir manchmal doch mehr Zeit."
+              },
+              {
+                "text": "Wer möchte testweise Ergebnisse dokumentieren?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ich schlage vor, einen Monat lang die Ergebnisse aufzuschreiben."
+              },
+              {
+                "text": "Wer nennt am Ende eine Möglichkeit, Vorschläge einzureichen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Am Schluss verweise ich auf ein Formular für Vorschläge."
+              },
+              {
+                "text": "Wer würde die Zahl der Teilnehmer je Thema begrenzen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ich würde nur eine Person pro Thema einladen."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Kurze Sitzungen im Büro. Als Erstes frage ich, wie oft eine Sitzung ohne klares Ziel beginnt.\n\nJulia: Danke für die Einladung. Eine schriftliche Tagesordnung spart meinem Team oft zehn Minuten.\n\nDavid: Ich mache das etwas anders. Ich halte eine feste Grenze von zwanzig Minuten für sinnvoll.\n\nModerator: Danke für eure Beispiele. Mich interessiert, wie neue Mitarbeitende Rückfragen stellen können.\n\nJulia: Dazu fällt mir noch etwas aus meinem Alltag ein. Für schwierige Entscheidungen brauchen wir manchmal doch mehr Zeit.\n\nDavid: Für mich spielt auch noch ein anderer Punkt eine Rolle. Ich schlage vor, einen Monat lang die Ergebnisse aufzuschreiben.\n\nModerator: Wir sind schon fast am Ende der Sendung. Am Schluss verweise ich auf ein Formular für Vorschläge.\n\nJulia: Ich möchte zum Abschluss noch eine Sache sagen. Ich würde nur eine Person pro Thema einladen."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 3 · Schreiben · Berufsalltag",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: einen Probearbeitstag. Schreiben Sie Daniel eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (einen Auftrag bearbeitet und Rückmeldung erhalten).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: zusammen auf eine Ausbildungsmesse gehen.",
+        "model": "Hallo Daniel,\n\nschade, dass du nicht mitkommen konntest! Ich habe einen Auftrag bearbeitet und Rückmeldung erhalten. Der Techniker erklärte mir genau, warum meine erste Lösung nicht funktioniert hatte. Danach konnte ich es selbst noch einmal versuchen.\n\nWollen wir am Samstag zusammen zur Ausbildungsmesse gehen? Wir könnten uns um elf vor der Halle treffen. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Sind flexible Arbeitszeiten für alle Berufe geeignet?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "In einem Büro kann man Aufgaben oft leichter verschieben als in einer Fabrik. Bei uns beginnt ein Team später und übernimmt dafür die Anrufe am Nachmittag.\n\nAllerdings muss man auch die andere Seite sehen. Wer gemeinsam eine Maschine bedient, braucht allerdings feste Zeiten. Man könnte flexible Zeiten zuerst dort testen, wo Kunden und Produktion weiterhin erreichbar bleiben. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: ein Bewerbungsgespräch. Sie können nicht kommen. Grund dafür: ein kurzfristiger Arzttermin. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Mittwoch nach vierzehn Uhr.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich kurzfristig einen Arzttermin bekommen habe. Ich bitte Sie um Entschuldigung. Wäre Mittwoch nach vierzehn Uhr ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 3 · Sprechen · Berufsalltag",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: einen Begrüßungstag für neue Kollegen. Sprechen Sie über diese Punkte:\n• Treffpunkt\n• Rundgang\n• Aufgaben\n• Mittagessen\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Ich könnte die Führung um zehn anbieten. Wer erklärt anschließend den Arbeitsplatz?",
+        "model": "A: Wir treffen uns um neun am Empfang.\nB: Gern. Ich führe die Gruppe zuerst in die Werkstatt.\nA: Dann sollten wir noch eine Sache klären. Danach zeigt eine Kollegin den neuen Leuten ihren Arbeitsplatz.\nB: Einverstanden. Ich reserviere für zwölf Uhr einen Tisch in der Kantine.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-03/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Sollte man im Beruf regelmäßig eine Weiterbildung machen?",
+          "B": "Sind kurze Besprechungen immer besser?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sollte man im Beruf regelmäßig eine Weiterbildung machen? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nEin Kurs hat mir geholfen, neue Computeraufgaben selbst zu lösen. In meiner Gegend lernen manche Beschäftigte am Wochenende neue Programme.\n\nWeiterbildung eröffnet Aufgaben und hilft bei Veränderungen im Betrieb. Allerdings gibt es auch eine Schwierigkeit. Viele Personen können aber nicht jede Woche einen Kurs bezahlen. Ich finde eine kurze Weiterbildung während der Arbeitszeit sinnvoll. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sind kurze Besprechungen immer besser? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nEine feste Tagesordnung hat in meinem Team viel Zeit gespart. Bei uns dauern regelmäßige Treffen oft eine halbe Stunde.\n\nKurze Sitzungen sind leichter in einen vollen Tag einzubauen. Allerdings gibt es auch eine Schwierigkeit. Bei schwierigen Entscheidungen können kurze Gespräche zu wenig sein. Ich würde schnelle Entscheidungen kurz besprechen und schwierige Themen getrennt vorbereiten. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Wann sollte der Arbeitgeber die Kosten übernehmen?",
+          "B": "Danke für die Präsentation. Welche Besprechung würdest du schriftlich ersetzen?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Wann sollte der Arbeitgeber die Kosten übernehmen?\nA: Wenn ein Kurs für neue Aufgaben im Betrieb nötig ist, sollte die Firma zahlen.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche Besprechung würdest du schriftlich ersetzen?\nA: Einfache Statusberichte würde ich schriftlich teilen, damit die anderen sie lesen können, wenn sie Zeit haben."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-03/10.mp3",
+          "B": "exam/audio/goethe-b1-03/11.mp3"
+        }
+      }
+    ]
+  }
+}

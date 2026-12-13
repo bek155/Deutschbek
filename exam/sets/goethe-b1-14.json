@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 14 · Lesen · Digitale Dienste",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Ein Termin online\n\nIm Januar musste ich meinen Ausweis verlängern. Früher hatte ich am Schalter lange gewartet, deshalb buchte ich diesmal online. Für den nächsten Tag war nichts frei. Zwei Tage später fand ich morgens einen abgesagten Termin. Die Bestätigung las ich nur kurz und hätte fast vergessen, ein Foto mitzubringen. Zum Glück erinnerte mich mein Nachbar daran. Vor Ort zog ich keine Nummer, sondern zeigte am Empfang den Code aus der E-Mail. Nach zehn Minuten war das Gespräch vorbei. Den fertigen Ausweis muss ich dennoch persönlich abholen. Für die Abholung brauche ich diesmal keinen Termin.",
+        "questions": [
+          {
+            "text": "Die Person wollte einen Ausweis verlängern.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Im Januar musste ich meinen Ausweis verlängern."
+          },
+          {
+            "text": "Es gab direkt einen Termin für den nächsten Tag.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Für den nächsten Tag war nichts frei."
+          },
+          {
+            "text": "Der Nachbar erinnerte an das Foto.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Zum Glück erinnerte mich mein Nachbar daran."
+          },
+          {
+            "text": "Am Empfang zeigte die Person einen Code.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Vor Ort zog ich keine Nummer, sondern zeigte am Empfang den Code aus der E-Mail."
+          },
+          {
+            "text": "Der fertige Ausweis wird per Post geschickt.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Den fertigen Ausweis muss ich dennoch persönlich abholen."
+          },
+          {
+            "text": "Für die Abholung braucht die Person keinen Termin.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Für die Abholung brauche ich diesmal keinen Termin."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Meldeportal für Schäden\n\nDie Stadt sammelt Hinweise auf defekte Straßenlampen und beschädigte Bänke. Auf der Karte markiert man zunächst den Ort. Ein Foto kann man hinzufügen, es ist aber freiwillig. Meldungen über Gefahren im Straßenverkehr sollen weiterhin telefonisch erfolgen. Wer seine E-Mail-Adresse angibt, erhält nach der Reparatur eine Nachricht.\n\nText B · Bargeldlos im Schwimmbad\n\nSeit Juni gibt es im Bad zwei Kassen. Am Automaten bezahlt man mit Karte, am Schalter bar oder mit Karte. Gutscheine können nur am Schalter eingelöst werden. Wer schon eine digitale Eintrittskarte hat, geht direkt zum Drehkreuz. Ein Telefon zum Vorzeigen braucht man nicht, wenn der Code ausgedruckt ist.",
+        "questions": [
+          {
+            "text": "A: Was markiert man zuerst?",
+            "options": [
+              "Das Datum der Reparatur",
+              "Den Ort auf der Karte",
+              "Den Namen einer Werkstatt"
+            ],
+            "answer": 1,
+            "clue": "Den Ort auf der Karte."
+          },
+          {
+            "text": "A: Was ist freiwillig?",
+            "options": [
+              "Die Ortsangabe",
+              "Ein Foto",
+              "Die Wahl einer Schadensart"
+            ],
+            "answer": 1,
+            "clue": "Ein Foto."
+          },
+          {
+            "text": "A: Wie meldet man Verkehrsgefahren?",
+            "options": [
+              "Immer erst nach einer Woche",
+              "Per normalem Foto",
+              "Telefonisch"
+            ],
+            "answer": 2,
+            "clue": "Telefonisch."
+          },
+          {
+            "text": "B: Wo zahlt man bar?",
+            "options": [
+              "Am Automaten",
+              "Direkt am Drehkreuz",
+              "Am Schalter"
+            ],
+            "answer": 2,
+            "clue": "Am Schalter."
+          },
+          {
+            "text": "B: Wo nutzt man Gutscheine?",
+            "options": [
+              "Am Ausgang",
+              "Im Umkleideraum",
+              "Am Schalter"
+            ],
+            "answer": 2,
+            "clue": "Am Schalter."
+          },
+          {
+            "text": "B: Was kann ein Telefon am Eingang ersetzen?",
+            "options": [
+              "Ein Foto vom Becken",
+              "Ein ausgedruckter Code",
+              "Eine EC-Karte allein"
+            ],
+            "answer": 1,
+            "clue": "Ein ausgedruckter Code."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Transport für große Möbel\nEin kleiner Lieferdienst fährt auch sonntagabends. Zwei Personen tragen schwere Möbel bis in die Wohnung.\n\nB · Kuchen ohne Milch\nDie Bäckerei am Ufer verkauft samstags Gebäck ohne Milchprodukte. Große Bestellungen bitte bis Donnerstag telefonisch anmelden.\n\nC · Schreibtreff am Abend\nAlle zwei Wochen lesen Erwachsene eigene Kurzgeschichten vor und geben sich Rückmeldungen. Treffen: Dienstag um 19 Uhr.\n\nD · Schwimmen für Erwachsene\nIm Lehrschwimmbecken lernen Erwachsene ohne Erfahrung am Montagabend die Grundlagen. Anmeldung im Bad.\n\nE · Reisen mit kurzer Führung\nEin Guide zeigt samstags in 45 Minuten die Altstadt. Die Führung findet auf Deutsch und Englisch statt.\n\nF · Bühnenkleider gesucht\nDas Theater nimmt saubere, noch tragbare Festkleidung für Kostüme an. Abgabe freitags am Bühneneingang.\n\nG · Einführung ins sichere Online-Konto\nDie Volkshochschule erklärt am Mittwoch, wie man ein zusätzliches Sicherheitsverfahren fürs Bankkonto einrichtet. Smartphones bitte mitbringen.\n\nH · Konzertkarten tauschen\nWer eine Karte für Freitag besitzt, kann sie am Schalter gegen eine Karte für Samstag tauschen, solange Plätze frei sind.\n\nI · Druckhilfe für Online-Anträge\nAm Freitag hilft das Bürgerbüro beim Ausdrucken von Online-Formularen. Wer keinen Termin hat, kann von zehn bis zwölf hereinkommen.\n\nJ · Sprachspaziergang\nUnterwegs durch den Stadtpark sprechen Erwachsene donnerstags Deutsch. Niveau B1, ohne Anmeldung, auch bei leichtem Regen.",
+        "questions": [
+          {
+            "text": "Ein Mann möchte lernen, sein Online-Banking auf dem Telefon mit einem zweiten Schritt zu schützen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 6,
+            "clue": "G · Einführung ins sichere Online-Konto. Die Volkshochschule erklärt am Mittwoch, wie man ein zusätzliches Sicherheitsverfahren fürs Bankkonto einrichtet. Smartphones bitte mitbringen."
+          },
+          {
+            "text": "Eine Besucherin kann am Freitag nicht zum Konzert und möchte ihre vorhandene Karte für Samstag umtauschen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 7,
+            "clue": "H · Konzertkarten tauschen. Wer eine Karte für Freitag besitzt, kann sie am Schalter gegen eine Karte für Samstag tauschen, solange Plätze frei sind."
+          },
+          {
+            "text": "Jemand möchte einen intakten Anzug verschenken, damit er bei einer Theatergruppe weiter genutzt wird.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 5,
+            "clue": "F · Bühnenkleider gesucht. Das Theater nimmt saubere, noch tragbare Festkleidung für Kostüme an. Abgabe freitags am Bühneneingang."
+          },
+          {
+            "text": "Ein Mann auf B1-Niveau möchte donnerstags draußen in einer Gruppe Deutsch sprechen und sich nicht anmelden müssen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 9,
+            "clue": "J · Sprachspaziergang. Unterwegs durch den Stadtpark sprechen Erwachsene donnerstags Deutsch. Niveau B1, ohne Anmeldung, auch bei leichtem Regen."
+          },
+          {
+            "text": "Eine Kundin braucht eine Software, die handschriftliche Verträge ins Portugiesische übersetzt.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Jemand hat das Formular bereits am Telefon geöffnet und braucht Freitag ohne Termin Hilfe, um es auf Papier zu bekommen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 8,
+            "clue": "I · Druckhilfe für Online-Anträge. Am Freitag hilft das Bürgerbüro beim Ausdrucken von Online-Formularen. Wer keinen Termin hat, kann von zehn bis zwölf hereinkommen."
+          },
+          {
+            "text": "Eine Studentin braucht Hilfe, um am Sonntagabend ein gekauftes Sofa in den zweiten Stock zu bringen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 0,
+            "clue": "A · Transport für große Möbel. Ein kleiner Lieferdienst fährt auch sonntagabends. Zwei Personen tragen schwere Möbel bis in die Wohnung."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Sollten Behördentermine nur online vergeben werden?\n\nLeo: Bei komplizierten Fragen kläre ich vorher gern telefonisch, was ich brauche.\n\nJens: Meine Eltern haben keinen Computer, für sie wäre das schwierig.\n\nHannes: Ein einheitliches Portal wäre schneller als verschiedene Telefonnummern.\n\nVera: Freie Plätze werden online schneller sichtbar, deshalb wäre ich dafür.\n\nGreta: Wenn es einen öffentlichen Rechner gibt, kann ich mir die Onlinevergabe vorstellen.\n\nPia: Einige Termine müssen auch ohne Internet buchbar bleiben.\n\nKatja: Ich kann passende Zeiten auch am Abend buchen.",
+        "questions": [
+          {
+            "text": "Leo ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Bei komplizierten Fragen kläre ich vorher gern telefonisch, was ich brauche."
+          },
+          {
+            "text": "Jens ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Meine Eltern haben keinen Computer, für sie wäre das schwierig."
+          },
+          {
+            "text": "Hannes ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ein einheitliches Portal wäre schneller als verschiedene Telefonnummern."
+          },
+          {
+            "text": "Vera ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Freie Plätze werden online schneller sichtbar, deshalb wäre ich dafür."
+          },
+          {
+            "text": "Greta ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Wenn es einen öffentlichen Rechner gibt, kann ich mir die Onlinevergabe vorstellen."
+          },
+          {
+            "text": "Pia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Einige Termine müssen auch ohne Internet buchbar bleiben."
+          },
+          {
+            "text": "Katja ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Ich kann passende Zeiten auch am Abend buchen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Computerraum im Rathaus\n\nPlätze bucht man für dreißig Minuten. Dateien dürfen nur auf eigene Datenträger gespeichert werden. Wer drucken will, holt Papier am Empfang. Getränke bleiben außerhalb des Computerraums. Vor dem Gehen muss man sich am Gerät abmelden.",
+        "questions": [
+          {
+            "text": "Wie lange dauert eine Buchung?",
+            "options": [
+              "Eine Viertelstunde",
+              "Dreißig Minuten",
+              "Anderthalb Stunden"
+            ],
+            "answer": 1,
+            "clue": "Dreißig Minuten."
+          },
+          {
+            "text": "Wo speichert man Dateien?",
+            "options": [
+              "Auf eigenen Datenträgern",
+              "In einem offenen Ordner",
+              "Auf dem Desktop für alle"
+            ],
+            "answer": 0,
+            "clue": "Auf eigenen Datenträgern."
+          },
+          {
+            "text": "Wo bekommt man Druckpapier?",
+            "options": [
+              "Im Aufzug",
+              "In der Küche",
+              "Am Empfang"
+            ],
+            "answer": 2,
+            "clue": "Am Empfang."
+          },
+          {
+            "text": "Was macht man vor dem Gehen?",
+            "options": [
+              "Sich abmelden",
+              "Den Bildschirm fotografieren",
+              "Den Drucker ausschalten"
+            ],
+            "answer": 0,
+            "clue": "Sich abmelden."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 14 · Hören · Digitale Dienste",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-14/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt endet vor der üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Verwaltungszentrum. Die Linie 1 fährt heute nur bis Bürgerbüro. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Glasgebäude. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "Mit einem Taxi vor dem Haupteingang",
+                  "der Ersatzbus am Glasgebäude",
+                  "Mit einer anderen Bahn am selben Gleis"
+                ],
+                "answer": 1,
+                "clue": "der Ersatzbus am Glasgebäude."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Verwaltungszentrum. Die Linie 1 fährt heute nur bis Bürgerbüro. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Glasgebäude. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-14/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Das Treffen findet zur ursprünglich vereinbarten Uhrzeit statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Hallo, ich bin es, Sven. Ich rufe wegen unseres Termins an: App-Sprechstunde. Wir können uns elf statt zwölf Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Infoschalter. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "die Bushaltestelle an der Ecke",
+                  "den Infoschalter",
+                  "den Parkplatz gegenüber"
+                ],
+                "answer": 1,
+                "clue": "den Infoschalter."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Sven. Ich rufe wegen unseres Termins an: App-Sprechstunde. Wir können uns elf statt zwölf Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Infoschalter. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-14/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Auch morgen ändern sich die Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag, hier spricht das Team von Druckladen. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um achtzehn Uhr. Der Grund dafür ist die Wartung der Computer. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung im Schließfach. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "der Beginn der Ferien",
+                  "eine wichtige Lieferung, die noch nicht da ist",
+                  "die Wartung der Computer"
+                ],
+                "answer": 2,
+                "clue": "die Wartung der Computer."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Druckladen. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um achtzehn Uhr. Der Grund dafür ist die Wartung der Computer. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung im Schließfach. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-14/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Für den neuen Termin soll man Unterlagen zuschicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Ausweisberatung. In unserem Kalender steht bisher: die Beratung am Freitag. Den Termin müssen wir leider verschieben. Frei wäre Montag um fünfzehn. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis zwölf Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "eine Nachricht bis zwölf Uhr",
+                  "einen persönlichen Besuch am selben Abend",
+                  "eine Bestätigung am ursprünglichen Termin"
+                ],
+                "answer": 0,
+                "clue": "eine Nachricht bis zwölf Uhr."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Ausweisberatung. In unserem Kalender steht bisher: die Beratung am Freitag. Den Termin müssen wir leider verschieben. Frei wäre Montag um fünfzehn. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis zwölf Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-14/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die übrigen Bereiche sind weiterhin geöffnet.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Servicezentrum. Heute ist der Kartenraum vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis siebzehn Uhr. Als Alternative können Sie Folgendes nutzen: das Terminal am Eingang. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "das Terminal am Eingang",
+                  "die Bushaltestelle auf der anderen Straßenseite",
+                  "die Fläche vor dem Rathaus"
+                ],
+                "answer": 0,
+                "clue": "das Terminal am Eingang."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Servicezentrum. Heute ist der Kartenraum vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis siebzehn Uhr. Als Alternative können Sie Folgendes nutzen: das Terminal am Eingang. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-14/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "der Wunsch nach weniger Parkplätzen",
+                  "ein auslaufender Mietvertrag",
+                  "eine defekte Heizung"
+                ],
+                "answer": 2,
+                "clue": "Die Stelle zog wegen einer defekten Heizung in die Bibliothek."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "Sonntag",
+                  "Dienstag",
+                  "an jedem Werktag"
+                ],
+                "answer": 1,
+                "clue": "Die Portalberatung ist dienstags möglich."
+              },
+              {
+                "text": "Wer kann den genannten Raum öffnen?",
+                "options": [
+                  "das Reinigungsteam",
+                  "ein Gast mit einem Besucherausweis",
+                  "der Sicherheitsdienst"
+                ],
+                "answer": 2,
+                "clue": "Den Schulungsraum öffnet nur der Sicherheitsdienst."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "in der Cafeteria",
+                  "am Parkplatz",
+                  "das Treppenhaus"
+                ],
+                "answer": 2,
+                "clue": "Heute beginnt der Rundgang am Treppenhaus."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "eine Versicherung",
+                  "die Besucher selbst",
+                  "das Rathaus"
+                ],
+                "answer": 2,
+                "clue": "Die Geräte bezahlt das Rathaus."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Stelle für Bürgerdienste. Zuerst ein Wort zum Standort. Die Stelle zog wegen einer defekten Heizung in die Bibliothek. Für die nächste Woche gibt es schon einen Termin. Die Portalberatung ist dienstags möglich. Bitte gehen Sie nicht allein in die Räume. Den Schulungsraum öffnet nur der Sicherheitsdienst. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute beginnt der Rundgang am Treppenhaus. Eine Frage zu den Kosten kommt oft. Die Geräte bezahlt das Rathaus. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-14/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Der Ort bleibt wie zuerst geplant.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja, wir müssen wegen eines Stromausfalls in die Volkshochschule. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um vierzehn Uhr.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Mittwoch bleibt gleich. Wir beginnen um vierzehn Uhr."
+              },
+              {
+                "text": "Man kann alles bereits am Vortag erledigen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Dienstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt ein Ladekabel mit."
+              },
+              {
+                "text": "Die Teilnehmer brauchen selbst nichts mitzubringen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Dienstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt ein Ladekabel mit."
+              },
+              {
+                "text": "Über einen Treffpunkt einigen sich Julia und David nicht.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Das schreibe ich dazu. Sollen wir uns am Parkplatz treffen?"
+              },
+              {
+                "text": "Alle geplanten Programmpunkte finden statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Noch etwas zum Programm: Die Übung mit Fotos fällt aus."
+              },
+              {
+                "text": "Ab siebzehn Uhr hilft Kim bei der Anmeldung.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Ab siebzehn Uhr hilft Kim bei der Anmeldung. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Handykurs. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen eines Stromausfalls in die Volkshochschule. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Mittwoch bleibt gleich. Wir beginnen um vierzehn Uhr.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Es gibt am Dienstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt ein Ladekabel mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns am Parkplatz treffen?\n\nJulia: Ja. Noch etwas zum Programm: Die Übung mit Fotos fällt aus.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab siebzehn Uhr hilft Kim bei der Anmeldung. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-14/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer beginnt mit einem Thema rund um finanzielle Hilfe zum Wohnen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: In der Sendung geht es heute zuerst um Anträge fürs Wohngeld."
+              },
+              {
+                "text": "Wer verwendet für umfangreiche Anträge lieber einen großen Monitor?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ich fülle lange Formulare lieber an einem großen Bildschirm aus."
+              },
+              {
+                "text": "Wer wünscht Erläuterungen neben unbekannten Begriffen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ein Formular sollte schwierige Wörter mit Beispielen erklären."
+              },
+              {
+                "text": "Wer hat die Dauer in verschiedenen Verwaltungen überprüft?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Ich habe die Bearbeitungszeit in zwei Städten verglichen."
+              },
+              {
+                "text": "Wer meidet öffentliche Netze bei vertraulichen Daten?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Bei persönlichen Angaben nutze ich kein öffentliches WLAN."
+              },
+              {
+                "text": "Wer möchte eine noch nicht fertige Eingabe später öffnen können?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Ich möchte Entwürfe vor dem Abschicken speichern können."
+              },
+              {
+                "text": "Wer kündigt einen Hinweis zum erneuten Anhören der Sendung an?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: In der letzten Minute erkläre ich, wo unser Mitschnitt steht."
+              },
+              {
+                "text": "Wer fragt bei Zweifeln zuerst telefonisch nach?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Wenn etwas unklar ist, rufe ich vor dem Abschicken beim Amt an."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Digitale Formulare. In der Sendung geht es heute zuerst um Anträge fürs Wohngeld.\n\nJulia: Danke für die Einladung. Ich fülle lange Formulare lieber an einem großen Bildschirm aus.\n\nDavid: Ich mache das etwas anders. Ein Formular sollte schwierige Wörter mit Beispielen erklären.\n\nModerator: Danke für eure Beispiele. Ich habe die Bearbeitungszeit in zwei Städten verglichen.\n\nJulia: Dazu fällt mir noch etwas aus meinem Alltag ein. Bei persönlichen Angaben nutze ich kein öffentliches WLAN.\n\nDavid: Für mich spielt auch noch ein anderer Punkt eine Rolle. Ich möchte Entwürfe vor dem Abschicken speichern können.\n\nModerator: Wir sind schon fast am Ende der Sendung. In der letzten Minute erkläre ich, wo unser Mitschnitt steht.\n\nJulia: Ich möchte zum Abschluss noch eine Sache sagen. Wenn etwas unklar ist, rufe ich vor dem Abschicken beim Amt an."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 14 · Schreiben · Digitale Dienste",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: einen Termin im Bürgerbüro. Schreiben Sie Omar eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (einen Ausweis beantragt und den neuen Onlinekalender ausprobiert).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: einen Besuch im offenen Computerraum.",
+        "model": "Hallo Omar,\n\nschade, dass du nicht mitkommen konntest! Ich habe einen Ausweis beantragt und den neuen Onlinekalender ausprobiert. Überrascht hat mich, dass kurzfristig abgesagte Zeiten gleich wieder angezeigt wurden. So musste ich nicht bis zum nächsten Monat warten.\n\nKommst du am Dienstag um fünf mit in den offenen Computerraum? Dort können wir das Formular am großen Bildschirm ansehen. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Sollten digitale Formulare überall angeboten werden?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Viele Menschen sparen Wege, wenn sie Anträge zu Hause stellen können. Meine Schwester konnte einen Antrag nach Feierabend absenden.\n\nAllerdings muss man auch die andere Seite sehen. Bei technischen Problemen braucht man eine erreichbare Ansprechperson. Telefonische Hilfe zu den Formularen und eine Sprechstunde im Rathaus wären sinnvoll. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: eine Hilfe zum Onlineportal. Sie können nicht kommen. Grund dafür: einen beruflichen Termin. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Dienstagvormittag.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich einen beruflichen Termin wahrnehmen muss. Ich bitte Sie um Entschuldigung. Wäre Dienstagvormittag ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 14 · Sprechen · Digitale Dienste",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: eine Einführung in das Stadtportal. Sprechen Sie über diese Punkte:\n• Zielgruppe\n• Raum\n• Geräte\n• Infoblatt\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Wir sollten auch zeigen, wo Menschen persönliche Beratung finden. Wer könnte das erklären?",
+        "model": "A: Wir richten das Angebot an ältere Menschen aus dem Viertel.\nB: Gern. Der Schulungsraum in der Bibliothek hat Platz für zwölf Personen.\nA: Dann sollten wir noch eine Sache klären. Wir stellen Tablets bereit und zeigen auch den telefonischen Zugang.\nB: Einverstanden. Ich schreibe eine Anleitung mit Bildern für die Teilnahme zu Hause.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-14/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Machen Apps den Alltag einfacher?",
+          "B": "Sind Online-Termine gerechter als eine Warteschlange?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Machen Apps den Alltag einfacher? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nEine Fahrplan-App zeigt mir Alternativen bei einer Verspätung. Viele Menschen bei uns nutzen Apps für Busse und Bankgeschäfte.\n\nMit einer App sieht man aktuelle Informationen oft schneller. Allerdings gibt es auch eine Schwierigkeit. Updates können eine vertraute Funktion plötzlich verändern. Bei wichtigen Aufgaben möchte ich einen zweiten Zugang haben. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Sind Online-Termine gerechter als eine Warteschlange? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch kann mit einem gebuchten Termin leichter meinen Arbeitstag planen. In meiner Heimatstadt werden manche Termine online vergeben und andere per Telefon.\n\nEine Buchung kann Wartezeiten am Schalter verringern. Allerdings gibt es auch eine Schwierigkeit. Wer kein Internet hat, braucht weiterhin einen Zugang. Es sollte auch ein telefonischer Weg zu einem Termin möglich sein. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Welche Funktion würdest du auch ohne App nutzen?",
+          "B": "Danke für die Präsentation. Welche zweite Möglichkeit sollte es geben?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche Funktion würdest du auch ohne App nutzen?\nA: Wenn ein Weg neu für mich ist, möchte ich auch an einer Haltestelle den Fahrplan lesen können.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche zweite Möglichkeit sollte es geben?\nA: Termine sollten telefonisch gebucht werden können, besonders für Menschen ohne Internet."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-14/10.mp3",
+          "B": "exam/audio/goethe-b1-14/11.mp3"
+        }
+      }
+    ]
+  }
+}

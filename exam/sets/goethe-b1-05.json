@@ -1,0 +1,867 @@
+{
+  "lesen": {
+    "title": "Übungssatz 5 · Lesen · Gesundheit",
+    "format": "goethe-b1",
+    "mins": 65,
+    "parts": [
+      {
+        "title": "Teil 1 · Blogbeitrag",
+        "instruction": "Lesen Sie den Blogbeitrag. Entscheiden Sie: richtig oder falsch?",
+        "text": "Mein erster Lauf mit der Gruppe\n\nIm Januar wollte ich fitter werden und meldete mich bei einer Laufgruppe an. Ich kaufte zunächst keine neuen Schuhe, weil ich überhaupt nicht wusste, ob mir der Sport gefallen würde. Beim ersten Treffen waren wir acht Personen. Unser Trainer ließ uns abwechselnd zwei Minuten laufen und eine Minute gehen. Ich fand das viel angenehmer, als ständig schnell zu laufen. Nach drei Wochen fiel das Training wegen Glatteis aus. Zwei Leute trafen sich stattdessen zum Schwimmen, aber ich blieb zu Hause. Im März schaffte ich zum ersten Mal fünf Kilometer. Für einen Wettkampf habe ich mich bisher nicht angemeldet.",
+        "questions": [
+          {
+            "text": "Leider musste ich sofort neue Schuhe kaufen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Ich kaufte zunächst keine neuen Schuhe, weil ich überhaupt nicht wusste, ob mir der Sport gefallen würde."
+          },
+          {
+            "text": "Wir waren beim ersten Treffen acht Personen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Beim ersten Treffen waren wir acht Personen."
+          },
+          {
+            "text": "Das Training bestand nur aus schnellem Laufen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Unser Trainer ließ uns abwechselnd zwei Minuten laufen und eine Minute gehen."
+          },
+          {
+            "text": "Ein Termin wurde wegen des Wetters gestrichen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Nach drei Wochen fiel das Training wegen Glatteis aus."
+          },
+          {
+            "text": "Ich ging an diesem Tag mit den anderen schwimmen.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 1,
+            "clue": "Zwei Leute trafen sich stattdessen zum Schwimmen, aber ich blieb zu Hause."
+          },
+          {
+            "text": "Im März lief ich erstmals fünf Kilometer.",
+            "options": [
+              "Richtig",
+              "Falsch"
+            ],
+            "answer": 0,
+            "clue": "Im März schaffte ich zum ersten Mal fünf Kilometer."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Zwei Zeitungstexte",
+        "instruction": "Lesen Sie beide Berichte und wählen Sie jeweils A, B oder C.",
+        "text": "Text A · Beratung zur Mittagspause\n\nEin Team der Krankenkasse kommt im Mai in drei Betriebe. Es zeigt Übungen für Menschen, die im Sitzen arbeiten. Die Treffen finden in der Mittagspause statt und dauern je zwanzig Minuten. Sportkleidung ist nicht nötig. Wer bereits Rückenschmerzen hat, kann anschließend ein Einzelgespräch buchen. Die Firmen stellen einen Raum bereit. Die Kosten trägt die Krankenkasse.\n\nText B · Apotheke mit Abholfach\n\nDie Adler-Apotheke bietet ein Abholfach neben dem Eingang an. Kunden bestellen telefonisch und erhalten später eine Nachricht mit einem Code. Medikamente, die kühl bleiben müssen, gibt das Team weiterhin nur im Laden aus. Das Fach ist täglich bis Mitternacht zugänglich. Wer den Code verliert, soll zu den normalen Öffnungszeiten anrufen.",
+        "questions": [
+          {
+            "text": "A: Für wen sind die Übungen gedacht?",
+            "options": [
+              "Für Berufssportler",
+              "Für Menschen mit sitzender Arbeit",
+              "Für Kinder im Sportunterricht"
+            ],
+            "answer": 1,
+            "clue": "Für Menschen mit sitzender Arbeit."
+          },
+          {
+            "text": "A: Wann treffen sich die Gruppen?",
+            "options": [
+              "In der Mittagspause",
+              "Nach Feierabend",
+              "Vor Arbeitsbeginn"
+            ],
+            "answer": 0,
+            "clue": "In der Mittagspause."
+          },
+          {
+            "text": "A: Wofür braucht man einen weiteren Termin?",
+            "options": [
+              "Für ein Einzelgespräch",
+              "Für die Teilnahme am Treffen",
+              "Für die Benutzung des Raums"
+            ],
+            "answer": 0,
+            "clue": "Für ein Einzelgespräch."
+          },
+          {
+            "text": "B: Wie bestellt man?",
+            "options": [
+              "Telefonisch",
+              "Über einen Briefkasten",
+              "Direkt am Abholfach"
+            ],
+            "answer": 0,
+            "clue": "Telefonisch."
+          },
+          {
+            "text": "B: Welche Produkte bleiben im Laden?",
+            "options": [
+              "Artikel mit einem Code",
+              "Alle bereits bezahlten Waren",
+              "Waren, die Kühlung brauchen"
+            ],
+            "answer": 2,
+            "clue": "Waren, die Kühlung brauchen."
+          },
+          {
+            "text": "B: Was macht man bei verlorenem Code?",
+            "options": [
+              "Bis Mitternacht warten",
+              "Ein neues Fach öffnen",
+              "Während der Öffnungszeiten anrufen"
+            ],
+            "answer": 2,
+            "clue": "Während der Öffnungszeiten anrufen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Anzeigen zuordnen",
+        "instruction": "Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens einmal. Wenn keine passt, wählen Sie 0.",
+        "text": "A · Kochen mit weniger Salz\nEine Ernährungsberaterin zeigt im Gesundheitszentrum, wie man Suppen würzt. Kursteilnehmer bringen am Donnerstag Gewürze von zu Hause mit.\n\nB · Spaziergang nach dem Mittagessen\nEine Mitarbeiterin begleitet Menschen nach längerer Krankheit auf einer langsamen Runde. Jeden Mittwoch um dreizehn Uhr, bei Bedarf mit Sitzpausen.\n\nC · Sonnenstrom zu Hause\nDie Beratung erklärt Mietern kleine Solarmodule für Balkone. Terminvereinbarung telefonisch, Beratung auch per Video.\n\nD · Sprachspaziergang\nUnterwegs durch den Stadtpark sprechen Erwachsene donnerstags Deutsch. Niveau B1, ohne Anmeldung, auch bei leichtem Regen.\n\nE · Spielplatz gestalten\nDie Gemeinde lädt Jugendliche ab zwölf zu einem Workshop ein. Am Freitag werden Ideen für neue Spielgeräte gesammelt.\n\nF · Transport für große Möbel\nEin kleiner Lieferdienst fährt auch sonntagabends. Zwei Personen tragen schwere Möbel bis in die Wohnung.\n\nG · Konzertkarten tauschen\nWer eine Karte für Freitag besitzt, kann sie am Schalter gegen eine Karte für Samstag tauschen, solange Plätze frei sind.\n\nH · Bühnenkleider gesucht\nDas Theater nimmt saubere, noch tragbare Festkleidung für Kostüme an. Abgabe freitags am Bühneneingang.\n\nI · Ersatzteile für Lampen\nDie Werkstatt verkauft gebrauchte Fassungen und Kabel. Besucher dürfen alte Tischlampen für eine kostenlose Prüfung mitbringen.\n\nJ · Schreibtreff am Abend\nAlle zwei Wochen lesen Erwachsene eigene Kurzgeschichten vor und geben sich Rückmeldungen. Treffen: Dienstag um 19 Uhr.",
+        "questions": [
+          {
+            "text": "Jemand möchte einen intakten Anzug verschenken, damit er bei einer Theatergruppe weiter genutzt wird.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 7,
+            "clue": "H · Bühnenkleider gesucht. Das Theater nimmt saubere, noch tragbare Festkleidung für Kostüme an. Abgabe freitags am Bühneneingang."
+          },
+          {
+            "text": "Ein Mann soll weniger Salz essen und möchte lernen, eine Suppe auf andere Weise zu würzen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 0,
+            "clue": "A · Kochen mit weniger Salz. Eine Ernährungsberaterin zeigt im Gesundheitszentrum, wie man Suppen würzt. Kursteilnehmer bringen am Donnerstag Gewürze von zu Hause mit."
+          },
+          {
+            "text": "Ein Mann auf B1-Niveau möchte donnerstags draußen in einer Gruppe Deutsch sprechen und sich nicht anmelden müssen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 3,
+            "clue": "D · Sprachspaziergang. Unterwegs durch den Stadtpark sprechen Erwachsene donnerstags Deutsch. Niveau B1, ohne Anmeldung, auch bei leichtem Regen."
+          },
+          {
+            "text": "Eine Patientin möchte am Sonntagabend ohne Termin Zähne röntgen lassen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 10,
+            "clue": "Keine der Anzeigen erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Eine Besucherin kann am Freitag nicht zum Konzert und möchte ihre vorhandene Karte für Samstag umtauschen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 6,
+            "clue": "G · Konzertkarten tauschen. Wer eine Karte für Freitag besitzt, kann sie am Schalter gegen eine Karte für Samstag tauschen, solange Plätze frei sind."
+          },
+          {
+            "text": "Eine Frau möchte nach langer Krankheit langsam wieder mit Spaziergängen beginnen und unterwegs Pausen machen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 1,
+            "clue": "B · Spaziergang nach dem Mittagessen. Eine Mitarbeiterin begleitet Menschen nach längerer Krankheit auf einer langsamen Runde. Jeden Mittwoch um dreizehn Uhr, bei Bedarf mit Sitzpausen."
+          },
+          {
+            "text": "Eine Studentin braucht Hilfe, um am Sonntagabend ein gekauftes Sofa in den zweiten Stock zu bringen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "0 · Keine passende Anzeige"
+            ],
+            "answer": 5,
+            "clue": "F · Transport für große Möbel. Ein kleiner Lieferdienst fährt auch sonntagabends. Zwei Personen tragen schwere Möbel bis in die Wohnung."
+          }
+        ],
+        "unique": true
+      },
+      {
+        "title": "Teil 4 · Meinungen",
+        "instruction": "Lesen Sie die Diskussionsfrage und die Kommentare. Stimmt die Person dem Vorschlag zu? Wählen Sie Ja oder Nein.",
+        "text": "Soll Bewegung am Arbeitsplatz zur Arbeitszeit zählen?\n\nMia: Viele sitzen lange. Eine bezahlte Pause würde mehr Menschen erreichen.\n\nCeyda: Für zehn Minuten pro Woche könnten wir eine Vertretung finden.\n\nSelin: Eine freiwillige bezahlte Runde wäre auch für Anfänger geeignet.\n\nTarek: Ich bewege mich lieber privat, wann und wo es mir passt.\n\nHannes: Bei uns muss immer jemand den Empfang besetzen. Die Organisation wäre zu schwierig.\n\nNils: Kurze Übungen helfen mir, nachher konzentriert zu arbeiten.\n\nLeo: Der Betrieb sollte dafür Räume anbieten, aber keine Arbeitszeit einplanen.",
+        "questions": [
+          {
+            "text": "Mia ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Viele sitzen lange. Eine bezahlte Pause würde mehr Menschen erreichen."
+          },
+          {
+            "text": "Ceyda ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Für zehn Minuten pro Woche könnten wir eine Vertretung finden."
+          },
+          {
+            "text": "Selin ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Eine freiwillige bezahlte Runde wäre auch für Anfänger geeignet."
+          },
+          {
+            "text": "Tarek ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Ich bewege mich lieber privat, wann und wo es mir passt."
+          },
+          {
+            "text": "Hannes ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Bei uns muss immer jemand den Empfang besetzen. Die Organisation wäre zu schwierig."
+          },
+          {
+            "text": "Nils ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 0,
+            "clue": "Kurze Übungen helfen mir, nachher konzentriert zu arbeiten."
+          },
+          {
+            "text": "Leo ist für den Vorschlag.",
+            "options": [
+              "Ja",
+              "Nein"
+            ],
+            "answer": 1,
+            "clue": "Der Betrieb sollte dafür Räume anbieten, aber keine Arbeitszeit einplanen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 5 · Hausordnung",
+        "instruction": "Lesen Sie die Hinweise. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallenbad am Park\n\nGruppen reservieren per E-Mail. Wertfächer sind mit einer Zwei-Euro-Münze benutzbar, die man zurückbekommt. Das tiefe Becken öffnet erst um neun. Schwimmflügel sind im Kinderbecken erlaubt. Zehn Minuten vor Schließung verlassen alle das Wasser.",
+        "questions": [
+          {
+            "text": "Wie reservieren Gruppen?",
+            "options": [
+              "Per E-Mail",
+              "Durch einen Brief",
+              "An einem Automaten"
+            ],
+            "answer": 0,
+            "clue": "Per E-Mail."
+          },
+          {
+            "text": "Was bekommt man nach Benutzung des Fachs zurück?",
+            "options": [
+              "Die Münze",
+              "Die Eintrittskarte",
+              "Ein Handtuch"
+            ],
+            "answer": 0,
+            "clue": "Die Münze."
+          },
+          {
+            "text": "Ab wann öffnet das tiefe Becken?",
+            "options": [
+              "Um zehn",
+              "Um neun",
+              "Um acht"
+            ],
+            "answer": 1,
+            "clue": "Um neun."
+          },
+          {
+            "text": "Wo sind Schwimmflügel ausdrücklich erlaubt?",
+            "options": [
+              "Nur auf der Tribüne",
+              "Überall im Gebäude",
+              "Im Kinderbecken"
+            ],
+            "answer": 2,
+            "clue": "Im Kinderbecken."
+          }
+        ]
+      }
+    ]
+  },
+  "hoeren": {
+    "title": "Übungssatz 5 · Hören · Gesundheit",
+    "format": "goethe-b1",
+    "mins": 40,
+    "parts": [
+      {
+        "title": "Teil 1 · Kurze Hörtexte",
+        "instruction": "Sie hören fünf kurze Texte, jeden zweimal. Lösen Sie zu jedem Text zwei Aufgaben.",
+        "tracks": [
+          {
+            "label": "01",
+            "audio": "exam/audio/goethe-b1-05/01.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die Fahrt geht bis zur üblichen Endstation.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Eine Durchsage für Fahrgäste, Haltestelle Westbahnhof. Die Linie 8 fährt heute nur bis Klinik. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Parkhaus. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+              },
+              {
+                "text": "Wie kommt man von der letzten Haltestelle weiter?",
+                "options": [
+                  "der Ersatzbus am Parkhaus",
+                  "Mit einem Taxi vor dem Haupteingang",
+                  "Mit einer anderen Bahn am selben Gleis"
+                ],
+                "answer": 0,
+                "clue": "der Ersatzbus am Parkhaus."
+              }
+            ],
+            "transcript": "Eine Durchsage für Fahrgäste, Haltestelle Westbahnhof. Die Linie 8 fährt heute nur bis Klinik. Bitte steigen Sie dort aus, auch wenn Ihre Fahrkarte noch weiter gilt. Für die Weiterfahrt: der Ersatzbus am Parkhaus. Bitte achten Sie auf die Schilder am Ausstieg. Planen Sie einige Minuten mehr ein."
+          },
+          {
+            "label": "02",
+            "audio": "exam/audio/goethe-b1-05/02.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Das Treffen findet zur ursprünglich vereinbarten Uhrzeit statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Hallo, ich bin es, Nils. Ich rufe wegen unseres Termins an: Lauftreff. Wir können uns halb neun statt neun Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Brunnen. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+              },
+              {
+                "text": "Welchen Treffpunkt schlägt die Person vor?",
+                "options": [
+                  "den Parkplatz gegenüber",
+                  "die Bushaltestelle an der Ecke",
+                  "den Brunnen"
+                ],
+                "answer": 2,
+                "clue": "den Brunnen."
+              }
+            ],
+            "transcript": "Hallo, ich bin es, Nils. Ich rufe wegen unseres Termins an: Lauftreff. Wir können uns halb neun statt neun Uhr treffen. Ich habe gerade mit den anderen gesprochen. Sie kommen auch zum neuen Zeitpunkt. Neuer Treffpunkt: Brunnen. Wenn du den Weg nicht findest, ruf mich einfach an. Die Unterlagen bringe ich selbst mit."
+          },
+          {
+            "label": "03",
+            "audio": "exam/audio/goethe-b1-05/03.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Auch morgen ändern sich die Öffnungszeiten.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Guten Tag, hier spricht das Team von Apotheke. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um siebzehn Uhr. Der Grund dafür ist die Wartung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Automaten. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+              },
+              {
+                "text": "Warum wird früher geschlossen?",
+                "options": [
+                  "der Beginn der Ferien",
+                  "eine wichtige Lieferung, die noch nicht da ist",
+                  "die Wartung"
+                ],
+                "answer": 2,
+                "clue": "die Wartung."
+              }
+            ],
+            "transcript": "Guten Tag, hier spricht das Team von Apotheke. Eine kurze Nachricht für unsere Kunden: Wir schließen heute schon um siebzehn Uhr. Der Grund dafür ist die Wartung. Wenn Sie bereits etwas bestellt haben, müssen Sie nicht bis morgen warten. Bitte nutzen Sie folgende Möglichkeit: die Abholung am Automaten. Halten Sie dafür bitte Ihre Bestellnummer bereit. Morgen gelten wieder die gewohnten Zeiten."
+          },
+          {
+            "label": "04",
+            "audio": "exam/audio/goethe-b1-05/04.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Man braucht dem Büro keine Unterlagen zu schicken.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Guten Tag. Hier ist das Büro für Ihren Termin: Praxis. In unserem Kalender steht bisher: die Beratung am Mittwoch. Den Termin müssen wir leider verschieben. Frei wäre Dienstag um elf. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis vierzehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+              },
+              {
+                "text": "Was erwartet das Büro als Nächstes?",
+                "options": [
+                  "einen persönlichen Besuch am selben Abend",
+                  "eine Nachricht bis vierzehn Uhr",
+                  "eine Bestätigung am ursprünglichen Termin"
+                ],
+                "answer": 1,
+                "clue": "eine Nachricht bis vierzehn Uhr."
+              }
+            ],
+            "transcript": "Guten Tag. Hier ist das Büro für Ihren Termin: Praxis. In unserem Kalender steht bisher: die Beratung am Mittwoch. Den Termin müssen wir leider verschieben. Frei wäre Dienstag um elf. Wenn Sie diesen Termin möchten, brauche ich eine Nachricht bis vierzehn Uhr. Danach vergeben wir den Platz gegebenenfalls an eine andere Person. Sie brauchen keine Unterlagen zu schicken."
+          },
+          {
+            "label": "05",
+            "audio": "exam/audio/goethe-b1-05/05.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Die ganze Anlage bleibt geschlossen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Für alle Besucher, kurze Information zum Bereich Park. Heute ist die Laufbahn vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis fünfzehn Uhr. Als Alternative können Sie Folgendes nutzen: der Weg am See. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+              },
+              {
+                "text": "Welche Alternative wird genannt?",
+                "options": [
+                  "die Bushaltestelle auf der anderen Straßenseite",
+                  "der Weg am See",
+                  "die Fläche vor dem Rathaus"
+                ],
+                "answer": 1,
+                "clue": "der Weg am See."
+              }
+            ],
+            "transcript": "Für alle Besucher, kurze Information zum Bereich Park. Heute ist die Laufbahn vorübergehend gesperrt. Die Sperrung gilt voraussichtlich bis fünfzehn Uhr. Als Alternative können Sie Folgendes nutzen: der Weg am See. Schilder zeigen den Weg. Alle anderen Bereiche können Sie wie gewohnt nutzen. Vielen Dank für Ihr Verständnis."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Information für eine Besuchergruppe",
+        "instruction": "Sie hören einen Text einmal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "label": "06",
+            "audio": "exam/audio/goethe-b1-05/06.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Warum änderte sich der Standort?",
+                "options": [
+                  "Bauarbeiten",
+                  "der Wunsch nach weniger Parkplätzen",
+                  "ein auslaufender Mietvertrag"
+                ],
+                "answer": 0,
+                "clue": "Die Gruppe zog wegen Bauarbeiten in die Schule."
+              },
+              {
+                "text": "Für welchen Wochentag wird ein Angebot genannt?",
+                "options": [
+                  "an jedem Werktag",
+                  "Sonntag",
+                  "Freitag"
+                ],
+                "answer": 2,
+                "clue": "Die Ernährungsberatung ist freitags möglich."
+              },
+              {
+                "text": "Wer kann den genannten Raum öffnen?",
+                "options": [
+                  "das Reinigungsteam",
+                  "ein Gast mit einem Besucherausweis",
+                  "die Hausmeisterin"
+                ],
+                "answer": 2,
+                "clue": "Den Vortragsraum öffnet nur die Hausmeisterin."
+              },
+              {
+                "text": "Wo startet die heutige Führung oder Begrüßung?",
+                "options": [
+                  "vor der Mensa",
+                  "am Parkplatz",
+                  "in der Cafeteria"
+                ],
+                "answer": 0,
+                "clue": "Heute beginnt der Rundgang vor der Mensa."
+              },
+              {
+                "text": "Wer trägt die genannten Kosten?",
+                "options": [
+                  "der Sportverein",
+                  "die Besucher selbst",
+                  "eine Versicherung"
+                ],
+                "answer": 0,
+                "clue": "Die Kosten für die Broschüre übernimmt der Sportverein."
+              }
+            ],
+            "transcript": "Willkommen und schön, dass Sie da sind. Heute erfahren Sie mehr über unser Angebot. Unser Thema ist: Gesundheitszentrum. Zuerst ein Wort zum Standort. Die Gruppe zog wegen Bauarbeiten in die Schule. Für die nächste Woche gibt es schon einen Termin. Die Ernährungsberatung ist freitags möglich. Bitte gehen Sie nicht allein in die Räume. Den Vortragsraum öffnet nur die Hausmeisterin. Für den heutigen Besuch ist keine weitere Anmeldung nötig. Heute beginnt der Rundgang vor der Mensa. Eine Frage zu den Kosten kommt oft. Die Kosten für die Broschüre übernimmt der Sportverein. Falls Sie noch etwas wissen möchten, bleiben Sie nach dem Rundgang bitte kurz hier."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Ein Gespräch",
+        "instruction": "Sie hören ein Gespräch einmal. Entscheiden Sie: richtig oder falsch.",
+        "tracks": [
+          {
+            "label": "07",
+            "audio": "exam/audio/goethe-b1-05/07.mp3",
+            "plays": 1,
+            "questions": [
+              {
+                "text": "Die Veranstaltung findet an einem anderen Ort statt.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja, wir müssen wegen eines Wasserschadens in die Musikschule. Soll ich den anderen eine Nachricht schreiben?"
+              },
+              {
+                "text": "Die Veranstaltung beginnt um neunzehn Uhr.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Das wäre gut. Der Termin am Mittwoch bleibt gleich. Wir beginnen um neunzehn Uhr."
+              },
+              {
+                "text": "Man kann alles bereits am Vortag erledigen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Dienstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt eine Matte mit."
+              },
+              {
+                "text": "Die Teilnehmer brauchen selbst nichts mitzubringen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Leider nicht. Es gibt am Dienstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt eine Matte mit."
+              },
+              {
+                "text": "Über einen Treffpunkt einigen sich Julia und David nicht.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Das schreibe ich dazu. Sollen wir uns am Hintereingang treffen?"
+              },
+              {
+                "text": "Ein Programmpunkt wurde gestrichen.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 0,
+                "clue": "Ja. Noch etwas zum Programm: Die Einführung draußen fällt aus."
+              },
+              {
+                "text": "Die beiden erwarten später keine weitere Hilfe.",
+                "options": [
+                  "Richtig",
+                  "Falsch"
+                ],
+                "answer": 1,
+                "clue": "Ja. Ab zwanzig Uhr hilft Ida bei den Anmeldungen. Danke, dass du die Nachricht schreibst!"
+              }
+            ],
+            "transcript": "Julia: Hi David, es geht um unseren Termin: Atemkurs. Hast du die Änderung gesehen?\n\nDavid: Ja, wir müssen wegen eines Wasserschadens in die Musikschule. Soll ich den anderen eine Nachricht schreiben?\n\nJulia: Das wäre gut. Der Termin am Mittwoch bleibt gleich. Wir beginnen um neunzehn Uhr.\n\nDavid: Gut. Ich wollte einige Sachen vorher vorbeibringen. Geht das?\n\nJulia: Leider nicht. Es gibt am Dienstag keine Abgabe. Sag bitte auch Bescheid: Jede Person bringt eine Matte mit.\n\nDavid: Das schreibe ich dazu. Sollen wir uns am Hintereingang treffen?\n\nJulia: Ja. Noch etwas zum Programm: Die Einführung draußen fällt aus.\n\nDavid: Ach so. Dann bleibt Zeit für die Vorbereitung. Weißt du, wer später hilft?\n\nJulia: Ja. Ab zwanzig Uhr hilft Ida bei den Anmeldungen. Danke, dass du die Nachricht schreibst!"
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Radiodiskussion",
+        "instruction": "Sie hören eine Diskussion zweimal. Wer sagt das? Wählen Sie A, B oder C. Sie können dieselbe Person mehrmals wählen. A = Moderator, B = Julia, C = David.",
+        "tracks": [
+          {
+            "label": "08",
+            "audio": "exam/audio/goethe-b1-05/08.mp3",
+            "plays": 2,
+            "questions": [
+              {
+                "text": "Wer hat Berichte von Menschen mit verschiedenen Schichten gesammelt?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Für das Gespräch habe ich Beiträge von Schichtarbeitern gesammelt."
+              },
+              {
+                "text": "Wer benutzt das Handy vor dem Schlafen nicht mehr im Schlafzimmer?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Vor dem Schlafen lege ich mein Telefon in die Küche."
+              },
+              {
+                "text": "Wer verzichtet ab dem Nachmittag auf Kaffee?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ich trinke nach dem Mittagessen keinen Kaffee mehr."
+              },
+              {
+                "text": "Wer fragt nach dem morgendlichen Schulweg von Jugendlichen?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Mich interessiert besonders, wie Jugendliche morgens zur Schule kommen."
+              },
+              {
+                "text": "Wer behält am Wochenende fast denselben Rhythmus bei?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Am Wochenende stehe ich fast zur selben Zeit auf wie sonst."
+              },
+              {
+                "text": "Wer bevorzugt weniger Licht im Schlafzimmer?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 1,
+                "clue": "Julia: Ich möchte im Schlafzimmer keine hellen Lampen haben."
+              },
+              {
+                "text": "Wer möchte zum Ende Vorschläge gegen Straßenlärm erhalten?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 0,
+                "clue": "Moderator: Zum Schluss sammle ich Tipps für eine ruhigere Straße."
+              },
+              {
+                "text": "Wer wird morgens vom Nahverkehr geweckt?",
+                "options": [
+                  "A · Moderator",
+                  "B · Julia",
+                  "C · David"
+                ],
+                "answer": 2,
+                "clue": "David: Bei offenem Fenster wache ich wegen der ersten Busse auf."
+              }
+            ],
+            "transcript": "Moderator: Willkommen zur Sendung. Heute geht es um das Thema Schlaf und Alltag. Für das Gespräch habe ich Beiträge von Schichtarbeitern gesammelt.\n\nDavid: Danke für die Einladung. Vor dem Schlafen lege ich mein Telefon in die Küche.\n\nJulia: Ich mache das etwas anders. Ich trinke nach dem Mittagessen keinen Kaffee mehr.\n\nModerator: Danke für eure Beispiele. Mich interessiert besonders, wie Jugendliche morgens zur Schule kommen.\n\nDavid: Dazu fällt mir noch etwas aus meinem Alltag ein. Am Wochenende stehe ich fast zur selben Zeit auf wie sonst.\n\nJulia: Für mich spielt auch noch ein anderer Punkt eine Rolle. Ich möchte im Schlafzimmer keine hellen Lampen haben.\n\nModerator: Wir sind schon fast am Ende der Sendung. Zum Schluss sammle ich Tipps für eine ruhigere Straße.\n\nDavid: Ich möchte zum Abschluss noch eine Sache sagen. Bei offenem Fenster wache ich wegen der ersten Busse auf."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "Übungssatz 5 · Schreiben · Gesundheit",
+    "format": "goethe-b1",
+    "mins": 60,
+    "tasks": [
+      {
+        "title": "Aufgabe 1 · Persönliche E-Mail",
+        "minutes": 20,
+        "words": 80,
+        "prompt": "Sie erzählen einer Person, die nicht mitkommen konnte, von Ihrem Erlebnis: ein Treffen der Laufgruppe. Schreiben Sie Leon eine persönliche E-Mail.\n• Beschreiben Sie, was Sie gemacht haben (im Regen trainiert und trotzdem eine ganze Runde geschafft).\n• Erklären Sie, was Ihnen gefallen hat oder was unerwartet war.\n• Machen Sie einen konkreten Vorschlag: einen Spaziergang am Sonntag.",
+        "model": "Hallo Leon,\n\nschade, dass du nicht mitkommen konntest! Ich habe im Regen trainiert und trotzdem eine ganze Runde geschafft. Ich hatte nicht erwartet, dass das Training im Regen Spaß machen würde. Am Schluss waren wir alle nass, aber ziemlich stolz.\n\nWollen wir am Sonntag um elf im Stadtpark spazieren gehen? Wir könnten am Eingang beim Brunnen starten. Ich würde mich freuen, wenn du Zeit hast. Sag mir bitte bis Donnerstag Bescheid. Falls der Termin nicht passt, können wir gern einen anderen Tag suchen.\n\nViele Grüße\nAlex",
+        "checks": [
+          "Nima qilganimni aytdim, taassurotimni tushuntirdim va aniq taklif berdim.",
+          "Do‘stona murojaat va yakun ishlatdim."
+        ]
+      },
+      {
+        "title": "Aufgabe 2 · Meinung im Forum",
+        "minutes": 25,
+        "words": 80,
+        "prompt": "In einem Onlineforum wird folgende Frage diskutiert: „Sollte die Schule jeden Morgen mit Bewegung beginnen?“ Schreiben Sie Ihre Meinung. Begründen Sie Ihren Standpunkt mit einem konkreten Beispiel und gehen Sie auf eine mögliche Schwierigkeit ein.",
+        "model": "Kurze Bewegung am Morgen kann die Konzentration verbessern. Bei meinem letzten Kurs gingen wir vor der Prüfung gemeinsam zehn Minuten spazieren.\n\nAllerdings muss man auch die andere Seite sehen. Man braucht Übungen, die auch Menschen mit körperlichen Einschränkungen machen können. Die Übungen sollten im Sitzen und im Stehen möglich sein. Deshalb würde ich zuerst eine Lösung ausprobieren, über die die Beteiligten gemeinsam entscheiden können. Nach einiger Zeit sollte man prüfen, ob sie sich im Alltag bewährt.",
+        "checks": [
+          "Fikr boshida yoki oxirida aniq aytilgan.",
+          "Kamida bitta aniq misol va bitta qiyinchilik keltirilgan.",
+          "Bog‘lovchilar sabab, misol va yechimni ajratishga yordam beradi."
+        ]
+      },
+      {
+        "title": "Aufgabe 3 · Formelle E-Mail",
+        "minutes": 15,
+        "words": 40,
+        "prompt": "Sie haben morgen um 15 Uhr einen Termin bei Frau Özdemir. Grund für den Termin: eine Beratung im Gesundheitszentrum. Sie können nicht kommen. Grund dafür: eine wichtige Schicht. Entschuldigen Sie sich und bitten Sie um einen neuen Termin. Ihr Vorschlag: Montagnachmittag.",
+        "model": "Sehr geehrte Frau Özdemir,\n\nleider kann ich morgen um 15 Uhr nicht zu unserem Termin kommen, weil ich kurzfristig eine Schicht übernehmen muss. Ich bitte Sie um Entschuldigung. Wäre Montagnachmittag ein neuer Termin möglich?\n\nVielen Dank und freundliche Grüße\nAlex Weber",
+        "checks": [
+          "Muloyim uzr, sabab va yangi vaqt so‘rovi bor.",
+          "Rasmiy murojaat va xayrlashuv ishlatilgan."
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "Übungssatz 5 · Sprechen · Gesundheit",
+    "format": "goethe-b1",
+    "mins": 15,
+    "prep": 15,
+    "tasks": [
+      {
+        "title": "Teil 1 · Gemeinsam etwas planen",
+        "prompt": "Sie möchten mit Ihrer Partnerin oder Ihrem Partner Folgendes organisieren: einen Bewegungstag im Park. Sprechen Sie über diese Punkte:\n• Termin\n• Übungen\n• Material\n• Umgang mit Regen\nMachen Sie selbst Vorschläge, reagieren Sie auf die andere Person und treffen Sie eine gemeinsame Entscheidung.",
+        "cue": "Wollen wir mit Übungen beginnen, die alle mitmachen können?",
+        "model": "A: Sonntagvormittag ist der Park noch ruhig.\nB: Gern. Wir beginnen mit langsamen Übungen, die man auch im Sitzen machen kann.\nA: Dann sollten wir noch eine Sache klären. Jeder bringt eine Matte und Wasser mit.\nB: Einverstanden. Wenn es regnet, fragen wir die Schule nach ihrer Turnhalle.\nA: Gut, wir halten unsere Entscheidungen fest und fragen morgen nach, ob wir Unterstützung bekommen.",
+        "checks": [
+          "Har to‘rt band bo‘yicha gaplashdim.",
+          "Taklifga munosabat bildirdim va umumiy qaror aytdim."
+        ],
+        "cueAudio": "exam/audio/goethe-b1-05/09.mp3"
+      },
+      {
+        "title": "Teil 2 · Ein Thema präsentieren",
+        "prompt": "Wählen Sie Thema A oder B. Bei beiden Themen: Stellen Sie Thema und Aufbau vor, berichten Sie von einer persönlichen Erfahrung, beschreiben Sie die Situation in Ihrem Heimatland, nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung. Schließen Sie die Präsentation ab.",
+        "topics": {
+          "A": "Soll man Gesundheits-Apps verwenden?",
+          "B": "Ist gemeinsamer Sport leichter als Sport allein?"
+        },
+        "models": {
+          "A": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Soll man Gesundheits-Apps verwenden? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nIch habe einmal meine Schritte gezählt und ging danach öfter zu Fuß. In meinem Umfeld nutzen viele Menschen einfache Schrittzähler.\n\nEine App kann Fortschritte sichtbar machen und zu Bewegung motivieren. Allerdings gibt es auch eine Schwierigkeit. Es kann stressig sein, ständig Zahlen zu vergleichen. Ich würde ein Ziel wählen, das man leicht ändern kann. Vielen Dank fürs Zuhören.",
+          "B": "Guten Tag. Meine Präsentation hat folgende Frage zum Thema: Ist gemeinsamer Sport leichter als Sport allein? Zuerst erzähle ich von meiner Erfahrung, dann vergleiche ich Vorteile und Nachteile.\n\nBeim Wandern mit Freunden halte ich länger durch. In meiner Stadt treffen sich einige Gruppen kostenlos im Park.\n\nIn einer Gruppe motivieren sich die Teilnehmer gegenseitig. Allerdings gibt es auch eine Schwierigkeit. Es ist schwierig, gemeinsame Termine zu finden. Ich würde Gruppensport mit einfachen Übungen zu Hause verbinden. Vielen Dank fürs Zuhören."
+        },
+        "checks": [
+          "Mavzuni va rejamni tanishtirdim. Shaxsiy tajriba va o‘z yurtimdagi vaziyatni aytdim.",
+          "Afzallik, kamchilik, shaxsiy fikr va yakun bor."
+        ]
+      },
+      {
+        "title": "Teil 3 · Rückmeldung und Fragen",
+        "prompt": "Geben Sie Ihrer Partnerin oder Ihrem Partner eine kurze Rückmeldung und stellen Sie eine offene Frage zur Präsentation. Antworten Sie danach auf eine Frage zu Ihrem eigenen Thema. Für die Einzelübung nutzen Sie diese Partnerfrage und begründen Ihre Antwort.",
+        "cues": {
+          "A": "Danke für die Präsentation. Wie würdest du mit den Daten der App umgehen?",
+          "B": "Danke für die Präsentation. Welche Sportart eignet sich besonders für eine Gruppe?"
+        },
+        "models": {
+          "A": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Wie würdest du mit den Daten der App umgehen?\nA: Schrittzahlen würde ich privat speichern und bei längeren Pausen löschen.",
+          "B": "B: Dein persönliches Beispiel hat mir gezeigt, wie das im Alltag aussieht. Welche Sportart eignet sich besonders für eine Gruppe?\nA: Wandern eignet sich gut, weil man unterwegs reden kann und das Tempo gemeinsam wählt."
+        },
+        "checks": [
+          "Suhbatdosh fikriga munosabat bildirdim va ochiq savol berdim.",
+          "Savolga sabab yoki misol bilan javob berdim."
+        ],
+        "cueAudio": {
+          "A": "exam/audio/goethe-b1-05/10.mp3",
+          "B": "exam/audio/goethe-b1-05/11.mp3"
+        }
+      }
+    ]
+  }
+}
