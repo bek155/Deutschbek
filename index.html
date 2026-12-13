@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 242;
+var APP_VERSION = 243;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":243,"notes":["Goethe-Zertifikat B1 uchun to‘liq sinov varianti qo‘shildi: Lesen, Hören, Schreiben va Sprechen.","Lesen va Hören 30 tadan savol, yozma namunalar, audio va gapirish mashqlari bilan."]},
   {"version":242,"notes":["Marra bo‘limi ketma-ket 7 faol kundan keyin ochiladi. Har faol kun uchun kamida 5 daqiqa kerak.","Qulflangan ekranda kerakli kunlar va bugungi vaqt ko‘rinadi. Admin uchun Marra ochiq."]},
   {"version":241,"notes":["B1 darajasiga ketma-ket 50 ta dars qo‘shildi.","Nemischa o‘qish matnlari, o‘zbekcha tarjima, namunaviy fikr va talaffuzli grammatika mashqlari berildi.","Har B1 darsida 30 ta alohida majburiy so‘z bor."]},
   {"version":240,"notes":["A2 bo‘limida ketma-ket 40 ta yangi dars.","Har darsda batafsil grammatika, o‘zbekcha talaffuzli gaplar va javobli mashqlar bor.","Mavzu lug‘atidan alohida 30 ta majburiy so‘z va 30 savolli umumiy test qo‘shildi."]},
@@ -88,6 +89,18 @@ body.logged-in #login{display:none!important;height:0!important;overflow:hidden!
 .dh{margin:22px 0 8px}h3.dh{font-size:19px}h4.dh{font-size:16px}.dp{line-height:1.7;margin:0 0 12px}
 .lesson-audio{background:none;border:0;padding:0;text-align:start;font-weight:700;text-decoration:underline dotted;text-underline-offset:3px;overflow-wrap:anywhere}
 .course-passage>.dp:last-child{margin-bottom:0}
+.goethe-part{margin:16px 0}.goethe-part h3,.goethe-part h4{margin:0 0 10px}
+.goethe-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.goethe-part label{overflow-wrap:anywhere}.goethe-part select{width:100%;margin-top:6px}
+.goethe-question{border:0;padding:0;min-width:0}
+.goethe-question legend{padding:0}
+.goethe-question label,.goethe-check{display:flex;gap:8px;align-items:baseline;line-height:1.45;margin:9px 0}
+.goethe-question input,.goethe-check input{flex:none}
+#goethe-run textarea{display:block;width:100%;margin:8px 0;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+#goethe-run audio{display:block;width:100%;margin-top:10px}
+#goethe-run [hidden]{display:none!important}
+.goethe-right,.goethe-wrong{color:var(--ink);border-left:3px solid var(--ac);padding-left:8px}
+.goethe-wrong{border-color:var(--red)}
 .lesson-check{padding:12px 14px;margin-bottom:10px}
 .lesson-check summary{cursor:pointer;font-weight:600}
 .lesson-check p{margin:10px 0 0}
@@ -8975,6 +8988,8 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
   }
 ]
 </script>
+<script src="./exam/goethe-b1-1.js"></script>
+<script src="./exam/goethe-run.js"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
 // Yangilanish manzili: GitHub Pages’dagi content.json. Hozircha bo‘sh.
@@ -9271,6 +9286,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 
 function enter(u){user=u; store.set("user",u); show()}
 function show(){
+  if(EX.variantCleanup)exStop();
   var loginEl = $("#login"), appEl = $("#app");
   if(user){
     document.body.classList.add("logged-in");
@@ -9315,7 +9331,7 @@ $("#goUser").onclick=function(){
 };
 $("#out").onclick=function(){ store.del("user"); store.del("sb"); user=null; show(); };
 
-function setTab(n){[1,2,3,4].forEach(function(k){$("#t"+k).setAttribute("aria-current",String(k==n))})}
+function setTab(n){if(EX.variantCleanup)exStop();[1,2,3,4].forEach(function(k){$("#t"+k).setAttribute("aria-current",String(k==n))})}
 $("#t1").onclick=function(){setTab(1);home()};
 $("#t2").onclick=function(){setTab(2);updates()};
 $("#t3").onclick=function(){setTab(3);marra()};
@@ -10161,9 +10177,12 @@ var EXAM_ITEMS = {
   model:"In meiner Freizeit spiele ich gern Fußball und treffe mich mit Freunden. Meistens spielen wir am Wochenende im Park, weil es dort viel Platz gibt. Fußball gefällt mir, denn man bewegt sich und hat viel Spaß im Team. Außerdem lese ich abends gern Bücher, um mich zu entspannen. In Zukunft möchte ich Tennis ausprobieren, weil mein Bruder schon lange spielt und mich eingeladen hat.",
   checks:["Savolning to‘rttala bandiga javob berdim","Sababni “weil / denn” bilan tushuntirdim","Kamida 5–6 gap aytdim","Sekin va aniq gapirdim"]}
 };
-var EX = {t:null, mode:store.get("exmode")||"practice", rec:null, au:null};
+if(typeof GOETHE_B1_EXAM!=="undefined")Object.keys(GOETHE_B1_EXAM).forEach(function(skill){
+  EXAM_ITEMS["goethe|B1|"+skill+"|0"]=GOETHE_B1_EXAM[skill];
+});
+var EX = {t:null, mode:store.get("exmode")||"practice", rec:null, au:null, variantCleanup:null};
 function exKey(e,l,s,i){ return e+"|"+(l||"-")+"|"+s+"|"+i; }
-function exStop(){ if(EX.t){clearInterval(EX.t);EX.t=null} if(EX.au){ try{EX.au.pause()}catch(x){} EX.au=null; } try{ if(window.speechSynthesis) speechSynthesis.cancel() }catch(x){} if(EX.rec&&EX.rec.state==="recording"){ try{EX.rec.stop()}catch(x){} } }
+function exStop(){ if(EX.variantCleanup){EX.variantCleanup();EX.variantCleanup=null} if(EX.t){clearInterval(EX.t);EX.t=null} if(EX.au){ try{EX.au.pause()}catch(x){} EX.au=null; } try{ if(window.speechSynthesis) speechSynthesis.cancel() }catch(x){} if(EX.rec&&EX.rec.state==="recording"){ try{EX.rec.stop()}catch(x){} } }
 function exTimer(sec,el,onEnd,down){
   var s=down?sec:0; function f(){ var v=down?s:s; el.textContent=Math.floor(v/60)+":"+("0"+(v%60)).slice(-2); }
   f(); if(EX.t) clearInterval(EX.t);
@@ -10206,9 +10225,14 @@ function examTopics(eid,lv,sk){
 function examStart(eid,lv,sk,i){
   exStop(); var k=exKey(eid,lv,sk,i), it=getExamItem(k);
   if(!it){ examTopics(eid,lv,sk); return; }
-  var h='<button class="back" id="bk">‹ Mavzular</button><h2 lang="de">'+esc(it.title)+'</h2><p class="m">Rejimni tanlang.</p>'+
-   '<button class="btn alt" data-m="practice">Mashq rejimi<br><small>Vaqt ko‘rsatiladi, tinglash cheklanmagan</small></button>'+
-   '<button class="btn" data-m="exam" style="margin-top:8px">Imtihon rejimi<br><small>Vaqt tugaganda to‘xtaydi'+(sk==="hoeren"?", tinglash "+(it.plays||2)+" marta":"")+'</small></button>';
+  var complete=it.format==="goethe-b1";
+  var h='<button class="back" id="bk">‹ Mavzular</button><h2 lang="de">'+esc(it.title)+'</h2>'+
+   (complete?'<p class="m">Deutschbek tayyorlagan mustaqil mashq varianti · '+it.mins+' daqiqa.'+
+      (sk==="hoeren"?' Audio sun’iy ovozda.':sk==="sprechen"?' Tayyorgarlik uchun yana 15 daqiqa.':'')+'</p>':'')+
+   '<p class="m">Rejimni tanlang.</p>'+
+   '<button class="btn alt" data-m="practice">Mashq rejimi<br><small>'+ (complete?"Vaqt majburiy chegaralanmaydi":"Vaqt ko‘rsatiladi, tinglash cheklanmagan") +'</small></button>'+
+   '<button class="btn" data-m="exam" style="margin-top:8px">Imtihon rejimi<br><small>Vaqt tugaganda to‘xtaydi'+
+   (sk==="hoeren"?(complete?", audio soni har qismda belgilangan":", tinglash "+(it.plays||2)+" marta"):"")+'</small></button>';
   $("#view").innerHTML=h; $("#bk").onclick=function(){ examTopics(eid,lv,sk) };
   document.querySelectorAll("button[data-m]").forEach(function(b){ b.onclick=function(){ EX.mode=b.dataset.m; store.set("exmode",EX.mode); examRun(eid,lv,sk,i); }; });
 }
@@ -10229,6 +10253,7 @@ function examRun(eid,lv,sk,i){
   if(!it){ examTopics(eid,lv,sk); return; }
   var head='<button class="back" id="bk">‹ Mavzular</button><div class="mt"><h2 lang="de" style="font-size:18px">'+esc(it.title)+'</h2><b class="extm" id="tmr">0:00</b></div>';
   var back=function(){ examTopics(eid,lv,sk) };
+  if(it.format==="goethe-b1"){runGoetheB1(it,sk,k,back);return;}
   if(sk==="lesen"){
     $("#view").innerHTML=head+'<div class="mc" lang="de" style="line-height:1.55;white-space:pre-wrap">'+esc(it.text||"")+'</div>'+exOptsHtml(it.qs)+'<button class="btn" id="exsub">Tekshirish</button><div id="exr" class="mc"></div>';
     exBindOpts(); $("#exsub").onclick=function(){ exGrade(it,k) };

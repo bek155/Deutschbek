@@ -1,8 +1,10 @@
 // Deutschbek service worker.
 // Har yangi versiyada VERSION raqamini o'zgartiring (masalan "214").
-const VERSION = "242";
+const VERSION = "243";
 const CACHE = "deutschbek-" + VERSION;
-const SHELL = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
+const SHELL = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
+  "./exam/goethe-b1-1.js", "./exam/goethe-run.js",
+  ...Array.from({length:11}, (_, i) => "./exam/audio/goethe-b1-1/" + String(i+1).padStart(2,"0") + ".mp3")];
 
 self.addEventListener("install", e => {
   e.waitUntil(
@@ -49,7 +51,7 @@ self.addEventListener("fetch", e => {
 
   // Qolgan (shriftlar, ikonlar): keshdan, bo'lmasa tarmoqdan
   e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {
-    if (res.ok || res.type === "opaque") { const cp = res.clone(); caches.open(CACHE).then(c => c.put(req, cp)); }
+    if ((res.ok && res.status !== 206) || res.type === "opaque") { const cp = res.clone(); caches.open(CACHE).then(c => c.put(req, cp)); }
     return res;
   }).catch(() => r)));
 });
