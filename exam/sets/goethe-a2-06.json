@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 6 · Hören · Sprachkurs",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-06/01.mp3",
+            "plays": 2,
+            "transcript": "Der Deutschkurs ist heute in Raum zwölf neben der Treppe. Raum fünf im Erdgeschoss ist frisch gestrichen. Der Kurs beginnt wie immer um achtzehn Uhr.",
+            "questions": [
+              {
+                "text": "In welchem Raum ist der Kurs heute?",
+                "options": [
+                  "Raum 5",
+                  "Raum 18",
+                  "Raum 12"
+                ],
+                "answer": 2,
+                "clue": "Der Deutschkurs ist heute in Raum zwölf neben der Treppe. Raum fünf im Erdgeschoss ist frisch gestrichen. Der Kurs beginnt wie immer um achtzehn Uhr."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-06/02.mp3",
+            "plays": 2,
+            "transcript": "Mein Name ist Paul Winter. Ich bin Ihr neuer Lehrer für Freitag. Am Dienstag unterrichtet weiter Frau Hirsch. Bitte bringen Sie am Freitag nur ein Heft und einen Stift mit.",
+            "questions": [
+              {
+                "text": "Wer unterrichtet am Freitag?",
+                "options": [
+                  "Frau Hirsch",
+                  "Paul Winter",
+                  "Der Lehrer vom Dienstag"
+                ],
+                "answer": 1,
+                "clue": "Mein Name ist Paul Winter. Ich bin Ihr neuer Lehrer für Freitag. Am Dienstag unterrichtet weiter Frau Hirsch. Bitte bringen Sie am Freitag nur ein Heft und einen Stift mit."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-06/03.mp3",
+            "plays": 2,
+            "transcript": "Für das Wörterbuch müssen Sie nichts bezahlen. Das Buch gehört der Schule. Bringen Sie es bitte zum letzten Unterricht wieder mit.",
+            "questions": [
+              {
+                "text": "Was gilt für das Wörterbuch?",
+                "options": [
+                  "Man muss es kaufen.",
+                  "Man darf es mit nach Hause nehmen und behalten.",
+                  "Man muss es zurückgeben."
+                ],
+                "answer": 2,
+                "clue": "Für das Wörterbuch müssen Sie nichts bezahlen. Das Buch gehört der Schule. Bringen Sie es bitte zum letzten Unterricht wieder mit."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-06/04.mp3",
+            "plays": 2,
+            "transcript": "Die Anmeldung für den Kurs endet am Mittwoch um zwölf. Kommen Sie ins Büro oder schicken Sie uns eine E-Mail. Eine Anmeldung am Telefon ist nicht möglich.",
+            "questions": [
+              {
+                "text": "Wie kann man sich anmelden?",
+                "options": [
+                  "Erst im Kursraum",
+                  "Per E-Mail",
+                  "Per Telefon"
+                ],
+                "answer": 1,
+                "clue": "Die Anmeldung für den Kurs endet am Mittwoch um zwölf. Kommen Sie ins Büro oder schicken Sie uns eine E-Mail. Eine Anmeldung am Telefon ist nicht möglich."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-06/05.mp3",
+            "plays": 2,
+            "transcript": "Hallo Sara, ich bin schon an der Schule. An der Haupttür ist es laut. Ich warte deshalb vor dem Café gleich gegenüber.",
+            "questions": [
+              {
+                "text": "Wo wartet die Freundin?",
+                "options": [
+                  "Im Kursraum",
+                  "An der Haupttür",
+                  "Vor dem Café"
+                ],
+                "answer": 2,
+                "clue": "Hallo Sara, ich bin schon an der Schule. An der Haupttür ist es laut. Ich warte deshalb vor dem Café gleich gegenüber."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-06/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um material für den Kurs.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Am Montag bringt jeder einen blauen Stift mit.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Am Dienstag brauchen wir das rote Heft für die Hausaufgaben.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Am Mittwoch nehmen wir Kopfhörer, weil wir am Computer hören.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Am Donnerstag hole ich einen Kalender für die Kurstermine.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Am Freitag gibt mir Nora ihr Wörterbuch zurück.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Ein Stift",
+                  "B · Ein Heft",
+                  "C · Ein Tisch",
+                  "D · Ein Kalender",
+                  "E · Kopfhörer",
+                  "F · Schwimmen",
+                  "G · Eine Armbanduhr",
+                  "H · Ein Mülleimer",
+                  "I · Ein Wörterbuch"
+                ],
+                "answer": 0,
+                "clue": "Am Montag bringt jeder einen blauen Stift mit.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Ein Stift",
+                  "B · Ein Heft",
+                  "C · Ein Tisch",
+                  "D · Ein Kalender",
+                  "E · Kopfhörer",
+                  "F · Schwimmen",
+                  "G · Eine Armbanduhr",
+                  "H · Ein Mülleimer",
+                  "I · Ein Wörterbuch"
+                ],
+                "answer": 1,
+                "clue": "Am Dienstag brauchen wir das rote Heft für die Hausaufgaben.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Ein Stift",
+                  "B · Ein Heft",
+                  "C · Ein Tisch",
+                  "D · Ein Kalender",
+                  "E · Kopfhörer",
+                  "F · Schwimmen",
+                  "G · Eine Armbanduhr",
+                  "H · Ein Mülleimer",
+                  "I · Ein Wörterbuch"
+                ],
+                "answer": 4,
+                "clue": "Am Mittwoch nehmen wir Kopfhörer, weil wir am Computer hören.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Ein Stift",
+                  "B · Ein Heft",
+                  "C · Ein Tisch",
+                  "D · Ein Kalender",
+                  "E · Kopfhörer",
+                  "F · Schwimmen",
+                  "G · Eine Armbanduhr",
+                  "H · Ein Mülleimer",
+                  "I · Ein Wörterbuch"
+                ],
+                "answer": 3,
+                "clue": "Am Donnerstag hole ich einen Kalender für die Kurstermine.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Ein Stift",
+                  "B · Ein Heft",
+                  "C · Ein Tisch",
+                  "D · Ein Kalender",
+                  "E · Kopfhörer",
+                  "F · Schwimmen",
+                  "G · Eine Armbanduhr",
+                  "H · Ein Mülleimer",
+                  "I · Ein Wörterbuch"
+                ],
+                "answer": 8,
+                "clue": "Am Freitag gibt mir Nora ihr Wörterbuch zurück.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🖊️",
+            "label": "Ein Stift"
+          },
+          {
+            "letter": "B",
+            "icon": "📓",
+            "label": "Ein Heft"
+          },
+          {
+            "letter": "C",
+            "icon": "🪑",
+            "label": "Ein Tisch"
+          },
+          {
+            "letter": "D",
+            "icon": "🗓️",
+            "label": "Ein Kalender"
+          },
+          {
+            "letter": "E",
+            "icon": "🎧",
+            "label": "Kopfhörer"
+          },
+          {
+            "letter": "F",
+            "icon": "🏊",
+            "label": "Schwimmen"
+          },
+          {
+            "letter": "G",
+            "icon": "⌚",
+            "label": "Eine Armbanduhr"
+          },
+          {
+            "letter": "H",
+            "icon": "🗑️",
+            "label": "Ein Mülleimer"
+          },
+          {
+            "letter": "I",
+            "icon": "📖",
+            "label": "Ein Wörterbuch"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-06/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Schreibst du die neuen Wörter auf Papier?\n\nMann: Heute spreche ich sie in mein Handy. Dann kann ich sie zu Hause hören.",
+            "questions": [
+              {
+                "text": "Womit nimmt er die Wörter auf?",
+                "options": [
+                  "Ein Handy",
+                  "Ein Stift",
+                  "Ein Buch"
+                ],
+                "answer": 0,
+                "clue": "Heute spreche ich sie in mein Handy. Dann kann ich sie zu Hause hören.",
+                "pictures": [
+                  "📱",
+                  "🖊️",
+                  "📘"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-06/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Wo ist deine Kurskarte? Neben dem Computer?\n\nMann: Nein, ich habe sie in meine Jacke gesteckt. Schau in meine linke Tasche.",
+            "questions": [
+              {
+                "text": "Wo ist die Karte?",
+                "options": [
+                  "Eine Jacke",
+                  "Ein Computer",
+                  "Ein Rucksack"
+                ],
+                "answer": 0,
+                "clue": "Nein, ich habe sie in meine Jacke gesteckt. Schau in meine linke Tasche.",
+                "pictures": [
+                  "🧥",
+                  "💻",
+                  "🎒"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-06/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Können Sie um neun in der Schule sein?\n\nMann: Um neun bringe ich mein Kind in den Kindergarten. Danach gehe ich in die Bibliothek, wir treffen uns dort.",
+            "questions": [
+              {
+                "text": "Wohin geht die Frau nach dem Kindergarten?",
+                "options": [
+                  "Eine Schule",
+                  "Eine Bibliothek",
+                  "Zu Hause"
+                ],
+                "answer": 1,
+                "clue": "Um neun bringe ich mein Kind in den Kindergarten. Danach gehe ich in die Bibliothek, wir treffen uns dort.",
+                "pictures": [
+                  "🏫",
+                  "📚",
+                  "🏠"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-06/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Ist das hier dein Ordner, Erik?\n\nMann: Nein, mein Heft ist grün. Der Ordner gehört Mia. Mein Heft liegt auf dem Tisch.",
+            "questions": [
+              {
+                "text": "Was sucht Erik?",
+                "options": [
+                  "Ein Heft",
+                  "Ein Buch",
+                  "Ein Ordner"
+                ],
+                "answer": 0,
+                "clue": "Nein, mein Heft ist grün. Der Ordner gehört Mia. Mein Heft liegt auf dem Tisch.",
+                "pictures": [
+                  "📓",
+                  "📘",
+                  "📁"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-06/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Geht ihr nach dem Unterricht zusammen essen?\n\nMann: Nicht heute. Wir treffen uns im Café nur auf einen Tee.",
+            "questions": [
+              {
+                "text": "Was trinken sie?",
+                "options": [
+                  "Saft",
+                  "Tee",
+                  "Kaffee"
+                ],
+                "answer": 1,
+                "clue": "Nicht heute. Wir treffen uns im Café nur auf einen Tee.",
+                "pictures": [
+                  "🧃",
+                  "🫖",
+                  "☕"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Deutsch am Abend",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-06/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Deutsch am Abend. Schön, dass Sie da sind.\n\nModeration: Wann hast du mit Deutsch begonnen?\n\nFrau: Letzten Herbst. Erst habe ich allein gelernt, dann bin ich zum Kurs gegangen.\n\nModeration: Wie oft ist Unterricht?\n\nFrau: Zweimal pro Woche, dienstags und donnerstags.\n\nModeration: Was machst du auf dem Weg nach Hause?\n\nFrau: Ich höre oft kurze Nachrichten. Zum Lesen ist der Bus zu laut.\n\nModeration: Gehst du mit anderen aus dem Kurs aus?\n\nFrau: Ja, einmal im Monat gehen wir zusammen frühstücken.\n\nModeration: Was möchtest du noch lernen?\n\nFrau: Telefonieren finde ich schwer. Das möchte ich öfter üben.",
+            "questions": [
+              {
+                "text": "Sie hat zuerst allein gelernt.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Letzten Herbst. Erst habe ich allein gelernt, dann bin ich zum Kurs gegangen."
+              },
+              {
+                "text": "Der Kurs findet nur einmal pro Woche statt.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Zweimal pro Woche, dienstags und donnerstags."
+              },
+              {
+                "text": "Auf dem Heimweg hört sie Nachrichten.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Ich höre oft kurze Nachrichten. Zum Lesen ist der Bus zu laut."
+              },
+              {
+                "text": "Die Gruppe trifft sich jede Woche zum Frühstück.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Ja, einmal im Monat gehen wir zusammen frühstücken."
+              },
+              {
+                "text": "Sie möchte besser auf Deutsch telefonieren.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Telefonieren finde ich schwer. Das möchte ich öfter üben."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 6 · Sprechen · Sprachkurs",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Sprachkurs?\nKarte 2 · Bücher?\nKarte 3 · Hausaufgaben?\nKarte 4 · Prüfung?",
+        "partnerQuestions": [
+          {
+            "text": "Welche Sprachen sprichst du?",
+            "audio": "exam/audio/goethe-a2-06/partner-1.mp3"
+          },
+          {
+            "text": "Wann hast du mit Deutsch begonnen?",
+            "audio": "exam/audio/goethe-a2-06/partner-2.mp3"
+          },
+          {
+            "text": "Wo machst du deine Hausaufgaben?",
+            "audio": "exam/audio/goethe-a2-06/partner-3.mp3"
+          },
+          {
+            "text": "Wie lernst du neue Wörter?",
+            "audio": "exam/audio/goethe-a2-06/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nWie oft gehst du zum Sprachkurs? Liest du deutsche Bücher? Wann machst du Hausaufgaben? Wann ist deine Prüfung?\n\nBeispielantworten auf die Partnerfragen:\nIch spreche Usbekisch und lerne Deutsch. Ich habe im letzten Herbst angefangen. Die Hausaufgaben mache ich in der Küche. Neue Wörter schreibe ich auf kleine Karten.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Wie lernen Sie Deutsch? Sprechen Sie über diese Punkte:\n\n• Wo\n• Wann\n• Mit wem\n• Was hilft?",
+        "model": "Ich lerne abends zu Hause Deutsch. Dienstags gehe ich zum Kurs. Dort spreche ich oft mit meiner Partnerin. Auf dem Weg nach Hause höre ich eine kurze Nachricht. Danach schreibe ich neue Wörter ins Heft und lese sie laut.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie ein Treffen zum Deutschlernen. Wählen Sie Zeit, Ort, Material und Übungen.\n\nIhr Kalender\nDienstag · bis 19 Uhr Arbeit\nMittwoch · ab 17 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Wir können uns am Mittwoch um sechs in der Bibliothek treffen. Welche Aufgaben sollen wir zuerst üben?",
+        "cueAudio": "exam/audio/goethe-a2-06/partner-5.mp3",
+        "model": "A: Mittwoch um sechs passt mir. Gehen wir zur Bibliothek?\nB: Ja, ich bringe zwei Texte mit.\nA: Wollen wir zuerst Lesen üben und danach über die Texte sprechen?\nB: Gern. Ich hole vorher einen freien Tisch.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 6 · Lesen · Sprachkurs",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Deutsch in der Bibliothek\n\nSeit Februar gibt es in der Stadtbibliothek donnerstags eine Runde für Deutschlernende. Die Gruppe ist für Erwachsene. Am ersten Abend kamen nur fünf Menschen, jetzt sind es oft zwölf. Eine Mitarbeiterin bringt Bilder und kurze Texte mit. Am Anfang sprechen die Teilnehmer zu zweit über ein Bild. Danach gibt es meist ein kurzes Spiel mit neuen Wörtern. Wer einmal fehlt, muss nicht vorher anrufen. Der Eintritt ist kostenlos. Im März möchte die Gruppe zum ersten Mal gemeinsam eine Ausstellung besuchen. Die Mitarbeiterin sammelt bis nächste Woche Ideen für den Besuch.",
+        "questions": [
+          {
+            "text": "An welchem Tag trifft sich die Gruppe?",
+            "options": [
+              "Dienstag",
+              "Montag",
+              "Donnerstag"
+            ],
+            "answer": 2,
+            "clue": "Donnerstag."
+          },
+          {
+            "text": "Für wen ist die Gruppe gedacht?",
+            "options": [
+              "Nur für Bibliotheksmitarbeiter",
+              "Nur für Kinder",
+              "Für Erwachsene"
+            ],
+            "answer": 2,
+            "clue": "Für Erwachsene."
+          },
+          {
+            "text": "Was machen zwei Teilnehmer zuerst gemeinsam?",
+            "options": [
+              "Sie sprechen über ein Bild",
+              "Sie kaufen Eintrittskarten",
+              "Sie schreiben einen langen Test"
+            ],
+            "answer": 0,
+            "clue": "Sie sprechen über ein Bild."
+          },
+          {
+            "text": "Was kostet die Teilnahme?",
+            "options": [
+              "Nichts",
+              "Zwölf Euro",
+              "Fünf Euro"
+            ],
+            "answer": 0,
+            "clue": "Nichts."
+          },
+          {
+            "text": "Was ist für März geplant?",
+            "options": [
+              "Ein Test im Internet",
+              "Ein Besuch in einer Ausstellung",
+              "Die Gruppe zieht in eine Schule"
+            ],
+            "answer": 1,
+            "clue": "Ein Besuch in einer Ausstellung."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nBüro am Eingang\nKursanmeldung; Termine und Preise\n\nRaum 6\nDeutsch lesen; leichte Bücher zum Ausleihen\n\nRaum 8\nComputer und Kopfhörer; Hörübungen im Internet\n\nRaum 12\nFreies Gespräch; Treffen jeden Mittwoch\n\nHofseite\nCafé; Brot und Getränke in der Pause",
+        "questions": [
+          {
+            "text": "Sie wollen sich für einen neuen Kurs anmelden. Wohin gehen Sie?",
+            "options": [
+              "Raum 6",
+              "Raum 8",
+              "Büro am Eingang"
+            ],
+            "answer": 2,
+            "clue": "Büro am Eingang · Kursanmeldung; Termine und Preise."
+          },
+          {
+            "text": "Sie suchen ein einfaches Buch auf Deutsch. Wohin gehen Sie?",
+            "options": [
+              "Raum 6",
+              "Büro am Eingang",
+              "Raum 12"
+            ],
+            "answer": 0,
+            "clue": "Raum 6 · Deutsch lesen; leichte Bücher zum Ausleihen."
+          },
+          {
+            "text": "Sie möchten Hörübungen mit Kopfhörern machen. Wohin gehen Sie?",
+            "options": [
+              "Büro am Eingang",
+              "Raum 8",
+              "Raum 6"
+            ],
+            "answer": 1,
+            "clue": "Raum 8 · Computer und Kopfhörer; Hörübungen im Internet."
+          },
+          {
+            "text": "Sie möchten mittwochs in einer Gruppe Deutsch sprechen. Wohin gehen Sie?",
+            "options": [
+              "Raum 12",
+              "Hofseite",
+              "Büro am Eingang"
+            ],
+            "answer": 0,
+            "clue": "Raum 12 · Freies Gespräch; Treffen jeden Mittwoch."
+          },
+          {
+            "text": "Sie brauchen in der Pause etwas zu trinken. Wohin gehen Sie?",
+            "options": [
+              "Büro am Eingang",
+              "Raum 8",
+              "Hofseite"
+            ],
+            "answer": 2,
+            "clue": "Hofseite · Café; Brot und Getränke in der Pause."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Aylin, Frau Hahn ist heute krank. Der Deutschkurs fällt aus. Wir können uns trotzdem um sechs zum Üben treffen. Das Café vor der Schule ist montags zu. Lass uns deshalb in die Bibliothek gehen. Ich bringe das Lehrbuch mit. Bitte nimm ein Heft und deine Fragen zu den Hausaufgaben mit. Die letzten Aufgaben müssen wir erst am Freitag abgeben. Nach dem Treffen hole ich noch ein Buch für meine Kollegin ab. Falls dir sechs zu früh ist, schreib mir vor fünf. Die Bibliothek schließt heute erst um acht.\n\nBis später\nRamon",
+        "questions": [
+          {
+            "text": "Warum gibt es heute keinen Kurs?",
+            "options": [
+              "Die Bibliothek ist zu",
+              "Die Schule hat Ferien",
+              "Die Lehrerin ist krank"
+            ],
+            "answer": 2,
+            "clue": "Die Lehrerin ist krank."
+          },
+          {
+            "text": "Wo möchte Ramon lernen?",
+            "options": [
+              "Im Café vor der Schule",
+              "In der Bibliothek",
+              "Bei seiner Kollegin"
+            ],
+            "answer": 1,
+            "clue": "In der Bibliothek."
+          },
+          {
+            "text": "Was soll Aylin mitbringen?",
+            "options": [
+              "Zwei Bücher aus der Bibliothek",
+              "Das Lehrbuch von Ramon",
+              "Ein Heft und ihre Fragen"
+            ],
+            "answer": 2,
+            "clue": "Ein Heft und ihre Fragen."
+          },
+          {
+            "text": "Wann sind die Hausaufgaben fällig?",
+            "options": [
+              "Heute um sechs",
+              "Am Freitag",
+              "Spätestens vor fünf Uhr"
+            ],
+            "answer": 1,
+            "clue": "Am Freitag."
+          },
+          {
+            "text": "Bis wann soll Aylin bei einer Änderung schreiben?",
+            "options": [
+              "Bis sechs Uhr",
+              "Bis acht Uhr",
+              "Bis fünf Uhr"
+            ],
+            "answer": 2,
+            "clue": "Bis fünf Uhr."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Tee aus dem Garten\nAm Sonntag erklären wir im Park, wie aus frischen Kräutern Tee gemacht wird.\n\nB · Tickets wechseln\nMit einer Karte für Samstag können Sie an der Kasse einen Platz für Sonntag bekommen, wenn noch Plätze frei sind.\n\nC · Haustier in den Ferien\nWir besuchen Ihre Katze jeden Tag zu Hause. Das Angebot gilt ab drei Tagen.\n\nD · Eine Stunde Schach\nMittwoch spielen Erwachsene ohne Erfahrung im Club. Figuren und Bretter sind da.\n\nE · Deutsch am Telefon\nDer Kurs am Dienstag übt kurze Anrufe beim Arzt und in Geschäften. Beginn um 18 Uhr.\n\nF · Texte für A2\nIn der Bücherei kann man kurze Geschichten mit einfachen deutschen Wörtern ausleihen. Ein Ausweis reicht.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Ein Mann möchte dienstagabends lernen, wie er auf Deutsch in einer Arztpraxis anruft.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Deutsch am Telefon · Der Kurs am Dienstag übt kurze Anrufe beim Arzt und in Geschäften. Beginn um 18 Uhr."
+          },
+          {
+            "text": "Jemand möchte mittwochs Schach lernen und besitzt kein Schachbrett.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Eine Stunde Schach · Mittwoch spielen Erwachsene ohne Erfahrung im Club. Figuren und Bretter sind da."
+          },
+          {
+            "text": "Ein Fünfjähriger sucht einen kostenlosen Japanischkurs, der täglich um Mitternacht beginnt.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Eine Person will sonntags draußen lernen, mit frischen Kräutern Tee zu machen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 0,
+            "clue": "Tee aus dem Garten · Am Sonntag erklären wir im Park, wie aus frischen Kräutern Tee gemacht wird."
+          },
+          {
+            "text": "Eine A2-Lernende sucht kurze deutsche Geschichten zum Ausleihen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 5,
+            "clue": "Texte für A2 · In der Bücherei kann man kurze Geschichten mit einfachen deutschen Wörtern ausleihen. Ein Ausweis reicht."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 6 · Schreiben · Sprachkurs",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Du möchtest mit deiner Mitschülerin Kim lernen. Schreib ihr.\n\n• Schlag einen Ort vor.\n• Nenne einen Termin.\n• Sag, was ihr üben sollt.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Kim, wollen wir am Donnerstag um fünf in der Bibliothek lernen? Ich möchte die neuen Wörter üben und danach zwei kurze Dialoge sprechen. Grüße, Elif",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie wollen Ihren Deutschkurs wechseln. Schreiben Sie Herrn Seitz im Kursbüro.\n\n• Nennen Sie Ihren Kurs.\n• Erklären Sie, warum Sie wechseln möchten.\n• Fragen Sie nach einem anderen Termin.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Guten Tag, Herr Seitz, ich besuche den A2-Kurs am Montag. An diesem Tag arbeite ich bald bis zwanzig Uhr. Gibt es einen Kurs am Dienstagabend? Kann ich nächsten Monat wechseln? Freundliche Grüße, Elif",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

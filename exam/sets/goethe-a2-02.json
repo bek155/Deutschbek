@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 2 · Hören · Unterwegs",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-02/01.mp3",
+            "plays": 2,
+            "transcript": "Der Bus zum Zoo fährt heute vor dem Hotel Park ab. An der normalen Haltestelle vor der Post wird gebaut. Die Busse zum Bahnhof fahren wie immer.",
+            "questions": [
+              {
+                "text": "Wo hält der Bus zum Zoo heute?",
+                "options": [
+                  "Am Bahnhof",
+                  "Am Hotel Park",
+                  "Vor der Post"
+                ],
+                "answer": 1,
+                "clue": "Der Bus zum Zoo fährt heute vor dem Hotel Park ab. An der normalen Haltestelle vor der Post wird gebaut. Die Busse zum Bahnhof fahren wie immer."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-02/02.mp3",
+            "plays": 2,
+            "transcript": "Hallo Elsa, der Zug kommt um zehn nach zwei an. Ich warte am Ausgang zur Stadt, nicht am Ausgang zum Parkplatz. Ruf mich an, wenn du mich nicht siehst.",
+            "questions": [
+              {
+                "text": "Wo wartet die Anruferin?",
+                "options": [
+                  "Auf dem Bahnsteig",
+                  "Am Parkplatz",
+                  "Am Ausgang zur Stadt"
+                ],
+                "answer": 2,
+                "clue": "Hallo Elsa, der Zug kommt um zehn nach zwei an. Ich warte am Ausgang zur Stadt, nicht am Ausgang zum Parkplatz. Ruf mich an, wenn du mich nicht siehst."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-02/03.mp3",
+            "plays": 2,
+            "transcript": "Am Schalter können Sie heute nur bar bezahlen. Wenn Sie mit Karte zahlen möchten, nehmen Sie den Automaten draußen. Der Schalter schließt erst um acht.",
+            "questions": [
+              {
+                "text": "Wie bezahlt man heute am Schalter?",
+                "options": [
+                  "Bar",
+                  "Mit dem Handy",
+                  "Mit Karte"
+                ],
+                "answer": 0,
+                "clue": "Am Schalter können Sie heute nur bar bezahlen. Wenn Sie mit Karte zahlen möchten, nehmen Sie den Automaten draußen. Der Schalter schließt erst um acht."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-02/04.mp3",
+            "plays": 2,
+            "transcript": "Heute Abend ist die Brücke für Autos geschlossen. Zu Fuß und mit dem Rad dürfen Sie sie weiter benutzen. Morgen früh ist die Straße wieder frei.",
+            "questions": [
+              {
+                "text": "Wer darf heute Abend nicht über die Brücke?",
+                "options": [
+                  "Fußgänger",
+                  "Radfahrer",
+                  "Autofahrer"
+                ],
+                "answer": 2,
+                "clue": "Heute Abend ist die Brücke für Autos geschlossen. Zu Fuß und mit dem Rad dürfen Sie sie weiter benutzen. Morgen früh ist die Straße wieder frei."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-02/05.mp3",
+            "plays": 2,
+            "transcript": "Hallo Ben. Die Stadtführung beginnt jetzt um halb elf, eine halbe Stunde früher. Wir treffen uns wie geplant am Brunnen. Bitte komm fünf Minuten vor Beginn.",
+            "questions": [
+              {
+                "text": "Wann beginnt die Führung?",
+                "options": [
+                  "10.00 Uhr",
+                  "10.30 Uhr",
+                  "11.00 Uhr"
+                ],
+                "answer": 1,
+                "clue": "Hallo Ben. Die Stadtführung beginnt jetzt um halb elf, eine halbe Stunde früher. Wir treffen uns wie geplant am Brunnen. Bitte komm fünf Minuten vor Beginn."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-02/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht darum, was noch vor dem Ausflug zu erledigen ist.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Ich hole unsere Fahrkarten am Montag im Reisebüro ab.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Meine Schwester leiht uns am Dienstag ihren Koffer.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Am Mittwoch kaufe ich einen Stadtplan für die Wanderung.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Am Donnerstag holen wir Brot für unterwegs.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Am Freitag bringe ich den Fotoapparat von der Arbeit mit.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Fahrkarten",
+                  "B · Ein Stadtplan",
+                  "C · Ein See",
+                  "D · Brot",
+                  "E · Ein Rucksack",
+                  "F · Eine Post",
+                  "G · Ein Hut",
+                  "H · Ein Fotoapparat",
+                  "I · Ein Koffer"
+                ],
+                "answer": 0,
+                "clue": "Ich hole unsere Fahrkarten am Montag im Reisebüro ab.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Fahrkarten",
+                  "B · Ein Stadtplan",
+                  "C · Ein See",
+                  "D · Brot",
+                  "E · Ein Rucksack",
+                  "F · Eine Post",
+                  "G · Ein Hut",
+                  "H · Ein Fotoapparat",
+                  "I · Ein Koffer"
+                ],
+                "answer": 8,
+                "clue": "Meine Schwester leiht uns am Dienstag ihren Koffer.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Fahrkarten",
+                  "B · Ein Stadtplan",
+                  "C · Ein See",
+                  "D · Brot",
+                  "E · Ein Rucksack",
+                  "F · Eine Post",
+                  "G · Ein Hut",
+                  "H · Ein Fotoapparat",
+                  "I · Ein Koffer"
+                ],
+                "answer": 1,
+                "clue": "Am Mittwoch kaufe ich einen Stadtplan für die Wanderung.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Fahrkarten",
+                  "B · Ein Stadtplan",
+                  "C · Ein See",
+                  "D · Brot",
+                  "E · Ein Rucksack",
+                  "F · Eine Post",
+                  "G · Ein Hut",
+                  "H · Ein Fotoapparat",
+                  "I · Ein Koffer"
+                ],
+                "answer": 3,
+                "clue": "Am Donnerstag holen wir Brot für unterwegs.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Fahrkarten",
+                  "B · Ein Stadtplan",
+                  "C · Ein See",
+                  "D · Brot",
+                  "E · Ein Rucksack",
+                  "F · Eine Post",
+                  "G · Ein Hut",
+                  "H · Ein Fotoapparat",
+                  "I · Ein Koffer"
+                ],
+                "answer": 7,
+                "clue": "Am Freitag bringe ich den Fotoapparat von der Arbeit mit.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🎫",
+            "label": "Fahrkarten"
+          },
+          {
+            "letter": "B",
+            "icon": "🗺️",
+            "label": "Ein Stadtplan"
+          },
+          {
+            "letter": "C",
+            "icon": "🌊",
+            "label": "Ein See"
+          },
+          {
+            "letter": "D",
+            "icon": "🥖",
+            "label": "Brot"
+          },
+          {
+            "letter": "E",
+            "icon": "🎒",
+            "label": "Ein Rucksack"
+          },
+          {
+            "letter": "F",
+            "icon": "🏤",
+            "label": "Eine Post"
+          },
+          {
+            "letter": "G",
+            "icon": "👒",
+            "label": "Ein Hut"
+          },
+          {
+            "letter": "H",
+            "icon": "📷",
+            "label": "Ein Fotoapparat"
+          },
+          {
+            "letter": "I",
+            "icon": "🧳",
+            "label": "Ein Koffer"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-02/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Fährt Marta mit dem Auto zur Arbeit?\n\nMann: Nein, sie nimmt heute die Straßenbahn. Ihr Rad ist kaputt.",
+            "questions": [
+              {
+                "text": "Wie fährt Marta heute?",
+                "options": [
+                  "Ein Fahrrad",
+                  "Ein Auto",
+                  "Eine Straßenbahn"
+                ],
+                "answer": 2,
+                "clue": "Nein, sie nimmt heute die Straßenbahn. Ihr Rad ist kaputt.",
+                "pictures": [
+                  "🚲",
+                  "🚗",
+                  "🚊"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-02/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Ist das Hotel neben dem Bahnhof?\n\nMann: Nein, das mit der grünen Tür steht direkt neben der Kirche.",
+            "questions": [
+              {
+                "text": "Neben welchem Gebäude liegt das Hotel?",
+                "options": [
+                  "Ein Bahnhof",
+                  "Eine Kirche",
+                  "Eine Post"
+                ],
+                "answer": 1,
+                "clue": "Nein, das mit der grünen Tür steht direkt neben der Kirche.",
+                "pictures": [
+                  "🚉",
+                  "⛪",
+                  "🏤"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-02/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Hast du deine Fahrkarte am Automaten gekauft?\n\nMann: Nein, der war kaputt. Ich habe sie auf dem Handy gekauft.",
+            "questions": [
+              {
+                "text": "Womit kauft der Mann die Fahrkarte?",
+                "options": [
+                  "Ein Fahrkartenautomat",
+                  "Ein Computer",
+                  "Ein Handy"
+                ],
+                "answer": 2,
+                "clue": "Nein, der war kaputt. Ich habe sie auf dem Handy gekauft.",
+                "pictures": [
+                  "🎟️",
+                  "💻",
+                  "📱"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-02/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Nach der langen Fahrt möchte ich etwas essen. Gibt es Suppe?\n\nMann: Die Suppe ist aus. Wir haben noch Salat und belegte Brote.\n\nFrau: Dann nehme ich einen Salat.",
+            "questions": [
+              {
+                "text": "Was bestellt die Frau?",
+                "options": [
+                  "Ein Salat",
+                  "Eine Suppe",
+                  "Brot"
+                ],
+                "answer": 0,
+                "clue": "Dann nehme ich einen Salat.",
+                "pictures": [
+                  "🥗",
+                  "🥣",
+                  "🥖"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-02/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Der Bus ist voll. Sollen wir auf den nächsten warten?\n\nMann: Lass uns dieses Stück zu Fuß gehen. Es ist nur einen Kilometer weit.",
+            "questions": [
+              {
+                "text": "Wie geht es weiter?",
+                "options": [
+                  "Ein Bus",
+                  "Zu Fuß",
+                  "Ein Taxi"
+                ],
+                "answer": 1,
+                "clue": "Lass uns dieses Stück zu Fuß gehen. Es ist nur einen Kilometer weit.",
+                "pictures": [
+                  "🚌",
+                  "🚶",
+                  "🚕"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Arbeiten im Reisebüro",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-02/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Arbeiten im Reisebüro. Schön, dass Sie da sind.\n\nModeration: Wie lange arbeitest du hier?\n\nFrau: Seit zwei Jahren. Vorher war ich in einem Hotel am Meer.\n\nModeration: Wann beginnt dein Arbeitstag?\n\nFrau: Ich fange um neun an. Meine Kollegin kommt schon um acht.\n\nModeration: Was fragen die Kunden oft?\n\nFrau: Viele fragen nach günstigen Bahnkarten. Einige kommen nur, um einen Stadtplan zu holen.\n\nModeration: Arbeitest du auch am Samstag?\n\nFrau: Einmal im Monat, aber nie am Sonntag. Sonntags bleibt unser Büro zu.\n\nModeration: Was möchtest du nächstes Jahr lernen?\n\nFrau: Ich möchte Italienisch lernen. Bisher spreche ich nur Deutsch und Englisch.",
+            "questions": [
+              {
+                "text": "Die Frau arbeitet seit zwei Jahren im Reisebüro.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Seit zwei Jahren. Vorher war ich in einem Hotel am Meer."
+              },
+              {
+                "text": "Sie beginnt um acht mit der Arbeit.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Ich fange um neun an. Meine Kollegin kommt schon um acht."
+              },
+              {
+                "text": "Viele interessieren sich für preiswerte Fahrkarten.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Viele fragen nach günstigen Bahnkarten. Einige kommen nur, um einen Stadtplan zu holen."
+              },
+              {
+                "text": "Am Sonntag arbeitet sie oft im Büro.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Einmal im Monat, aber nie am Sonntag. Sonntags bleibt unser Büro zu."
+              },
+              {
+                "text": "Sie möchte Italienisch lernen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Ich möchte Italienisch lernen. Bisher spreche ich nur Deutsch und Englisch."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 2 · Sprechen · Unterwegs",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Arbeitsweg?\nKarte 2 · Bahnhof?\nKarte 3 · Fahrrad?\nKarte 4 · Letzte Reise?",
+        "partnerQuestions": [
+          {
+            "text": "Wie kommst du morgens zur Arbeit?",
+            "audio": "exam/audio/goethe-a2-02/partner-1.mp3"
+          },
+          {
+            "text": "Wohin bist du zuletzt mit dem Zug gefahren?",
+            "audio": "exam/audio/goethe-a2-02/partner-2.mp3"
+          },
+          {
+            "text": "Wann gehst du normalerweise aus dem Haus?",
+            "audio": "exam/audio/goethe-a2-02/partner-3.mp3"
+          },
+          {
+            "text": "Welches Verkehrsmittel magst du am liebsten?",
+            "audio": "exam/audio/goethe-a2-02/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nWie kommst du zur Arbeit? Wo ist der Bahnhof? Hast du ein Fahrrad? Wohin bist du zuletzt gereist?\n\nBeispielantworten auf die Partnerfragen:\nIch fahre mit der Straßenbahn. Am Samstag bin ich mit dem Zug nach Essen gefahren. Meistens gehe ich um sieben aus dem Haus. Für kurze Wege fahre ich am liebsten Rad.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Wie kommen Sie im Alltag von A nach B? Sprechen Sie über diese Punkte:\n\n• Arbeitsweg\n• Fahrkarten\n• Wetter\n• Wochenende",
+        "model": "Ich fahre morgens mit dem Bus zur Arbeit. Meine Monatskarte kaufe ich am Bahnhof. Wenn die Sonne scheint, gehe ich manchmal zu Fuß. Bei starkem Regen nehme ich immer den Bus. Am Wochenende fahre ich oft mit meinem Fahrrad zum Markt.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie zusammen eine Fahrt in die Nachbarstadt. Einigen Sie sich auf Tag, Treffpunkt, Verkehrsmittel und Ticket.\n\nIhr Kalender\nSamstag · bis 13 Uhr arbeiten\nSonntag · ab 9 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Ich kann am Sonntag um zehn. Treffen wir uns vor dem Bahnhof? Welches Ticket kaufen wir?",
+        "cueAudio": "exam/audio/goethe-a2-02/partner-5.mp3",
+        "model": "A: Können wir am Sonntag fahren?\nB: Ja, um zehn bin ich am Bahnhof.\nA: Treffen wir uns vor dem Eingang zur Stadt.\nB: Gut. Kaufen wir ein Gruppenticket für den Zug?\nA: Ja, ich kaufe es vorher am Schalter.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 2 · Lesen · Unterwegs",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Eine neue Verbindung\n\nSeit April fährt ein kleiner Bus von Lindenheim zum Bahnhof. Früher mussten die Einwohner fast zwei Kilometer laufen. Der Bus startet morgens um sechs und fährt bis achtzehn Uhr. Am Sonntag fährt er nur bis zum Mittag. Die Fahrt kostet einen Euro. Kinder unter sechs fahren kostenlos. Vor der ersten Fahrt hat die Gemeinde ältere Leute gefragt, wo der Bus halten soll. Deshalb hält er jetzt auch vor der Arztpraxis. Wenn viele Menschen den Bus benutzen, möchte die Gemeinde im nächsten Jahr noch eine Abendfahrt anbieten.",
+        "questions": [
+          {
+            "text": "Seit wann gibt es den neuen Bus?",
+            "options": [
+              "Seit dem letzten Herbst",
+              "Seit April",
+              "Seit Mai"
+            ],
+            "answer": 1,
+            "clue": "Seit April."
+          },
+          {
+            "text": "Bis wann fährt er am Sonntag?",
+            "options": [
+              "Bis mittags",
+              "Bis Mitternacht",
+              "Bis 18 Uhr"
+            ],
+            "answer": 0,
+            "clue": "Bis mittags."
+          },
+          {
+            "text": "Was kostet die Fahrt für kleine Kinder unter sechs?",
+            "options": [
+              "Einen Euro",
+              "Nichts",
+              "Zwei Euro"
+            ],
+            "answer": 1,
+            "clue": "Nichts."
+          },
+          {
+            "text": "Wer durfte vorher Wünsche nennen?",
+            "options": [
+              "Die Gäste im Zug",
+              "Nur die Busfahrer",
+              "Ältere Einwohner"
+            ],
+            "answer": 2,
+            "clue": "Ältere Einwohner."
+          },
+          {
+            "text": "Was möchte die Gemeinde eventuell anbieten?",
+            "options": [
+              "Einen längeren Fußweg",
+              "Einen zweiten Bahnhof",
+              "Eine Fahrt am Abend"
+            ],
+            "answer": 2,
+            "clue": "Eine Fahrt am Abend."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nBahnhof Mitte\nFahrkartenschalter bis 19 Uhr; Automaten davor\n\nBusplatz West\nAbfahrt zum Zoo; Buslinie 18 zur Klinik\n\nRadstation Süd\nFahrräder leihen; Lampen und Reifen reparieren\n\nGepäckraum Nord\nSchließfächer für Taschen und Koffer; geöffnet bis 22 Uhr\n\nParkhaus Ost\nStellplätze für Autos; Bezahlung am Ausgang",
+        "questions": [
+          {
+            "text": "Sie möchten am Schalter eine Fahrkarte kaufen. Wohin gehen Sie?",
+            "options": [
+              "Radstation Süd",
+              "Bahnhof Mitte",
+              "Busplatz West"
+            ],
+            "answer": 1,
+            "clue": "Bahnhof Mitte · Fahrkartenschalter bis 19 Uhr; Automaten davor."
+          },
+          {
+            "text": "Sie wollen mit dem Bus zur Klinik. Wohin gehen Sie?",
+            "options": [
+              "Busplatz West",
+              "Gepäckraum Nord",
+              "Bahnhof Mitte"
+            ],
+            "answer": 0,
+            "clue": "Busplatz West · Abfahrt zum Zoo; Buslinie 18 zur Klinik."
+          },
+          {
+            "text": "Das Licht von Ihrem Rad funktioniert nicht. Wohin gehen Sie?",
+            "options": [
+              "Bahnhof Mitte",
+              "Gepäckraum Nord",
+              "Radstation Süd"
+            ],
+            "answer": 2,
+            "clue": "Radstation Süd · Fahrräder leihen; Lampen und Reifen reparieren."
+          },
+          {
+            "text": "Sie möchten einen Koffer für zwei Stunden sicher abstellen. Wohin gehen Sie?",
+            "options": [
+              "Parkhaus Ost",
+              "Radstation Süd",
+              "Gepäckraum Nord"
+            ],
+            "answer": 2,
+            "clue": "Gepäckraum Nord · Schließfächer für Taschen und Koffer; geöffnet bis 22 Uhr."
+          },
+          {
+            "text": "Sie möchten ein Auto abstellen. Wohin gehen Sie?",
+            "options": [
+              "Gepäckraum Nord",
+              "Busplatz West",
+              "Parkhaus Ost"
+            ],
+            "answer": 2,
+            "clue": "Parkhaus Ost · Stellplätze für Autos; Bezahlung am Ausgang."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Mira,\n\nich komme am Freitag mit dem Zug zu dir. Leider kann ich erst nach der Arbeit losfahren. Mein Zug fährt um sechzehn Uhr ab und ist gegen achtzehn Uhr bei dir. Du musst mich nicht abholen. Ich gehe vom Bahnhof zu Fuß zum Hotel am Markt. Treffen wir uns um sieben in der Bäckerei gegenüber? Ich habe dort das letzte Mal eine gute Suppe gegessen. Am Samstag können wir zusammen zum See fahren. Wenn es regnet, besuchen wir das neue Museum. Schreib mir bitte, ob du auch am Sonntag Zeit hast.\n\nLiebe Grüße\nEva",
+        "questions": [
+          {
+            "text": "Wann fährt Eva los?",
+            "options": [
+              "Vor der Arbeit",
+              "Nach der Arbeit",
+              "Am Samstagmorgen"
+            ],
+            "answer": 1,
+            "clue": "Nach der Arbeit."
+          },
+          {
+            "text": "Wie kommt Eva zum Hotel?",
+            "options": [
+              "Zu Fuß",
+              "Mit Miras Auto",
+              "Mit dem Bus"
+            ],
+            "answer": 0,
+            "clue": "Zu Fuß."
+          },
+          {
+            "text": "Wo schlägt sie ein Treffen vor?",
+            "options": [
+              "In einer Bäckerei",
+              "In der Bahnhofshalle",
+              "Im Hotel"
+            ],
+            "answer": 0,
+            "clue": "In einer Bäckerei."
+          },
+          {
+            "text": "Was möchte sie bei Regen machen?",
+            "options": [
+              "Ins Museum gehen",
+              "Nach Hause fahren",
+              "Am See bleiben"
+            ],
+            "answer": 0,
+            "clue": "Ins Museum gehen."
+          },
+          {
+            "text": "Was soll Mira Eva sagen?",
+            "options": [
+              "Was das Hotel kostet",
+              "Ob sie Sonntag Zeit hat",
+              "Wo man Suppe kaufen kann"
+            ],
+            "answer": 1,
+            "clue": "Ob sie Sonntag Zeit hat."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Frühstück am Bahnhof\nWerktags ab fünf Uhr gibt es belegte Brötchen direkt am Bahnsteig.\n\nB · Später Bus zur Stadt\nDie Linie 19 fährt freitags nach 23 Uhr noch vom Park ins Zentrum.\n\nC · Radkarte mit Reparaturstationen\nDen kostenlosen Plan gibt es montags in der Touristeninfo. Alle Luftpumpen sind eingezeichnet.\n\nD · Werkstatt für den Rucksack\nWir nähen kaputte Rucksackträger. Abgabe am Vormittag, Abholung am nächsten Werktag.\n\nE · Fußball im Hof\nAm Samstag ab elf können Kinder zwischen sieben und zehn mitspielen. Ein Ball liegt bereit.\n\nF · Kurze Probefahrt\nDer Fahrradladen stellt am Mittwoch E-Bikes für eine Fahrt durch den Hof zur Verfügung.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Nach einem Fest am Freitag möchte eine Frau kurz vor Mitternacht mit dem Bus vom Park ins Zentrum.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 1,
+            "clue": "Später Bus zur Stadt · Die Linie 19 fährt freitags nach 23 Uhr noch vom Park ins Zentrum."
+          },
+          {
+            "text": "Ein Paar sucht im Winter eine kostenlose Fahrt mit einem Motorboot über das Meer.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Ein Radfahrer möchte montags kostenlos erfahren, wo es öffentliche Luftpumpen gibt.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 2,
+            "clue": "Radkarte mit Reparaturstationen · Den kostenlosen Plan gibt es montags in der Touristeninfo. Alle Luftpumpen sind eingezeichnet."
+          },
+          {
+            "text": "Ein Pendler möchte montags vor sechs am Bahnsteig etwas zum Frühstück kaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 0,
+            "clue": "Frühstück am Bahnhof · Werktags ab fünf Uhr gibt es belegte Brötchen direkt am Bahnsteig."
+          },
+          {
+            "text": "An einem Rucksack ist ein Träger kaputt. Die Besitzerin kann ihn vormittags abgeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Werkstatt für den Rucksack · Wir nähen kaputte Rucksackträger. Abgabe am Vormittag, Abholung am nächsten Werktag."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 2 · Schreiben · Unterwegs",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Du wolltest mit Emil zum Bahnhof fahren. Dein Bus fällt aus. Schreib Emil eine Nachricht.\n\n• Sag, warum du später kommst.\n• Nenne deine neue Ankunftszeit.\n• Schlag einen Treffpunkt vor.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Emil, mein Bus fährt heute nicht. Ich komme erst um halb sechs am Bahnhof an. Warten wir bitte unter der großen Uhr? Bis später, Mila",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie haben im Zug eine Stofftasche vergessen. Schreiben Sie an Frau Keller vom Fundbüro.\n\n• Beschreiben Sie die Tasche.\n• Nennen Sie den Zug und den Tag.\n• Fragen Sie nach der Abholung.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Sehr geehrte Frau Keller, ich habe am Dienstag im Zug von Bonn nach Köln eine blaue Stofftasche vergessen. Ist sie bei Ihnen? Können Sie mir bitte sagen, wann ich sie abholen kann? Freundliche Grüße, Tom Jakob",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

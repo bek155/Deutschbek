@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 12 · Hören · Umwelt im Viertel",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-12/01.mp3",
+            "plays": 2,
+            "transcript": "Ab dieser Woche gehört Papier in die blaue Tonne neben dem Tor. Die gelbe Tonne steht jetzt hinter dem Haus und ist nur für Verpackungen.",
+            "questions": [
+              {
+                "text": "Welche Farbe hat die Tonne für Papier?",
+                "options": [
+                  "Blau",
+                  "Grün",
+                  "Gelb"
+                ],
+                "answer": 0,
+                "clue": "Ab dieser Woche gehört Papier in die blaue Tonne neben dem Tor. Die gelbe Tonne steht jetzt hinter dem Haus und ist nur für Verpackungen."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-12/02.mp3",
+            "plays": 2,
+            "transcript": "Wer am Samstag beim Saubermachen hilft, bekommt Handschuhe im Park. Feste Schuhe und eine Flasche Wasser bringen Sie bitte selbst mit.",
+            "questions": [
+              {
+                "text": "Was bekommen Helfer vor Ort?",
+                "options": [
+                  "Schuhe",
+                  "Wasser",
+                  "Handschuhe"
+                ],
+                "answer": 2,
+                "clue": "Wer am Samstag beim Saubermachen hilft, bekommt Handschuhe im Park. Feste Schuhe und eine Flasche Wasser bringen Sie bitte selbst mit."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-12/03.mp3",
+            "plays": 2,
+            "transcript": "Wir nehmen heute nur kleine Elektrogeräte an. Große Geräte wie Kühlschränke können Sie am Mittwoch zur Sammelstelle am Bahnhof bringen.",
+            "questions": [
+              {
+                "text": "Wo kann man am Mittwoch einen Kühlschrank abgeben?",
+                "options": [
+                  "Vor dem Rathaus",
+                  "An der Sammelstelle beim Bahnhof",
+                  "Bei der heutigen Annahme"
+                ],
+                "answer": 1,
+                "clue": "Wir nehmen heute nur kleine Elektrogeräte an. Große Geräte wie Kühlschränke können Sie am Mittwoch zur Sammelstelle am Bahnhof bringen."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-12/04.mp3",
+            "plays": 2,
+            "transcript": "Der Tauschmarkt öffnet um neun im Hof. Wenn es regnet, gehen wir in die Turnhalle. Die Abgabe für gebrauchte Sachen beginnt bereits um acht.",
+            "questions": [
+              {
+                "text": "Wann beginnt bei gutem Wetter die Abgabe?",
+                "options": [
+                  "Um acht",
+                  "Um zehn",
+                  "Um neun"
+                ],
+                "answer": 0,
+                "clue": "Der Tauschmarkt öffnet um neun im Hof. Wenn es regnet, gehen wir in die Turnhalle. Die Abgabe für gebrauchte Sachen beginnt bereits um acht."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-12/05.mp3",
+            "plays": 2,
+            "transcript": "Hallo Ivo, ich kann deine Lampe reparieren. Bring mir bitte die Lampe und das alte Kabel. Eine neue Glühbirne habe ich schon hier.",
+            "questions": [
+              {
+                "text": "Was hat die Frau bereits?",
+                "options": [
+                  "Eine Glühbirne",
+                  "Die Lampe",
+                  "Das alte Kabel"
+                ],
+                "answer": 0,
+                "clue": "Hallo Ivo, ich kann deine Lampe reparieren. Bring mir bitte die Lampe und das alte Kabel. Eine neue Glühbirne habe ich schon hier."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-12/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um material für einen Tag im Gemeinschaftsgarten.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Am Montag nehme ich die kleinen Pflanzen aus dem Gewächshaus mit.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Am Dienstag besorgen wir Wasser für die Arbeit am Nachmittag.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Mittwoch liegen neue Handschuhe im Torhaus.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Am Donnerstag brauchen wir den Besen für den Weg.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Freitag holen wir einen Korb für das Gemüse.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Ein Korb",
+                  "B · Ein Besen",
+                  "C · Ein Stadtplan",
+                  "D · Eine Suppe",
+                  "E · Eine Zimmerpflanze",
+                  "F · Fotos",
+                  "G · Tomaten",
+                  "H · Wasser",
+                  "I · Handschuhe"
+                ],
+                "answer": 4,
+                "clue": "Am Montag nehme ich die kleinen Pflanzen aus dem Gewächshaus mit.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Ein Korb",
+                  "B · Ein Besen",
+                  "C · Ein Stadtplan",
+                  "D · Eine Suppe",
+                  "E · Eine Zimmerpflanze",
+                  "F · Fotos",
+                  "G · Tomaten",
+                  "H · Wasser",
+                  "I · Handschuhe"
+                ],
+                "answer": 7,
+                "clue": "Am Dienstag besorgen wir Wasser für die Arbeit am Nachmittag.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Ein Korb",
+                  "B · Ein Besen",
+                  "C · Ein Stadtplan",
+                  "D · Eine Suppe",
+                  "E · Eine Zimmerpflanze",
+                  "F · Fotos",
+                  "G · Tomaten",
+                  "H · Wasser",
+                  "I · Handschuhe"
+                ],
+                "answer": 8,
+                "clue": "Mittwoch liegen neue Handschuhe im Torhaus.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Ein Korb",
+                  "B · Ein Besen",
+                  "C · Ein Stadtplan",
+                  "D · Eine Suppe",
+                  "E · Eine Zimmerpflanze",
+                  "F · Fotos",
+                  "G · Tomaten",
+                  "H · Wasser",
+                  "I · Handschuhe"
+                ],
+                "answer": 1,
+                "clue": "Am Donnerstag brauchen wir den Besen für den Weg.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Ein Korb",
+                  "B · Ein Besen",
+                  "C · Ein Stadtplan",
+                  "D · Eine Suppe",
+                  "E · Eine Zimmerpflanze",
+                  "F · Fotos",
+                  "G · Tomaten",
+                  "H · Wasser",
+                  "I · Handschuhe"
+                ],
+                "answer": 0,
+                "clue": "Freitag holen wir einen Korb für das Gemüse.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🧺",
+            "label": "Ein Korb"
+          },
+          {
+            "letter": "B",
+            "icon": "🧹",
+            "label": "Ein Besen"
+          },
+          {
+            "letter": "C",
+            "icon": "🗺️",
+            "label": "Ein Stadtplan"
+          },
+          {
+            "letter": "D",
+            "icon": "🥣",
+            "label": "Eine Suppe"
+          },
+          {
+            "letter": "E",
+            "icon": "🪴",
+            "label": "Eine Zimmerpflanze"
+          },
+          {
+            "letter": "F",
+            "icon": "🖼️",
+            "label": "Fotos"
+          },
+          {
+            "letter": "G",
+            "icon": "🍅",
+            "label": "Tomaten"
+          },
+          {
+            "letter": "H",
+            "icon": "💧",
+            "label": "Wasser"
+          },
+          {
+            "letter": "I",
+            "icon": "🧤",
+            "label": "Handschuhe"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-12/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Wirf die Zeitung bitte nicht weg.\n\nMann: Stimmt, ich lege sie zu den anderen Papieren. Die leere Flasche gehört in den Glascontainer.",
+            "questions": [
+              {
+                "text": "Was kommt zum alten Papier?",
+                "options": [
+                  "Ein Mülleimer",
+                  "Papier",
+                  "Ein Glas"
+                ],
+                "answer": 1,
+                "clue": "Stimmt, ich lege sie zu den anderen Papieren. Die leere Flasche gehört in den Glascontainer.",
+                "pictures": [
+                  "🗑️",
+                  "📄",
+                  "🥛"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-12/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Hast du für die Reparatur eine Zange mitgebracht?\n\nMann: Nein, aber ich habe einen Hammer. Einen Schraubenschlüssel können wir drinnen leihen.",
+            "questions": [
+              {
+                "text": "Was hat er mitgebracht?",
+                "options": [
+                  "Ein Hammer",
+                  "Ein Schraubenschlüssel",
+                  "Eine Schere"
+                ],
+                "answer": 0,
+                "clue": "Nein, aber ich habe einen Hammer. Einen Schraubenschlüssel können wir drinnen leihen.",
+                "pictures": [
+                  "🔨",
+                  "🔧",
+                  "✂️"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-12/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Was hast du am Tauschstand abgegeben?\n\nMann: Einen alten Schal. Die Mütze und die Handschuhe brauche ich noch.",
+            "questions": [
+              {
+                "text": "Was wurde abgegeben?",
+                "options": [
+                  "Eine Mütze",
+                  "Handschuhe",
+                  "Ein Schal"
+                ],
+                "answer": 2,
+                "clue": "Einen alten Schal. Die Mütze und die Handschuhe brauche ich noch.",
+                "pictures": [
+                  "🧢",
+                  "🧤",
+                  "🧣"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-12/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Gehen Sie mit den Kindern mit dem Auto zum Garten?\n\nMann: Nein, wir laufen. Es sind nur zehn Minuten.",
+            "questions": [
+              {
+                "text": "Wie kommen sie in den Garten?",
+                "options": [
+                  "Zu Fuß",
+                  "Ein Auto",
+                  "Ein Bus"
+                ],
+                "answer": 0,
+                "clue": "Nein, wir laufen. Es sind nur zehn Minuten.",
+                "pictures": [
+                  "🚶",
+                  "🚗",
+                  "🚌"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-12/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Was pflanzen wir hier im Mai?\n\nMann: Möhren und Tomaten sind schon im anderen Beet. Hier sollen Erdbeeren wachsen.",
+            "questions": [
+              {
+                "text": "Was soll in dieses Beet?",
+                "options": [
+                  "Tomaten",
+                  "Karotten",
+                  "Erdbeeren"
+                ],
+                "answer": 2,
+                "clue": "Möhren und Tomaten sind schon im anderen Beet. Hier sollen Erdbeeren wachsen.",
+                "pictures": [
+                  "🍅",
+                  "🥕",
+                  "🍓"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Reparieren lernen",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-12/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Reparieren lernen. Schön, dass Sie da sind.\n\nModeration: Warum wollen Sie den Treff anbieten?\n\nFrau: Manche Leute werfen ihre Geräte zu schnell weg. Gemeinsam können wir viele wieder benutzen.\n\nModeration: Wann treffen Sie sich?\n\nFrau: Am ersten Samstag im Monat. In den Ferien treffen wir uns gar nicht.\n\nModeration: Was soll man mitbringen?\n\nFrau: Das kaputte Gerät. Werkzeug haben wir genug. Sehr große Geräte können wir nicht annehmen.\n\nModeration: Machen Sie die Reparatur für die Besucher?\n\nFrau: Nein, die Besucher arbeiten selbst. Unsere Helfer zeigen nur, wie es geht.\n\nModeration: Woher kommen neue Teile?\n\nFrau: Manche bringen wir aus unserem Lager. Besondere Teile kaufen die Besucher später selbst.",
+            "questions": [
+              {
+                "text": "Der Treff hilft, Geräte länger zu nutzen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Manche Leute werfen ihre Geräte zu schnell weg. Gemeinsam können wir viele wieder benutzen."
+              },
+              {
+                "text": "Der Treff findet jeden Samstag statt.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Am ersten Samstag im Monat. In den Ferien treffen wir uns gar nicht."
+              },
+              {
+                "text": "Werkzeug braucht man nicht mitzubringen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Das kaputte Gerät. Werkzeug haben wir genug. Sehr große Geräte können wir nicht annehmen."
+              },
+              {
+                "text": "Die Helfer machen die ganze Arbeit allein.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Nein, die Besucher arbeiten selbst. Unsere Helfer zeigen nur, wie es geht."
+              },
+              {
+                "text": "Besucher müssen manche Teile selbst kaufen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Manche bringen wir aus unserem Lager. Besondere Teile kaufen die Besucher später selbst."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 12 · Sprechen · Umwelt im Viertel",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Reparieren?\nKarte 2 · Tauschen?\nKarte 3 · Fahrrad?\nKarte 4 · Garten?",
+        "partnerQuestions": [
+          {
+            "text": "Was kaufst du oft gebraucht?",
+            "audio": "exam/audio/goethe-a2-12/partner-1.mp3"
+          },
+          {
+            "text": "Wie trennst du den Müll zu Hause?",
+            "audio": "exam/audio/goethe-a2-12/partner-2.mp3"
+          },
+          {
+            "text": "Wann fährst du mit dem Fahrrad?",
+            "audio": "exam/audio/goethe-a2-12/partner-3.mp3"
+          },
+          {
+            "text": "Welche Dinge kannst du reparieren?",
+            "audio": "exam/audio/goethe-a2-12/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nWas reparierst du zu Hause? Welche Dinge tauschst du? Hast du ein Fahrrad? Gibt es einen Garten bei deinem Haus?\n\nBeispielantworten auf die Partnerfragen:\nIch kaufe oft Bücher gebraucht. Papier und Glas bringe ich zu verschiedenen Containern. Bei schönem Wetter fahre ich mit dem Rad zur Arbeit. Kleine Lampen kann ich reparieren.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Was machen Sie für die Umwelt? Sprechen Sie über diese Punkte:\n\n• Wege\n• Einkaufen\n• Müll\n• Wunsch",
+        "model": "Zum Markt gehe ich oft zu Fuß. Ich nehme eine Stofftasche mit und kaufe wenig auf einmal. Papier und Glas trenne ich zu Hause. Alte Bücher gebe ich an meine Nachbarn. In Zukunft möchte ich öfter eine Flasche Wasser mitnehmen.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie einen Tauschstand im Hof. Klären Sie Termin, Ort, Dinge und Aufgaben.\n\nIhr Kalender\nFreitag · erst ab 18 Uhr frei\nSamstag · ab 9 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Ich bin am Samstag ab neun frei. Wo stellen wir die Tische auf? Sollen wir zuerst Bücher oder Kleidung annehmen?",
+        "cueAudio": "exam/audio/goethe-a2-12/partner-5.mp3",
+        "model": "A: Treffen wir uns Samstag um zehn im Hof?\nB: Ja, die Tische kommen neben das Tor.\nA: Wir beginnen mit Büchern und nehmen auch saubere Kleidung.\nB: Ich schreibe ein Schild, und du sortierst die Spenden.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 12 · Lesen · Umwelt im Viertel",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Zweiter Besuch am Tauschstand\n\nIm Viertel am Fluss findet jeden zweiten Samstag ein kleiner Tauschmarkt statt. Am ersten Termin brachte Yara zwei Bücher und eine Jacke mit. Sie fand sofort einen neuen Besitzer für die Jacke. Die Bücher blieben bis zum Mittag auf dem Tisch. Danach nahm ein Nachbar beide Bücher mit. Yara selbst suchte eine Küchenlampe. Sie fand keine Lampe, aber einen Korb für ihr Fahrrad. Heute kommt sie zum zweiten Mal. Dieses Mal bringt sie nur saubere Kleidung. Die Gruppe nimmt keine Geräte mehr an, weil nebenan jetzt ein eigener Reparaturtreff öffnet.",
+        "questions": [
+          {
+            "text": "Wie oft findet der Markt statt?",
+            "options": [
+              "Jeden zweiten Samstag",
+              "Einmal im Jahr",
+              "Jeden Werktag"
+            ],
+            "answer": 0,
+            "clue": "Jeden zweiten Samstag."
+          },
+          {
+            "text": "Was wurde zuerst mitgenommen?",
+            "options": [
+              "Die Lampe",
+              "Die Bücher",
+              "Die Jacke"
+            ],
+            "answer": 2,
+            "clue": "Die Jacke."
+          },
+          {
+            "text": "Was fand Yara für sich?",
+            "options": [
+              "Eine neue Jacke",
+              "Eine Küchenlampe",
+              "Einen Fahrradkorb"
+            ],
+            "answer": 2,
+            "clue": "Einen Fahrradkorb."
+          },
+          {
+            "text": "Was bringt Yara beim zweiten Besuch mit?",
+            "options": [
+              "Nur Kleidung",
+              "Nur Bücher",
+              "Viele alte Geräte"
+            ],
+            "answer": 0,
+            "clue": "Nur Kleidung."
+          },
+          {
+            "text": "Warum nimmt die Gruppe keine Geräte mehr an?",
+            "options": [
+              "Der Markt ist zu klein geworden",
+              "Es gibt keinen Strom mehr",
+              "Nebenan öffnet ein Reparaturtreff"
+            ],
+            "answer": 2,
+            "clue": "Nebenan öffnet ein Reparaturtreff."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nTor Nord\nPapier sammeln; Zeitungen und Kartons\n\nTor Süd\nGlas sammeln; leere Flaschen ohne Deckel\n\nHof 1\nPflanzen tauschen; Töpfe willkommen\n\nHof 2\nKleidung spenden; Jacken und Schuhe sauber abgeben\n\nWerkraum\nElektrogeräte prüfen; Lampen und Radios",
+        "questions": [
+          {
+            "text": "Sie möchten alte Zeitungen abgeben. Wohin gehen Sie?",
+            "options": [
+              "Werkraum",
+              "Tor Nord",
+              "Hof 2"
+            ],
+            "answer": 1,
+            "clue": "Tor Nord · Papier sammeln; Zeitungen und Kartons."
+          },
+          {
+            "text": "Sie haben drei leere Glasflaschen. Wohin gehen Sie?",
+            "options": [
+              "Tor Nord",
+              "Hof 1",
+              "Tor Süd"
+            ],
+            "answer": 2,
+            "clue": "Tor Süd · Glas sammeln; leere Flaschen ohne Deckel."
+          },
+          {
+            "text": "Sie möchten eine Zimmerpflanze tauschen. Wohin gehen Sie?",
+            "options": [
+              "Tor Nord",
+              "Hof 1",
+              "Hof 2"
+            ],
+            "answer": 1,
+            "clue": "Hof 1 · Pflanzen tauschen; Töpfe willkommen."
+          },
+          {
+            "text": "Sie wollen eine saubere Jacke verschenken. Wohin gehen Sie?",
+            "options": [
+              "Werkraum",
+              "Tor Süd",
+              "Hof 2"
+            ],
+            "answer": 2,
+            "clue": "Hof 2 · Kleidung spenden; Jacken und Schuhe sauber abgeben."
+          },
+          {
+            "text": "Ihr altes Radio geht nicht mehr. Wohin gehen Sie?",
+            "options": [
+              "Hof 1",
+              "Tor Süd",
+              "Werkraum"
+            ],
+            "answer": 2,
+            "clue": "Werkraum · Elektrogeräte prüfen; Lampen und Radios."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Kenan, am Samstag helfe ich im Garten hinter dem Rathaus. Wir fangen um neun an, aber du darfst gerne erst um zehn kommen. Bring bitte feste Schuhe mit. Handschuhe und Werkzeug hat der Verein. Wir bauen zuerst einen neuen Platz für Gemüse. Wenn es regnet, arbeiten wir in der kleinen Halle und reparieren die Gartentische. Um zwölf gibt es Suppe für alle, die helfen. Kannst du danach zwei leere Kisten zu Maria bringen? Sie wohnt schräg gegenüber. Die schweren Töpfe fahren wir am Montag mit einem Auto weg.\n\nLiebe Grüße\nMira",
+        "questions": [
+          {
+            "text": "Wann kann Kenan zum Helfen kommen?",
+            "options": [
+              "Erst um zwölf",
+              "Erst am Montag",
+              "Um zehn"
+            ],
+            "answer": 2,
+            "clue": "Um zehn."
+          },
+          {
+            "text": "Was muss er mitbringen?",
+            "options": [
+              "Handschuhe",
+              "Werkzeug",
+              "Feste Schuhe"
+            ],
+            "answer": 2,
+            "clue": "Feste Schuhe."
+          },
+          {
+            "text": "Was passiert bei Regen?",
+            "options": [
+              "Alle gehen ohne Arbeit nach Hause",
+              "Die Gruppe repariert Tische drinnen",
+              "Die Gruppe arbeitet weiter draußen"
+            ],
+            "answer": 1,
+            "clue": "Die Gruppe repariert Tische drinnen."
+          },
+          {
+            "text": "Was gibt es zu Mittag?",
+            "options": [
+              "Kuchen",
+              "Salat",
+              "Suppe"
+            ],
+            "answer": 2,
+            "clue": "Suppe."
+          },
+          {
+            "text": "Was soll Kenan zu Maria bringen?",
+            "options": [
+              "Die schweren Töpfe",
+              "Das ganze Werkzeug",
+              "Zwei leere Kisten"
+            ],
+            "answer": 2,
+            "clue": "Zwei leere Kisten."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Taschen aus Stoff\nDie Werkstatt sucht saubere alte Bettwäsche aus Baumwolle. Daraus machen wir neue Taschen.\n\nB · Nachhilfe zu Hause\nKinder aus Klasse fünf können donnerstags bei sich zu Hause Mathe üben.\n\nC · Ein Tag mit dem Kajak\nSonntags fahren Anfänger auf dem kleinen See. Schwimmwesten sind im Preis enthalten.\n\nD · Kleine Umzugshilfe\nWer freitags umzieht, kann zwei Helfer für das Tragen von Kartons buchen.\n\nE · Farben sammeln\nDer Sammelwagen am Rathaus nimmt am Mittwoch auch alte Farbe in Dosen an.\n\nF · Sandwiches fürs Büro\nWir bringen werktags belegte Brote an Büros. Bitte am Vormittag per Telefon bestellen.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Eine Familie möchte alte Wandfarbe an einem Mittwoch abgeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Farben sammeln · Der Sammelwagen am Rathaus nimmt am Mittwoch auch alte Farbe in Dosen an."
+          },
+          {
+            "text": "Ein Besucher möchte giftige Abfälle nachts aus dem Keller holen und sie per Post ins Ausland schicken lassen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Jemand möchte alte saubere Bettwäsche weitergeben, damit daraus Taschen werden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 0,
+            "clue": "Taschen aus Stoff · Die Werkstatt sucht saubere alte Bettwäsche aus Baumwolle. Daraus machen wir neue Taschen."
+          },
+          {
+            "text": "Ein Mann sucht am Freitag zwei Personen zum Tragen seiner Umzugskartons.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Kleine Umzugshilfe · Wer freitags umzieht, kann zwei Helfer für das Tragen von Kartons buchen."
+          },
+          {
+            "text": "Eine Angestellte möchte am Morgen telefonisch belegte Brote ans Büro bestellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 5,
+            "clue": "Sandwiches fürs Büro · Wir bringen werktags belegte Brote an Büros. Bitte am Vormittag per Telefon bestellen."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 12 · Schreiben · Umwelt im Viertel",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Du kannst eine alte Lampe zum Tauschen mitbringen. Schreib deinem Nachbarn Tom.\n\n• Beschreibe die Lampe.\n• Frag, ob er sie möchte.\n• Nenne einen Abholtermin.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Tom, ich habe eine kleine gelbe Lampe aus der Küche übrig. Möchtest du sie haben? Du kannst sie morgen nach der Arbeit bei mir abholen.",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie möchten im Gemeinschaftsgarten helfen. Schreiben Sie Frau Falk.\n\n• Nennen Sie Ihren gewünschten Termin.\n• Sagen Sie, wobei Sie helfen können.\n• Fragen Sie nach Werkzeug.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Guten Tag, Frau Falk, ich möchte am Samstag im Gemeinschaftsgarten helfen. Ich kann Blumen pflanzen und den Hof sauber machen. Haben Sie Werkzeug für neue Helfer, oder soll ich etwas mitbringen? Freundliche Grüße, Kenan",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

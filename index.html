@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 245;
+var APP_VERSION = 246;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":246,"notes":["Goethe A2 sinovlarining 2–15-variantlari qo‘shildi. Lesen, Hören, Schreiben va Sprechen bo‘limlarining har birida 15 ta variant tayyor."]},
   {"version":245,"notes":["Goethe A2 uchun 1-sinov varianti qo‘shildi: Lesen, Hören, Schreiben va Sprechen.","O‘qish va tinglashda 20 tadan savol, rasmli topshiriqlar, audio, yozma namunalar va gapirish mashqlari bor."]},
   {"version":244,"notes":["Goethe B1 sinovlarining 2–15-variantlari qo‘shildi. To‘rtta bo‘limning har birida 15 ta variant tayyor.","Yangi variantlarda 30 tadan Lesen va Hören savoli, audio, yozma javob namunalari va gapirish mashqlari bor."]},
   {"version":243,"notes":["Goethe-Zertifikat B1 uchun to‘liq sinov varianti qo‘shildi: Lesen, Hören, Schreiben va Sprechen.","Lesen va Hören 30 tadan savol, yozma namunalar, audio va gapirish mashqlari bilan."]},
@@ -10194,30 +10195,32 @@ if(typeof GOETHE_A2_EXAM!=="undefined")Object.keys(GOETHE_A2_EXAM).forEach(funct
 function isGoetheExam(item){
   return !!item&&(item.format==="goethe-a2"||item.format==="goethe-b1");
 }
-var goetheB1Skills=["lesen","hoeren","schreiben","sprechen"];
-for(var goetheSlot=1;goetheSlot<EXAM_TOPICS;goetheSlot++){
-  goetheB1Skills.forEach(function(skill){
-    EXAM_ITEMS[exKey("goethe","B1",skill,goetheSlot)]={
-      format:"goethe-b1",
-      pack:"exam/sets/goethe-b1-"+String(goetheSlot+1).padStart(2,"0")+".json"
-    };
-  });
-}
-var goetheB1Pending=new Map();
-function loadGoetheB1(slot,path){
-  if(!goetheB1Pending.has(slot)){
-    goetheB1Pending.set(slot,fetch(path).then(function(response){
+var goetheSkills=["lesen","hoeren","schreiben","sprechen"];
+["A2","B1"].forEach(function(level){
+  var format="goethe-"+level.toLowerCase();
+  for(var slot=1;slot<EXAM_TOPICS;slot++){
+    var pack="exam/sets/"+format+"-"+String(slot+1).padStart(2,"0")+".json";
+    goetheSkills.forEach(function(skill){
+      EXAM_ITEMS[exKey("goethe",level,skill,slot)]={format:format,pack:pack};
+    });
+  }
+});
+var goethePending=new Map();
+function loadGoethePack(level,slot,entry){
+  var path=entry.pack;
+  if(!goethePending.has(path)){
+    goethePending.set(path,fetch(path).then(function(response){
       if(!response.ok) throw new Error("HTTP "+response.status);
       return response.json();
     }).then(function(pack){
-      if(!pack||!goetheB1Skills.every(function(skill){
+      if(!pack||!goetheSkills.every(function(skill){
         var item=pack[skill], parts=skill==="lesen"||skill==="hoeren"?"parts":"tasks";
-        return item&&item.format==="goethe-b1"&&item.title&&Array.isArray(item[parts])&&item[parts].length;
-      })) throw new Error("Incomplete Goethe B1 pack");
-      goetheB1Skills.forEach(function(skill){ EXAM_ITEMS[exKey("goethe","B1",skill,slot)]=pack[skill]; });
-    }).finally(function(){ goetheB1Pending.delete(slot); }));
+        return item&&item.format===entry.format&&item.title&&Array.isArray(item[parts])&&item[parts].length;
+      })) throw new Error("Incomplete Goethe practice pack");
+      goetheSkills.forEach(function(skill){ EXAM_ITEMS[exKey("goethe",level,skill,slot)]=pack[skill]; });
+    }).finally(function(){ goethePending.delete(path); }));
   }
-  return goetheB1Pending.get(slot);
+  return goethePending.get(path);
 }
 var EX = {t:null, mode:store.get("exmode")||"practice", rec:null, au:null, variantCleanup:null};
 function exKey(e,l,s,i){ return e+"|"+(l||"-")+"|"+s+"|"+i; }
@@ -10255,8 +10258,8 @@ function examSkills(eid,lv){
 function examTopics(eid,lv,sk){
   exStop(); var s=EX_SKILLS.filter(function(x){return x.id===sk})[0];
   var pref=eid+"|"+(lv||"-")+"|"+sk;
-  var description=eid==="goethe"&&lv==="B1"?"15 ta sinov variantidan birini tanlang.":"Mavzuni tanlang. Bo‘sh mavzular admin tomonidan to‘ldiriladi.";
-  if(eid==="goethe"&&lv==="A2")description="Tayyor sinov variantini tanlang.";
+  var description=eid==="goethe"&&(lv==="A2"||lv==="B1")?
+    EXAM_TOPICS+" ta sinov variantidan birini tanlang.":"Mavzuni tanlang. Bo‘sh mavzular admin tomonidan to‘ldiriladi.";
   var h='<button class="back" id="bk">‹ Bo‘limlar</button><h2 translate="no">'+s.ic+' '+s.name+'</h2><p class="m">'+description+'</p><div class="grid" data-ex="'+esc(pref)+'">';
   for(var i=0;i<EXAM_TOPICS;i++){ var k=exKey(eid,lv,sk,i); h+='<button class="tp'+(store.get("exdone:"+k)!=null?" done":"")+(getExamItem(k)?"":" lk")+'" data-i="'+i+'">'+(i+1)+'</button>'; }
   $("#view").innerHTML=h+'</div><p class="msg m" id="tm" aria-live="polite"></p>'; $("#bk").onclick=function(){ examSkills(eid,lv) };
@@ -10266,14 +10269,14 @@ function examTopics(eid,lv,sk){
 function examStart(eid,lv,sk,i){
   exStop(); var k=exKey(eid,lv,sk,i), it=getExamItem(k);
   if(!it){ examTopics(eid,lv,sk); return; }
-  if(it.pack&&eid==="goethe"&&lv==="B1"){
+  if(it.pack&&isGoetheExam(it)&&it===EXAM_ITEMS[k]){
     $("#view").innerHTML='<button class="back" id="bk">‹ Variantlar</button><h2>'+(i+1)+'-variant</h2>'+
       '<p class="m" id="goethe-load" role="status">Variant yuklanmoqda…</p>'+
       '<button class="btn" type="button" id="goethe-retry" hidden>Qayta yuklash</button>';
     $("#bk").onclick=function(){ examTopics(eid,lv,sk); };
     var loading=$("#goethe-load"), retry=$("#goethe-retry");
     retry.onclick=function(){ examStart(eid,lv,sk,i); };
-    loadGoetheB1(i,it.pack).then(function(){
+    loadGoethePack(lv,i,it).then(function(){
       if(loading.isConnected) examStart(eid,lv,sk,i);
     }).catch(function(){
       if(!loading.isConnected) return;

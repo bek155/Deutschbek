@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 3 · Hören · Auf dem Markt",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-03/01.mp3",
+            "plays": 2,
+            "transcript": "Heute finden Sie die Gemüseverkäufer vor dem Rathaus. Auf dem alten Marktplatz steht ein Festzelt. Fisch gibt es wie immer am Hafen.",
+            "questions": [
+              {
+                "text": "Wo steht heute der Gemüsestand?",
+                "options": [
+                  "Vor dem Rathaus",
+                  "Im Festzelt",
+                  "Am Hafen"
+                ],
+                "answer": 0,
+                "clue": "Heute finden Sie die Gemüseverkäufer vor dem Rathaus. Auf dem alten Marktplatz steht ein Festzelt. Fisch gibt es wie immer am Hafen."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-03/02.mp3",
+            "plays": 2,
+            "transcript": "Hallo Yasmin, die Äpfel habe ich schon gekauft. Wir brauchen nur noch Milch. Brot bringt unsere Nachbarin mit.",
+            "questions": [
+              {
+                "text": "Was fehlt noch?",
+                "options": [
+                  "Milch",
+                  "Äpfel",
+                  "Brot"
+                ],
+                "answer": 0,
+                "clue": "Hallo Yasmin, die Äpfel habe ich schon gekauft. Wir brauchen nur noch Milch. Brot bringt unsere Nachbarin mit."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-03/03.mp3",
+            "plays": 2,
+            "transcript": "Unser Hofladen öffnet ab nächster Woche dienstags und freitags. Am Donnerstag bleibt der Laden jetzt geschlossen. Öffnungszeit ist jeweils von neun bis zwölf.",
+            "questions": [
+              {
+                "text": "An welchem Tag ist der Laden künftig offen?",
+                "options": [
+                  "Donnerstag",
+                  "Dienstag",
+                  "Sonntag"
+                ],
+                "answer": 1,
+                "clue": "Unser Hofladen öffnet ab nächster Woche dienstags und freitags. Am Donnerstag bleibt der Laden jetzt geschlossen. Öffnungszeit ist jeweils von neun bis zwölf."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-03/04.mp3",
+            "plays": 2,
+            "transcript": "Das Kilo Tomaten kostet drei Euro. Wenn Sie zwei Kilo nehmen, zahlen Sie zusammen fünf Euro. Gurken kosten einen Euro pro Stück.",
+            "questions": [
+              {
+                "text": "Wie viel kosten zwei Kilo Tomaten?",
+                "options": [
+                  "Sechs Euro",
+                  "Fünf Euro",
+                  "Drei Euro"
+                ],
+                "answer": 1,
+                "clue": "Das Kilo Tomaten kostet drei Euro. Wenn Sie zwei Kilo nehmen, zahlen Sie zusammen fünf Euro. Gurken kosten einen Euro pro Stück."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-03/05.mp3",
+            "plays": 2,
+            "transcript": "Sie haben bei uns einen Korb bestellt. Sie können ihn heute nach vier an der Kasse abholen. Der Eingang zum Lager ist wegen der Lieferung bis morgen geschlossen.",
+            "questions": [
+              {
+                "text": "Wo wird der Korb abgeholt?",
+                "options": [
+                  "Beim Lieferwagen",
+                  "An der Kasse",
+                  "Am Lagereingang"
+                ],
+                "answer": 1,
+                "clue": "Sie haben bei uns einen Korb bestellt. Sie können ihn heute nach vier an der Kasse abholen. Der Eingang zum Lager ist wegen der Lieferung bis morgen geschlossen."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-03/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um einkäufe für ein Frühstück.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Ich kaufe am Montag Äpfel. Am Markt sind sie gerade günstig.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Am Dienstag hole ich Milch im kleinen Laden neben der Schule.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Meine Tante bringt am Mittwoch ein Glas Marmelade.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Wir bestellen am Donnerstag Eier beim Hofladen.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Am Freitag hole ich Käse, gleich nach der Arbeit.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Schwimmen",
+                  "B · Äpfel",
+                  "C · Ein See",
+                  "D · Sonne",
+                  "E · Eier",
+                  "F · Marmelade",
+                  "G · Ein Museum",
+                  "H · Milch",
+                  "I · Käse"
+                ],
+                "answer": 1,
+                "clue": "Ich kaufe am Montag Äpfel. Am Markt sind sie gerade günstig.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Schwimmen",
+                  "B · Äpfel",
+                  "C · Ein See",
+                  "D · Sonne",
+                  "E · Eier",
+                  "F · Marmelade",
+                  "G · Ein Museum",
+                  "H · Milch",
+                  "I · Käse"
+                ],
+                "answer": 7,
+                "clue": "Am Dienstag hole ich Milch im kleinen Laden neben der Schule.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Schwimmen",
+                  "B · Äpfel",
+                  "C · Ein See",
+                  "D · Sonne",
+                  "E · Eier",
+                  "F · Marmelade",
+                  "G · Ein Museum",
+                  "H · Milch",
+                  "I · Käse"
+                ],
+                "answer": 5,
+                "clue": "Meine Tante bringt am Mittwoch ein Glas Marmelade.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Schwimmen",
+                  "B · Äpfel",
+                  "C · Ein See",
+                  "D · Sonne",
+                  "E · Eier",
+                  "F · Marmelade",
+                  "G · Ein Museum",
+                  "H · Milch",
+                  "I · Käse"
+                ],
+                "answer": 4,
+                "clue": "Wir bestellen am Donnerstag Eier beim Hofladen.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Schwimmen",
+                  "B · Äpfel",
+                  "C · Ein See",
+                  "D · Sonne",
+                  "E · Eier",
+                  "F · Marmelade",
+                  "G · Ein Museum",
+                  "H · Milch",
+                  "I · Käse"
+                ],
+                "answer": 8,
+                "clue": "Am Freitag hole ich Käse, gleich nach der Arbeit.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🏊",
+            "label": "Schwimmen"
+          },
+          {
+            "letter": "B",
+            "icon": "🍎",
+            "label": "Äpfel"
+          },
+          {
+            "letter": "C",
+            "icon": "🌊",
+            "label": "Ein See"
+          },
+          {
+            "letter": "D",
+            "icon": "☀️",
+            "label": "Sonne"
+          },
+          {
+            "letter": "E",
+            "icon": "🥚",
+            "label": "Eier"
+          },
+          {
+            "letter": "F",
+            "icon": "🫙",
+            "label": "Marmelade"
+          },
+          {
+            "letter": "G",
+            "icon": "🏛️",
+            "label": "Ein Museum"
+          },
+          {
+            "letter": "H",
+            "icon": "🥛",
+            "label": "Milch"
+          },
+          {
+            "letter": "I",
+            "icon": "🧀",
+            "label": "Käse"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-03/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Kann ich Ihnen Reis oder Kartoffeln dazu geben?\n\nMann: Kartoffeln esse ich heute Abend schon. Nehmen wir Reis, bitte, ohne Brot.",
+            "questions": [
+              {
+                "text": "Welche Beilage wird bestellt?",
+                "options": [
+                  "Kartoffeln",
+                  "Reis",
+                  "Brot"
+                ],
+                "answer": 1,
+                "clue": "Kartoffeln esse ich heute Abend schon. Nehmen wir Reis, bitte, ohne Brot.",
+                "pictures": [
+                  "🥔",
+                  "🍚",
+                  "🥖"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-03/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Kaufen wir deiner Mutter Blumen?\n\nMann: Ich bringe ihr lieber Erdbeeren. Die isst sie sehr gern.",
+            "questions": [
+              {
+                "text": "Was nehmen sie mit?",
+                "options": [
+                  "Kuchen",
+                  "Blumen",
+                  "Erdbeeren"
+                ],
+                "answer": 2,
+                "clue": "Ich bringe ihr lieber Erdbeeren. Die isst sie sehr gern.",
+                "pictures": [
+                  "🍰",
+                  "💐",
+                  "🍓"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-03/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Sind die schwarzen Schuhe bequem?\n\nMann: Ja, aber ich brauche heute nur neue Socken. Die Schuhe kaufe ich später.",
+            "questions": [
+              {
+                "text": "Was wird jetzt gesucht?",
+                "options": [
+                  "Schuhe",
+                  "Ein Hut",
+                  "Socken"
+                ],
+                "answer": 2,
+                "clue": "Ja, aber ich brauche heute nur neue Socken. Die Schuhe kaufe ich später.",
+                "pictures": [
+                  "👟",
+                  "👒",
+                  "🧦"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-03/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Möchten Sie einen Beutel für Ihren Einkauf?\n\nMann: Nein danke, ich habe einen Korb am Fahrrad. Da passt alles hinein.",
+            "questions": [
+              {
+                "text": "Worin transportiert der Kunde seinen Einkauf?",
+                "options": [
+                  "Ein Koffer",
+                  "Ein Korb",
+                  "Ein Karton"
+                ],
+                "answer": 1,
+                "clue": "Nein danke, ich habe einen Korb am Fahrrad. Da passt alles hinein.",
+                "pictures": [
+                  "🧳",
+                  "🧺",
+                  "📦"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-03/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Gibt es noch Birnen?\n\nMann: Die sind leider aus. Ich kann Ihnen Äpfel oder Kirschen geben.\n\nFrau: Dann nehme ich Äpfel.",
+            "questions": [
+              {
+                "text": "Welches Obst wird gekauft?",
+                "options": [
+                  "Äpfel",
+                  "Kirschen",
+                  "Birnen"
+                ],
+                "answer": 0,
+                "clue": "Dann nehme ich Äpfel.",
+                "pictures": [
+                  "🍎",
+                  "🍒",
+                  "🍐"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Ein eigener Marktstand",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-03/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Ein eigener Marktstand. Schön, dass Sie da sind.\n\nModeration: Was verkaufen Sie hier?\n\nFrau: Vor allem Käse. Milch gibt es direkt auf unserem Hof, aber nicht an diesem Stand.\n\nModeration: Wann kommen Sie morgens hier an?\n\nFrau: Ich komme kurz vor sechs. Um sieben ist der Stand bereit.\n\nModeration: Arbeitet jemand mit Ihnen?\n\nFrau: Ja, mittwochs hilft mir meine Tochter. Freitags stehe ich allein hier.\n\nModeration: Wie kommen Sie auf den Markt?\n\nFrau: Mit einem kleinen Auto. Mit dem Rad kann ich die schweren Kisten nicht bringen.\n\nModeration: Was machen Sie mit dem restlichen Käse?\n\nFrau: Den bringe ich wieder in den Hofladen. Dort kann man ihn auch am nächsten Tag kaufen.",
+            "questions": [
+              {
+                "text": "Auf dem Markt verkauft sie hauptsächlich Käse.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Vor allem Käse. Milch gibt es direkt auf unserem Hof, aber nicht an diesem Stand."
+              },
+              {
+                "text": "Sie kommt erst um sieben an.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Ich komme kurz vor sechs. Um sieben ist der Stand bereit."
+              },
+              {
+                "text": "Ihre Tochter hilft am Mittwoch.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Ja, mittwochs hilft mir meine Tochter. Freitags stehe ich allein hier."
+              },
+              {
+                "text": "Sie bringt die Ware mit dem Fahrrad.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Mit einem kleinen Auto. Mit dem Rad kann ich die schweren Kisten nicht bringen."
+              },
+              {
+                "text": "Sie verkauft übrigen Käse auf dem Hof.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Den bringe ich wieder in den Hofladen. Dort kann man ihn auch am nächsten Tag kaufen."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 3 · Sprechen · Auf dem Markt",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Obst?\nKarte 2 · Lieblingsladen?\nKarte 3 · Samstag?\nKarte 4 · Bargeld?",
+        "partnerQuestions": [
+          {
+            "text": "Wo kaufst du Obst ein?",
+            "audio": "exam/audio/goethe-a2-03/partner-1.mp3"
+          },
+          {
+            "text": "Was kostet ein Brot in deinem Lieblingsladen?",
+            "audio": "exam/audio/goethe-a2-03/partner-2.mp3"
+          },
+          {
+            "text": "Wann gehst du am liebsten einkaufen?",
+            "audio": "exam/audio/goethe-a2-03/partner-3.mp3"
+          },
+          {
+            "text": "Was hast du gestern gekauft?",
+            "audio": "exam/audio/goethe-a2-03/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nWelches Obst magst du? Was ist dein Lieblingsladen? Was machst du am Samstag? Zahlst du oft bar?\n\nBeispielantworten auf die Partnerfragen:\nIch kaufe Obst am Markt. Ein Brot kostet bei meinem Bäcker drei Euro. Am liebsten gehe ich vormittags einkaufen. Gestern habe ich Tomaten und Reis gekauft.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Erzählen Sie von einem Einkauf. Sprechen Sie über diese Punkte:\n\n• Ort\n• Einkaufsliste\n• Zahlung\n• Lieblingsprodukt",
+        "model": "Ich gehe meistens am Samstag zum Markt. Vorher schreibe ich eine kurze Liste. Auf dem Markt kaufe ich oft Eier und Tomaten. Ich bezahle dort meistens bar. Am liebsten kaufe ich im Sommer frische Erdbeeren, weil sie dann sehr gut schmecken.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Kaufen Sie zusammen für ein Frühstück ein. Wählen Sie Markt, Zeitpunkt, Aufgaben und ein Budget.\n\nIhr Kalender\nDonnerstag · ab 18 Uhr frei\nFreitag · ab 15 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Wir können am Freitag um vier auf den Markt gehen. Wer kauft Obst und wer kümmert sich um Getränke?",
+        "cueAudio": "exam/audio/goethe-a2-03/partner-5.mp3",
+        "model": "A: Gehen wir Freitag um vier zum Markt?\nB: Ja. Ich kaufe Obst und Brot.\nA: Dann kümmere ich mich um die Getränke.\nB: Sollen wir zusammen höchstens zwanzig Euro ausgeben?\nA: Das passt.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 3 · Lesen · Auf dem Markt",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Ein Stand ohne Tüten\n\nAm Markt in Erlen steht seit Mai ein neuer Obststand. Die Verkäuferin heißt Tanja und baut viele Früchte im eigenen Garten an. Wenn sie nicht genug Äpfel hat, kauft sie welche beim Hof in der Nachbarschaft. Am Stand gibt es keine Plastiktüten. Kunden dürfen einen Korb oder eine Stofftasche mitbringen. Wer seine Tasche vergessen hat, kann eine für zwei Euro kaufen. Der Markt beginnt samstags um acht. Tanja kommt aber schon um sieben, denn sie muss zuerst die Kisten und den Tisch aus dem Auto holen. Bei Regen bleibt ihr Stand offen.",
+        "questions": [
+          {
+            "text": "Seit wann gibt es den Stand?",
+            "options": [
+              "Seit März",
+              "Seit Juli",
+              "Seit Mai"
+            ],
+            "answer": 2,
+            "clue": "Seit Mai."
+          },
+          {
+            "text": "Wo kauft Tanja bei Bedarf Äpfel?",
+            "options": [
+              "Bei einem Hof in der Nähe",
+              "Im Supermarkt am Bahnhof",
+              "Bei einem Stand im Ausland"
+            ],
+            "answer": 0,
+            "clue": "Bei einem Hof in der Nähe."
+          },
+          {
+            "text": "Was kann ein Kunde für zwei Euro kaufen?",
+            "options": [
+              "Einen Korb",
+              "Einen Tisch",
+              "Eine Tasche"
+            ],
+            "answer": 2,
+            "clue": "Eine Tasche."
+          },
+          {
+            "text": "Wann kommt Tanja samstags an?",
+            "options": [
+              "Um sieben",
+              "Um acht",
+              "Um neun"
+            ],
+            "answer": 0,
+            "clue": "Um sieben."
+          },
+          {
+            "text": "Was passiert bei Regen?",
+            "options": [
+              "Tanja öffnet erst am Abend",
+              "Der Stand zieht ins Rathaus",
+              "Der Stand bleibt offen"
+            ],
+            "answer": 2,
+            "clue": "Der Stand bleibt offen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nVorderer Platz\nÄpfel, Birnen und Fruchtsaft; kostenlos probieren\n\nHof am Brunnen\nBrot und Brötchen; Vollkorn und Weißbrot\n\nHalle 1\nMilchprodukte; Käse und Joghurt\n\nHalle 2\nBunte Blumen; Sträuße ab fünf Euro\n\nSeitentor\nKurzwaren; Knöpfe, Nähgarn und Stoffe",
+        "questions": [
+          {
+            "text": "Sie möchten vor dem Kauf einen Saft probieren. Wohin gehen Sie?",
+            "options": [
+              "Halle 1",
+              "Vorderer Platz",
+              "Halle 2"
+            ],
+            "answer": 1,
+            "clue": "Vorderer Platz · Äpfel, Birnen und Fruchtsaft; kostenlos probieren."
+          },
+          {
+            "text": "Sie suchen Vollkornbrot. Wohin gehen Sie?",
+            "options": [
+              "Halle 1",
+              "Hof am Brunnen",
+              "Halle 2"
+            ],
+            "answer": 1,
+            "clue": "Hof am Brunnen · Brot und Brötchen; Vollkorn und Weißbrot."
+          },
+          {
+            "text": "Sie brauchen einen Becher Joghurt. Wohin gehen Sie?",
+            "options": [
+              "Halle 2",
+              "Seitentor",
+              "Halle 1"
+            ],
+            "answer": 2,
+            "clue": "Halle 1 · Milchprodukte; Käse und Joghurt."
+          },
+          {
+            "text": "Sie wollen einen Blumenstrauß verschenken. Wohin gehen Sie?",
+            "options": [
+              "Halle 2",
+              "Hof am Brunnen",
+              "Vorderer Platz"
+            ],
+            "answer": 0,
+            "clue": "Halle 2 · Bunte Blumen; Sträuße ab fünf Euro."
+          },
+          {
+            "text": "Sie möchten einen Knopf für Ihre Jacke kaufen. Wohin gehen Sie?",
+            "options": [
+              "Vorderer Platz",
+              "Seitentor",
+              "Hof am Brunnen"
+            ],
+            "answer": 1,
+            "clue": "Seitentor · Kurzwaren; Knöpfe, Nähgarn und Stoffe."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Leyla,\n\nich kaufe am Samstag für unser gemeinsames Frühstück ein. Du wolltest Brot und Käse mitbringen. Den Käse bekomme ich schon von meiner Schwester, also besorg bitte nur Brot. Ich gehe früh zum Markt und treffe danach Luis im Café. Wenn du magst, komm um halb elf zum Café am Brunnen. Das Frühstück bei mir beginnt am Sonntag um neun. Bring bitte deine Tasse mit, weil ich nicht genug Tassen für alle habe. Meine Mutter macht noch Marmelade. Schreib mir, ob du lieber Erdbeeren oder Himbeeren magst.\n\nBis dann\nSina",
+        "questions": [
+          {
+            "text": "Was soll Leyla einkaufen?",
+            "options": [
+              "Marmelade",
+              "Käse",
+              "Brot"
+            ],
+            "answer": 2,
+            "clue": "Brot."
+          },
+          {
+            "text": "Wo kann Leyla Sina am Samstag treffen?",
+            "options": [
+              "Beim Käsegeschäft",
+              "Bei ihrer Mutter",
+              "Im Café am Brunnen"
+            ],
+            "answer": 2,
+            "clue": "Im Café am Brunnen."
+          },
+          {
+            "text": "Wann beginnt das Frühstück?",
+            "options": [
+              "Sonntag um sieben",
+              "Samstag um halb elf",
+              "Sonntag um neun"
+            ],
+            "answer": 2,
+            "clue": "Sonntag um neun."
+          },
+          {
+            "text": "Was soll Leyla mitbringen?",
+            "options": [
+              "Eine Tasse",
+              "Einen Teller",
+              "Eine Stofftasche"
+            ],
+            "answer": 0,
+            "clue": "Eine Tasse."
+          },
+          {
+            "text": "Was fragt Sina Leyla?",
+            "options": [
+              "Wann Luis frei hat",
+              "Wie teuer das Brot ist",
+              "Welche Früchte sie mag"
+            ],
+            "answer": 2,
+            "clue": "Welche Früchte sie mag."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Bücher in großer Schrift\nDer Bücherbus bringt Leserinnen mit schwachen Augen Romane in großer Schrift. Bestellung telefonisch.\n\nB · Kräuter vom Hof\nDonnerstags verkaufen wir Petersilie und Minze im kleinen Laden vor dem Hof.\n\nC · Fotokurs für Handys\nSamstags lernen Erwachsene im Stadtpark, Menschen gut mit dem Handy zu fotografieren.\n\nD · Haustier in den Ferien\nWir besuchen Ihre Katze jeden Tag zu Hause. Das Angebot gilt ab drei Tagen.\n\nE · Frühstück auf Bestellung\nWir liefern am Sonntag ab 7 Uhr Brötchen und Butter ins Viertel am See.\n\nF · Kinderwagen ausleihen\nDer Familienladen verleiht Kinderwagen stundenweise, auch samstags. Bitte Ausweis zeigen.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Eine Frau möchte samstags lernen, Personen mit ihrem Telefon zu fotografieren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 2,
+            "clue": "Fotokurs für Handys · Samstags lernen Erwachsene im Stadtpark, Menschen gut mit dem Handy zu fotografieren."
+          },
+          {
+            "text": "Eine Familie am See möchte sonntags morgens Brötchen nach Hause bekommen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Frühstück auf Bestellung · Wir liefern am Sonntag ab 7 Uhr Brötchen und Butter ins Viertel am See."
+          },
+          {
+            "text": "Ein Paar ist fünf Tage im Urlaub und sucht Hilfe für seine Katze in der eigenen Wohnung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Haustier in den Ferien · Wir besuchen Ihre Katze jeden Tag zu Hause. Das Angebot gilt ab drei Tagen."
+          },
+          {
+            "text": "Ein Mann möchte sonntags nach Mitternacht einen warmen Wintermantel mieten.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Eine Köchin sucht am Donnerstag frische Minze und möchte sie direkt am Hof kaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 1,
+            "clue": "Kräuter vom Hof · Donnerstags verkaufen wir Petersilie und Minze im kleinen Laden vor dem Hof."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 3 · Schreiben · Auf dem Markt",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Deine Nachbarin Paula hat dir eine Tasche für den Wochenmarkt geliehen. Schreib ihr.\n\n• Bedanke dich.\n• Sag, was du gekauft hast.\n• Nenne einen Ort und eine Zeit für die Rückgabe.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Paula, danke für die Tasche! Ich habe Äpfel und Käse gekauft. Heute um sechs bringe ich die Tasche zu dir zurück. Liebe Grüße, Nora",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Ein Hofladen hat Ihre Bestellung falsch gepackt. Schreiben Sie Herrn Roth.\n\n• Nennen Sie die Bestellung.\n• Beschreiben Sie den Fehler.\n• Bitten Sie um einen Umtausch.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Sehr geehrter Herr Roth, ich habe gestern bei Ihnen zwei Flaschen Apfelsaft bestellt. In der Tasche war aber nur eine Flasche und ein Glas Marmelade. Können Sie die Marmelade bitte gegen Apfelsaft tauschen? Freundliche Grüße, Lina",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

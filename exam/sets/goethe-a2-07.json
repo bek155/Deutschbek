@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 7 · Hören · Gesund bleiben",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-07/01.mp3",
+            "plays": 2,
+            "transcript": "Am Montag ist die Praxis bis sechzehn Uhr offen. Am Dienstag schließen wir schon um zwölf. In dringenden Fällen rufen Sie bitte die Nummer auf unserer Internetseite an.",
+            "questions": [
+              {
+                "text": "An welchem Tag schließt die Praxis mittags?",
+                "options": [
+                  "Dienstag",
+                  "Montag",
+                  "Mittwoch"
+                ],
+                "answer": 0,
+                "clue": "Am Montag ist die Praxis bis sechzehn Uhr offen. Am Dienstag schließen wir schon um zwölf. In dringenden Fällen rufen Sie bitte die Nummer auf unserer Internetseite an."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-07/02.mp3",
+            "plays": 2,
+            "transcript": "Der Kurs für den Rücken ist jetzt in der Turnhalle der Schule. Der Raum im Sportzentrum ist noch nicht fertig. Beginn ist wie geplant um siebzehn Uhr.",
+            "questions": [
+              {
+                "text": "Wo ist der Kurs jetzt?",
+                "options": [
+                  "In der Schulturnhalle",
+                  "Im Park",
+                  "Im Sportzentrum"
+                ],
+                "answer": 0,
+                "clue": "Der Kurs für den Rücken ist jetzt in der Turnhalle der Schule. Der Raum im Sportzentrum ist noch nicht fertig. Beginn ist wie geplant um siebzehn Uhr."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-07/03.mp3",
+            "plays": 2,
+            "transcript": "Hallo Luis, deine Brille ist fertig. Du kannst sie ab morgen abholen. Heute bleibt der Laden wegen einer Reparatur zu.",
+            "questions": [
+              {
+                "text": "Ab wann kann Luis die Brille holen?",
+                "options": [
+                  "Erst nächste Woche",
+                  "Ab heute",
+                  "Ab morgen"
+                ],
+                "answer": 2,
+                "clue": "Hallo Luis, deine Brille ist fertig. Du kannst sie ab morgen abholen. Heute bleibt der Laden wegen einer Reparatur zu."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-07/04.mp3",
+            "plays": 2,
+            "transcript": "Vor der Blutuntersuchung dürfen Sie Wasser trinken. Bitte frühstücken Sie erst danach. Kaffee und Saft bringen Sie am besten für später mit.",
+            "questions": [
+              {
+                "text": "Was darf man vor der Untersuchung trinken?",
+                "options": [
+                  "Kaffee",
+                  "Wasser",
+                  "Saft"
+                ],
+                "answer": 1,
+                "clue": "Vor der Blutuntersuchung dürfen Sie Wasser trinken. Bitte frühstücken Sie erst danach. Kaffee und Saft bringen Sie am besten für später mit."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-07/05.mp3",
+            "plays": 2,
+            "transcript": "Im Schwimmbad ist heute das große Becken geöffnet. Das kleine Becken ist für Kinder reserviert. Die Umkleiden bleiben bis zwanzig Uhr offen.",
+            "questions": [
+              {
+                "text": "Für wen ist das kleine Becken reserviert?",
+                "options": [
+                  "Für Kinder",
+                  "Für den Schwimmverein",
+                  "Für Erwachsene"
+                ],
+                "answer": 0,
+                "clue": "Im Schwimmbad ist heute das große Becken geöffnet. Das kleine Becken ist für Kinder reserviert. Die Umkleiden bleiben bis zwanzig Uhr offen."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-07/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um dinge für eine aktive Woche.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Montag brauche ich meine Sportschuhe. Wir laufen im Park.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Am Dienstag fülle ich eine Flasche Wasser für den Kurs.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Am Mittwoch packe ich das Handtuch für das Schwimmbad ein.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Für die Übungen am Donnerstag leihe ich eine Matte.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Am Freitag nehme ich einen Apfel für die Pause mit.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Eine Katze",
+                  "B · Äpfel",
+                  "C · Schuhe",
+                  "D · Ein Taxi",
+                  "E · Ein Berg",
+                  "F · Ein Mülleimer",
+                  "G · Eine Sportmatte",
+                  "H · Wasser",
+                  "I · Ein Handtuch"
+                ],
+                "answer": 2,
+                "clue": "Montag brauche ich meine Sportschuhe. Wir laufen im Park.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Eine Katze",
+                  "B · Äpfel",
+                  "C · Schuhe",
+                  "D · Ein Taxi",
+                  "E · Ein Berg",
+                  "F · Ein Mülleimer",
+                  "G · Eine Sportmatte",
+                  "H · Wasser",
+                  "I · Ein Handtuch"
+                ],
+                "answer": 7,
+                "clue": "Am Dienstag fülle ich eine Flasche Wasser für den Kurs.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Eine Katze",
+                  "B · Äpfel",
+                  "C · Schuhe",
+                  "D · Ein Taxi",
+                  "E · Ein Berg",
+                  "F · Ein Mülleimer",
+                  "G · Eine Sportmatte",
+                  "H · Wasser",
+                  "I · Ein Handtuch"
+                ],
+                "answer": 8,
+                "clue": "Am Mittwoch packe ich das Handtuch für das Schwimmbad ein.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Eine Katze",
+                  "B · Äpfel",
+                  "C · Schuhe",
+                  "D · Ein Taxi",
+                  "E · Ein Berg",
+                  "F · Ein Mülleimer",
+                  "G · Eine Sportmatte",
+                  "H · Wasser",
+                  "I · Ein Handtuch"
+                ],
+                "answer": 6,
+                "clue": "Für die Übungen am Donnerstag leihe ich eine Matte.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Eine Katze",
+                  "B · Äpfel",
+                  "C · Schuhe",
+                  "D · Ein Taxi",
+                  "E · Ein Berg",
+                  "F · Ein Mülleimer",
+                  "G · Eine Sportmatte",
+                  "H · Wasser",
+                  "I · Ein Handtuch"
+                ],
+                "answer": 1,
+                "clue": "Am Freitag nehme ich einen Apfel für die Pause mit.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🐈",
+            "label": "Eine Katze"
+          },
+          {
+            "letter": "B",
+            "icon": "🍎",
+            "label": "Äpfel"
+          },
+          {
+            "letter": "C",
+            "icon": "👟",
+            "label": "Schuhe"
+          },
+          {
+            "letter": "D",
+            "icon": "🚕",
+            "label": "Ein Taxi"
+          },
+          {
+            "letter": "E",
+            "icon": "⛰️",
+            "label": "Ein Berg"
+          },
+          {
+            "letter": "F",
+            "icon": "🗑️",
+            "label": "Ein Mülleimer"
+          },
+          {
+            "letter": "G",
+            "icon": "🟪",
+            "label": "Eine Sportmatte"
+          },
+          {
+            "letter": "H",
+            "icon": "💧",
+            "label": "Wasser"
+          },
+          {
+            "letter": "I",
+            "icon": "🧻",
+            "label": "Ein Handtuch"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-07/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Hast du Zahnschmerzen?\n\nMann: Nein, mein Zahn ist wieder in Ordnung. Seit gestern tut mir beim Gehen das Knie weh.",
+            "questions": [
+              {
+                "text": "Wo hat die Person Schmerzen?",
+                "options": [
+                  "Das Ohr",
+                  "Das Knie",
+                  "Der Zahn"
+                ],
+                "answer": 1,
+                "clue": "Nein, mein Zahn ist wieder in Ordnung. Seit gestern tut mir beim Gehen das Knie weh.",
+                "pictures": [
+                  "👂",
+                  "🦵",
+                  "🦷"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-07/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Möchten Sie am Mittwoch kommen?\n\nMann: Da bin ich auf der Arbeit. Donnerstagvormittag habe ich frei.\n\nFrau: Gut, Donnerstag um zehn.",
+            "questions": [
+              {
+                "text": "Wann geht er zur Praxis?",
+                "options": [
+                  "Donnerstag",
+                  "Freitag",
+                  "Mittwoch"
+                ],
+                "answer": 0,
+                "clue": "Gut, Donnerstag um zehn.",
+                "pictures": [
+                  "Do",
+                  "Fr",
+                  "Mi"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-07/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Soll ich dir Kaffee bringen?\n\nMann: Danke, aber ich trinke jetzt lieber Tee. Meine Wasserflasche ist noch voll.",
+            "questions": [
+              {
+                "text": "Was möchte er trinken?",
+                "options": [
+                  "Kaffee",
+                  "Wasser",
+                  "Tee"
+                ],
+                "answer": 2,
+                "clue": "Danke, aber ich trinke jetzt lieber Tee. Meine Wasserflasche ist noch voll.",
+                "pictures": [
+                  "☕",
+                  "💧",
+                  "🫖"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-07/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Fahren wir zum Training mit dem Auto?\n\nMann: Das Wetter ist schön. Ich möchte mit dem Fahrrad fahren.",
+            "questions": [
+              {
+                "text": "Wie fährt die Person zum Training?",
+                "options": [
+                  "Ein Bus",
+                  "Ein Fahrrad",
+                  "Ein Auto"
+                ],
+                "answer": 1,
+                "clue": "Das Wetter ist schön. Ich möchte mit dem Fahrrad fahren.",
+                "pictures": [
+                  "🚌",
+                  "🚲",
+                  "🚗"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-07/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Hast du deine Brille auf dem Schreibtisch vergessen?\n\nMann: Nein, sie liegt neben der Zahnbürste. Holst du sie bitte aus dem Bad?",
+            "questions": [
+              {
+                "text": "Wo ist die Brille?",
+                "options": [
+                  "Das Bad",
+                  "Das Schlafzimmer",
+                  "Der Schreibtisch"
+                ],
+                "answer": 0,
+                "clue": "Nein, sie liegt neben der Zahnbürste. Holst du sie bitte aus dem Bad?",
+                "pictures": [
+                  "🛁",
+                  "🛏️",
+                  "🖥️"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Zu Fuß zur Arbeit",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-07/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Zu Fuß zur Arbeit. Schön, dass Sie da sind.\n\nModeration: Seit wann gehst du zur Arbeit?\n\nFrau: Seit September. Vorher habe ich immer den Bus genommen.\n\nModeration: Wie lange brauchst du?\n\nFrau: Etwa fünfundzwanzig Minuten. Mit dem Bus brauche ich fast genauso lange.\n\nModeration: Gehst du jeden Tag?\n\nFrau: Bei starkem Regen nehme ich noch den Bus. Sonst gehe ich auch im Winter.\n\nModeration: Gehst du allein?\n\nFrau: Meistens ja. Mittwochs geht meine Nachbarin mit.\n\nModeration: Was gefällt dir besonders?\n\nFrau: Im Park ist es morgens ruhig. Dort mache ich vor der Arbeit manchmal eine kurze Pause.",
+            "questions": [
+              {
+                "text": "Früher fuhr sie mit dem Bus.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Seit September. Vorher habe ich immer den Bus genommen."
+              },
+              {
+                "text": "Zu Fuß braucht sie mehr als eine Stunde.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Etwa fünfundzwanzig Minuten. Mit dem Bus brauche ich fast genauso lange."
+              },
+              {
+                "text": "Bei starkem Regen fährt sie mit dem Bus.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Bei starkem Regen nehme ich noch den Bus. Sonst gehe ich auch im Winter."
+              },
+              {
+                "text": "Ihre Nachbarin kommt jeden Tag mit.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Meistens ja. Mittwochs geht meine Nachbarin mit."
+              },
+              {
+                "text": "Sie hält morgens manchmal im Park an.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Im Park ist es morgens ruhig. Dort mache ich vor der Arbeit manchmal eine kurze Pause."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 7 · Sprechen · Gesund bleiben",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Sport?\nKarte 2 · Schlaf?\nKarte 3 · Frühstück?\nKarte 4 · Pausen?",
+        "partnerQuestions": [
+          {
+            "text": "Wann machst du normalerweise Sport?",
+            "audio": "exam/audio/goethe-a2-07/partner-1.mp3"
+          },
+          {
+            "text": "Was trinkst du zum Frühstück?",
+            "audio": "exam/audio/goethe-a2-07/partner-2.mp3"
+          },
+          {
+            "text": "Gehst du gern spazieren?",
+            "audio": "exam/audio/goethe-a2-07/partner-3.mp3"
+          },
+          {
+            "text": "Wie viel schläfst du pro Nacht?",
+            "audio": "exam/audio/goethe-a2-07/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nMachst du morgens Sport? Wann gehst du schlafen? Was isst du zum Frühstück? Wann machst du eine Pause?\n\nBeispielantworten auf die Partnerfragen:\nIch mache samstags Sport. Zum Frühstück trinke ich Wasser. Ich gehe fast jeden Abend spazieren. Normalerweise schlafe ich ungefähr acht Stunden.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Was machen Sie für Ihre Gesundheit? Sprechen Sie über diese Punkte:\n\n• Bewegung\n• Essen\n• Schlaf\n• Gewohnheit",
+        "model": "Ich fahre bei gutem Wetter mit dem Fahrrad. Zum Mittagessen esse ich oft Reis mit Gemüse. Abends gehe ich gern früh schlafen, weil ich morgens um sechs aufstehe. Wenn ich viel arbeite, mache ich mittags einen kurzen Spaziergang.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Verabreden Sie sich für einen Spaziergang. Besprechen Sie Zeit, Ort, Länge der Runde und Getränke.\n\nIhr Kalender\nFreitag · bis 17 Uhr Termine\nSamstag · ab 9 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Am Samstagmorgen kann ich. Machen wir eine leichte Runde im Park? Ich bringe Wasser für beide mit.",
+        "cueAudio": "exam/audio/goethe-a2-07/partner-5.mp3",
+        "model": "A: Samstag passt. Treffen wir uns um zehn am Brunnen?\nB: Gut. Gehen wir nur um den kleinen See.\nA: Das sind etwa dreißig Minuten.\nB: Ja. Ich bringe Wasser und du kannst einen Apfel mitbringen.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 7 · Lesen · Gesund bleiben",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Bewegung am Morgen\n\nIm Park am Südring kann man seit März am Dienstagmorgen gemeinsam Gymnastik machen. Die Gruppe trifft sich um halb neun an der großen Bank. Jede Stunde dauert dreißig Minuten. Die Übungen kann man auch im Sitzen machen. Neue Teilnehmer müssen sich nicht anmelden. Sie brauchen nur bequeme Schuhe. Bei starkem Regen findet die Gruppe unter dem Dach am Eingang statt. Karin macht seit dem ersten Termin mit. Früher ging sie morgens allein spazieren. Jetzt geht sie lieber zur Gruppe, weil sie die Leute dort kennt. Für Juni ist einmal ein gemeinsames Frühstück geplant.",
+        "questions": [
+          {
+            "text": "Wann trifft sich die Gruppe?",
+            "options": [
+              "Samstagabend",
+              "Montagmittag",
+              "Dienstagmorgen"
+            ],
+            "answer": 2,
+            "clue": "Dienstagmorgen."
+          },
+          {
+            "text": "Wie lange dauert eine Stunde dort?",
+            "options": [
+              "30 Minuten",
+              "90 Minuten",
+              "60 Minuten"
+            ],
+            "answer": 0,
+            "clue": "30 Minuten."
+          },
+          {
+            "text": "Was braucht man als Teilnehmer?",
+            "options": [
+              "Eine eigene Bank",
+              "Bequeme Schuhe",
+              "Eine schriftliche Anmeldung"
+            ],
+            "answer": 1,
+            "clue": "Bequeme Schuhe."
+          },
+          {
+            "text": "Wo ist das Training bei starkem Regen?",
+            "options": [
+              "Unter dem Dach am Eingang",
+              "In Karins Wohnung",
+              "Im Schwimmbad"
+            ],
+            "answer": 0,
+            "clue": "Unter dem Dach am Eingang."
+          },
+          {
+            "text": "Warum gefällt Karin die Gruppe?",
+            "options": [
+              "Dort gibt es jeden Tag Frühstück",
+              "Die Gruppe hat ein Auto",
+              "Sie kennt die Leute"
+            ],
+            "answer": 2,
+            "clue": "Sie kennt die Leute."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nEingang A\nAnmeldung; Termine und Krankenkassenkarten\n\nRaum 3\nSehtest; Beratung für Brillen\n\nRaum 5\nÜbungen für Rücken und Knie; Sportkleidung nötig\n\nRaum 8\nErnährung; Tipps für Frühstück und Mittagessen\n\nFenster am Hof\nLeihgeräte; Matten und kleine Bälle",
+        "questions": [
+          {
+            "text": "Sie möchten einen Termin in der Praxis machen. Wohin gehen Sie?",
+            "options": [
+              "Raum 3",
+              "Fenster am Hof",
+              "Eingang A"
+            ],
+            "answer": 2,
+            "clue": "Eingang A · Anmeldung; Termine und Krankenkassenkarten."
+          },
+          {
+            "text": "Sie können kleine Buchstaben nicht gut sehen. Wohin gehen Sie?",
+            "options": [
+              "Eingang A",
+              "Fenster am Hof",
+              "Raum 3"
+            ],
+            "answer": 2,
+            "clue": "Raum 3 · Sehtest; Beratung für Brillen."
+          },
+          {
+            "text": "Sie suchen Übungen für Ihren Rücken. Wohin gehen Sie?",
+            "options": [
+              "Eingang A",
+              "Raum 5",
+              "Raum 3"
+            ],
+            "answer": 1,
+            "clue": "Raum 5 · Übungen für Rücken und Knie; Sportkleidung nötig."
+          },
+          {
+            "text": "Sie möchten lernen, gesünder zu frühstücken. Wohin gehen Sie?",
+            "options": [
+              "Raum 8",
+              "Raum 3",
+              "Fenster am Hof"
+            ],
+            "answer": 0,
+            "clue": "Raum 8 · Ernährung; Tipps für Frühstück und Mittagessen."
+          },
+          {
+            "text": "Sie haben keine Matte und möchten eine leihen. Wohin gehen Sie?",
+            "options": [
+              "Raum 5",
+              "Fenster am Hof",
+              "Raum 8"
+            ],
+            "answer": 1,
+            "clue": "Fenster am Hof · Leihgeräte; Matten und kleine Bälle."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Nina,\n\nich war heute beim Arzt, weil mein Fuß beim Laufen weh tut. Er hat gesagt, dass ich diese Woche nicht laufen soll. Ich darf aber langsam spazieren gehen. Hast du morgen um fünf Zeit? Wir könnten uns am Parkeingang treffen. Danach können wir bei mir Tee trinken. Die Apotheke hat mir eine Creme gegeben. Vergiss bitte nicht, meine blaue Wasserflasche mitzubringen. Die steht noch in deiner Sporttasche vom letzten Training. Wenn du morgen arbeiten musst, können wir auch am Samstag gehen. Dann habe ich den ganzen Nachmittag frei.\n\nLiebe Grüße\nLea",
+        "questions": [
+          {
+            "text": "Warum war Lea beim Arzt?",
+            "options": [
+              "Sie hat Zahnschmerzen",
+              "Ihr Fuß tut weh",
+              "Sie hört schlecht"
+            ],
+            "answer": 1,
+            "clue": "Ihr Fuß tut weh."
+          },
+          {
+            "text": "Was darf Lea tun?",
+            "options": [
+              "Schnell laufen",
+              "Ein Fußballspiel spielen",
+              "Langsam spazieren gehen"
+            ],
+            "answer": 2,
+            "clue": "Langsam spazieren gehen."
+          },
+          {
+            "text": "Wann schlägt sie das erste Treffen vor?",
+            "options": [
+              "Morgen früh",
+              "Samstag um fünf",
+              "Morgen um fünf"
+            ],
+            "answer": 2,
+            "clue": "Morgen um fünf."
+          },
+          {
+            "text": "Was soll Nina mitbringen?",
+            "options": [
+              "Eine Creme",
+              "Einen Tee",
+              "Eine Wasserflasche"
+            ],
+            "answer": 2,
+            "clue": "Eine Wasserflasche."
+          },
+          {
+            "text": "Wann ist Lea am Samstag frei?",
+            "options": [
+              "Den ganzen Nachmittag",
+              "Erst nach acht",
+              "Nur am Vormittag"
+            ],
+            "answer": 0,
+            "clue": "Den ganzen Nachmittag."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Bewegung auf einem Stuhl\nMontags im Bürgerhaus. Leichte Übungen für Menschen, die nicht lange stehen können.\n\nB · Bewerbung ansehen\nAm Montag liest eine Mitarbeiterin Lebensläufe von Azubis. Bitte auf Papier mitbringen.\n\nC · Frühstück am Bahnhof\nWerktags ab fünf Uhr gibt es belegte Brötchen direkt am Bahnsteig.\n\nD · Schilder malen\nDonnerstags bemalen Jugendliche im Jugendhaus kleine Holzschilder. Pinsel stehen bereit.\n\nE · Kuchen für eine Feier\nAm Freitag backen wir für Feiern Blechkuchen und liefern in der Stadt. Bestellungen nehmen wir bis Mittwoch an.\n\nF · Laufen mit Pausen\nSonntags kurze Runden für Anfänger. Alle zehn Minuten machen wir eine Pause.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Jemand beginnt mit dem Laufen und sucht sonntags eine Gruppe, die oft Pause macht.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 5,
+            "clue": "Laufen mit Pausen · Sonntags kurze Runden für Anfänger. Alle zehn Minuten machen wir eine Pause."
+          },
+          {
+            "text": "Ein Jugendlicher will am Donnerstag ein Holzschild gestalten und hat keinen Pinsel.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Schilder malen · Donnerstags bemalen Jugendliche im Jugendhaus kleine Holzschilder. Pinsel stehen bereit."
+          },
+          {
+            "text": "Eine Person kann nicht lange stehen und braucht montags einen Sportkurs im Sitzen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 0,
+            "clue": "Bewegung auf einem Stuhl · Montags im Bürgerhaus. Leichte Übungen für Menschen, die nicht lange stehen können."
+          },
+          {
+            "text": "Ein Büro möchte am Freitag einen großen Kuchen liefern lassen und kann bis Mittwoch bestellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Kuchen für eine Feier · Am Freitag backen wir für Feiern Blechkuchen und liefern in der Stadt. Bestellungen nehmen wir bis Mittwoch an."
+          },
+          {
+            "text": "Eine Person braucht nachts am Sonntag eine Röntgenaufnahme und möchte vorher keinen Termin machen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 7 · Schreiben · Gesund bleiben",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Du hast deine Trinkflasche bei Nora gelassen. Schreib ihr.\n\n• Beschreibe die Flasche.\n• Sag, wo sie liegt.\n• Schlag eine Abholung vor.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Nora, meine grüne Trinkflasche steht noch neben deiner Haustür. Kann ich sie morgen um sechs abholen? Ich brauche sie am Freitag für den Sport. Danke, Ali",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie können nicht zur Gymnastikstunde kommen. Schreiben Sie Herrn Altmann.\n\n• Entschuldigen Sie sich.\n• Nennen Sie den Grund.\n• Fragen Sie nach dem nächsten Termin.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Sehr geehrter Herr Altmann, leider komme ich heute nicht zur Gymnastik, weil ich bis neunzehn Uhr arbeiten muss. Bitte entschuldigen Sie mich. Kann ich am nächsten Dienstag wieder mitmachen? Vielen Dank und freundliche Grüße, Ali",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

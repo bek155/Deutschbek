@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 4 · Hören · Wohnen",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-04/01.mp3",
+            "plays": 2,
+            "transcript": "Am Dienstag kommt der Handwerker zwischen neun und elf. Bitte warten Sie in Ihrer Wohnung. Für den Termin müssen Sie nicht ins Hausbüro kommen.",
+            "questions": [
+              {
+                "text": "Wo sollen die Bewohner warten?",
+                "options": [
+                  "Vor dem Eingang",
+                  "Im Hausbüro",
+                  "In der Wohnung"
+                ],
+                "answer": 2,
+                "clue": "Am Dienstag kommt der Handwerker zwischen neun und elf. Bitte warten Sie in Ihrer Wohnung. Für den Termin müssen Sie nicht ins Hausbüro kommen."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-04/02.mp3",
+            "plays": 2,
+            "transcript": "Hallo Tim, deine Kisten stehen unten im Keller. Den Schlüssel dazu hat der Hausmeister. In der Garage ist leider kein Platz mehr.",
+            "questions": [
+              {
+                "text": "Wo sind die Kisten?",
+                "options": [
+                  "Im Keller",
+                  "In der Garage",
+                  "Im Treppenhaus"
+                ],
+                "answer": 0,
+                "clue": "Hallo Tim, deine Kisten stehen unten im Keller. Den Schlüssel dazu hat der Hausmeister. In der Garage ist leider kein Platz mehr."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-04/03.mp3",
+            "plays": 2,
+            "transcript": "Die Besichtigung ist nicht mehr am Mittwoch. Wir zeigen die Wohnung am Donnerstag um siebzehn Uhr. Bitte klingeln Sie bei Voigt im Erdgeschoss.",
+            "questions": [
+              {
+                "text": "Wann ist die Besichtigung?",
+                "options": [
+                  "Am Freitag",
+                  "Am Donnerstag",
+                  "Am Mittwoch"
+                ],
+                "answer": 1,
+                "clue": "Die Besichtigung ist nicht mehr am Mittwoch. Wir zeigen die Wohnung am Donnerstag um siebzehn Uhr. Bitte klingeln Sie bei Voigt im Erdgeschoss."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-04/04.mp3",
+            "plays": 2,
+            "transcript": "Ab heute wird der Aufzug geprüft. Er funktioniert erst wieder ab fünfzehn Uhr. Bitte nehmen Sie bis dahin die Treppe.",
+            "questions": [
+              {
+                "text": "Was ist ab 15 Uhr wieder möglich?",
+                "options": [
+                  "Mit dem Aufzug fahren",
+                  "Einen Schlüssel abholen",
+                  "Die Wohnung besichtigen"
+                ],
+                "answer": 0,
+                "clue": "Ab heute wird der Aufzug geprüft. Er funktioniert erst wieder ab fünfzehn Uhr. Bitte nehmen Sie bis dahin die Treppe."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-04/05.mp3",
+            "plays": 2,
+            "transcript": "Wegen des Regens findet das Treffen der Nachbarn im Waschraum statt. Der Raum ist im Erdgeschoss neben der Haustür. Wir beginnen wie geplant um sechs.",
+            "questions": [
+              {
+                "text": "Wo treffen sich die Nachbarn?",
+                "options": [
+                  "Im Waschraum",
+                  "Im Garten",
+                  "Auf der Straße"
+                ],
+                "answer": 0,
+                "clue": "Wegen des Regens findet das Treffen der Nachbarn im Waschraum statt. Der Raum ist im Erdgeschoss neben der Haustür. Wir beginnen wie geplant um sechs."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-04/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um dinge für die neue Wohnung.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Für Montag hat mein Bruder eine Lampe versprochen.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Am Dienstag holen wir den neuen Stuhl ab.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Ich kaufe am Mittwoch eine Pflanze fürs Wohnzimmer.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Die Uhr aus der alten Küche bringe ich am Donnerstag mit.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Am Freitag bekommen wir den zweiten Schlüssel.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Ein Flugzeug",
+                  "B · Der Zahn",
+                  "C · Ein Schlüssel",
+                  "D · Eine Lampe",
+                  "E · Ein Stuhl",
+                  "F · Eine Zimmerpflanze",
+                  "G · Eine Sporthose",
+                  "H · Kuchen",
+                  "I · Eine Uhr"
+                ],
+                "answer": 3,
+                "clue": "Für Montag hat mein Bruder eine Lampe versprochen.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Ein Flugzeug",
+                  "B · Der Zahn",
+                  "C · Ein Schlüssel",
+                  "D · Eine Lampe",
+                  "E · Ein Stuhl",
+                  "F · Eine Zimmerpflanze",
+                  "G · Eine Sporthose",
+                  "H · Kuchen",
+                  "I · Eine Uhr"
+                ],
+                "answer": 4,
+                "clue": "Am Dienstag holen wir den neuen Stuhl ab.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Ein Flugzeug",
+                  "B · Der Zahn",
+                  "C · Ein Schlüssel",
+                  "D · Eine Lampe",
+                  "E · Ein Stuhl",
+                  "F · Eine Zimmerpflanze",
+                  "G · Eine Sporthose",
+                  "H · Kuchen",
+                  "I · Eine Uhr"
+                ],
+                "answer": 5,
+                "clue": "Ich kaufe am Mittwoch eine Pflanze fürs Wohnzimmer.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Ein Flugzeug",
+                  "B · Der Zahn",
+                  "C · Ein Schlüssel",
+                  "D · Eine Lampe",
+                  "E · Ein Stuhl",
+                  "F · Eine Zimmerpflanze",
+                  "G · Eine Sporthose",
+                  "H · Kuchen",
+                  "I · Eine Uhr"
+                ],
+                "answer": 8,
+                "clue": "Die Uhr aus der alten Küche bringe ich am Donnerstag mit.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Ein Flugzeug",
+                  "B · Der Zahn",
+                  "C · Ein Schlüssel",
+                  "D · Eine Lampe",
+                  "E · Ein Stuhl",
+                  "F · Eine Zimmerpflanze",
+                  "G · Eine Sporthose",
+                  "H · Kuchen",
+                  "I · Eine Uhr"
+                ],
+                "answer": 2,
+                "clue": "Am Freitag bekommen wir den zweiten Schlüssel.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "✈️",
+            "label": "Ein Flugzeug"
+          },
+          {
+            "letter": "B",
+            "icon": "🦷",
+            "label": "Der Zahn"
+          },
+          {
+            "letter": "C",
+            "icon": "🔑",
+            "label": "Ein Schlüssel"
+          },
+          {
+            "letter": "D",
+            "icon": "💡",
+            "label": "Eine Lampe"
+          },
+          {
+            "letter": "E",
+            "icon": "🪑",
+            "label": "Ein Stuhl"
+          },
+          {
+            "letter": "F",
+            "icon": "🪴",
+            "label": "Eine Zimmerpflanze"
+          },
+          {
+            "letter": "G",
+            "icon": "🩳",
+            "label": "Eine Sporthose"
+          },
+          {
+            "letter": "H",
+            "icon": "🍰",
+            "label": "Kuchen"
+          },
+          {
+            "letter": "I",
+            "icon": "🕰️",
+            "label": "Eine Uhr"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-04/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Soll der kleine Tisch ins Schlafzimmer?\n\nMann: Nein, stell ihn bitte in die Küche. Im Schlafzimmer ist schon einer.",
+            "questions": [
+              {
+                "text": "Wohin kommt der neue Tisch?",
+                "options": [
+                  "Das Bad",
+                  "Das Schlafzimmer",
+                  "Die Küche"
+                ],
+                "answer": 2,
+                "clue": "Nein, stell ihn bitte in die Küche. Im Schlafzimmer ist schon einer.",
+                "pictures": [
+                  "🛁",
+                  "🛏️",
+                  "🍳"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-04/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Nehmen wir den großen Karton für deine Bücher?\n\nMann: Der ist zu schwer. Ich packe sie lieber in den Rucksack.",
+            "questions": [
+              {
+                "text": "Worin sind die Bücher?",
+                "options": [
+                  "Ein Koffer",
+                  "Ein Karton",
+                  "Ein Rucksack"
+                ],
+                "answer": 2,
+                "clue": "Der ist zu schwer. Ich packe sie lieber in den Rucksack.",
+                "pictures": [
+                  "🧳",
+                  "📦",
+                  "🎒"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-04/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Wo hast du den Wohnungsschlüssel hingelegt?\n\nMann: Nicht auf den Tisch, sondern neben das Telefon. Schau dort nach.",
+            "questions": [
+              {
+                "text": "Neben welchem Gegenstand liegt der Schlüssel?",
+                "options": [
+                  "Eine Uhr",
+                  "Ein Handy",
+                  "Eine Lampe"
+                ],
+                "answer": 1,
+                "clue": "Nicht auf den Tisch, sondern neben das Telefon. Schau dort nach.",
+                "pictures": [
+                  "🕰️",
+                  "📱",
+                  "💡"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-04/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Brauchen wir noch eine Lampe fürs Schlafzimmer?\n\nMann: Dort haben wir eine. Wir brauchen aber einen neuen Stuhl für den Schreibtisch.",
+            "questions": [
+              {
+                "text": "Was brauchen die beiden?",
+                "options": [
+                  "Das Schlafzimmer",
+                  "Eine Lampe",
+                  "Ein Stuhl"
+                ],
+                "answer": 2,
+                "clue": "Dort haben wir eine. Wir brauchen aber einen neuen Stuhl für den Schreibtisch.",
+                "pictures": [
+                  "🛏️",
+                  "💡",
+                  "🪑"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-04/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Hat der Nachbar ein Fahrrad in den Flur gestellt?\n\nMann: Nein, da steht nur sein Kinderwagen. Das Rad ist im Hof.",
+            "questions": [
+              {
+                "text": "Was steht im Flur?",
+                "options": [
+                  "Ein Fahrrad",
+                  "Ein Kinderwagen",
+                  "Ein Roller"
+                ],
+                "answer": 1,
+                "clue": "Nein, da steht nur sein Kinderwagen. Das Rad ist im Hof.",
+                "pictures": [
+                  "🚲",
+                  "👶",
+                  "🛴"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Ein neues Viertel",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-04/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Ein neues Viertel. Schön, dass Sie da sind.\n\nModeration: Seit wann wohnen Sie hier?\n\nFrau: Seit April. Davor habe ich zwei Jahre am Bahnhof gewohnt.\n\nModeration: Was ist hier besser?\n\nFrau: Ich brauche nachts keine Ohrstöpsel mehr. Vor meinem Fenster fahren fast keine Autos.\n\nModeration: Wo kaufen Sie morgens Brot?\n\nFrau: In der Bäckerei gegenüber. Sie öffnet schon um halb sieben.\n\nModeration: Haben Sie einen eigenen Garten?\n\nFrau: Nein, wir haben alle zusammen einen Hof. Mein Balkon ist klein, aber das reicht mir.\n\nModeration: Kennen Sie die Nachbarn schon?\n\nFrau: Einige. Vor einer Woche hat mich eine Familie zum Essen eingeladen.",
+            "questions": [
+              {
+                "text": "Sie wohnt seit April in diesem Viertel.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Seit April. Davor habe ich zwei Jahre am Bahnhof gewohnt."
+              },
+              {
+                "text": "Die neue Wohnung ist nachts lauter.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Ich brauche nachts keine Ohrstöpsel mehr. Vor meinem Fenster fahren fast keine Autos."
+              },
+              {
+                "text": "Die Bäckerei öffnet vor sieben Uhr.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "In der Bäckerei gegenüber. Sie öffnet schon um halb sieben."
+              },
+              {
+                "text": "Sie hat einen eigenen Garten.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Nein, wir haben alle zusammen einen Hof. Mein Balkon ist klein, aber das reicht mir."
+              },
+              {
+                "text": "Eine Familie hat sie zum Essen eingeladen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Einige. Vor einer Woche hat mich eine Familie zum Essen eingeladen."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 4 · Sprechen · Wohnen",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Wohnort?\nKarte 2 · Zimmer?\nKarte 3 · Nachbarn?\nKarte 4 · Haustier?",
+        "partnerQuestions": [
+          {
+            "text": "In welchem Stock wohnst du?",
+            "audio": "exam/audio/goethe-a2-04/partner-1.mp3"
+          },
+          {
+            "text": "Welches Zimmer gefällt dir am besten?",
+            "audio": "exam/audio/goethe-a2-04/partner-2.mp3"
+          },
+          {
+            "text": "Was machst du abends zu Hause?",
+            "audio": "exam/audio/goethe-a2-04/partner-3.mp3"
+          },
+          {
+            "text": "Wohnst du gern in einer großen Stadt?",
+            "audio": "exam/audio/goethe-a2-04/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nWo wohnst du? Wie viele Zimmer hast du? Kennst du deine Nachbarn? Hast du ein Haustier?\n\nBeispielantworten auf die Partnerfragen:\nIch wohne im zweiten Stock. Das Wohnzimmer gefällt mir am besten. Abends koche ich oft und lese danach. Ja, ich wohne gern in der Stadt, weil viele Geschäfte in der Nähe sind.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Beschreiben Sie Ihre Wohnung. Sprechen Sie über diese Punkte:\n\n• Größe\n• Zimmer\n• Umgebung\n• Wunsch",
+        "model": "Meine Wohnung ist klein und hat zwei Zimmer. Im Wohnzimmer steht ein Tisch am Fenster. Mein Schlafzimmer ist ruhig. Neben dem Haus gibt es einen Bäcker und eine Haltestelle. Ich möchte noch ein Regal für meine Bücher kaufen.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie Hilfe bei einem Umzug. Besprechen Sie Termin, Treffpunkt, Kartons und Aufgaben.\n\nIhr Kalender\nFreitag · ab 17 Uhr frei\nSamstag · ab 8 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Samstagvormittag kann ich beim Umzug helfen. Wer bringt Kartons mit, und wo treffen wir uns?",
+        "cueAudio": "exam/audio/goethe-a2-04/partner-5.mp3",
+        "model": "A: Wollen wir am Samstag um neun anfangen?\nB: Ja, am alten Hauseingang.\nA: Ich bringe vier Kartons.\nB: Gut, ich fahre mit dem Wagen und du zeigst uns, welche Kisten zuerst kommen.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 4 · Lesen · Wohnen",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Der Hof ist wieder offen\n\nIm Haus am Birkenweg war der Hof lange geschlossen. Dort hat die Firma einen neuen Abfluss gebaut. Jetzt können die Bewohner wieder durch den Hof zum Fahrradraum gehen. Die neue Tür öffnet man mit dem gleichen Schlüssel wie die Haustür. Vor der alten Garage stehen seit Freitag zwei Tische. Dort dürfen Nachbarn essen oder Karten spielen. Nach zwanzig Uhr soll es im Hof ruhig sein. Für Kinder hängt am Eingang ein Plan für einen kleinen Spielbereich. Den Bereich möchte der Hausmeister im Juni fertig machen. Bis dahin spielen die Kinder weiter im Park.",
+        "questions": [
+          {
+            "text": "Warum war der Hof geschlossen?",
+            "options": [
+              "Eine Firma arbeitete dort",
+              "Es gab jeden Tag ein Fest",
+              "Der Eingang war verkauft"
+            ],
+            "answer": 0,
+            "clue": "Eine Firma arbeitete dort."
+          },
+          {
+            "text": "Wie kommt man durch die neue Tür?",
+            "options": [
+              "Nur mit dem Hausmeister",
+              "Mit dem Haustürschlüssel",
+              "Mit einer Karte vom Rathaus"
+            ],
+            "answer": 1,
+            "clue": "Mit dem Haustürschlüssel."
+          },
+          {
+            "text": "Was steht jetzt an der alten Garage?",
+            "options": [
+              "Eine Bushaltestelle",
+              "Zwei Tische",
+              "Ein Fahrradladen"
+            ],
+            "answer": 1,
+            "clue": "Zwei Tische."
+          },
+          {
+            "text": "Ab wann sollen die Nachbarn leise sein?",
+            "options": [
+              "Ab 22 Uhr",
+              "Ab 20 Uhr",
+              "Ab 18 Uhr"
+            ],
+            "answer": 1,
+            "clue": "Ab 20 Uhr."
+          },
+          {
+            "text": "Wann soll der Spielbereich fertig sein?",
+            "options": [
+              "Im September",
+              "Im Juni",
+              "Am Freitag"
+            ],
+            "answer": 1,
+            "clue": "Im Juni."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nErdgeschoss\nHausbüro; Mietvertrag, neue Schlüssel und Anmeldungen\n\nKeller West\nWaschraum; zwei Waschmaschinen und ein Trockner\n\nKeller Ost\nWerkbank; Hilfe mit kleinen Reparaturen am Mittwoch\n\nInnenhof\nFahrradraum; Stellplätze für Räder und Luftpumpe\n\n1. Stock\nGästeraum; kleines Zimmer für Besucher mit Buchung",
+        "questions": [
+          {
+            "text": "Sie möchten einen zweiten Wohnungsschlüssel bestellen. Wohin gehen Sie?",
+            "options": [
+              "Erdgeschoss",
+              "1. Stock",
+              "Innenhof"
+            ],
+            "answer": 0,
+            "clue": "Erdgeschoss · Hausbüro; Mietvertrag, neue Schlüssel und Anmeldungen."
+          },
+          {
+            "text": "Sie möchten Wäsche trocknen. Wohin gehen Sie?",
+            "options": [
+              "Keller West",
+              "1. Stock",
+              "Erdgeschoss"
+            ],
+            "answer": 0,
+            "clue": "Keller West · Waschraum; zwei Waschmaschinen und ein Trockner."
+          },
+          {
+            "text": "Sie möchten am Mittwoch ein Regal reparieren. Wohin gehen Sie?",
+            "options": [
+              "Keller Ost",
+              "Innenhof",
+              "Keller West"
+            ],
+            "answer": 0,
+            "clue": "Keller Ost · Werkbank; Hilfe mit kleinen Reparaturen am Mittwoch."
+          },
+          {
+            "text": "Sie brauchen Luft für einen Fahrradreifen. Wohin gehen Sie?",
+            "options": [
+              "Keller Ost",
+              "Innenhof",
+              "Erdgeschoss"
+            ],
+            "answer": 1,
+            "clue": "Innenhof · Fahrradraum; Stellplätze für Räder und Luftpumpe."
+          },
+          {
+            "text": "Ihr Bruder braucht für eine Nacht ein Zimmer im Haus. Wohin gehen Sie?",
+            "options": [
+              "Erdgeschoss",
+              "Keller West",
+              "1. Stock"
+            ],
+            "answer": 2,
+            "clue": "1. Stock · Gästeraum; kleines Zimmer für Besucher mit Buchung."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Sami, meine neue Wohnung ist endlich fertig. Ich ziehe am Samstag ein. Kannst du mir beim Tragen helfen? Der Wagen kommt um neun, aber du kannst erst um zehn da sein. Dann tragen wir den Tisch nach oben. Der Aufzug ist für die Kisten frei. Das Bett kommt erst am Montag aus dem Möbelhaus. Mittags bringe ich Pizza für alle Helfer. Getränke sind schon im Kühlschrank. Klingel bitte nicht bei der alten Adresse. Die neue Tür ist in der Lindenstraße neben der Apotheke. Am Abend gehen wir vielleicht noch zusammen in den Park.\n\nViele Grüße\nDavid",
+        "questions": [
+          {
+            "text": "Was soll Sami am Samstag machen?",
+            "options": [
+              "Beim Tragen helfen",
+              "Den Kühlschrank reparieren",
+              "Das Bett kaufen"
+            ],
+            "answer": 0,
+            "clue": "Beim Tragen helfen."
+          },
+          {
+            "text": "Wann kann Sami kommen?",
+            "options": [
+              "Um elf",
+              "Um neun",
+              "Um zehn"
+            ],
+            "answer": 2,
+            "clue": "Um zehn."
+          },
+          {
+            "text": "Was kommt erst am Montag?",
+            "options": [
+              "Das Bett",
+              "Der Tisch",
+              "Der Wagen"
+            ],
+            "answer": 0,
+            "clue": "Das Bett."
+          },
+          {
+            "text": "Was organisiert David für die Helfer?",
+            "options": [
+              "Pizza",
+              "Einen großen Kuchen",
+              "Ein Frühstück im Café"
+            ],
+            "answer": 0,
+            "clue": "Pizza."
+          },
+          {
+            "text": "Wo ist der neue Eingang?",
+            "options": [
+              "Neben der Apotheke",
+              "Am Park",
+              "Vor dem Möbelhaus"
+            ],
+            "answer": 0,
+            "clue": "Neben der Apotheke."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Haustier in den Ferien\nWir besuchen Ihre Katze jeden Tag zu Hause. Das Angebot gilt ab drei Tagen.\n\nB · Hilfe beim Vorhang\nDienstagnachmittag hilft unser Nachbar, Vorhänge in hohen Zimmern aufzuhängen.\n\nC · Fotokurs für Handys\nSamstags lernen Erwachsene im Stadtpark, Menschen gut mit dem Handy zu fotografieren.\n\nD · Schuhe zum Ausprobieren\nBeim Test in unserer Sporthalle können Sie vor dem Kauf zwanzig Minuten in Sportschuhen laufen.\n\nE · Kleine Regale abzugeben\nZwei kurze Holzregale stehen bis Montag zur kostenlosen Abholung im Haus am Tor bereit.\n\nF · Nachhilfe zu Hause\nKinder aus Klasse fünf können donnerstags bei sich zu Hause Mathe üben.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Ein Student sucht ab heute für sechs Monate ein möbliertes Zimmer in Madrid mit einem eigenen Balkon.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Eltern möchten für ihr Kind in der fünften Klasse am Donnerstag Hilfe in Mathematik zu Hause.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 5,
+            "clue": "Nachhilfe zu Hause · Kinder aus Klasse fünf können donnerstags bei sich zu Hause Mathe üben."
+          },
+          {
+            "text": "Jemand möchte Sportschuhe vor dem Kauf beim Laufen testen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Schuhe zum Ausprobieren · Beim Test in unserer Sporthalle können Sie vor dem Kauf zwanzig Minuten in Sportschuhen laufen."
+          },
+          {
+            "text": "Eine Person braucht ein kurzes Regal aus Holz und möchte nichts bezahlen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Kleine Regale abzugeben · Zwei kurze Holzregale stehen bis Montag zur kostenlosen Abholung im Haus am Tor bereit."
+          },
+          {
+            "text": "Eine Mieterin kann nicht auf eine Leiter steigen und sucht dienstags Hilfe beim Aufhängen ihrer Vorhänge.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 1,
+            "clue": "Hilfe beim Vorhang · Dienstagnachmittag hilft unser Nachbar, Vorhänge in hohen Zimmern aufzuhängen."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 4 · Schreiben · Wohnen",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Du hast einen kleinen Schrank gefunden, aber kein Auto. Schreib deinem Freund Ilyas.\n\n• Beschreibe den Schrank.\n• Frag nach Hilfe beim Transport.\n• Nenne einen Termin.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Ilyas, ich habe einen kleinen Holzschrank gekauft. Kannst du mir mit deinem Auto helfen? Wir können ihn morgen um fünf abholen. Danke, Emine",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "In Ihrer Wohnung funktioniert das Licht im Flur nicht. Schreiben Sie Frau Seidel vom Hausbüro.\n\n• Nennen Sie die Wohnung.\n• Beschreiben Sie das Problem.\n• Schlagen Sie eine Zeit für den Handwerker vor.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Sehr geehrte Frau Seidel, ich wohne im zweiten Stock in Wohnung acht. Seit gestern funktioniert das Licht in meinem Flur nicht. Kann ein Handwerker am Donnerstagvormittag kommen? Ich bin bis zwölf zu Hause. Freundliche Grüße, Emine",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

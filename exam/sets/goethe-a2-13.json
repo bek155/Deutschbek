@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 13 · Hören · Kochen und Gäste",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-13/01.mp3",
+            "plays": 2,
+            "transcript": "Der Kochkurs beginnt heute um sechs. Bitte bringen Sie eine Dose für das Essen mit. Eine Schürze bekommen Sie hier in der Küche.",
+            "questions": [
+              {
+                "text": "Was sollen Teilnehmer mitbringen?",
+                "options": [
+                  "Eine Dose",
+                  "Eine Schürze",
+                  "Einen großen Topf"
+                ],
+                "answer": 0,
+                "clue": "Der Kochkurs beginnt heute um sechs. Bitte bringen Sie eine Dose für das Essen mit. Eine Schürze bekommen Sie hier in der Küche."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-13/02.mp3",
+            "plays": 2,
+            "transcript": "Die Küche im Café schließt heute um siebzehn Uhr. Kaffee und Kuchen gibt es danach noch bis halb sieben.",
+            "questions": [
+              {
+                "text": "Bis wann gibt es Kaffee?",
+                "options": [
+                  "18.30 Uhr",
+                  "17.00 Uhr",
+                  "19.30 Uhr"
+                ],
+                "answer": 0,
+                "clue": "Die Küche im Café schließt heute um siebzehn Uhr. Kaffee und Kuchen gibt es danach noch bis halb sieben."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-13/03.mp3",
+            "plays": 2,
+            "transcript": "Hallo Cleo, Nudeln und Zwiebeln habe ich schon. Kauf bitte rote Tomaten. Salz müssen wir nicht kaufen, davon haben wir genug.",
+            "questions": [
+              {
+                "text": "Was soll Cleo kaufen?",
+                "options": [
+                  "Tomaten",
+                  "Nudeln",
+                  "Salz"
+                ],
+                "answer": 0,
+                "clue": "Hallo Cleo, Nudeln und Zwiebeln habe ich schon. Kauf bitte rote Tomaten. Salz müssen wir nicht kaufen, davon haben wir genug."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-13/04.mp3",
+            "plays": 2,
+            "transcript": "Unser neuer Mittagstisch öffnet diese Woche am Donnerstag. Das erste Essen ist eine Gemüsesuppe. Ab Freitag kann man auch online bestellen.",
+            "questions": [
+              {
+                "text": "Ab welchem Tag ist eine Onlinebestellung möglich?",
+                "options": [
+                  "Freitag",
+                  "Donnerstag",
+                  "Mittwoch"
+                ],
+                "answer": 0,
+                "clue": "Unser neuer Mittagstisch öffnet diese Woche am Donnerstag. Das erste Essen ist eine Gemüsesuppe. Ab Freitag kann man auch online bestellen."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-13/05.mp3",
+            "plays": 2,
+            "transcript": "Für eure Gruppe ist ein Tisch vor dem Fenster frei. Die Tische draußen sind heute nass. Bezahlen könnt ihr später am Eingang.",
+            "questions": [
+              {
+                "text": "Wo soll die Gruppe sitzen?",
+                "options": [
+                  "Am Eingang neben der Kasse",
+                  "Vor dem Fenster",
+                  "Draußen"
+                ],
+                "answer": 1,
+                "clue": "Für eure Gruppe ist ein Tisch vor dem Fenster frei. Die Tische draußen sind heute nass. Bezahlen könnt ihr später am Eingang."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-13/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um besorgungen für ein gemeinsames Essen.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Für Montag bestelle ich Tomaten für den Salat.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Am Dienstag kaufe ich kurze Nudeln.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Mittwoch bringen die Nachbarn Teller für die Gäste mit.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Donnerstag holt Bea den Tee für später.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Für Freitag backe ich Kekse als kleines Geschenk.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Ein Strand",
+                  "B · Ein Teller",
+                  "C · Birnen",
+                  "D · Tomaten",
+                  "E · Ein Kaninchen",
+                  "F · Eine Glühbirne",
+                  "G · Kekse",
+                  "H · Tee",
+                  "I · Nudeln"
+                ],
+                "answer": 3,
+                "clue": "Für Montag bestelle ich Tomaten für den Salat.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Ein Strand",
+                  "B · Ein Teller",
+                  "C · Birnen",
+                  "D · Tomaten",
+                  "E · Ein Kaninchen",
+                  "F · Eine Glühbirne",
+                  "G · Kekse",
+                  "H · Tee",
+                  "I · Nudeln"
+                ],
+                "answer": 8,
+                "clue": "Am Dienstag kaufe ich kurze Nudeln.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Ein Strand",
+                  "B · Ein Teller",
+                  "C · Birnen",
+                  "D · Tomaten",
+                  "E · Ein Kaninchen",
+                  "F · Eine Glühbirne",
+                  "G · Kekse",
+                  "H · Tee",
+                  "I · Nudeln"
+                ],
+                "answer": 1,
+                "clue": "Mittwoch bringen die Nachbarn Teller für die Gäste mit.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Ein Strand",
+                  "B · Ein Teller",
+                  "C · Birnen",
+                  "D · Tomaten",
+                  "E · Ein Kaninchen",
+                  "F · Eine Glühbirne",
+                  "G · Kekse",
+                  "H · Tee",
+                  "I · Nudeln"
+                ],
+                "answer": 7,
+                "clue": "Donnerstag holt Bea den Tee für später.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Ein Strand",
+                  "B · Ein Teller",
+                  "C · Birnen",
+                  "D · Tomaten",
+                  "E · Ein Kaninchen",
+                  "F · Eine Glühbirne",
+                  "G · Kekse",
+                  "H · Tee",
+                  "I · Nudeln"
+                ],
+                "answer": 6,
+                "clue": "Für Freitag backe ich Kekse als kleines Geschenk.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🏖️",
+            "label": "Ein Strand"
+          },
+          {
+            "letter": "B",
+            "icon": "🍽️",
+            "label": "Ein Teller"
+          },
+          {
+            "letter": "C",
+            "icon": "🍐",
+            "label": "Birnen"
+          },
+          {
+            "letter": "D",
+            "icon": "🍅",
+            "label": "Tomaten"
+          },
+          {
+            "letter": "E",
+            "icon": "🐇",
+            "label": "Ein Kaninchen"
+          },
+          {
+            "letter": "F",
+            "icon": "💡",
+            "label": "Eine Glühbirne"
+          },
+          {
+            "letter": "G",
+            "icon": "🍪",
+            "label": "Kekse"
+          },
+          {
+            "letter": "H",
+            "icon": "🫖",
+            "label": "Tee"
+          },
+          {
+            "letter": "I",
+            "icon": "🍝",
+            "label": "Nudeln"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-13/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Gibt es heute Fisch mit Kartoffeln?\n\nMann: Fisch kommt erst morgen. Heute haben wir Nudeln oder Pizza.\n\nFrau: Ich nehme Nudeln.",
+            "questions": [
+              {
+                "text": "Was bestellt die Frau?",
+                "options": [
+                  "Nudeln",
+                  "Fisch",
+                  "Pizza"
+                ],
+                "answer": 0,
+                "clue": "Ich nehme Nudeln.",
+                "pictures": [
+                  "🍝",
+                  "🐟",
+                  "🍕"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-13/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Soll ich den Saft in die Tasse füllen?\n\nMann: Nimm bitte lieber ein Glas. Die Tasse brauche ich noch für Kaffee.",
+            "questions": [
+              {
+                "text": "Woraus trinkt die Person Saft?",
+                "options": [
+                  "Eine Flasche",
+                  "Eine Tasse",
+                  "Ein Glas"
+                ],
+                "answer": 2,
+                "clue": "Nimm bitte lieber ein Glas. Die Tasse brauche ich noch für Kaffee.",
+                "pictures": [
+                  "🍾",
+                  "☕",
+                  "🥛"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-13/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Bringst du mir eine Gabel?\n\nMann: Kannst du die Suppe damit essen? Hier ist doch ein Löffel.\n\nFrau: Stimmt, den brauche ich.",
+            "questions": [
+              {
+                "text": "Was braucht die Frau für die Suppe?",
+                "options": [
+                  "Eine Gabel",
+                  "Ein Teller",
+                  "Ein Löffel"
+                ],
+                "answer": 2,
+                "clue": "Stimmt, den brauche ich.",
+                "pictures": [
+                  "🍴",
+                  "🍽️",
+                  "🥄"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-13/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Essen wir den Kuchen noch im Café?\n\nMann: Nein, ich möchte noch ins Museum. Lass uns den Kuchen zu Hause essen.",
+            "questions": [
+              {
+                "text": "Wo essen sie später den Kuchen?",
+                "options": [
+                  "Zu Hause",
+                  "Ein Museum",
+                  "Ein Geschäft"
+                ],
+                "answer": 0,
+                "clue": "Nein, ich möchte noch ins Museum. Lass uns den Kuchen zu Hause essen.",
+                "pictures": [
+                  "🏠",
+                  "🏛️",
+                  "🏬"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-13/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Bei wem liegt das Rezept? Auf meinem Handy finde ich es nicht.\n\nMann: Ich habe es ausgedruckt. Das Blatt liegt neben dem Herd.",
+            "questions": [
+              {
+                "text": "Wo steht das Rezept jetzt?",
+                "options": [
+                  "Ein Computer",
+                  "Papier",
+                  "Ein Handy"
+                ],
+                "answer": 1,
+                "clue": "Ich habe es ausgedruckt. Das Blatt liegt neben dem Herd.",
+                "pictures": [
+                  "💻",
+                  "📄",
+                  "📱"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Ein gemeinsames Abendessen",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-13/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Ein gemeinsames Abendessen. Schön, dass Sie da sind.\n\nModeration: Wie viele Leute kommen normalerweise?\n\nFrau: Beim ersten Mal waren wir sechs. Jetzt sind es meistens zehn.\n\nModeration: Müssen alle kochen können?\n\nFrau: Nein, man kann beim Einkaufen helfen oder später die Küche sauber machen.\n\nModeration: Was macht ihr, wenn jemand kein Fleisch isst?\n\nFrau: Wir planen immer ein Gericht ohne Fleisch.\n\nModeration: Wann beginnt das Essen?\n\nFrau: Wir kochen ab fünf. Um sieben sitzen wir am Tisch.\n\nModeration: Was macht ihr mit dem restlichen Essen?\n\nFrau: Die Leute nehmen es in ihren Dosen mit nach Hause.",
+            "questions": [
+              {
+                "text": "Zurzeit kommen meistens zehn Leute.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Beim ersten Mal waren wir sechs. Jetzt sind es meistens zehn."
+              },
+              {
+                "text": "Alle müssen kochen können.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Nein, man kann beim Einkaufen helfen oder später die Küche sauber machen."
+              },
+              {
+                "text": "Es gibt immer ein Essen ohne Fleisch.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Wir planen immer ein Gericht ohne Fleisch."
+              },
+              {
+                "text": "Die Gruppe isst schon um fünf.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Wir kochen ab fünf. Um sieben sitzen wir am Tisch."
+              },
+              {
+                "text": "Essen, das übrig bleibt, darf man mitnehmen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Die Leute nehmen es in ihren Dosen mit nach Hause."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 13 · Sprechen · Kochen und Gäste",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Essen?\nKarte 2 · Einkauf?\nKarte 3 · Gäste?\nKarte 4 · Getränke?",
+        "partnerQuestions": [
+          {
+            "text": "Was kochst du gern für andere?",
+            "audio": "exam/audio/goethe-a2-13/partner-1.mp3"
+          },
+          {
+            "text": "Wann isst du abends?",
+            "audio": "exam/audio/goethe-a2-13/partner-2.mp3"
+          },
+          {
+            "text": "Was hast du gestern gegessen?",
+            "audio": "exam/audio/goethe-a2-13/partner-3.mp3"
+          },
+          {
+            "text": "Kaufst du eher im Laden oder auf dem Markt ein?",
+            "audio": "exam/audio/goethe-a2-13/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nWas isst du gern? Wo kaufst du ein? Wann kommen Gäste zu dir? Was trinkst du zum Essen?\n\nBeispielantworten auf die Partnerfragen:\nIch koche gern Nudeln mit Gemüse. Am Abend esse ich meistens um sieben. Gestern gab es bei mir Reis. Obst kaufe ich oft auf dem Markt.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Erzählen Sie, was Sie gern essen. Sprechen Sie über diese Punkte:\n\n• Frühstück\n• Mittag\n• Gerichte zu Hause\n• Mit Gästen",
+        "model": "Morgens esse ich Brot mit Käse und trinke Tee. Mittags esse ich oft Suppe in der Kantine. Zu Hause koche ich Reis mit Gemüse. Für Gäste mache ich gerne Pizza, weil jeder ein eigenes Stück wählen kann. Danach gibt es manchmal Kuchen.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie ein Essen mit Gästen. Einigen Sie sich auf Termin, Gericht, Einkauf und wer was mitbringt.\n\nIhr Kalender\nDonnerstag · erst ab 19 Uhr frei\nFreitag · ab 18 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Am Freitag kann ich erst ab sechs. Können wir vorher ein Gericht ohne Fleisch auswählen? Ich kaufe die Nudeln.",
+        "cueAudio": "exam/audio/goethe-a2-13/partner-5.mp3",
+        "model": "A: Können wir Freitag um sieben bei mir essen?\nB: Ja. Nudeln mit Tomaten gehen schnell.\nA: Ich gehe vorher zum Markt.\nB: Dann kaufe ich Nudeln und bringe Getränke mit.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 13 · Lesen · Kochen und Gäste",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Eine Küche für alle\n\nDas Bürgerhaus hat jetzt eine neue Küche. Jeden ersten Mittwoch kann eine Gruppe dort gemeinsam kochen. Letztes Mal haben sieben Menschen zusammen Suppe gemacht. Eine Person kaufte Gemüse, zwei andere bereiteten die Tische vor. Die Rezepte kommen aus verschiedenen Ländern. Im Mai zeigt ein Teilnehmer, wie seine Familie Brot bäckt. Beim Essen soll jeder einen Teller mitbringen. Tassen und Gläser sind im Bürgerhaus vorhanden. Wer nach dem Kochen nicht bleiben kann, darf eine Portion mitnehmen. Die Küche schließt um neun. Vorher müssen alle Tische und der Boden sauber sein.",
+        "questions": [
+          {
+            "text": "Wie oft kann die Gruppe dort kochen?",
+            "options": [
+              "Jede Woche",
+              "Einmal im Monat",
+              "Jeden Tag"
+            ],
+            "answer": 1,
+            "clue": "Einmal im Monat."
+          },
+          {
+            "text": "Wie viele Menschen kochten beim letzten Termin zusammen?",
+            "options": [
+              "Neun",
+              "Zwei",
+              "Sieben"
+            ],
+            "answer": 2,
+            "clue": "Sieben."
+          },
+          {
+            "text": "Was soll es im Mai geben?",
+            "options": [
+              "Eine Erklärung zum Brotbacken",
+              "Einen Verkauf von Tassen",
+              "Ein Frühstück im Garten"
+            ],
+            "answer": 0,
+            "clue": "Eine Erklärung zum Brotbacken."
+          },
+          {
+            "text": "Was sollen die Besucher mitbringen?",
+            "options": [
+              "Eine Tasse",
+              "Einen Teller",
+              "Ein Glas"
+            ],
+            "answer": 1,
+            "clue": "Einen Teller."
+          },
+          {
+            "text": "Was muss vor neun fertig sein?",
+            "options": [
+              "Das Saubermachen",
+              "Die Anmeldung für Mai",
+              "Der Einkauf fürs nächste Mal"
+            ],
+            "answer": 0,
+            "clue": "Das Saubermachen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nKüche 1\nGemüse waschen; Messer und Bretter liegen bereit\n\nKüche 2\nOfen; Brot, Pizza und Kuchen backen\n\nSaal Blau\nEssen für Gruppen; Tische für bis zu zwanzig Personen\n\nSaal Grün\nGetränke abholen; Wasser und Saft\n\nKasse\nKochkurse buchen; Gutscheine kaufen",
+        "questions": [
+          {
+            "text": "Sie wollen Karotten schneiden. Wohin gehen Sie?",
+            "options": [
+              "Küche 1",
+              "Saal Grün",
+              "Kasse"
+            ],
+            "answer": 0,
+            "clue": "Küche 1 · Gemüse waschen; Messer und Bretter liegen bereit."
+          },
+          {
+            "text": "Sie möchten eine Pizza backen. Wohin gehen Sie?",
+            "options": [
+              "Küche 2",
+              "Saal Grün",
+              "Küche 1"
+            ],
+            "answer": 0,
+            "clue": "Küche 2 · Ofen; Brot, Pizza und Kuchen backen."
+          },
+          {
+            "text": "Sie wollen mit zwölf Gästen zusammen essen. Wohin gehen Sie?",
+            "options": [
+              "Saal Blau",
+              "Küche 1",
+              "Kasse"
+            ],
+            "answer": 0,
+            "clue": "Saal Blau · Essen für Gruppen; Tische für bis zu zwanzig Personen."
+          },
+          {
+            "text": "Sie brauchen eine Kanne Wasser für die Gäste. Wohin gehen Sie?",
+            "options": [
+              "Küche 1",
+              "Saal Grün",
+              "Saal Blau"
+            ],
+            "answer": 1,
+            "clue": "Saal Grün · Getränke abholen; Wasser und Saft."
+          },
+          {
+            "text": "Sie möchten einen Kochkurs bezahlen. Wohin gehen Sie?",
+            "options": [
+              "Kasse",
+              "Küche 1",
+              "Saal Grün"
+            ],
+            "answer": 0,
+            "clue": "Kasse · Kochkurse buchen; Gutscheine kaufen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Hanna, morgen kommen meine Eltern zum Essen. Sie sind gegen sieben bei mir. Ich wollte zuerst Fisch machen. Mein Vater isst aber keinen Fisch mehr. Deshalb gibt es Nudeln mit Tomaten. Könntest du einen Salat mitbringen? Brot habe ich heute schon gekauft. Für später liegt ein Kuchen im Kühlschrank. Wenn du vor sechs kommen kannst, hilf mir bitte, den Tisch decken. Die großen Teller stehen rechts neben dem Herd. Getränke hole ich noch im Laden an der Ecke. Sag mir bitte bis Mittag, ob jemand mit dir kommt.\n\nLiebe Grüße\nNina",
+        "questions": [
+          {
+            "text": "Wann kommen Ninas Eltern ungefähr?",
+            "options": [
+              "Um acht",
+              "Um sieben",
+              "Um sechs"
+            ],
+            "answer": 1,
+            "clue": "Um sieben."
+          },
+          {
+            "text": "Was gibt es als Hauptgericht?",
+            "options": [
+              "Suppe mit Reis",
+              "Fisch mit Brot",
+              "Nudeln mit Tomaten"
+            ],
+            "answer": 2,
+            "clue": "Nudeln mit Tomaten."
+          },
+          {
+            "text": "Was soll Hanna mitbringen?",
+            "options": [
+              "Einen Kuchen",
+              "Brot",
+              "Einen Salat"
+            ],
+            "answer": 2,
+            "clue": "Einen Salat."
+          },
+          {
+            "text": "Wobei kann sie vor sechs helfen?",
+            "options": [
+              "Beim Kuchenbacken",
+              "Beim Getränkekauf",
+              "Beim Tischdecken"
+            ],
+            "answer": 2,
+            "clue": "Beim Tischdecken."
+          },
+          {
+            "text": "Was soll Hanna Nina sagen?",
+            "options": [
+              "Wie viele Teller es gibt",
+              "Ob noch jemand mitkommt",
+              "Wo der Laden steht"
+            ],
+            "answer": 1,
+            "clue": "Ob noch jemand mitkommt."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Fotokurs für Handys\nSamstags lernen Erwachsene im Stadtpark, Menschen gut mit dem Handy zu fotografieren.\n\nB · Eine Stunde Schach\nMittwoch spielen Erwachsene ohne Erfahrung im Club. Figuren und Bretter sind da.\n\nC · Ein Tag mit dem Kajak\nSonntags fahren Anfänger auf dem kleinen See. Schwimmwesten sind im Preis enthalten.\n\nD · Pflanze für das Fenster\nIm Schulgarten können Sie am Dienstag kleine blühende Pflanzen für das Fenster kaufen.\n\nE · Kekse ohne Milch\nIn der kleinen Bäckerei gibt es freitags Kekse ohne Milch. Große Mengen bitte vorbestellen.\n\nF · Suppe kochen mit Kindern\nSamstags für Eltern mit Kindern ab acht. Gemüse und Töpfe sind im Preis enthalten.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Jemand möchte um Mitternacht eine zertifizierte Führung durch einen Fischbetrieb auf hoher See buchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Jemand möchte am Dienstag eine kleine blühende Pflanze für die Fensterbank kaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Pflanze für das Fenster · Im Schulgarten können Sie am Dienstag kleine blühende Pflanzen für das Fenster kaufen."
+          },
+          {
+            "text": "Zwei Gäste möchten am Sonntag ein Kajak ausprobieren und haben keine Schwimmwesten.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 2,
+            "clue": "Ein Tag mit dem Kajak · Sonntags fahren Anfänger auf dem kleinen See. Schwimmwesten sind im Preis enthalten."
+          },
+          {
+            "text": "Eine Person braucht am Freitag viele Kekse ohne Milch und kann sie vorher bestellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Kekse ohne Milch · In der kleinen Bäckerei gibt es freitags Kekse ohne Milch. Große Mengen bitte vorbestellen."
+          },
+          {
+            "text": "Eine Mutter möchte am Wochenende mit ihrer neunjährigen Tochter im Kurs Suppe kochen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 5,
+            "clue": "Suppe kochen mit Kindern · Samstags für Eltern mit Kindern ab acht. Gemüse und Töpfe sind im Preis enthalten."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 13 · Schreiben · Kochen und Gäste",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Dein Freund Ben kommt zum Essen. Schreib ihm.\n\n• Nenne die Uhrzeit.\n• Sag, was du kochst.\n• Bitte ihn, Getränke mitzubringen.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Ben, komm morgen bitte um sieben. Ich koche Nudeln mit Gemüse. Bringst du eine Flasche Saft mit? Wir haben schon genug Wasser. Viele Grüße, Nina",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie möchten an einem Kochkurs teilnehmen. Schreiben Sie Herrn Link vom Bürgerhaus.\n\n• Nennen Sie einen Kurs und den Tag.\n• Fragen Sie nach freien Plätzen.\n• Fragen Sie nach dem Material.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Sehr geehrter Herr Link, ich interessiere mich für den Pizzakurs am Samstag. Haben Sie noch einen Platz für mich? Muss ich Zutaten oder eine Schürze mitbringen? Vielen Dank für Ihre Antwort und freundliche Grüße, Nina",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

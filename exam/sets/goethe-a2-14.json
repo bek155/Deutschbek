@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 14 · Hören · Ein Wochenende auf Reisen",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-14/01.mp3",
+            "plays": 2,
+            "transcript": "Die Fähre um elf fährt heute nicht. Gäste mit Karte können um halb eins fahren. Das nächste Boot am Nachmittag fährt erst um drei.",
+            "questions": [
+              {
+                "text": "Wann fährt das nächste Boot nach elf?",
+                "options": [
+                  "15.00 Uhr",
+                  "11.30 Uhr",
+                  "12.30 Uhr"
+                ],
+                "answer": 2,
+                "clue": "Die Fähre um elf fährt heute nicht. Gäste mit Karte können um halb eins fahren. Das nächste Boot am Nachmittag fährt erst um drei."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-14/02.mp3",
+            "plays": 2,
+            "transcript": "Die Zimmer im Gästehaus sind ab fünfzehn Uhr bereit. Wer früher kommt, kann seinen Koffer im Raum neben der Küche lassen.",
+            "questions": [
+              {
+                "text": "Wo kann man vorher den Koffer lassen?",
+                "options": [
+                  "Am Bahnhof",
+                  "Im eigenen Zimmer",
+                  "In einem Raum neben der Küche"
+                ],
+                "answer": 2,
+                "clue": "Die Zimmer im Gästehaus sind ab fünfzehn Uhr bereit. Wer früher kommt, kann seinen Koffer im Raum neben der Küche lassen."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-14/03.mp3",
+            "plays": 2,
+            "transcript": "Hallo Amir. Am See ist morgen Regen, deshalb fahren wir in die Altstadt. Die Wanderung machen wir erst am Sonntag.",
+            "questions": [
+              {
+                "text": "Wohin fährt die Gruppe morgen?",
+                "options": [
+                  "Zum Wanderweg",
+                  "An den See",
+                  "In die Altstadt"
+                ],
+                "answer": 2,
+                "clue": "Hallo Amir. Am See ist morgen Regen, deshalb fahren wir in die Altstadt. Die Wanderung machen wir erst am Sonntag."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-14/04.mp3",
+            "plays": 2,
+            "transcript": "Gruppen ab fünf Personen bekommen im Museum zehn Prozent Rabatt. Einzelkarten gibt es weiterhin zum normalen Preis. Kinder unter sechs kommen kostenlos hinein.",
+            "questions": [
+              {
+                "text": "Wer bekommt ohne Eintritt eine Karte?",
+                "options": [
+                  "Alle Einzelbesucher",
+                  "Erwachsene in einer Gruppe",
+                  "Kinder unter sechs"
+                ],
+                "answer": 2,
+                "clue": "Gruppen ab fünf Personen bekommen im Museum zehn Prozent Rabatt. Einzelkarten gibt es weiterhin zum normalen Preis. Kinder unter sechs kommen kostenlos hinein."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-14/05.mp3",
+            "plays": 2,
+            "transcript": "Die Zimmerkarten geben Sie am Abreisetag bis zehn Uhr an der Rezeption ab. Sie können bis mittags noch im Garten bleiben.",
+            "questions": [
+              {
+                "text": "Bis wann gibt man die Zimmerkarte ab?",
+                "options": [
+                  "Bis mittags",
+                  "Bis 10 Uhr",
+                  "Bis 15 Uhr"
+                ],
+                "answer": 1,
+                "clue": "Die Zimmerkarten geben Sie am Abreisetag bis zehn Uhr an der Rezeption ab. Sie können bis mittags noch im Garten bleiben."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-14/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um vor dem Wochenendausflug.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Montag hole ich den Plan für die Altstadt.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Am Dienstag leihe ich den großen Koffer von Max.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Mittwoch besorge ich einen Regenschirm für unterwegs.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Am Donnerstag hole ich den Fotoapparat aus dem Büro.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Freitag hole ich die Fahrkarten am Bahnhof ab.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Ein Kaninchen",
+                  "B · Ein Regenschirm",
+                  "C · Ein See",
+                  "D · Fahrkarten",
+                  "E · Ein Koffer",
+                  "F · Ein Fotoapparat",
+                  "G · Ein Taxi",
+                  "H · Eine Hose",
+                  "I · Ein Stadtplan"
+                ],
+                "answer": 8,
+                "clue": "Montag hole ich den Plan für die Altstadt.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Ein Kaninchen",
+                  "B · Ein Regenschirm",
+                  "C · Ein See",
+                  "D · Fahrkarten",
+                  "E · Ein Koffer",
+                  "F · Ein Fotoapparat",
+                  "G · Ein Taxi",
+                  "H · Eine Hose",
+                  "I · Ein Stadtplan"
+                ],
+                "answer": 4,
+                "clue": "Am Dienstag leihe ich den großen Koffer von Max.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Ein Kaninchen",
+                  "B · Ein Regenschirm",
+                  "C · Ein See",
+                  "D · Fahrkarten",
+                  "E · Ein Koffer",
+                  "F · Ein Fotoapparat",
+                  "G · Ein Taxi",
+                  "H · Eine Hose",
+                  "I · Ein Stadtplan"
+                ],
+                "answer": 1,
+                "clue": "Mittwoch besorge ich einen Regenschirm für unterwegs.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Ein Kaninchen",
+                  "B · Ein Regenschirm",
+                  "C · Ein See",
+                  "D · Fahrkarten",
+                  "E · Ein Koffer",
+                  "F · Ein Fotoapparat",
+                  "G · Ein Taxi",
+                  "H · Eine Hose",
+                  "I · Ein Stadtplan"
+                ],
+                "answer": 5,
+                "clue": "Am Donnerstag hole ich den Fotoapparat aus dem Büro.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Ein Kaninchen",
+                  "B · Ein Regenschirm",
+                  "C · Ein See",
+                  "D · Fahrkarten",
+                  "E · Ein Koffer",
+                  "F · Ein Fotoapparat",
+                  "G · Ein Taxi",
+                  "H · Eine Hose",
+                  "I · Ein Stadtplan"
+                ],
+                "answer": 3,
+                "clue": "Freitag hole ich die Fahrkarten am Bahnhof ab.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🐇",
+            "label": "Ein Kaninchen"
+          },
+          {
+            "letter": "B",
+            "icon": "☂️",
+            "label": "Ein Regenschirm"
+          },
+          {
+            "letter": "C",
+            "icon": "🌊",
+            "label": "Ein See"
+          },
+          {
+            "letter": "D",
+            "icon": "🎫",
+            "label": "Fahrkarten"
+          },
+          {
+            "letter": "E",
+            "icon": "🧳",
+            "label": "Ein Koffer"
+          },
+          {
+            "letter": "F",
+            "icon": "📷",
+            "label": "Ein Fotoapparat"
+          },
+          {
+            "letter": "G",
+            "icon": "🚕",
+            "label": "Ein Taxi"
+          },
+          {
+            "letter": "H",
+            "icon": "👖",
+            "label": "Eine Hose"
+          },
+          {
+            "letter": "I",
+            "icon": "🗺️",
+            "label": "Ein Stadtplan"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-14/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Fliegt ihr morgen nach Norden?\n\nMann: Nein, wir fahren mit dem Zug. Das ist für die Kinder leichter.",
+            "questions": [
+              {
+                "text": "Wie reist die Familie?",
+                "options": [
+                  "Ein Zug",
+                  "Ein Boot",
+                  "Ein Flugzeug"
+                ],
+                "answer": 0,
+                "clue": "Nein, wir fahren mit dem Zug. Das ist für die Kinder leichter.",
+                "pictures": [
+                  "🚆",
+                  "⛵",
+                  "✈️"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-14/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Schlaft ihr auf dem Campingplatz?\n\nMann: Das Zelt bleibt zu Hause. Wir haben ein Zimmer in einem kleinen Hotel gebucht.",
+            "questions": [
+              {
+                "text": "Wo übernachten sie?",
+                "options": [
+                  "Ein Hotel",
+                  "Zu Hause",
+                  "Ein Zelt"
+                ],
+                "answer": 0,
+                "clue": "Das Zelt bleibt zu Hause. Wir haben ein Zimmer in einem kleinen Hotel gebucht.",
+                "pictures": [
+                  "🏨",
+                  "🏠",
+                  "⛺"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-14/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Gibt es morgen dort Schnee?\n\nMann: Nein, es bleibt warm. Es soll den ganzen Nachmittag regnen.",
+            "questions": [
+              {
+                "text": "Welches Wetter erwarten sie morgen Nachmittag?",
+                "options": [
+                  "Regen",
+                  "Schnee",
+                  "Sonne"
+                ],
+                "answer": 0,
+                "clue": "Nein, es bleibt warm. Es soll den ganzen Nachmittag regnen.",
+                "pictures": [
+                  "🌧️",
+                  "❄️",
+                  "☀️"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-14/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Wohin geht ihr nach dem Frühstück?\n\nMann: Nicht an den Strand. Wir möchten auf den Berg hinter dem Ort laufen.",
+            "questions": [
+              {
+                "text": "Wohin gehen die beiden?",
+                "options": [
+                  "Ein Berg",
+                  "Ein Strand",
+                  "Ein Geschäft"
+                ],
+                "answer": 0,
+                "clue": "Nicht an den Strand. Wir möchten auf den Berg hinter dem Ort laufen.",
+                "pictures": [
+                  "⛰️",
+                  "🏖️",
+                  "🏬"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-14/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Ist im Rucksack noch Platz für die Wasserflasche?\n\nMann: Nein, der ist voll. Stell die Flasche in meinen Korb, neben die Kekse.",
+            "questions": [
+              {
+                "text": "Wohin kommt die Flasche?",
+                "options": [
+                  "Ein Koffer",
+                  "Ein Rucksack",
+                  "Ein Korb"
+                ],
+                "answer": 2,
+                "clue": "Nein, der ist voll. Stell die Flasche in meinen Korb, neben die Kekse.",
+                "pictures": [
+                  "🧳",
+                  "🎒",
+                  "🧺"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Mit Gästen durch die Altstadt",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-14/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Mit Gästen durch die Altstadt. Schön, dass Sie da sind.\n\nModeration: Wie lange machen Sie Führungen?\n\nFrau: Seit drei Jahren. Davor habe ich in der Touristeninformation gearbeitet.\n\nModeration: Wann machen Sie Führungen auf Englisch?\n\nFrau: Samstags nachmittags. Unter der Woche führe ich nur auf Deutsch.\n\nModeration: Wo treffen sich die Besucher?\n\nFrau: Vor dem Brunnen am Rathaus. Der Platz am Bahnhof ist für unsere Gruppen zu laut.\n\nModeration: Wie lange dauert eine Tour?\n\nFrau: Eine Stunde. Bei Regen sind wir am Ende zehn Minuten im Museum, aber die Zeit bleibt gleich.\n\nModeration: Kann man spontan mitkommen?\n\nFrau: Ja, wenn noch Platz ist. Am Samstag sollte man aber möglichst vorher buchen.",
+            "questions": [
+              {
+                "text": "Vorher hat sie in der Touristeninformation gearbeitet.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Seit drei Jahren. Davor habe ich in der Touristeninformation gearbeitet."
+              },
+              {
+                "text": "Englische Führungen finden jeden Tag statt.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Samstags nachmittags. Unter der Woche führe ich nur auf Deutsch."
+              },
+              {
+                "text": "Die Gruppe trifft sich am Rathaus.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Vor dem Brunnen am Rathaus. Der Platz am Bahnhof ist für unsere Gruppen zu laut."
+              },
+              {
+                "text": "Bei Regen dauert die Tour länger.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Eine Stunde. Bei Regen sind wir am Ende zehn Minuten im Museum, aber die Zeit bleibt gleich."
+              },
+              {
+                "text": "Am Samstag ist eine Buchung sinnvoll.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Ja, wenn noch Platz ist. Am Samstag sollte man aber möglichst vorher buchen."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 14 · Sprechen · Ein Wochenende auf Reisen",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Wochenende?\nKarte 2 · Reise?\nKarte 3 · Hotel?\nKarte 4 · Koffer?",
+        "partnerQuestions": [
+          {
+            "text": "Wohin fährst du am Wochenende?",
+            "audio": "exam/audio/goethe-a2-14/partner-1.mp3"
+          },
+          {
+            "text": "Wo hast du im letzten Urlaub übernachtet?",
+            "audio": "exam/audio/goethe-a2-14/partner-2.mp3"
+          },
+          {
+            "text": "Was packst du zuerst ein?",
+            "audio": "exam/audio/goethe-a2-14/partner-3.mp3"
+          },
+          {
+            "text": "Besuchst du gern Museen auf Reisen?",
+            "audio": "exam/audio/goethe-a2-14/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nWas machst du am Wochenende? Was war deine letzte Reise? Wie buchst du ein Hotel? Was kommt zuerst in deinen Koffer?\n\nBeispielantworten auf die Partnerfragen:\nIch fahre am Wochenende zu meiner Schwester. Im Urlaub habe ich in einem Gästehaus gewohnt. Zuerst packe ich meine Schuhe ein. Ja, ich besuche auf Reisen gern alte Museen.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Erzählen Sie von einem Ausflug. Sprechen Sie über diese Punkte:\n\n• Ort\n• Anreise\n• Aktivität\n• Wetter",
+        "model": "Im letzten Sommer bin ich mit meiner Freundin an einen See gefahren. Wir haben den Zug genommen und sind danach zehn Minuten gelaufen. Am Wasser haben wir gegessen und ein Boot gesehen. Es war warm und sonnig. Abends sind wir wieder nach Hause gefahren.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie einen Tagesausflug. Klären Sie Ziel, Zeit, Anreise und eine Alternative bei Regen.\n\nIhr Kalender\nSamstag · ab 8 Uhr frei\nSonntag · ab 13 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Am Samstag könnten wir um neun losfahren. Wollen wir zur Altstadt oder zum See? Was machen wir bei Regen?",
+        "cueAudio": "exam/audio/goethe-a2-14/partner-5.mp3",
+        "model": "A: Am Samstag um neun können wir zum See fahren.\nB: Dann treffen wir uns um zwanzig vor neun am Bahnhof.\nA: Ich kaufe die Zugkarten.\nB: Bei Regen gehen wir stattdessen ins Museum in der Altstadt.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 14 · Lesen · Ein Wochenende auf Reisen",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Ein günstiges Zimmer am See\n\nIm Sommer öffnet das Gästehaus am kleinen See wieder. Das Haus war im Frühling für zwei Monate geschlossen, weil die Küche neu gemacht wurde. Jetzt gibt es sechs Zimmer. Vier davon haben einen Balkon. Wer abends nach neun ankommt, kann den Schlüssel aus einer Box neben der Tür nehmen. Man muss dem Haus aber vorher eine Nachricht schreiben. Das Frühstück kostet acht Euro und wird im neuen Raum im Erdgeschoss serviert. Gäste können morgens außerdem ein Fahrrad ausleihen. Der Weg ans Wasser dauert damit fünf Minuten. Für Kinder gibt es kleine Helme.",
+        "questions": [
+          {
+            "text": "Warum war das Gästehaus geschlossen?",
+            "options": [
+              "Der See war gesperrt",
+              "Es gab keine Fahrräder",
+              "Die Küche wurde neu gemacht"
+            ],
+            "answer": 2,
+            "clue": "Die Küche wurde neu gemacht."
+          },
+          {
+            "text": "Wie viele Zimmer haben einen Balkon?",
+            "options": [
+              "Sechs",
+              "Vier",
+              "Zwei"
+            ],
+            "answer": 1,
+            "clue": "Vier."
+          },
+          {
+            "text": "Was muss man vor einer späten Ankunft tun?",
+            "options": [
+              "Eine Nachricht schreiben",
+              "Ein Fahrrad bestellen",
+              "Den Schlüssel abgeben"
+            ],
+            "answer": 0,
+            "clue": "Eine Nachricht schreiben."
+          },
+          {
+            "text": "Wo ist das Frühstück?",
+            "options": [
+              "Auf dem Balkon",
+              "Neben der Straße am Wasser",
+              "Im Erdgeschoss"
+            ],
+            "answer": 2,
+            "clue": "Im Erdgeschoss."
+          },
+          {
+            "text": "Was können Kinder für die Fahrt bekommen?",
+            "options": [
+              "Einen eigenen Schlüssel",
+              "Kostenlose Zimmer",
+              "Kleine Helme"
+            ],
+            "answer": 2,
+            "clue": "Kleine Helme."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nAm Bahnhof\nTouristeninformation; Ausflugstipps und Stadtpläne\n\nAm Fluss\nBootsverleih; Schwimmwesten inklusive\n\nAm Rathaus\nStadtführung; Samstagsrunde auf Deutsch und Englisch\n\nAm See\nBadeplatz; Umkleiden und Duschen\n\nAm Bergweg\nWanderhütte; einfache Zimmer und Abendessen",
+        "questions": [
+          {
+            "text": "Sie brauchen einen Stadtplan. Wohin gehen Sie?",
+            "options": [
+              "Am Bahnhof",
+              "Am Rathaus",
+              "Am Fluss"
+            ],
+            "answer": 0,
+            "clue": "Am Bahnhof · Touristeninformation; Ausflugstipps und Stadtpläne."
+          },
+          {
+            "text": "Sie möchten ein Boot ausleihen. Wohin gehen Sie?",
+            "options": [
+              "Am Rathaus",
+              "Am Fluss",
+              "Am Bahnhof"
+            ],
+            "answer": 1,
+            "clue": "Am Fluss · Bootsverleih; Schwimmwesten inklusive."
+          },
+          {
+            "text": "Sie suchen eine englische Führung. Wohin gehen Sie?",
+            "options": [
+              "Am Rathaus",
+              "Am Bergweg",
+              "Am Fluss"
+            ],
+            "answer": 0,
+            "clue": "Am Rathaus · Stadtführung; Samstagsrunde auf Deutsch und Englisch."
+          },
+          {
+            "text": "Sie wollen nach dem Schwimmen duschen. Wohin gehen Sie?",
+            "options": [
+              "Am See",
+              "Am Fluss",
+              "Am Bahnhof"
+            ],
+            "answer": 0,
+            "clue": "Am See · Badeplatz; Umkleiden und Duschen."
+          },
+          {
+            "text": "Sie suchen direkt am Wanderweg ein Bett für die Nacht. Wohin gehen Sie?",
+            "options": [
+              "Am Fluss",
+              "Am Bergweg",
+              "Am See"
+            ],
+            "answer": 1,
+            "clue": "Am Bergweg · Wanderhütte; einfache Zimmer und Abendessen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Leyla,\n\nich habe die Reise für Samstag gebucht. Wir fahren um neun mit dem Zug und kommen gegen halb elf an. Das Hotel schickt erst um drei den Türcode. Bis dahin können wir unser Gepäck am Bahnhof in ein Schließfach legen. Ich möchte zuerst zum Markt gehen. Dort gibt es mittags etwas zu essen. Danach gehen wir an den See, wenn es nicht regnet. Bei Regen können wir das Museum mit den alten Booten besuchen. Bring bitte eine warme Jacke mit. Am Wasser ist es abends oft kalt. Schreib mir, ob du einen Fensterplatz im Zug möchtest.\n\nGrüße\nJan",
+        "questions": [
+          {
+            "text": "Wann fährt der Zug los?",
+            "options": [
+              "Um drei",
+              "Um halb elf",
+              "Um neun"
+            ],
+            "answer": 2,
+            "clue": "Um neun."
+          },
+          {
+            "text": "Wo können sie ihr Gepäck zuerst lassen?",
+            "options": [
+              "Beim Museum",
+              "Im Hotelzimmer",
+              "Im Schließfach am Bahnhof"
+            ],
+            "answer": 2,
+            "clue": "Im Schließfach am Bahnhof."
+          },
+          {
+            "text": "Wohin möchte Jan zuerst?",
+            "options": [
+              "Zum Markt",
+              "An den See",
+              "Zum Museum"
+            ],
+            "answer": 0,
+            "clue": "Zum Markt."
+          },
+          {
+            "text": "Was machen sie bei Regen?",
+            "options": [
+              "Sie gehen trotzdem schwimmen",
+              "Sie fahren gleich zurück",
+              "Sie besuchen ein Museum"
+            ],
+            "answer": 2,
+            "clue": "Sie besuchen ein Museum."
+          },
+          {
+            "text": "Was soll Leyla mitnehmen?",
+            "options": [
+              "Ein Mittagessen",
+              "Eine warme Jacke",
+              "Einen Bootsschlüssel"
+            ],
+            "answer": 1,
+            "clue": "Eine warme Jacke."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Zimmer für späte Gäste\nAuch nach 22 Uhr können Gäste über ein Schließfach ihren Zimmerschlüssel bekommen. Bitte vorher anrufen.\n\nB · Eine Stunde Schach\nMittwoch spielen Erwachsene ohne Erfahrung im Club. Figuren und Bretter sind da.\n\nC · Haustier in den Ferien\nWir besuchen Ihre Katze jeden Tag zu Hause. Das Angebot gilt ab drei Tagen.\n\nD · Batterien richtig abgeben\nIm Laden am Ring steht eine Box für alte Batterien. Der Laden hat auch am Samstag offen.\n\nE · Stadt mit Kindern\nSonntag gibt es in der Altstadt einen Rundgang mit kurzen Spielen für Familien.\n\nF · Mit Guide am Fluss\nAm Samstag gehen Anfänger mit einer Führerin zwei Kilometer am Fluss entlang. Der Weg ist eben.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Reisende kommen nach 22 Uhr und möchten den Schlüssel trotzdem noch am gleichen Abend erhalten.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 0,
+            "clue": "Zimmer für späte Gäste · Auch nach 22 Uhr können Gäste über ein Schließfach ihren Zimmerschlüssel bekommen. Bitte vorher anrufen."
+          },
+          {
+            "text": "Eine Frau will am Samstag verbrauchte Batterien abgeben.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Batterien richtig abgeben · Im Laden am Ring steht eine Box für alte Batterien. Der Laden hat auch am Samstag offen."
+          },
+          {
+            "text": "Zwei Reisende suchen eine zehntägige Flugreise, bei der ein privates Flugzeug am eigenen Haus landet.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Ein Paar sucht samstags eine kurze geführte Wanderung am Wasser ohne Steigungen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 5,
+            "clue": "Mit Guide am Fluss · Am Samstag gehen Anfänger mit einer Führerin zwei Kilometer am Fluss entlang. Der Weg ist eben."
+          },
+          {
+            "text": "Eltern suchen für Sonntag eine Stadtführung mit Spielen für ihre Kinder.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Stadt mit Kindern · Sonntag gibt es in der Altstadt einen Rundgang mit kurzen Spielen für Familien."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 14 · Schreiben · Ein Wochenende auf Reisen",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Du kommst für den Besuch später an. Schreib Leon.\n\n• Nenne den Grund.\n• Sag, wann du ankommst.\n• Schlag einen Treffpunkt vor.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Leon, mein Zug hat Verspätung. Ich komme erst um halb sechs an. Warte bitte vor dem Café am Bahnhof. Ich rufe dich bei der Ankunft an.",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie kommen spät im Gästehaus an. Schreiben Sie an Frau Berg.\n\n• Nennen Sie Ihren gebuchten Tag.\n• Nennen Sie Ihre Ankunftszeit.\n• Fragen Sie nach dem Schlüssel.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Sehr geehrte Frau Berg, ich habe am Freitag ein Zimmer in Ihrem Gästehaus gebucht. Mein Zug kommt erst um zweiundzwanzig Uhr an. Wo kann ich den Schlüssel abholen, wenn die Rezeption geschlossen ist? Freundliche Grüße, Jan",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

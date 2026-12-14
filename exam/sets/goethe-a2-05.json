@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 5 · Hören · Freizeit im Park",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-05/01.mp3",
+            "plays": 2,
+            "transcript": "Der Musikabend beginnt heute im kleinen Saal. Auf der Wiese ist es zu kalt. Die Eintrittskarten vom Vorverkauf bleiben gültig.",
+            "questions": [
+              {
+                "text": "Wo findet der Musikabend statt?",
+                "options": [
+                  "Im kleinen Saal",
+                  "Auf der Wiese",
+                  "Im Kartenbüro"
+                ],
+                "answer": 0,
+                "clue": "Der Musikabend beginnt heute im kleinen Saal. Auf der Wiese ist es zu kalt. Die Eintrittskarten vom Vorverkauf bleiben gültig."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-05/02.mp3",
+            "plays": 2,
+            "transcript": "Am Sonntag ist die große Wiese bis zwei für ein Turnier gesperrt. Den Spielplatz und den Weg am Wasser können Sie den ganzen Tag benutzen.",
+            "questions": [
+              {
+                "text": "Was kann man den ganzen Sonntag nutzen?",
+                "options": [
+                  "Das Spielfeld beim Turnier",
+                  "Den Spielplatz",
+                  "Die große Wiese"
+                ],
+                "answer": 1,
+                "clue": "Am Sonntag ist die große Wiese bis zwei für ein Turnier gesperrt. Den Spielplatz und den Weg am Wasser können Sie den ganzen Tag benutzen."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-05/03.mp3",
+            "plays": 2,
+            "transcript": "Hallo Rike, sollen wir um halb vier laufen? Um drei schaffe ich es nicht. Ich warte dann bei der Bank am See.",
+            "questions": [
+              {
+                "text": "Um wie viel Uhr möchte sie laufen?",
+                "options": [
+                  "15.30 Uhr",
+                  "15.00 Uhr",
+                  "16.30 Uhr"
+                ],
+                "answer": 0,
+                "clue": "Hallo Rike, sollen wir um halb vier laufen? Um drei schaffe ich es nicht. Ich warte dann bei der Bank am See."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-05/04.mp3",
+            "plays": 2,
+            "transcript": "Für unseren Basteltisch gibt es Papier und Stifte. Bitte bringt aber eure eigene Schere mit. Kleber steht auf jedem Tisch.",
+            "questions": [
+              {
+                "text": "Was sollen die Kinder mitbringen?",
+                "options": [
+                  "Eine Schere",
+                  "Kleber",
+                  "Papier"
+                ],
+                "answer": 0,
+                "clue": "Für unseren Basteltisch gibt es Papier und Stifte. Bitte bringt aber eure eigene Schere mit. Kleber steht auf jedem Tisch."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-05/05.mp3",
+            "plays": 2,
+            "transcript": "Die Fahrräder kann man heute bis achtzehn Uhr zurückbringen. Um neunzehn Uhr schließt das Gelände, dann geht auch das Tor zu.",
+            "questions": [
+              {
+                "text": "Bis wann gibt man Räder zurück?",
+                "options": [
+                  "Bis 19 Uhr",
+                  "Bis 17 Uhr",
+                  "Bis 18 Uhr"
+                ],
+                "answer": 2,
+                "clue": "Die Fahrräder kann man heute bis achtzehn Uhr zurückbringen. Um neunzehn Uhr schließt das Gelände, dann geht auch das Tor zu."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-05/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um für fünf Aktivitäten draußen.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Für Montag hat meine Nichte einen Drachen. Wir lassen ihn steigen.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Am Dienstag bringe ich den Fußball auf die Wiese.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Für Mittwoch packe ich eine Decke für das Picknick ein.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Am Donnerstag leihe ich für die Parkrunde ein Fahrrad.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Am Freitag nehme ich vor allem mein Buch zum Lesen mit.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Äpfel",
+                  "B · Eine Picknickdecke",
+                  "C · Ein Fußball",
+                  "D · Ein Konzert",
+                  "E · Ein Handtuch",
+                  "F · Ein Drachen",
+                  "G · Ein Buch",
+                  "H · Ein Fahrrad",
+                  "I · Ein Stift"
+                ],
+                "answer": 5,
+                "clue": "Für Montag hat meine Nichte einen Drachen. Wir lassen ihn steigen.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Äpfel",
+                  "B · Eine Picknickdecke",
+                  "C · Ein Fußball",
+                  "D · Ein Konzert",
+                  "E · Ein Handtuch",
+                  "F · Ein Drachen",
+                  "G · Ein Buch",
+                  "H · Ein Fahrrad",
+                  "I · Ein Stift"
+                ],
+                "answer": 2,
+                "clue": "Am Dienstag bringe ich den Fußball auf die Wiese.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Äpfel",
+                  "B · Eine Picknickdecke",
+                  "C · Ein Fußball",
+                  "D · Ein Konzert",
+                  "E · Ein Handtuch",
+                  "F · Ein Drachen",
+                  "G · Ein Buch",
+                  "H · Ein Fahrrad",
+                  "I · Ein Stift"
+                ],
+                "answer": 1,
+                "clue": "Für Mittwoch packe ich eine Decke für das Picknick ein.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Äpfel",
+                  "B · Eine Picknickdecke",
+                  "C · Ein Fußball",
+                  "D · Ein Konzert",
+                  "E · Ein Handtuch",
+                  "F · Ein Drachen",
+                  "G · Ein Buch",
+                  "H · Ein Fahrrad",
+                  "I · Ein Stift"
+                ],
+                "answer": 7,
+                "clue": "Am Donnerstag leihe ich für die Parkrunde ein Fahrrad.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Äpfel",
+                  "B · Eine Picknickdecke",
+                  "C · Ein Fußball",
+                  "D · Ein Konzert",
+                  "E · Ein Handtuch",
+                  "F · Ein Drachen",
+                  "G · Ein Buch",
+                  "H · Ein Fahrrad",
+                  "I · Ein Stift"
+                ],
+                "answer": 6,
+                "clue": "Am Freitag nehme ich vor allem mein Buch zum Lesen mit.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🍎",
+            "label": "Äpfel"
+          },
+          {
+            "letter": "B",
+            "icon": "🧺",
+            "label": "Eine Picknickdecke"
+          },
+          {
+            "letter": "C",
+            "icon": "⚽",
+            "label": "Ein Fußball"
+          },
+          {
+            "letter": "D",
+            "icon": "🎶",
+            "label": "Ein Konzert"
+          },
+          {
+            "letter": "E",
+            "icon": "🧻",
+            "label": "Ein Handtuch"
+          },
+          {
+            "letter": "F",
+            "icon": "🪁",
+            "label": "Ein Drachen"
+          },
+          {
+            "letter": "G",
+            "icon": "📘",
+            "label": "Ein Buch"
+          },
+          {
+            "letter": "H",
+            "icon": "🚲",
+            "label": "Ein Fahrrad"
+          },
+          {
+            "letter": "I",
+            "icon": "🖊️",
+            "label": "Ein Stift"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-05/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Schwimmen wir morgen oder spielen wir Tennis?\n\nMann: Die Halle ist zu. Am See darf man wieder schwimmen. Gehen wir dahin.",
+            "questions": [
+              {
+                "text": "Welchen Sport machen die beiden?",
+                "options": [
+                  "Tennis",
+                  "Ein Fußball",
+                  "Schwimmen"
+                ],
+                "answer": 2,
+                "clue": "Die Halle ist zu. Am See darf man wieder schwimmen. Gehen wir dahin.",
+                "pictures": [
+                  "🎾",
+                  "⚽",
+                  "🏊"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-05/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Sollen wir im Hof essen?\n\nMann: Nein, der ist im Schatten. Treffen wir uns auf der Wiese neben dem Baum.",
+            "questions": [
+              {
+                "text": "Wo essen sie?",
+                "options": [
+                  "Ein See",
+                  "Ein Haus",
+                  "Eine Wiese mit Baum"
+                ],
+                "answer": 2,
+                "clue": "Nein, der ist im Schatten. Treffen wir uns auf der Wiese neben dem Baum.",
+                "pictures": [
+                  "🌊",
+                  "🏠",
+                  "🌳"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-05/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Hast du das Foto schon gemacht?\n\nMann: Nein, mein Fotoapparat ist leer. Ich nehme schnell das Handy.",
+            "questions": [
+              {
+                "text": "Womit macht sie das Foto?",
+                "options": [
+                  "Ein Tablet",
+                  "Ein Handy",
+                  "Ein Fotoapparat"
+                ],
+                "answer": 1,
+                "clue": "Nein, mein Fotoapparat ist leer. Ich nehme schnell das Handy.",
+                "pictures": [
+                  "📲",
+                  "📱",
+                  "📷"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-05/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Was nehmt ihr mit zum Spielplatz?\n\nMann: Meine Tochter will ihren Ball mitnehmen. Die anderen Kinder haben schon ein Springseil.",
+            "questions": [
+              {
+                "text": "Was nimmt die Tochter mit?",
+                "options": [
+                  "Ein Drachen",
+                  "Ein Fußball",
+                  "Ein Springseil"
+                ],
+                "answer": 1,
+                "clue": "Meine Tochter will ihren Ball mitnehmen. Die anderen Kinder haben schon ein Springseil.",
+                "pictures": [
+                  "🪁",
+                  "⚽",
+                  "➰"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-05/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Ist das Konzert heute Nachmittag?\n\nMann: Das Konzert ist morgen. Heute gehen wir ins Museum und sehen die neuen Bilder.",
+            "questions": [
+              {
+                "text": "Wohin gehen sie heute?",
+                "options": [
+                  "Ein Kino",
+                  "Ein Konzert",
+                  "Ein Museum"
+                ],
+                "answer": 2,
+                "clue": "Das Konzert ist morgen. Heute gehen wir ins Museum und sehen die neuen Bilder.",
+                "pictures": [
+                  "🎬",
+                  "🎶",
+                  "🏛️"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Ein Park für alle",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-05/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Ein Park für alle. Schön, dass Sie da sind.\n\nModeration: Seit wann gibt es den kleinen Garten im Park?\n\nFrau: Seit drei Monaten. Vorher standen dort nur zwei Bänke.\n\nModeration: Wer kümmert sich um die Pflanzen?\n\nFrau: Vier Nachbarn kommen abwechselnd. Der Parkdienst mäht nur die Wiese.\n\nModeration: Wann können Kinder mitmachen?\n\nFrau: Immer am Freitag nach der Schule. Am Montag ist nur die Erwachsenengruppe da.\n\nModeration: Muss man Geräte kaufen?\n\nFrau: Nein, alles liegt im Gartenhaus. Wer dort helfen möchte, kann sich etwas ausleihen.\n\nModeration: Was planen Sie für den Sommer?\n\nFrau: Wir möchten draußen zusammen frühstücken. Dafür suchen wir noch große Tische.",
+            "questions": [
+              {
+                "text": "Den Garten gibt es erst seit drei Monaten.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Seit drei Monaten. Vorher standen dort nur zwei Bänke."
+              },
+              {
+                "text": "Der Parkdienst gießt die Pflanzen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Vier Nachbarn kommen abwechselnd. Der Parkdienst mäht nur die Wiese."
+              },
+              {
+                "text": "Das Angebot für Kinder ist am Freitag.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Immer am Freitag nach der Schule. Am Montag ist nur die Erwachsenengruppe da."
+              },
+              {
+                "text": "Neue Helfer müssen Werkzeug kaufen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Nein, alles liegt im Gartenhaus. Wer dort helfen möchte, kann sich etwas ausleihen."
+              },
+              {
+                "text": "Im Sommer möchten sie gemeinsam frühstücken.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Wir möchten draußen zusammen frühstücken. Dafür suchen wir noch große Tische."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 5 · Sprechen · Freizeit im Park",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Feierabend?\nKarte 2 · Park?\nKarte 3 · Sport?\nKarte 4 · Freunde?",
+        "partnerQuestions": [
+          {
+            "text": "Was machst du nach der Arbeit gern?",
+            "audio": "exam/audio/goethe-a2-05/partner-1.mp3"
+          },
+          {
+            "text": "Wann warst du zuletzt im Park?",
+            "audio": "exam/audio/goethe-a2-05/partner-2.mp3"
+          },
+          {
+            "text": "Was nimmst du zu einem Picknick mit?",
+            "audio": "exam/audio/goethe-a2-05/partner-3.mp3"
+          },
+          {
+            "text": "Welchen Sport machst du mit Freunden?",
+            "audio": "exam/audio/goethe-a2-05/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nWas machst du nach Feierabend? Welcher Park gefällt dir? Welchen Sport machst du? Wo triffst du deine Freunde?\n\nBeispielantworten auf die Partnerfragen:\nIch höre nach der Arbeit gern Musik. Gestern war ich im Stadtpark. Zu einem Picknick nehme ich Brot und Saft mit. Mit Freunden spiele ich Fußball.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Was machen Sie gern draußen? Sprechen Sie über diese Punkte:\n\n• Ort\n• Zeit\n• Begleitung\n• Bei Regen",
+        "model": "Ich gehe gern am See spazieren. Am liebsten gehe ich sonntags am Morgen. Oft kommt meine Schwester mit. Wir bringen etwas zu trinken mit und machen eine Pause auf einer Bank. Bei Regen treffen wir uns zu Hause und spielen Karten.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie ein Picknick. Klären Sie den Treffpunkt, die Zeit, das Essen und einen Plan bei Regen.\n\nIhr Kalender\nSamstag · bis 16 Uhr beim Sport\nSonntag · ab 10 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Sonntag ist das Wetter gut. Wollen wir im Park essen? Wo treffen wir uns bei Regen?",
+        "cueAudio": "exam/audio/goethe-a2-05/partner-5.mp3",
+        "model": "A: Essen wir Sonntag um zwölf auf der Wiese?\nB: Gern. Ich bringe Brot und Saft.\nA: Dann bringe ich Obst mit.\nB: Wenn es regnet, können wir in meiner Küche essen.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 5 · Lesen · Freizeit im Park",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Ein Nachmittag am See\n\nAm kleinen See gibt es seit Juni einen freien Spielplatz mit Blick aufs Wasser. Die Stadt hat einen Tisch für Spiele und drei Bänke gebaut. Am Mittwoch bringt eine Mitarbeiterin Spiele aus dem Jugendhaus. Kinder können sie bis siebzehn Uhr ausleihen. Erwachsene können währenddessen im kleinen Café neben dem Spielplatz sitzen. Im Café gibt es nur Getränke und kalte Speisen. Bei schlechtem Wetter bleibt der Spielplatz offen, aber die Spiele aus dem Jugendhaus werden nicht ausgeliehen. Die Stadt möchte im August auf der Wiese einen Film zeigen. Der genaue Termin steht nächste Woche im Internet.",
+        "questions": [
+          {
+            "text": "Seit wann gibt es den Spielplatz?",
+            "options": [
+              "Seit Juni",
+              "Seit Mittwoch",
+              "Seit August"
+            ],
+            "answer": 0,
+            "clue": "Seit Juni."
+          },
+          {
+            "text": "Welche Dinge kann man mittwochs leihen?",
+            "options": [
+              "Fahrräder",
+              "Spiele",
+              "Bänke"
+            ],
+            "answer": 1,
+            "clue": "Spiele."
+          },
+          {
+            "text": "Bis wann gibt es die Spiele?",
+            "options": [
+              "Bis 19 Uhr",
+              "Bis 17 Uhr",
+              "Bis mittags"
+            ],
+            "answer": 1,
+            "clue": "Bis 17 Uhr."
+          },
+          {
+            "text": "Was gibt es im Café?",
+            "options": [
+              "Nur warme Getränke",
+              "Jeden Tag ein warmes Essen",
+              "Auch kalte Speisen"
+            ],
+            "answer": 2,
+            "clue": "Auch kalte Speisen."
+          },
+          {
+            "text": "Wo soll im August ein Film laufen?",
+            "options": [
+              "Im Café",
+              "Auf der Wiese",
+              "Im Jugendhaus"
+            ],
+            "answer": 1,
+            "clue": "Auf der Wiese."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nPlatz am See\nPicknicktische; Aussicht auf das Wasser\n\nNordwiese\nZwei Tore; freies Fußballspiel\n\nOstweg\nAusleihe von Rädern; täglich 10–18 Uhr\n\nWaldhaus\nVerkauf von Regenjacken; kostenlose Wanderpläne\n\nParkcafé\nTee, Kakao und kalter Kuchen; Terrasse",
+        "questions": [
+          {
+            "text": "Sie möchten mit Freunden am Wasser essen. Wohin gehen Sie?",
+            "options": [
+              "Parkcafé",
+              "Waldhaus",
+              "Platz am See"
+            ],
+            "answer": 2,
+            "clue": "Platz am See · Picknicktische; Aussicht auf das Wasser."
+          },
+          {
+            "text": "Ihr Kind möchte Fußball spielen. Wohin gehen Sie?",
+            "options": [
+              "Nordwiese",
+              "Platz am See",
+              "Ostweg"
+            ],
+            "answer": 0,
+            "clue": "Nordwiese · Zwei Tore; freies Fußballspiel."
+          },
+          {
+            "text": "Sie haben kein Fahrrad und möchten eines leihen. Wohin gehen Sie?",
+            "options": [
+              "Platz am See",
+              "Ostweg",
+              "Nordwiese"
+            ],
+            "answer": 1,
+            "clue": "Ostweg · Ausleihe von Rädern; täglich 10–18 Uhr."
+          },
+          {
+            "text": "Sie brauchen einen Plan für eine Wanderung. Wohin gehen Sie?",
+            "options": [
+              "Waldhaus",
+              "Nordwiese",
+              "Parkcafé"
+            ],
+            "answer": 0,
+            "clue": "Waldhaus · Verkauf von Regenjacken; kostenlose Wanderpläne."
+          },
+          {
+            "text": "Sie wollen draußen einen Kakao trinken. Wohin gehen Sie?",
+            "options": [
+              "Nordwiese",
+              "Parkcafé",
+              "Waldhaus"
+            ],
+            "answer": 1,
+            "clue": "Parkcafé · Tee, Kakao und kalter Kuchen; Terrasse."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Oskar, heute ist der Parklauf. Ich hatte zuerst gedacht, wir starten um drei. In der Nachricht vom Verein steht aber halb vier. Warte bitte am Tor bei den Fahrradständern. Meine Schwester läuft heute nicht mit. Sie steht am Ziel und macht Fotos. Nach dem Lauf können wir zusammen ein Eis essen. Der Laden im Park hat bis sechs geöffnet. Vergiss deine Trinkflasche nicht. Die Wasserstelle am Start ist heute kaputt. Wenn du zu spät bist, geh direkt zur kleinen Brücke. Dort wartet die Gruppe vor dem Start.\n\nViele Grüße\nAda",
+        "questions": [
+          {
+            "text": "Wann beginnt der Lauf?",
+            "options": [
+              "Um halb vier",
+              "Um drei",
+              "Um sechs"
+            ],
+            "answer": 0,
+            "clue": "Um halb vier."
+          },
+          {
+            "text": "Wo soll Oskar zunächst warten?",
+            "options": [
+              "Beim Eisladen",
+              "Am Tor bei den Fahrrädern",
+              "Am Ziel"
+            ],
+            "answer": 1,
+            "clue": "Am Tor bei den Fahrrädern."
+          },
+          {
+            "text": "Was macht Adas Schwester?",
+            "options": [
+              "Sie verkauft Eis",
+              "Sie fotografiert",
+              "Sie läuft mit"
+            ],
+            "answer": 1,
+            "clue": "Sie fotografiert."
+          },
+          {
+            "text": "Was können die beiden nach dem Lauf machen?",
+            "options": [
+              "Eis essen",
+              "Ein Fahrrad ausleihen",
+              "Schwimmen gehen"
+            ],
+            "answer": 0,
+            "clue": "Eis essen."
+          },
+          {
+            "text": "Was soll Oskar mitnehmen?",
+            "options": [
+              "Eine Trinkflasche",
+              "Einen Regenschirm",
+              "Einen Fotoapparat"
+            ],
+            "answer": 0,
+            "clue": "Eine Trinkflasche."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Tanztag im Saal\nAm Samstag ab 14 Uhr lernen Anfänger einfache Tänze ohne festen Partner.\n\nB · Reisebuch auf Englisch\nGebrauchte englische Reiseführer werden am Freitag im Café verkauft.\n\nC · Drachen bauen\nSamstags lernen Kinder im Park, kleine Drachen aus Papier zu bauen. Material ist da.\n\nD · Kurze Probefahrt\nDer Fahrradladen stellt am Mittwoch E-Bikes für eine Fahrt durch den Hof zur Verfügung.\n\nE · Eine Stunde Schach\nMittwoch spielen Erwachsene ohne Erfahrung im Club. Figuren und Bretter sind da.\n\nF · Picknick am Teich\nJeden Freitag treffen sich Familien mit Decken am Teich. Essen bringt jeder selbst mit.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Zwei Personen möchten im Januar in einem Hallenbad mitten in der Nacht schwimmen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Ein Kind möchte am Wochenende einen Drachen aus Papier basteln, hat aber kein Material.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 2,
+            "clue": "Drachen bauen · Samstags lernen Kinder im Park, kleine Drachen aus Papier zu bauen. Material ist da."
+          },
+          {
+            "text": "Zwei Gäste möchten am Freitag einen gebrauchten Reiseführer auf Englisch kaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 1,
+            "clue": "Reisebuch auf Englisch · Gebrauchte englische Reiseführer werden am Freitag im Café verkauft."
+          },
+          {
+            "text": "Eine Kundin möchte am Mittwoch vor dem Kauf ein elektrisches Fahrrad ausprobieren.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Kurze Probefahrt · Der Fahrradladen stellt am Mittwoch E-Bikes für eine Fahrt durch den Hof zur Verfügung."
+          },
+          {
+            "text": "Eltern möchten am Freitag draußen mit anderen Familien ihr eigenes Essen genießen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 5,
+            "clue": "Picknick am Teich · Jeden Freitag treffen sich Familien mit Decken am Teich. Essen bringt jeder selbst mit."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 5 · Schreiben · Freizeit im Park",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Du kannst heute nicht mit Mia im Park laufen. Schreib ihr.\n\n• Sag, warum du nicht kommst.\n• Schlag einen anderen Tag vor.\n• Nenne eine Uhrzeit.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Mia, ich kann heute nicht laufen, weil mein Fuß weh tut. Hast du am Samstag Zeit? Wir können uns um zehn im Park treffen.",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie möchten im Stadtpark an einem Kurs teilnehmen. Schreiben Sie Frau Weiss.\n\n• Nennen Sie den Kurs.\n• Fragen Sie nach dem Treffpunkt.\n• Fragen Sie, ob Sie etwas mitbringen müssen.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Sehr geehrte Frau Weiss, ich möchte gern am Yoga-Kurs im Stadtpark teilnehmen. Wo treffen wir uns am ersten Samstag? Muss ich eine Matte mitbringen, oder kann ich vor Ort eine leihen? Freundliche Grüße, Sami Kaya",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

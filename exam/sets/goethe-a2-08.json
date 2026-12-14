@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 8 · Hören · Familie",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-08/01.mp3",
+            "plays": 2,
+            "transcript": "Am Samstag beginnt unser Familienfest um elf. Der Basteltisch ist erst nach dem Essen geöffnet. Spiele können Sie am Eingang ausleihen.",
+            "questions": [
+              {
+                "text": "Wann beginnt das Fest?",
+                "options": [
+                  "Nach dem Essen",
+                  "Um elf",
+                  "Um zwölf"
+                ],
+                "answer": 1,
+                "clue": "Am Samstag beginnt unser Familienfest um elf. Der Basteltisch ist erst nach dem Essen geöffnet. Spiele können Sie am Eingang ausleihen."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-08/02.mp3",
+            "plays": 2,
+            "transcript": "Hallo Nora. Opa kommt heute mit dem Zug um fünf. Ich hole ihn ab. Bitte bring deine Schwester um halb sechs zu uns nach Hause.",
+            "questions": [
+              {
+                "text": "Wen soll Nora mitbringen?",
+                "options": [
+                  "Ihre Schwester",
+                  "Ihre Mutter",
+                  "Ihren Opa"
+                ],
+                "answer": 0,
+                "clue": "Hallo Nora. Opa kommt heute mit dem Zug um fünf. Ich hole ihn ab. Bitte bring deine Schwester um halb sechs zu uns nach Hause."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-08/03.mp3",
+            "plays": 2,
+            "transcript": "Der Kindergarten ist am Freitag von sieben bis zwölf geöffnet. Die Gruppe bleibt am Nachmittag zu, weil das Team ein Treffen hat.",
+            "questions": [
+              {
+                "text": "Wann ist der Kindergarten am Freitag offen?",
+                "options": [
+                  "Den ganzen Tag",
+                  "Am Nachmittag",
+                  "Am Vormittag"
+                ],
+                "answer": 2,
+                "clue": "Der Kindergarten ist am Freitag von sieben bis zwölf geöffnet. Die Gruppe bleibt am Nachmittag zu, weil das Team ein Treffen hat."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-08/04.mp3",
+            "plays": 2,
+            "transcript": "Im Familiencafé gibt es heute Apfelkuchen. Der Schokoladenkuchen ist erst morgen wieder da. Für Kinder gibt es Saft kostenlos.",
+            "questions": [
+              {
+                "text": "Was kostet für Kinder nichts?",
+                "options": [
+                  "Saft",
+                  "Schokoladenkuchen",
+                  "Apfelkuchen"
+                ],
+                "answer": 0,
+                "clue": "Im Familiencafé gibt es heute Apfelkuchen. Der Schokoladenkuchen ist erst morgen wieder da. Für Kinder gibt es Saft kostenlos."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-08/05.mp3",
+            "plays": 2,
+            "transcript": "Hallo Lia, die Fotos für Oma sind fertig. Du kannst sie im Laden neben der Post abholen. Den Umschlag habe ich bezahlt.",
+            "questions": [
+              {
+                "text": "Wo holt Lia die Fotos?",
+                "options": [
+                  "Bei Oma",
+                  "Im Laden neben der Post",
+                  "Am Bahnhof"
+                ],
+                "answer": 1,
+                "clue": "Hallo Lia, die Fotos für Oma sind fertig. Du kannst sie im Laden neben der Post abholen. Den Umschlag habe ich bezahlt."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-08/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um vorbereitungen für einen Familienbesuch.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Am Montag hole ich die alten Familienfotos aus dem Schrank.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Für Dienstag hat Opa einen Kuchen bestellt.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Ich bringe am Mittwoch ein Brettspiel für die Kinder.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Am Donnerstag kaufen wir Blumen für meine Schwester.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Am Freitag hole ich Saft für das gemeinsame Essen.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Eine Jacke",
+                  "B · Ein Radio",
+                  "C · Blumen",
+                  "D · Ein Brettspiel",
+                  "E · Kuchen",
+                  "F · Fotos",
+                  "G · Der Zahn",
+                  "H · Saft",
+                  "I · Ein Tablet"
+                ],
+                "answer": 5,
+                "clue": "Am Montag hole ich die alten Familienfotos aus dem Schrank.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Eine Jacke",
+                  "B · Ein Radio",
+                  "C · Blumen",
+                  "D · Ein Brettspiel",
+                  "E · Kuchen",
+                  "F · Fotos",
+                  "G · Der Zahn",
+                  "H · Saft",
+                  "I · Ein Tablet"
+                ],
+                "answer": 4,
+                "clue": "Für Dienstag hat Opa einen Kuchen bestellt.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Eine Jacke",
+                  "B · Ein Radio",
+                  "C · Blumen",
+                  "D · Ein Brettspiel",
+                  "E · Kuchen",
+                  "F · Fotos",
+                  "G · Der Zahn",
+                  "H · Saft",
+                  "I · Ein Tablet"
+                ],
+                "answer": 3,
+                "clue": "Ich bringe am Mittwoch ein Brettspiel für die Kinder.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Eine Jacke",
+                  "B · Ein Radio",
+                  "C · Blumen",
+                  "D · Ein Brettspiel",
+                  "E · Kuchen",
+                  "F · Fotos",
+                  "G · Der Zahn",
+                  "H · Saft",
+                  "I · Ein Tablet"
+                ],
+                "answer": 2,
+                "clue": "Am Donnerstag kaufen wir Blumen für meine Schwester.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Eine Jacke",
+                  "B · Ein Radio",
+                  "C · Blumen",
+                  "D · Ein Brettspiel",
+                  "E · Kuchen",
+                  "F · Fotos",
+                  "G · Der Zahn",
+                  "H · Saft",
+                  "I · Ein Tablet"
+                ],
+                "answer": 7,
+                "clue": "Am Freitag hole ich Saft für das gemeinsame Essen.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🧥",
+            "label": "Eine Jacke"
+          },
+          {
+            "letter": "B",
+            "icon": "📻",
+            "label": "Ein Radio"
+          },
+          {
+            "letter": "C",
+            "icon": "💐",
+            "label": "Blumen"
+          },
+          {
+            "letter": "D",
+            "icon": "🎲",
+            "label": "Ein Brettspiel"
+          },
+          {
+            "letter": "E",
+            "icon": "🍰",
+            "label": "Kuchen"
+          },
+          {
+            "letter": "F",
+            "icon": "🖼️",
+            "label": "Fotos"
+          },
+          {
+            "letter": "G",
+            "icon": "🦷",
+            "label": "Der Zahn"
+          },
+          {
+            "letter": "H",
+            "icon": "🧃",
+            "label": "Saft"
+          },
+          {
+            "letter": "I",
+            "icon": "📲",
+            "label": "Ein Tablet"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-08/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Hast du deinem Bruder schon das Paket gegeben?\n\nMann: Nein, er kommt erst morgen. Ich habe ihm heute eine Karte geschickt.",
+            "questions": [
+              {
+                "text": "Was hat sie heute geschickt?",
+                "options": [
+                  "Ein Karton",
+                  "Blumen",
+                  "Eine Karte"
+                ],
+                "answer": 2,
+                "clue": "Nein, er kommt erst morgen. Ich habe ihm heute eine Karte geschickt.",
+                "pictures": [
+                  "📦",
+                  "💐",
+                  "✉️"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-08/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Wo wartet Oma auf uns?\n\nMann: Nicht bei der Bäckerei. Sie sitzt vor der Kirche auf der Bank.",
+            "questions": [
+              {
+                "text": "Wo ist Großmutter?",
+                "options": [
+                  "Eine Bäckerei",
+                  "Eine Kirche",
+                  "Ein Bahnhof"
+                ],
+                "answer": 1,
+                "clue": "Nicht bei der Bäckerei. Sie sitzt vor der Kirche auf der Bank.",
+                "pictures": [
+                  "🥐",
+                  "⛪",
+                  "🚉"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-08/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Möchten die Kinder ein Eis?\n\nMann: Mia schon, aber Leo möchte lieber einen Apfel. Bringst du ihm bitte einen?",
+            "questions": [
+              {
+                "text": "Was möchte Leo?",
+                "options": [
+                  "Ein Eis",
+                  "Birnen",
+                  "Äpfel"
+                ],
+                "answer": 2,
+                "clue": "Mia schon, aber Leo möchte lieber einen Apfel. Bringst du ihm bitte einen?",
+                "pictures": [
+                  "🍦",
+                  "🍐",
+                  "🍎"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-08/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Spielen wir mit den Kindern Karten?\n\nMann: Wir finden die Karten nicht. Lass uns am Tisch ein Puzzle machen.",
+            "questions": [
+              {
+                "text": "Was spielen sie zusammen?",
+                "options": [
+                  "Ein Puzzle",
+                  "Spielkarten",
+                  "Ein Fußball"
+                ],
+                "answer": 0,
+                "clue": "Wir finden die Karten nicht. Lass uns am Tisch ein Puzzle machen.",
+                "pictures": [
+                  "🧩",
+                  "🃏",
+                  "⚽"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-08/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Hat Pias Tochter einen Hund?\n\nMann: Nein, sie hat seit Mai ein kleines Kaninchen. Eine Katze wünscht sie sich auch.",
+            "questions": [
+              {
+                "text": "Welches Tier hat die Tochter?",
+                "options": [
+                  "Ein Kaninchen",
+                  "Ein Hund",
+                  "Eine Katze"
+                ],
+                "answer": 0,
+                "clue": "Nein, sie hat seit Mai ein kleines Kaninchen. Eine Katze wünscht sie sich auch.",
+                "pictures": [
+                  "🐇",
+                  "🐕",
+                  "🐈"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Zusammen am Wochenende",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-08/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Zusammen am Wochenende. Schön, dass Sie da sind.\n\nModeration: Wo treffen sich deine Eltern und Geschwister?\n\nFrau: Bei meiner Mutter. Früher kamen alle zu mir, aber ihre Küche ist größer.\n\nModeration: Wann trefft ihr euch?\n\nFrau: Am Sonntag frühstücken wir um zehn. Samstags arbeiten meine Schwester und ich.\n\nModeration: Wer kocht?\n\nFrau: Am Sonntag kocht niemand warm. Meine Kinder schneiden Obst und ich hole Brot.\n\nModeration: Was macht ihr danach?\n\nFrau: Bei gutem Wetter gehen wir raus. Wenn es regnet, spielen wir Karten.\n\nModeration: Kommt deine Schwester allein?\n\nFrau: Nein, ihr Sohn kommt meistens mit. Er wohnt nur fünf Minuten von meiner Mutter entfernt.",
+            "questions": [
+              {
+                "text": "Die Familie trifft sich derzeit bei ihrer Mutter.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Bei meiner Mutter. Früher kamen alle zu mir, aber ihre Küche ist größer."
+              },
+              {
+                "text": "Sie treffen sich samstags zum Frühstück.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Am Sonntag frühstücken wir um zehn. Samstags arbeiten meine Schwester und ich."
+              },
+              {
+                "text": "Die Kinder bereiten Obst vor.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Am Sonntag kocht niemand warm. Meine Kinder schneiden Obst und ich hole Brot."
+              },
+              {
+                "text": "Bei Regen gehen sie spazieren.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Bei gutem Wetter gehen wir raus. Wenn es regnet, spielen wir Karten."
+              },
+              {
+                "text": "Der Sohn ihrer Schwester wohnt in der Nähe.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Nein, ihr Sohn kommt meistens mit. Er wohnt nur fünf Minuten von meiner Mutter entfernt."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 8 · Sprechen · Familie",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Familie?\nKarte 2 · Essen?\nKarte 3 · Geburtstag?\nKarte 4 · Ferien?",
+        "partnerQuestions": [
+          {
+            "text": "Wie oft besuchst du deine Familie?",
+            "audio": "exam/audio/goethe-a2-08/partner-1.mp3"
+          },
+          {
+            "text": "Wer kocht bei euch am Wochenende?",
+            "audio": "exam/audio/goethe-a2-08/partner-2.mp3"
+          },
+          {
+            "text": "Was hast du als Kind gern gespielt?",
+            "audio": "exam/audio/goethe-a2-08/partner-3.mp3"
+          },
+          {
+            "text": "Mit wem telefonierst du oft?",
+            "audio": "exam/audio/goethe-a2-08/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nWie groß ist deine Familie? Was esst ihr sonntags? Wann hast du Geburtstag? Was macht ihr in den Ferien?\n\nBeispielantworten auf die Partnerfragen:\nIch besuche meine Eltern einmal pro Woche. Mein Vater kocht am Wochenende. Als Kind habe ich gern Karten gespielt. Ich telefoniere oft mit meiner Schwester.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Erzählen Sie von einem Sonntag mit der Familie. Sprechen Sie über diese Punkte:\n\n• Ort\n• Personen\n• Essen\n• Aktivität",
+        "model": "Sonntags bin ich oft bei meiner Mutter. Mein Bruder kommt mit seinen Kindern. Wir essen morgens Brot mit Marmelade und trinken Tee. Nach dem Essen gehen wir manchmal zum Spielplatz. Wenn es regnet, bleiben wir drinnen. Dann spielen wir zusammen Karten.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie einen Nachmittag für Familien. Einigen Sie sich auf Zeit, Raum, Spiel und Getränke.\n\nIhr Kalender\nSamstag · bis 15 Uhr Arbeit\nSonntag · ab 13 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Sonntagnachmittag habe ich Zeit. Können wir uns um drei treffen? Wer bringt ein Spiel für die Kinder mit?",
+        "cueAudio": "exam/audio/goethe-a2-08/partner-5.mp3",
+        "model": "A: Geht Sonntag um drei im Familienzentrum?\nB: Ja, ich bringe ein Puzzle und ein Kartenspiel.\nA: Gut. Ich frage nach einem Raum und besorge Saft.\nB: Dann sage ich den anderen Familien heute Bescheid.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 8 · Lesen · Familie",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Das Familiencafé in der alten Schule\n\nIn der alten Schule in Großrain gibt es seit April ein Familiencafé. Es öffnet am ersten Sonntag im Monat um zehn. Eltern können Kaffee trinken oder mit anderen sprechen. Kleine Kinder spielen nebenan. Eine Betreuerin bleibt im Spielzimmer. Wer möchte, bringt etwas zum Frühstück mit. Brot ist immer kostenlos da. Die Getränke kosten einen Euro. Letztes Mal hatte ein Kind Geburtstag. Alle haben gemeinsam gesungen. Im Juli zieht das Café für einen Sonntag in den Garten am Rathaus, denn in der Schule wird die Küche gestrichen. Im August ist es wieder wie bisher in der Schule.",
+        "questions": [
+          {
+            "text": "Wann öffnet das Café normalerweise?",
+            "options": [
+              "Jeden Morgen",
+              "Am ersten Sonntag im Monat",
+              "An jedem Samstag"
+            ],
+            "answer": 1,
+            "clue": "Am ersten Sonntag im Monat."
+          },
+          {
+            "text": "Wer ist im Spielzimmer?",
+            "options": [
+              "Der Hausmeister",
+              "Eine Betreuerin",
+              "Nur die Eltern"
+            ],
+            "answer": 1,
+            "clue": "Eine Betreuerin."
+          },
+          {
+            "text": "Was gibt es kostenlos?",
+            "options": [
+              "Alle Getränke",
+              "Brot",
+              "Kaffee"
+            ],
+            "answer": 1,
+            "clue": "Brot."
+          },
+          {
+            "text": "Warum haben die Besucher gesungen?",
+            "options": [
+              "Ein Kind hatte Geburtstag",
+              "Ein Chor gab ein Konzert",
+              "Sie hatten eine Musikstunde"
+            ],
+            "answer": 0,
+            "clue": "Ein Kind hatte Geburtstag."
+          },
+          {
+            "text": "Wo ist das Café im Juli einmal?",
+            "options": [
+              "Am Bahnhof",
+              "Im Garten am Rathaus",
+              "In einer anderen Schule"
+            ],
+            "answer": 1,
+            "clue": "Im Garten am Rathaus."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nZimmer 1\nSpiele für Kinder über sechs Jahre; Schach und Karten\n\nZimmer 2\nBetreuung für Kinder bis fünf; Malen und Bilderbücher\n\nKüche\nTee und Kaffee; Flaschenwärmer für Babys\n\nBüro\nBeratung zu Kindergartenplätzen; jeden Dienstag\n\nTerrasse\nPlatz für Kinderwagen; stufenloser Eingang",
+        "questions": [
+          {
+            "text": "Ihr siebenjähriges Kind möchte Schach spielen. Wohin gehen Sie?",
+            "options": [
+              "Zimmer 1",
+              "Terrasse",
+              "Küche"
+            ],
+            "answer": 0,
+            "clue": "Zimmer 1 · Spiele für Kinder über sechs Jahre; Schach und Karten."
+          },
+          {
+            "text": "Sie suchen Betreuung für ein vierjähriges Kind. Wohin gehen Sie?",
+            "options": [
+              "Küche",
+              "Zimmer 2",
+              "Büro"
+            ],
+            "answer": 1,
+            "clue": "Zimmer 2 · Betreuung für Kinder bis fünf; Malen und Bilderbücher."
+          },
+          {
+            "text": "Sie möchten eine Milchflasche warm machen. Wohin gehen Sie?",
+            "options": [
+              "Küche",
+              "Terrasse",
+              "Zimmer 2"
+            ],
+            "answer": 0,
+            "clue": "Küche · Tee und Kaffee; Flaschenwärmer für Babys."
+          },
+          {
+            "text": "Sie suchen für Ihr Kind einen Kindergartenplatz. Wohin gehen Sie?",
+            "options": [
+              "Büro",
+              "Küche",
+              "Zimmer 1"
+            ],
+            "answer": 0,
+            "clue": "Büro · Beratung zu Kindergartenplätzen; jeden Dienstag."
+          },
+          {
+            "text": "Sie möchten den Kinderwagen vor dem Spielen abstellen. Wohin gehen Sie?",
+            "options": [
+              "Büro",
+              "Zimmer 2",
+              "Terrasse"
+            ],
+            "answer": 2,
+            "clue": "Terrasse · Platz für Kinderwagen; stufenloser Eingang."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Luca, wir feiern Omas Geburtstag am nächsten Sonntag. Sie weiß noch nicht, dass wir kommen. Treffen wir uns um elf am Bahnhof? Dann gehen wir gemeinsam zu ihr. Tante Eva kümmert sich um den Kuchen. Du kannst, wenn du möchtest, eine Karte schreiben. Bring bitte auch ein Foto von dir als Kind mit. Wir machen ein kleines Album für Oma. Mittags kocht Onkel Ben eine Suppe. Meine Tochter kommt erst am Nachmittag, weil sie vorher ein Spiel im Sportverein hat. Sag mir bitte bis Donnerstag, ob du eine Person mitbringst.\n\nLiebe Grüße\nMona",
+        "questions": [
+          {
+            "text": "Wann ist der Besuch bei Oma geplant?",
+            "options": [
+              "Am Donnerstag",
+              "Am Samstag",
+              "Am Sonntag"
+            ],
+            "answer": 2,
+            "clue": "Am Sonntag."
+          },
+          {
+            "text": "Wo soll Luca Mona treffen?",
+            "options": [
+              "Beim Sportverein",
+              "Am Bahnhof",
+              "Bei Tante Eva"
+            ],
+            "answer": 1,
+            "clue": "Am Bahnhof."
+          },
+          {
+            "text": "Wer besorgt den Kuchen?",
+            "options": [
+              "Ben",
+              "Luca",
+              "Eva"
+            ],
+            "answer": 2,
+            "clue": "Eva."
+          },
+          {
+            "text": "Wofür braucht Mona ein Foto?",
+            "options": [
+              "Für eine Eintrittskarte",
+              "Für ein Formular",
+              "Für ein Album"
+            ],
+            "answer": 2,
+            "clue": "Für ein Album."
+          },
+          {
+            "text": "Warum kommt Monas Tochter später?",
+            "options": [
+              "Sie kocht die Suppe",
+              "Sie kauft ein Geschenk",
+              "Sie hat ein Spiel im Verein"
+            ],
+            "answer": 2,
+            "clue": "Sie hat ein Spiel im Verein."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Ein Nachmittag mit Kindern\nDienstags können Eltern gemeinsam mit Kindern bis sechs in der Spielgruppe malen.\n\nB · Kleine Umzugshilfe\nWer freitags umzieht, kann zwei Helfer für das Tragen von Kartons buchen.\n\nC · Kinderwagen ausleihen\nDer Familienladen verleiht Kinderwagen stundenweise, auch samstags. Bitte Ausweis zeigen.\n\nD · Fotos für die Familie\nAm Samstag zeigen wir, wie aus alten Familienbildern ein Album wird. Mitgebrachte Bilder sind willkommen.\n\nE · Bücher in großer Schrift\nDer Bücherbus bringt Leserinnen mit schwachen Augen Romane in großer Schrift. Bestellung telefonisch.\n\nF · Buch für den Urlaub\nDie Touristeninfo verleiht Gästen eine Woche lang Romane. Ein Ausweis reicht.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Ein Vater möchte am Dienstag mit seiner fünfjährigen Tochter zusammen malen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 0,
+            "clue": "Ein Nachmittag mit Kindern · Dienstags können Eltern gemeinsam mit Kindern bis sechs in der Spielgruppe malen."
+          },
+          {
+            "text": "Gäste brauchen am Samstag für zwei Stunden einen Kinderwagen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 2,
+            "clue": "Kinderwagen ausleihen · Der Familienladen verleiht Kinderwagen stundenweise, auch samstags. Bitte Ausweis zeigen."
+          },
+          {
+            "text": "Eine Leserin möchte einen Roman mit großen Buchstaben telefonisch bestellen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Bücher in großer Schrift · Der Bücherbus bringt Leserinnen mit schwachen Augen Romane in großer Schrift. Bestellung telefonisch."
+          },
+          {
+            "text": "Eltern suchen am Sonntagabend für ein Baby einen mehrtägigen Skikurs mit Übernachtung.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Eine Frau möchte am Samstag aus vorhandenen Familienfotos ein Album machen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Fotos für die Familie · Am Samstag zeigen wir, wie aus alten Familienbildern ein Album wird. Mitgebrachte Bilder sind willkommen."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 8 · Schreiben · Familie",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Dein Bruder Tom hat Geburtstag. Schreib deiner Schwester Ana.\n\n• Nenne den Tag der Feier.\n• Schlag ein Geschenk vor.\n• Bitte um eine Antwort.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Ana, Tom feiert Samstag bei uns. Wollen wir ihm zusammen ein Buch schenken? Sag bitte bis Donnerstag Bescheid, dann kann ich es abholen. Liebe Grüße, Ida",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie möchten einen Platz beim Familienfrühstück reservieren. Schreiben Sie Frau Braun.\n\n• Nennen Sie den Tag.\n• Sagen Sie, wie viele Personen kommen.\n• Fragen Sie nach einem Hochstuhl.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Guten Tag, Frau Braun, ich möchte am Sonntag mit meinem Mann und unserer kleinen Tochter zum Familienfrühstück kommen. Können Sie für drei Personen reservieren? Haben Sie auch einen Hochstuhl für unsere Tochter? Freundliche Grüße, Ida",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

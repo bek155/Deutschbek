@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 9 · Hören · Arbeit im Team",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-09/01.mp3",
+            "plays": 2,
+            "transcript": "Guten Morgen. Die Teamsitzung ist um zehn im Raum neben der Kantine. Im großen Saal ist heute eine Prüfung. Der Termin um zwei bleibt im großen Saal.",
+            "questions": [
+              {
+                "text": "Wo ist die Teamsitzung um zehn?",
+                "options": [
+                  "Im großen Saal",
+                  "Neben der Kantine",
+                  "Am Empfang"
+                ],
+                "answer": 1,
+                "clue": "Guten Morgen. Die Teamsitzung ist um zehn im Raum neben der Kantine. Im großen Saal ist heute eine Prüfung. Der Termin um zwei bleibt im großen Saal."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-09/02.mp3",
+            "plays": 2,
+            "transcript": "Hallo Ellen, ich bin erst um elf im Büro. Kannst du bitte um neun das Paket annehmen? Den Brief bringe ich später selbst zur Post.",
+            "questions": [
+              {
+                "text": "Was soll Ellen um neun annehmen?",
+                "options": [
+                  "Einen Brief",
+                  "Eine Bestellung am Telefon",
+                  "Ein Paket"
+                ],
+                "answer": 2,
+                "clue": "Hallo Ellen, ich bin erst um elf im Büro. Kannst du bitte um neun das Paket annehmen? Den Brief bringe ich später selbst zur Post."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-09/03.mp3",
+            "plays": 2,
+            "transcript": "Unser Büro bleibt am Mittwoch geschlossen. Am Donnerstag haben wir wieder von acht bis zwölf geöffnet. Wenn es dringend ist, schreiben Sie uns bitte eine E-Mail.",
+            "questions": [
+              {
+                "text": "Wann öffnet das Büro wieder?",
+                "options": [
+                  "Freitag",
+                  "Donnerstag",
+                  "Mittwoch"
+                ],
+                "answer": 1,
+                "clue": "Unser Büro bleibt am Mittwoch geschlossen. Am Donnerstag haben wir wieder von acht bis zwölf geöffnet. Wenn es dringend ist, schreiben Sie uns bitte eine E-Mail."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-09/04.mp3",
+            "plays": 2,
+            "transcript": "Die neuen Namensschilder sind fertig. Sie liegen im Schrank neben dem Kopierer. Am Empfang gibt es nur die Schilder für Besucher.",
+            "questions": [
+              {
+                "text": "Wo liegen die neuen Namensschilder?",
+                "options": [
+                  "In der Werkstatt",
+                  "Am Empfang",
+                  "Im Schrank beim Kopierer"
+                ],
+                "answer": 2,
+                "clue": "Die neuen Namensschilder sind fertig. Sie liegen im Schrank neben dem Kopierer. Am Empfang gibt es nur die Schilder für Besucher."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-09/05.mp3",
+            "plays": 2,
+            "transcript": "Heute gibt es das Mittagessen schon ab elf Uhr. Die Kantine schließt wegen eines Treffens um halb zwei. Getränke bekommen Sie danach am Automaten.",
+            "questions": [
+              {
+                "text": "Wann schließt die Kantine heute?",
+                "options": [
+                  "14.00 Uhr",
+                  "13.30 Uhr",
+                  "12.30 Uhr"
+                ],
+                "answer": 1,
+                "clue": "Heute gibt es das Mittagessen schon ab elf Uhr. Die Kantine schließt wegen eines Treffens um halb zwei. Getränke bekommen Sie danach am Automaten."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-09/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um material für neue Kollegen.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Am Montag lege ich die roten Ordner auf die Tische.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Für Dienstag brauchen wir Stifte, die haben wir noch nicht.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Am Mittwoch kommt der neue Drucker. Ich zeige allen, wie er funktioniert.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Am Donnerstag hänge ich den Kalender für unsere freien Tage auf.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Am Freitag bringe ich Tassen für die Kaffeepause.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Handschuhe",
+                  "B · Ein Ordner",
+                  "C · Ein Glas",
+                  "D · Eine Tasse",
+                  "E · Eine Kirche",
+                  "F · Ein Mülleimer",
+                  "G · Ein Stift",
+                  "H · Ein Kalender",
+                  "I · Ein Drucker"
+                ],
+                "answer": 1,
+                "clue": "Am Montag lege ich die roten Ordner auf die Tische.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Handschuhe",
+                  "B · Ein Ordner",
+                  "C · Ein Glas",
+                  "D · Eine Tasse",
+                  "E · Eine Kirche",
+                  "F · Ein Mülleimer",
+                  "G · Ein Stift",
+                  "H · Ein Kalender",
+                  "I · Ein Drucker"
+                ],
+                "answer": 6,
+                "clue": "Für Dienstag brauchen wir Stifte, die haben wir noch nicht.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Handschuhe",
+                  "B · Ein Ordner",
+                  "C · Ein Glas",
+                  "D · Eine Tasse",
+                  "E · Eine Kirche",
+                  "F · Ein Mülleimer",
+                  "G · Ein Stift",
+                  "H · Ein Kalender",
+                  "I · Ein Drucker"
+                ],
+                "answer": 8,
+                "clue": "Am Mittwoch kommt der neue Drucker. Ich zeige allen, wie er funktioniert.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Handschuhe",
+                  "B · Ein Ordner",
+                  "C · Ein Glas",
+                  "D · Eine Tasse",
+                  "E · Eine Kirche",
+                  "F · Ein Mülleimer",
+                  "G · Ein Stift",
+                  "H · Ein Kalender",
+                  "I · Ein Drucker"
+                ],
+                "answer": 7,
+                "clue": "Am Donnerstag hänge ich den Kalender für unsere freien Tage auf.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Handschuhe",
+                  "B · Ein Ordner",
+                  "C · Ein Glas",
+                  "D · Eine Tasse",
+                  "E · Eine Kirche",
+                  "F · Ein Mülleimer",
+                  "G · Ein Stift",
+                  "H · Ein Kalender",
+                  "I · Ein Drucker"
+                ],
+                "answer": 3,
+                "clue": "Am Freitag bringe ich Tassen für die Kaffeepause.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🧤",
+            "label": "Handschuhe"
+          },
+          {
+            "letter": "B",
+            "icon": "📁",
+            "label": "Ein Ordner"
+          },
+          {
+            "letter": "C",
+            "icon": "🥛",
+            "label": "Ein Glas"
+          },
+          {
+            "letter": "D",
+            "icon": "☕",
+            "label": "Eine Tasse"
+          },
+          {
+            "letter": "E",
+            "icon": "⛪",
+            "label": "Eine Kirche"
+          },
+          {
+            "letter": "F",
+            "icon": "🗑️",
+            "label": "Ein Mülleimer"
+          },
+          {
+            "letter": "G",
+            "icon": "🖊️",
+            "label": "Ein Stift"
+          },
+          {
+            "letter": "H",
+            "icon": "🗓️",
+            "label": "Ein Kalender"
+          },
+          {
+            "letter": "I",
+            "icon": "🖨️",
+            "label": "Ein Drucker"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-09/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Weißt du, wo die neue Tastatur ist?\n\nMann: Ich habe nur eine Computermaus gefunden. Die Tastatur kommt erst morgen. Bring bitte die Maus ins Büro.",
+            "questions": [
+              {
+                "text": "Was soll ins Büro gebracht werden?",
+                "options": [
+                  "Eine Computermaus",
+                  "Ein Computer",
+                  "Ein Drucker"
+                ],
+                "answer": 0,
+                "clue": "Ich habe nur eine Computermaus gefunden. Die Tastatur kommt erst morgen. Bring bitte die Maus ins Büro.",
+                "pictures": [
+                  "🖱️",
+                  "💻",
+                  "🖨️"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-09/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Hast du die Kisten im Bus transportiert?\n\nMann: Nein, meine Kollegin hat sie mit dem Auto gebracht.",
+            "questions": [
+              {
+                "text": "Womit kamen die Kisten?",
+                "options": [
+                  "Ein Auto",
+                  "Ein Bus",
+                  "Ein Zug"
+                ],
+                "answer": 0,
+                "clue": "Nein, meine Kollegin hat sie mit dem Auto gebracht.",
+                "pictures": [
+                  "🚗",
+                  "🚌",
+                  "🚆"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-09/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Was isst du heute in der Pause?\n\nMann: Der Salat ist für später. Jetzt esse ich mein belegtes Brot.",
+            "questions": [
+              {
+                "text": "Was isst der Mann jetzt?",
+                "options": [
+                  "Ein Salat",
+                  "Ein Sandwich",
+                  "Eine Suppe"
+                ],
+                "answer": 1,
+                "clue": "Der Salat ist für später. Jetzt esse ich mein belegtes Brot.",
+                "pictures": [
+                  "🥗",
+                  "🥪",
+                  "🥣"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-09/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Sollen wir unsere Arbeitsjacken mitnehmen?\n\nMann: Die Jacken hängen im Büro. Wir brauchen draußen nur Handschuhe.",
+            "questions": [
+              {
+                "text": "Was brauchen sie draußen?",
+                "options": [
+                  "Eine Jacke",
+                  "Handschuhe",
+                  "Ein Schal"
+                ],
+                "answer": 1,
+                "clue": "Die Jacken hängen im Büro. Wir brauchen draußen nur Handschuhe.",
+                "pictures": [
+                  "🧥",
+                  "🧤",
+                  "🧣"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-09/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Schicken wir dem Kunden noch eine E-Mail?\n\nMann: Nein, er hatte eine Frage. Ruf ihn bitte kurz an, dann ist es schneller.",
+            "questions": [
+              {
+                "text": "Was soll die Frau benutzen?",
+                "options": [
+                  "Ein Handy",
+                  "Eine Karte",
+                  "Ein Computer"
+                ],
+                "answer": 0,
+                "clue": "Nein, er hatte eine Frage. Ruf ihn bitte kurz an, dann ist es schneller.",
+                "pictures": [
+                  "📱",
+                  "✉️",
+                  "💻"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Der erste Monat im Betrieb",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-09/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Der erste Monat im Betrieb. Schön, dass Sie da sind.\n\nModeration: Was war neu für dich?\n\nFrau: Ich hatte vorher nie Kunden am Telefon. Jetzt mache ich das jeden Vormittag.\n\nModeration: Wer hat dir die Arbeit gezeigt?\n\nFrau: Meine Kollegin Lea. Den Chef habe ich erst am Freitag kennengelernt.\n\nModeration: Wann machst du Pause?\n\nFrau: Um halb eins. Ich bringe meistens etwas zu essen mit.\n\nModeration: Was hast du diese Woche gelernt?\n\nFrau: Ich kann jetzt allein Rechnungen schreiben. Vor drei Wochen brauchte ich dabei noch Hilfe.\n\nModeration: Gefallen dir die Arbeitszeiten?\n\nFrau: Ja, ich bin meistens um vier zu Hause. So kann ich meinen Sohn vom Sport abholen.",
+            "questions": [
+              {
+                "text": "Sie spricht im neuen Betrieb mit Kunden am Telefon.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Ich hatte vorher nie Kunden am Telefon. Jetzt mache ich das jeden Vormittag."
+              },
+              {
+                "text": "Der Chef hat ihr am ersten Tag die Arbeit gezeigt.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Meine Kollegin Lea. Den Chef habe ich erst am Freitag kennengelernt."
+              },
+              {
+                "text": "Sie macht um 12.30 Uhr Pause.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Um halb eins. Ich bringe meistens etwas zu essen mit."
+              },
+              {
+                "text": "Sie braucht weiterhin Hilfe beim Schreiben von Rechnungen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Ich kann jetzt allein Rechnungen schreiben. Vor drei Wochen brauchte ich dabei noch Hilfe."
+              },
+              {
+                "text": "Sie kann ihren Sohn nach der Arbeit abholen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Ja, ich bin meistens um vier zu Hause. So kann ich meinen Sohn vom Sport abholen."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 9 · Sprechen · Arbeit im Team",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Beruf?\nKarte 2 · Arbeitszeit?\nKarte 3 · Pause?\nKarte 4 · Kollegen?",
+        "partnerQuestions": [
+          {
+            "text": "Was arbeitest du?",
+            "audio": "exam/audio/goethe-a2-09/partner-1.mp3"
+          },
+          {
+            "text": "Wann fängst du morgens an?",
+            "audio": "exam/audio/goethe-a2-09/partner-2.mp3"
+          },
+          {
+            "text": "Mit wem machst du normalerweise Pause?",
+            "audio": "exam/audio/goethe-a2-09/partner-3.mp3"
+          },
+          {
+            "text": "Wie kommst du an deinen Arbeitsplatz?",
+            "audio": "exam/audio/goethe-a2-09/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nWelchen Beruf hast du? Wann beginnt deine Arbeit? Wann machst du Pause? Mit welchen Kollegen arbeitest du?\n\nBeispielantworten auf die Partnerfragen:\nIch arbeite in einem Hotel. Ich fange um acht an. In der Pause esse ich mit meiner Kollegin. Ich gehe zu Fuß zum Hotel.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Beschreiben Sie einen Arbeitstag. Sprechen Sie über diese Punkte:\n\n• Beginn\n• Aufgaben\n• Pause\n• Feierabend",
+        "model": "Meine Arbeit beginnt um acht. Zuerst lese ich die Nachrichten von Kunden. Danach helfe ich am Empfang. Um zwölf esse ich in der Kantine mit den Kollegen. Am Nachmittag telefoniere ich. Um vier fahre ich mit dem Bus nach Hause.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie einen Rundgang für eine neue Kollegin. Einigen Sie sich auf Zeit, Ort, Aufgaben und Pause.\n\nIhr Kalender\nMittwoch · bis 16 Uhr Kunden\nDonnerstag · ab 14.30 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Am Donnerstag kann ich um drei. Wollen wir das Treffen am Empfang anfangen? Kannst du den Rundgang machen?",
+        "cueAudio": "exam/audio/goethe-a2-09/partner-5.mp3",
+        "model": "A: Donnerstag um drei geht für mich.\nB: Wir treffen uns am Empfang.\nA: Ich zeige zuerst die Büros und spreche mit der Kollegin.\nB: Gut, danach zeige ich ihr die Kantine. Dort können wir kurz Kaffee trinken.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 9 · Lesen · Arbeit im Team",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Früh anfangen, früh nach Hause\n\nIm Betrieb von Jana gibt es seit Mai neue Arbeitszeiten. Die Mitarbeiter können zwischen sieben und neun anfangen. Von neun bis drei müssen alle im Büro oder am Telefon erreichbar sein. Jana beginnt jetzt meistens um sieben. Sie kann dann am Nachmittag ihre Kinder abholen. Ihr Kollege Emil kommt erst um neun, weil er vorher seinen Vater besucht. In der Werkstatt gelten dieselben Zeiten noch nicht. Dort arbeiten die Teams weiter in festen Schichten. Im Herbst will der Chef alle Mitarbeiter fragen, wie gut das neue System funktioniert.",
+        "questions": [
+          {
+            "text": "Seit wann gelten die neuen Bürozeiten?",
+            "options": [
+              "Seit Januar",
+              "Seit Herbst",
+              "Seit Mai"
+            ],
+            "answer": 2,
+            "clue": "Seit Mai."
+          },
+          {
+            "text": "Ab wann müssen alle erreichbar sein?",
+            "options": [
+              "Ab neun Uhr",
+              "Ab sieben Uhr",
+              "Ab zwölf Uhr"
+            ],
+            "answer": 0,
+            "clue": "Ab neun Uhr."
+          },
+          {
+            "text": "Warum startet Jana früh?",
+            "options": [
+              "Sie besucht vorher ihren Vater",
+              "Sie holt nachmittags ihre Kinder ab",
+              "Sie arbeitet in der Werkstatt"
+            ],
+            "answer": 1,
+            "clue": "Sie holt nachmittags ihre Kinder ab."
+          },
+          {
+            "text": "Wer hat weiterhin feste Schichten?",
+            "options": [
+              "Alle Büromitarbeiter",
+              "Die Besucher",
+              "Die Werkstattteams"
+            ],
+            "answer": 2,
+            "clue": "Die Werkstattteams."
+          },
+          {
+            "text": "Was macht der Chef im Herbst?",
+            "options": [
+              "Er schließt die Werkstatt",
+              "Er fragt die Mitarbeiter nach ihrer Meinung",
+              "Er stellt einen neuen Kollegen ein"
+            ],
+            "answer": 1,
+            "clue": "Er fragt die Mitarbeiter nach ihrer Meinung."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nEmpfang\nBesucherausweise; Gäste anmelden\n\nRaum 4\nBüromaterial; Stifte, Ordner und Papier\n\nRaum 6\nComputerhilfe; kaputte Tastaturen und Bildschirme\n\nKantine\nMittagessen bis 14 Uhr; Getränke bis 16 Uhr\n\nHinterhof\nPakete abholen; Lieferung mit dem Auto",
+        "questions": [
+          {
+            "text": "Sie haben Gäste und brauchen Ausweise für sie. Wohin gehen Sie?",
+            "options": [
+              "Empfang",
+              "Kantine",
+              "Raum 6"
+            ],
+            "answer": 0,
+            "clue": "Empfang · Besucherausweise; Gäste anmelden."
+          },
+          {
+            "text": "Sie brauchen Papier für den Drucker. Wohin gehen Sie?",
+            "options": [
+              "Raum 4",
+              "Hinterhof",
+              "Kantine"
+            ],
+            "answer": 0,
+            "clue": "Raum 4 · Büromaterial; Stifte, Ordner und Papier."
+          },
+          {
+            "text": "Ihre Tastatur funktioniert nicht. Wohin gehen Sie?",
+            "options": [
+              "Raum 6",
+              "Empfang",
+              "Hinterhof"
+            ],
+            "answer": 0,
+            "clue": "Raum 6 · Computerhilfe; kaputte Tastaturen und Bildschirme."
+          },
+          {
+            "text": "Sie wollen um halb vier etwas trinken. Wohin gehen Sie?",
+            "options": [
+              "Kantine",
+              "Empfang",
+              "Raum 4"
+            ],
+            "answer": 0,
+            "clue": "Kantine · Mittagessen bis 14 Uhr; Getränke bis 16 Uhr."
+          },
+          {
+            "text": "Sie sollen ein Firmenpaket abholen. Wohin gehen Sie?",
+            "options": [
+              "Raum 4",
+              "Kantine",
+              "Hinterhof"
+            ],
+            "answer": 2,
+            "clue": "Hinterhof · Pakete abholen; Lieferung mit dem Auto."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Marek, am Montag arbeitet unsere neue Kollegin Jule zum ersten Mal bei uns. Ich hole sie um neun am Empfang ab und zeige ihr den großen Raum. Kannst du ihr danach deinen Arbeitsplatz zeigen? Gegen zwölf essen wir mit ihr in der Kantine. Deine Besprechung mit Monika ist erst um zwei, sie hat mir gerade geschrieben. Bitte bring den alten Plan für das Büro mit. Er liegt im blauen Ordner in deinem Schrank. Unser Chef kommt erst am Dienstag zurück. Fragen zum ersten Tag kann Jule deshalb mir stellen.\n\nViele Grüße\nNico",
+        "questions": [
+          {
+            "text": "Wann beginnt Jule?",
+            "options": [
+              "Am Dienstag",
+              "Am Montag",
+              "Am Freitag"
+            ],
+            "answer": 1,
+            "clue": "Am Montag."
+          },
+          {
+            "text": "Was soll Marek Jule zeigen?",
+            "options": [
+              "Die Kantine",
+              "Den großen Raum",
+              "Seinen Arbeitsplatz"
+            ],
+            "answer": 2,
+            "clue": "Seinen Arbeitsplatz."
+          },
+          {
+            "text": "Wann ist das Essen geplant?",
+            "options": [
+              "Um neun",
+              "Um zwölf",
+              "Um zwei"
+            ],
+            "answer": 1,
+            "clue": "Um zwölf."
+          },
+          {
+            "text": "Wo befindet sich der alte Plan?",
+            "options": [
+              "Am Empfang",
+              "Im blauen Ordner",
+              "In der Kantine"
+            ],
+            "answer": 1,
+            "clue": "Im blauen Ordner."
+          },
+          {
+            "text": "Wer beantwortet Jules Fragen am Montag?",
+            "options": [
+              "Der Chef",
+              "Monika",
+              "Nico"
+            ],
+            "answer": 2,
+            "clue": "Nico."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Kleine Umzugshilfe\nWer freitags umzieht, kann zwei Helfer für das Tragen von Kartons buchen.\n\nB · Kurs nach Feierabend\nMontags ab 18 Uhr üben Bürokräfte, kurze und höfliche E-Mails zu schreiben.\n\nC · Tanztag im Saal\nAm Samstag ab 14 Uhr lernen Anfänger einfache Tänze ohne festen Partner.\n\nD · Bewerbung ansehen\nAm Montag liest eine Mitarbeiterin Lebensläufe von Azubis. Bitte auf Papier mitbringen.\n\nE · Nebenjob am Empfang\nDas Gästehaus sucht freitags und samstags eine Person für den Empfang von 19 bis 22 Uhr.\n\nF · Ein Tag mit dem Kajak\nSonntags fahren Anfänger auf dem kleinen See. Schwimmwesten sind im Preis enthalten.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Eine Frau ohne Tanzpartner möchte samstags nachmittags einfache Schritte lernen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 2,
+            "clue": "Tanztag im Saal · Am Samstag ab 14 Uhr lernen Anfänger einfache Tänze ohne festen Partner."
+          },
+          {
+            "text": "Ein Auszubildender möchte am Montag einen gedruckten Lebenslauf prüfen lassen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Bewerbung ansehen · Am Montag liest eine Mitarbeiterin Lebensläufe von Azubis. Bitte auf Papier mitbringen."
+          },
+          {
+            "text": "Eine Mechanikerin sucht einmalig sonntags nachts einen bezahlten Einsatz auf einem Schiff auf hoher See.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Eine Büroangestellte möchte montagabends lernen, freundlich auf E-Mails zu antworten.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 1,
+            "clue": "Kurs nach Feierabend · Montags ab 18 Uhr üben Bürokräfte, kurze und höfliche E-Mails zu schreiben."
+          },
+          {
+            "text": "Ein Student sucht an beiden Abenden Arbeit am Hotelempfang.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Nebenjob am Empfang · Das Gästehaus sucht freitags und samstags eine Person für den Empfang von 19 bis 22 Uhr."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 9 · Schreiben · Arbeit im Team",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Du hast die Unterlagen einer Kollegin mit nach Hause genommen. Schreib ihr.\n\n• Entschuldige dich.\n• Sag, was du mitgenommen hast.\n• Nenne einen Zeitpunkt zur Rückgabe.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Jule, entschuldige bitte, ich habe deinen roten Ordner mit nach Hause genommen. Morgen um acht lege ich ihn wieder auf deinen Tisch. Liebe Grüße, Nico",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie sind neu im Betrieb und brauchen einen Ausweis. Schreiben Sie an Herrn Mai vom Empfang.\n\n• Stellen Sie sich kurz vor.\n• Sagen Sie, was Sie brauchen.\n• Fragen Sie nach einem Termin.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Guten Tag, Herr Mai, ich heiße Leo Becker und arbeite seit Montag im Büro von Frau Tamm. Ich brauche noch einen Mitarbeiterausweis. Kann ich am Donnerstag um elf bei Ihnen vorbeikommen? Vielen Dank und freundliche Grüße",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

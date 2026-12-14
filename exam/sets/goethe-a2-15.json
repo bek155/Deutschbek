@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 15 · Hören · Sport im Verein",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-15/01.mp3",
+            "plays": 2,
+            "transcript": "Das Training für Erwachsene ist heute um achtzehn Uhr in Halle zwei. Die Jugendgruppe bleibt um siebzehn Uhr auf dem Platz draußen.",
+            "questions": [
+              {
+                "text": "Wo trainieren die Erwachsenen heute?",
+                "options": [
+                  "In Halle 2",
+                  "In Halle 1",
+                  "Draußen"
+                ],
+                "answer": 0,
+                "clue": "Das Training für Erwachsene ist heute um achtzehn Uhr in Halle zwei. Die Jugendgruppe bleibt um siebzehn Uhr auf dem Platz draußen."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-15/02.mp3",
+            "plays": 2,
+            "transcript": "Am Sonntag findet das Spiel um zehn statt. Wer helfen möchte, kommt bitte schon um neun zum Eingang. Die Kasse öffnet erst um halb zehn.",
+            "questions": [
+              {
+                "text": "Wann sollen Helfer kommen?",
+                "options": [
+                  "Um 10 Uhr",
+                  "Um 9 Uhr",
+                  "Um 9.30 Uhr"
+                ],
+                "answer": 1,
+                "clue": "Am Sonntag findet das Spiel um zehn statt. Wer helfen möchte, kommt bitte schon um neun zum Eingang. Die Kasse öffnet erst um halb zehn."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-15/03.mp3",
+            "plays": 2,
+            "transcript": "Auf dem Spielfeld sind Straßenschuhe nicht erlaubt. Sportschuhe können Sie vor der Halle anziehen. Taschen lassen Sie in der Umkleide.",
+            "questions": [
+              {
+                "text": "Wo bleiben die Taschen?",
+                "options": [
+                  "Auf dem Spielfeld",
+                  "Am Schalter",
+                  "In der Umkleide"
+                ],
+                "answer": 2,
+                "clue": "Auf dem Spielfeld sind Straßenschuhe nicht erlaubt. Sportschuhe können Sie vor der Halle anziehen. Taschen lassen Sie in der Umkleide."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-15/04.mp3",
+            "plays": 2,
+            "transcript": "Hallo Lara, deine neue Sporttasche ist da. Die roten Schuhe sind aber noch nicht geliefert. Hol die Tasche bitte im Büro neben dem Eingang ab.",
+            "questions": [
+              {
+                "text": "Was kann Lara im Büro abholen?",
+                "options": [
+                  "Ihre Eintrittskarte",
+                  "Ihre Sporttasche",
+                  "Ihre Schuhe"
+                ],
+                "answer": 1,
+                "clue": "Hallo Lara, deine neue Sporttasche ist da. Die roten Schuhe sind aber noch nicht geliefert. Hol die Tasche bitte im Büro neben dem Eingang ab."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-15/05.mp3",
+            "plays": 2,
+            "transcript": "Die Anmeldung zur Radtour kostet fünf Euro. Vereinsmitglieder bezahlen nichts. Für Kinder unter zehn gibt es diese Tour noch nicht.",
+            "questions": [
+              {
+                "text": "Wer fährt kostenlos mit?",
+                "options": [
+                  "Kinder unter zehn",
+                  "Vereinsmitglieder",
+                  "Alle Teilnehmer"
+                ],
+                "answer": 1,
+                "clue": "Die Anmeldung zur Radtour kostet fünf Euro. Vereinsmitglieder bezahlen nichts. Für Kinder unter zehn gibt es diese Tour noch nicht."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-15/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um ausrüstung für die Trainingswoche.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Am Montag trainieren wir mit dem Fußball.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Dienstag leihe ich einen Tennisschläger für dich.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Am Mittwoch brauche ich mein Handtuch zum Schwimmen.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Donnerstag hole ich meine kurze Sporthose aus dem Schrank.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Freitag stellen wir den alten Pokal vom Verein ins Fenster.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Ein Pokal",
+                  "B · Die Küche",
+                  "C · Eine Schere",
+                  "D · Ein Tennisschläger",
+                  "E · Eine Sporthose",
+                  "F · Zu Fuß",
+                  "G · Eine Zimmerpflanze",
+                  "H · Ein Handtuch",
+                  "I · Ein Fußball"
+                ],
+                "answer": 8,
+                "clue": "Am Montag trainieren wir mit dem Fußball.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Ein Pokal",
+                  "B · Die Küche",
+                  "C · Eine Schere",
+                  "D · Ein Tennisschläger",
+                  "E · Eine Sporthose",
+                  "F · Zu Fuß",
+                  "G · Eine Zimmerpflanze",
+                  "H · Ein Handtuch",
+                  "I · Ein Fußball"
+                ],
+                "answer": 3,
+                "clue": "Dienstag leihe ich einen Tennisschläger für dich.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Ein Pokal",
+                  "B · Die Küche",
+                  "C · Eine Schere",
+                  "D · Ein Tennisschläger",
+                  "E · Eine Sporthose",
+                  "F · Zu Fuß",
+                  "G · Eine Zimmerpflanze",
+                  "H · Ein Handtuch",
+                  "I · Ein Fußball"
+                ],
+                "answer": 7,
+                "clue": "Am Mittwoch brauche ich mein Handtuch zum Schwimmen.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Ein Pokal",
+                  "B · Die Küche",
+                  "C · Eine Schere",
+                  "D · Ein Tennisschläger",
+                  "E · Eine Sporthose",
+                  "F · Zu Fuß",
+                  "G · Eine Zimmerpflanze",
+                  "H · Ein Handtuch",
+                  "I · Ein Fußball"
+                ],
+                "answer": 4,
+                "clue": "Donnerstag hole ich meine kurze Sporthose aus dem Schrank.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Ein Pokal",
+                  "B · Die Küche",
+                  "C · Eine Schere",
+                  "D · Ein Tennisschläger",
+                  "E · Eine Sporthose",
+                  "F · Zu Fuß",
+                  "G · Eine Zimmerpflanze",
+                  "H · Ein Handtuch",
+                  "I · Ein Fußball"
+                ],
+                "answer": 0,
+                "clue": "Freitag stellen wir den alten Pokal vom Verein ins Fenster.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🏆",
+            "label": "Ein Pokal"
+          },
+          {
+            "letter": "B",
+            "icon": "🍳",
+            "label": "Die Küche"
+          },
+          {
+            "letter": "C",
+            "icon": "✂️",
+            "label": "Eine Schere"
+          },
+          {
+            "letter": "D",
+            "icon": "🎾",
+            "label": "Ein Tennisschläger"
+          },
+          {
+            "letter": "E",
+            "icon": "🩳",
+            "label": "Eine Sporthose"
+          },
+          {
+            "letter": "F",
+            "icon": "🚶",
+            "label": "Zu Fuß"
+          },
+          {
+            "letter": "G",
+            "icon": "🪴",
+            "label": "Eine Zimmerpflanze"
+          },
+          {
+            "letter": "H",
+            "icon": "🧻",
+            "label": "Ein Handtuch"
+          },
+          {
+            "letter": "I",
+            "icon": "⚽",
+            "label": "Ein Fußball"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-15/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Hast du beim Sport die neue Uhr getragen?\n\nMann: Nein, mein Trainer hat die Zeit genommen. Ich hatte nur die Wasserflasche dabei.",
+            "questions": [
+              {
+                "text": "Was hatte die Person dabei?",
+                "options": [
+                  "Ein Handy",
+                  "Wasser",
+                  "Eine Armbanduhr"
+                ],
+                "answer": 1,
+                "clue": "Nein, mein Trainer hat die Zeit genommen. Ich hatte nur die Wasserflasche dabei.",
+                "pictures": [
+                  "📱",
+                  "💧",
+                  "⌚"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-15/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Brauchen wir heute einen Ball?\n\nMann: Nein, wir gehen schwimmen. Du brauchst ein Handtuch.",
+            "questions": [
+              {
+                "text": "Was braucht der Mann heute?",
+                "options": [
+                  "Ein Tennisschläger",
+                  "Ein Fußball",
+                  "Ein Handtuch"
+                ],
+                "answer": 2,
+                "clue": "Nein, wir gehen schwimmen. Du brauchst ein Handtuch.",
+                "pictures": [
+                  "🎾",
+                  "⚽",
+                  "🧻"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-15/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Fährt Mara zum Spiel? Ihr Fahrrad steht noch hier.\n\nMann: Ja, der Vater einer Freundin nimmt sie mit dem Auto mit.",
+            "questions": [
+              {
+                "text": "Wie kommt Mara zum Spiel?",
+                "options": [
+                  "Ein Fahrrad",
+                  "Ein Bus",
+                  "Ein Auto"
+                ],
+                "answer": 2,
+                "clue": "Ja, der Vater einer Freundin nimmt sie mit dem Auto mit.",
+                "pictures": [
+                  "🚲",
+                  "🚌",
+                  "🚗"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-15/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Ist die Sportjacke im Schrank unter dem Fenster?\n\nMann: Nein, sie hängt neben der Tür. Im Schrank ist nur dein Schal.",
+            "questions": [
+              {
+                "text": "Was liegt im Schrank?",
+                "options": [
+                  "Eine Jacke",
+                  "Handschuhe",
+                  "Ein Schal"
+                ],
+                "answer": 2,
+                "clue": "Nein, sie hängt neben der Tür. Im Schrank ist nur dein Schal.",
+                "pictures": [
+                  "🧥",
+                  "🧤",
+                  "🧣"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-15/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Kaufen wir am Kiosk einen Saft für die Pause?\n\nMann: Ich möchte lieber einen Apfel. Wasser habe ich schon dabei.",
+            "questions": [
+              {
+                "text": "Was soll noch gekauft werden?",
+                "options": [
+                  "Wasser",
+                  "Äpfel",
+                  "Saft"
+                ],
+                "answer": 1,
+                "clue": "Ich möchte lieber einen Apfel. Wasser habe ich schon dabei.",
+                "pictures": [
+                  "💧",
+                  "🍎",
+                  "🧃"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Sport nach Feierabend",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-15/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Sport nach Feierabend. Schön, dass Sie da sind.\n\nModeration: Wie bist du zum Verein gekommen?\n\nFrau: Eine Freundin hat mich mitgenommen. Beim ersten Mal durfte ich kostenlos mitmachen.\n\nModeration: Wie oft trainierst du jetzt?\n\nFrau: Einmal in der Woche, am Donnerstag nach der Arbeit.\n\nModeration: Was brauchst du für den Kurs?\n\nFrau: Bequeme Schuhe. Einen Ball oder andere Geräte gibt der Verein aus.\n\nModeration: Was gefällt dir an der Gruppe?\n\nFrau: Viele sind Anfänger wie ich. Wir machen Pausen, wenn eine Person müde ist.\n\nModeration: Was willst du im Sommer machen?\n\nFrau: Ich möchte beim kleinen Turnier im Park mitspielen.",
+            "questions": [
+              {
+                "text": "Das erste Training hat nichts gekostet.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Eine Freundin hat mich mitgenommen. Beim ersten Mal durfte ich kostenlos mitmachen."
+              },
+              {
+                "text": "Sie trainiert zweimal pro Woche.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Einmal in der Woche, am Donnerstag nach der Arbeit."
+              },
+              {
+                "text": "Die Geräte bekommt man im Verein.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Bequeme Schuhe. Einen Ball oder andere Geräte gibt der Verein aus."
+              },
+              {
+                "text": "In der Gruppe gibt es keine Pausen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Viele sind Anfänger wie ich. Wir machen Pausen, wenn eine Person müde ist."
+              },
+              {
+                "text": "Sie möchte im Sommer an einem Turnier teilnehmen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Ich möchte beim kleinen Turnier im Park mitspielen."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 15 · Sprechen · Sport im Verein",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Sportart?\nKarte 2 · Training?\nKarte 3 · Freunde?\nKarte 4 · Sportplatz?",
+        "partnerQuestions": [
+          {
+            "text": "Welchen Sport magst du am liebsten?",
+            "audio": "exam/audio/goethe-a2-15/partner-1.mp3"
+          },
+          {
+            "text": "Wie kommst du zum Training?",
+            "audio": "exam/audio/goethe-a2-15/partner-2.mp3"
+          },
+          {
+            "text": "Was machst du nach einem Spiel?",
+            "audio": "exam/audio/goethe-a2-15/partner-3.mp3"
+          },
+          {
+            "text": "Spielst du lieber allein oder mit anderen?",
+            "audio": "exam/audio/goethe-a2-15/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nWelche Sportart gefällt dir? Wann hast du Training? Mit welchen Freunden spielst du? Wo ist euer Sportplatz?\n\nBeispielantworten auf die Partnerfragen:\nIch spiele am liebsten Fußball. Zum Training fahre ich mit dem Rad. Nach einem Spiel esse ich oft etwas mit dem Team. Ich spiele lieber mit anderen.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Erzählen Sie von Ihrem Sport. Sprechen Sie über diese Punkte:\n\n• Wo\n• Wann\n• Mit wem\n• Warum",
+        "model": "Ich spiele freitags nach der Arbeit Tennis. Wir treffen uns auf dem Platz hinter der Schule. Meine Nachbarin spielt meistens mit. Wir beginnen um sechs und bleiben etwa eine Stunde. Tennis macht mir Spaß, weil man sich bewegt und dabei gut unterhalten kann.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie ein Spiel mit Freunden. Wählen Sie Tag, Platz, Uhrzeit, Getränke und Ausrüstung.\n\nIhr Kalender\nSamstag · bis 16 Uhr Arbeit\nSonntag · ab 10 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Sonntag passt mir ab elf. Können wir auf dem Platz beim Park spielen? Wer bringt einen Ball und Getränke?",
+        "cueAudio": "exam/audio/goethe-a2-15/partner-5.mp3",
+        "model": "A: Sonntag um elf passt. Wollen wir den Platz am Park nehmen?\nB: Gern. Ich bringe den Ball.\nA: Dann bringe ich Wasser für alle.\nB: Sag bitte auch den anderen, dass wir uns vor dem Tor treffen.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 15 · Lesen · Sport im Verein",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Training ohne große Geräte\n\nDer Sportverein in Flurheim bietet im Sommer ein Training auf der Wiese an. Erwachsene können am Dienstag um sechs mitmachen. Der Trainer bringt kleine Bälle mit. Neue Teilnehmer brauchen nur bequeme Schuhe und Wasser. Wer am Dienstag arbeiten muss, kann am Donnerstag um sieben kommen. Am ersten Trainingstag waren acht Personen da, inzwischen kommen oft sechzehn. Deshalb gibt es jetzt zwei Gruppen mit unterschiedlichem Tempo. Am Ende trinken manche zusammen noch etwas im Vereinsheim. Wenn ein Gewitter kommt, findet das Training nicht draußen, sondern in der Halle statt.",
+        "questions": [
+          {
+            "text": "Wo ist das Training bei gutem Wetter?",
+            "options": [
+              "In der Schwimmhalle",
+              "Im Vereinsheim",
+              "Auf der Wiese"
+            ],
+            "answer": 2,
+            "clue": "Auf der Wiese."
+          },
+          {
+            "text": "Was brauchen neue Teilnehmer?",
+            "options": [
+              "Eine eigene Matte",
+              "Schuhe und Wasser",
+              "Einen großen Ball"
+            ],
+            "answer": 1,
+            "clue": "Schuhe und Wasser."
+          },
+          {
+            "text": "Wann gibt es einen zweiten Termin?",
+            "options": [
+              "Mittwoch um sechs",
+              "Freitag um acht",
+              "Donnerstag um sieben"
+            ],
+            "answer": 2,
+            "clue": "Donnerstag um sieben."
+          },
+          {
+            "text": "Warum gibt es jetzt zwei Gruppen?",
+            "options": [
+              "Der Trainer hat keine Bälle",
+              "Es kommen mehr Leute",
+              "Das Vereinsheim ist zu"
+            ],
+            "answer": 1,
+            "clue": "Es kommen mehr Leute."
+          },
+          {
+            "text": "Wo findet das Training bei Gewitter statt?",
+            "options": [
+              "In der Halle",
+              "Am See",
+              "Unter einem Baum"
+            ],
+            "answer": 0,
+            "clue": "In der Halle."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nHalle A\nBasketball; Anfänger am Montagabend\n\nHalle B\nTurnen für Kinder; Betreuung ab fünf Jahren\n\nPlatz C\nFußball; Bälle beim Platzwart leihen\n\nRaum D\nUmkleiden und Duschen; Spinde für Taschen\n\nHof E\nRadservice; Reifen und Bremsen prüfen",
+        "questions": [
+          {
+            "text": "Sie wollen montags nach der Arbeit Basketball lernen. Wohin gehen Sie?",
+            "options": [
+              "Halle B",
+              "Hof E",
+              "Halle A"
+            ],
+            "answer": 2,
+            "clue": "Halle A · Basketball; Anfänger am Montagabend."
+          },
+          {
+            "text": "Ihr sechsjähriges Kind möchte turnen. Wohin gehen Sie?",
+            "options": [
+              "Raum D",
+              "Platz C",
+              "Halle B"
+            ],
+            "answer": 2,
+            "clue": "Halle B · Turnen für Kinder; Betreuung ab fünf Jahren."
+          },
+          {
+            "text": "Sie möchten draußen Fußball spielen und haben keinen Ball. Wohin gehen Sie?",
+            "options": [
+              "Hof E",
+              "Platz C",
+              "Halle A"
+            ],
+            "answer": 1,
+            "clue": "Platz C · Fußball; Bälle beim Platzwart leihen."
+          },
+          {
+            "text": "Sie wollen nach dem Training duschen. Wohin gehen Sie?",
+            "options": [
+              "Raum D",
+              "Hof E",
+              "Halle A"
+            ],
+            "answer": 0,
+            "clue": "Raum D · Umkleiden und Duschen; Spinde für Taschen."
+          },
+          {
+            "text": "Die Bremse an Ihrem Rad funktioniert schlecht. Wohin gehen Sie?",
+            "options": [
+              "Hof E",
+              "Raum D",
+              "Platz C"
+            ],
+            "answer": 0,
+            "clue": "Hof E · Radservice; Reifen und Bremsen prüfen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Sarah, das Spiel am Sonntag ist jetzt auf dem Platz neben der Schule. Im Stadion steht noch ein Zelt vom Fest. Beginn ist wie geplant um elf. Sei bitte schon um halb elf da, damit wir zusammen üben können. Ich habe die roten Trikots für alle. Kannst du die Bälle mitbringen? Die liegen im Schrank im Raum neben der Umkleide. Nach dem Spiel essen wir mit dem anderen Team Pizza im Vereinsheim. Vielleicht kommt mein Bruder auch. Er arbeitet am Samstag und ist nur am Sonntag frei. Schreib mir, wenn du dich verspätest.\n\nBis dann\nLina",
+        "questions": [
+          {
+            "text": "Wo ist das Spiel jetzt?",
+            "options": [
+              "Im Vereinsheim",
+              "Im Stadion",
+              "Auf dem Platz neben der Schule"
+            ],
+            "answer": 2,
+            "clue": "Auf dem Platz neben der Schule."
+          },
+          {
+            "text": "Wann soll Sarah da sein?",
+            "options": [
+              "Um halb zwölf",
+              "Um halb elf",
+              "Um elf"
+            ],
+            "answer": 1,
+            "clue": "Um halb elf."
+          },
+          {
+            "text": "Was bringt Lina mit?",
+            "options": [
+              "Bälle",
+              "Trikots",
+              "Pizza"
+            ],
+            "answer": 1,
+            "clue": "Trikots."
+          },
+          {
+            "text": "Wo sind die Bälle?",
+            "options": [
+              "Am Platz hinter der Schule",
+              "Im Schrank bei der Umkleide",
+              "In Linas Auto"
+            ],
+            "answer": 1,
+            "clue": "Im Schrank bei der Umkleide."
+          },
+          {
+            "text": "Was machen die Teams nachher gemeinsam?",
+            "options": [
+              "Pizza essen",
+              "Rad fahren",
+              "Ein Zelt abbauen"
+            ],
+            "answer": 0,
+            "clue": "Pizza essen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Kinderwagen ausleihen\nDer Familienladen verleiht Kinderwagen stundenweise, auch samstags. Bitte Ausweis zeigen.\n\nB · Schuhe zum Ausprobieren\nBeim Test in unserer Sporthalle können Sie vor dem Kauf zwanzig Minuten in Sportschuhen laufen.\n\nC · Fußball im Hof\nAm Samstag ab elf können Kinder zwischen sieben und zehn mitspielen. Ein Ball liegt bereit.\n\nD · Training im Wasser\nMittwochs um 18 Uhr bewegen sich Erwachsene im flachen Wasser. Schwimmen ist nicht nötig.\n\nE · Buch für den Urlaub\nDie Touristeninfo verleiht Gästen eine Woche lang Romane. Ein Ausweis reicht.\n\nF · Tennis zum Testen\nDienstags Abendtraining für Erwachsene ohne Erfahrung. Schläger können kostenlos geliehen werden.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Ein Erwachsener möchte dienstags Tennis ausprobieren, ohne einen Schläger zu kaufen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 5,
+            "clue": "Tennis zum Testen · Dienstags Abendtraining für Erwachsene ohne Erfahrung. Schläger können kostenlos geliehen werden."
+          },
+          {
+            "text": "Ein achtjähriges Kind möchte samstags Fußball spielen und besitzt keinen Ball.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 2,
+            "clue": "Fußball im Hof · Am Samstag ab elf können Kinder zwischen sieben und zehn mitspielen. Ein Ball liegt bereit."
+          },
+          {
+            "text": "Jemand sucht am Mittwochabend Übungen im Wasser, kann aber nicht schwimmen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Training im Wasser · Mittwochs um 18 Uhr bewegen sich Erwachsene im flachen Wasser. Schwimmen ist nicht nötig."
+          },
+          {
+            "text": "Eine Familie möchte morgens um vier mitten im Sommer auf einem See Schlittschuhe ausleihen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Eine Besucherin möchte im Urlaub für sieben Tage einen Roman ausleihen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Buch für den Urlaub · Die Touristeninfo verleiht Gästen eine Woche lang Romane. Ein Ausweis reicht."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 15 · Schreiben · Sport im Verein",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Du kannst beim Sonntagsspiel nicht mitmachen. Schreib deinem Freund Leo.\n\n• Sag, warum du nicht spielst.\n• Sag, ob du zuschauen kannst.\n• Wünsche dem Team viel Erfolg.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Leo, ich kann Sonntag nicht mitspielen, weil mein Knie weh tut. Ich komme aber zum Zuschauen und bringe Wasser mit. Viel Erfolg für unser Team!",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie möchten ein Probetraining machen. Schreiben Sie Frau Wolf vom Verein.\n\n• Nennen Sie die Sportart.\n• Fragen Sie nach einem freien Termin.\n• Fragen Sie nach der passenden Kleidung.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Sehr geehrte Frau Wolf, ich möchte gerne Basketball ausprobieren. Kann ich am Montag beim Probetraining mitmachen? Brauche ich besondere Schuhe, oder reichen normale Sportschuhe? Vielen Dank und freundliche Grüße, Leo",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

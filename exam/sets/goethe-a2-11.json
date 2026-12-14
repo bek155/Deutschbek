@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 11 · Hören · Digital im Alltag",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-11/01.mp3",
+            "plays": 2,
+            "transcript": "Ihre alte Kundenkarte gilt bis Samstag. Die neue digitale Karte bekommen Sie ab Montag in der App. Wer kein Handy hat, kann im Büro eine Papierkarte abholen.",
+            "questions": [
+              {
+                "text": "Was kann man im Büro bekommen?",
+                "options": [
+                  "Eine Papierkarte",
+                  "Ein Handy",
+                  "Eine neue App"
+                ],
+                "answer": 0,
+                "clue": "Ihre alte Kundenkarte gilt bis Samstag. Die neue digitale Karte bekommen Sie ab Montag in der App. Wer kein Handy hat, kann im Büro eine Papierkarte abholen."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-11/02.mp3",
+            "plays": 2,
+            "transcript": "Die Einführung am Computer beginnt um halb zwei im großen Raum. Am Vormittag können Sie sich an der Rezeption anmelden. Bitte bringen Sie Ihren Ausweis mit.",
+            "questions": [
+              {
+                "text": "Wann beginnt die Einführung?",
+                "options": [
+                  "11.30 Uhr",
+                  "12.30 Uhr",
+                  "13.30 Uhr"
+                ],
+                "answer": 2,
+                "clue": "Die Einführung am Computer beginnt um halb zwei im großen Raum. Am Vormittag können Sie sich an der Rezeption anmelden. Bitte bringen Sie Ihren Ausweis mit."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-11/03.mp3",
+            "plays": 2,
+            "transcript": "Hier ist der Fotoservice. Ihre Bilder sind fertig. Sie können sie bis Freitag abholen. Am Samstag ist das Geschäft wegen einer Schulung zu.",
+            "questions": [
+              {
+                "text": "Bis wann kann man die Bilder abholen?",
+                "options": [
+                  "Bis Freitag",
+                  "Bis Sonntag",
+                  "Bis Samstag"
+                ],
+                "answer": 0,
+                "clue": "Hier ist der Fotoservice. Ihre Bilder sind fertig. Sie können sie bis Freitag abholen. Am Samstag ist das Geschäft wegen einer Schulung zu."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-11/04.mp3",
+            "plays": 2,
+            "transcript": "Wir haben in der Bibliothek Internet ohne Gebühr. Das Passwort steht am Eingang. Drucken kostet zehn Cent pro Seite. Bitte bezahlen Sie dafür an der Kasse.",
+            "questions": [
+              {
+                "text": "Was ist kostenlos?",
+                "options": [
+                  "Das Drucken",
+                  "Das Kopierpapier",
+                  "Das Internet"
+                ],
+                "answer": 2,
+                "clue": "Wir haben in der Bibliothek Internet ohne Gebühr. Das Passwort steht am Eingang. Drucken kostet zehn Cent pro Seite. Bitte bezahlen Sie dafür an der Kasse."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-11/05.mp3",
+            "plays": 2,
+            "transcript": "Hallo Mika, ich konnte deine Nachricht nicht hören. Mein Lautsprecher ist kaputt. Schick mir die Adresse bitte als Text.",
+            "questions": [
+              {
+                "text": "Was soll Mika schicken?",
+                "options": [
+                  "Die Adresse als Text",
+                  "Eine neue Sprachnachricht",
+                  "Ein Bild vom Lautsprecher"
+                ],
+                "answer": 0,
+                "clue": "Hallo Mika, ich konnte deine Nachricht nicht hören. Mein Lautsprecher ist kaputt. Schick mir die Adresse bitte als Text."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-11/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht um material für einen kleinen Digitalkurs.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Montag hole ich den Computer aus dem Büro.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Am Dienstag bringt Petra eine Computermaus.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Für Mittwoch brauchen wir Kopfhörer für das Video.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Donnerstag drucken wir alle Formulare mit dem neuen Drucker.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Am Freitag kaufe ich Batterien für das alte Aufnahmegerät.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Eine Wanderung",
+                  "B · Ein Computer",
+                  "C · Eine Sporthose",
+                  "D · Kopfhörer",
+                  "E · Eine Batterie",
+                  "F · Eine Computermaus",
+                  "G · Ein Drucker",
+                  "H · Käse",
+                  "I · Ein Hut"
+                ],
+                "answer": 1,
+                "clue": "Montag hole ich den Computer aus dem Büro.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Eine Wanderung",
+                  "B · Ein Computer",
+                  "C · Eine Sporthose",
+                  "D · Kopfhörer",
+                  "E · Eine Batterie",
+                  "F · Eine Computermaus",
+                  "G · Ein Drucker",
+                  "H · Käse",
+                  "I · Ein Hut"
+                ],
+                "answer": 5,
+                "clue": "Am Dienstag bringt Petra eine Computermaus.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Eine Wanderung",
+                  "B · Ein Computer",
+                  "C · Eine Sporthose",
+                  "D · Kopfhörer",
+                  "E · Eine Batterie",
+                  "F · Eine Computermaus",
+                  "G · Ein Drucker",
+                  "H · Käse",
+                  "I · Ein Hut"
+                ],
+                "answer": 3,
+                "clue": "Für Mittwoch brauchen wir Kopfhörer für das Video.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Eine Wanderung",
+                  "B · Ein Computer",
+                  "C · Eine Sporthose",
+                  "D · Kopfhörer",
+                  "E · Eine Batterie",
+                  "F · Eine Computermaus",
+                  "G · Ein Drucker",
+                  "H · Käse",
+                  "I · Ein Hut"
+                ],
+                "answer": 6,
+                "clue": "Donnerstag drucken wir alle Formulare mit dem neuen Drucker.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Eine Wanderung",
+                  "B · Ein Computer",
+                  "C · Eine Sporthose",
+                  "D · Kopfhörer",
+                  "E · Eine Batterie",
+                  "F · Eine Computermaus",
+                  "G · Ein Drucker",
+                  "H · Käse",
+                  "I · Ein Hut"
+                ],
+                "answer": 4,
+                "clue": "Am Freitag kaufe ich Batterien für das alte Aufnahmegerät.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🥾",
+            "label": "Eine Wanderung"
+          },
+          {
+            "letter": "B",
+            "icon": "💻",
+            "label": "Ein Computer"
+          },
+          {
+            "letter": "C",
+            "icon": "🩳",
+            "label": "Eine Sporthose"
+          },
+          {
+            "letter": "D",
+            "icon": "🎧",
+            "label": "Kopfhörer"
+          },
+          {
+            "letter": "E",
+            "icon": "🔋",
+            "label": "Eine Batterie"
+          },
+          {
+            "letter": "F",
+            "icon": "🖱️",
+            "label": "Eine Computermaus"
+          },
+          {
+            "letter": "G",
+            "icon": "🖨️",
+            "label": "Ein Drucker"
+          },
+          {
+            "letter": "H",
+            "icon": "🧀",
+            "label": "Käse"
+          },
+          {
+            "letter": "I",
+            "icon": "👒",
+            "label": "Ein Hut"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-11/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Machst du ein Foto von dem Plan?\n\nMann: Mein Handy hat keinen Strom. Ich zeichne den Plan schnell mit dem Stift auf Papier.",
+            "questions": [
+              {
+                "text": "Womit zeichnet sie den Plan?",
+                "options": [
+                  "Ein Stift",
+                  "Ein Handy",
+                  "Ein Fotoapparat"
+                ],
+                "answer": 0,
+                "clue": "Mein Handy hat keinen Strom. Ich zeichne den Plan schnell mit dem Stift auf Papier.",
+                "pictures": [
+                  "🖊️",
+                  "📱",
+                  "📷"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-11/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Womit hörst du morgens die Nachrichten?\n\nMann: Früher habe ich das Radio angemacht. Jetzt höre ich sie mit Kopfhörern auf dem Weg.",
+            "questions": [
+              {
+                "text": "Was trägt er morgens zum Hören?",
+                "options": [
+                  "Ein Fernseher",
+                  "Ein Radio",
+                  "Kopfhörer"
+                ],
+                "answer": 2,
+                "clue": "Früher habe ich das Radio angemacht. Jetzt höre ich sie mit Kopfhörern auf dem Weg.",
+                "pictures": [
+                  "📺",
+                  "📻",
+                  "🎧"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-11/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Kann man hier Fotos drucken?\n\nMann: Der Drucker ist im Raum gegenüber. In diesem Raum steht der Computer für die Kurse.",
+            "questions": [
+              {
+                "text": "Welches Gerät steht gegenüber?",
+                "options": [
+                  "Ein Drucker",
+                  "Ein Computer",
+                  "Ein Fotoapparat"
+                ],
+                "answer": 0,
+                "clue": "Der Drucker ist im Raum gegenüber. In diesem Raum steht der Computer für die Kurse.",
+                "pictures": [
+                  "🖨️",
+                  "💻",
+                  "📷"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-11/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Hat sich dein Vater ein neues Handy gekauft?\n\nMann: Nein, sein Handy geht noch. Er hat sich nur eine Brille für den Bildschirm gekauft.",
+            "questions": [
+              {
+                "text": "Was hat der Vater gekauft?",
+                "options": [
+                  "Ein Handy",
+                  "Ein Computer",
+                  "Eine Brille"
+                ],
+                "answer": 2,
+                "clue": "Nein, sein Handy geht noch. Er hat sich nur eine Brille für den Bildschirm gekauft.",
+                "pictures": [
+                  "📱",
+                  "💻",
+                  "👓"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-11/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Soll ich dir die Karten für das Museum schicken?\n\nMann: Nein, ich habe sie auf dem Handy. Schick mir lieber ein Foto vom Eingang.",
+            "questions": [
+              {
+                "text": "Was soll die Frau schicken?",
+                "options": [
+                  "Ein Stadtplan",
+                  "Fotos",
+                  "Fahrkarten"
+                ],
+                "answer": 1,
+                "clue": "Nein, ich habe sie auf dem Handy. Schick mir lieber ein Foto vom Eingang.",
+                "pictures": [
+                  "🗺️",
+                  "🖼️",
+                  "🎫"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Hilfe am Computer",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-11/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Hilfe am Computer. Schön, dass Sie da sind.\n\nModeration: Für wen ist Ihr offener Computerraum?\n\nFrau: Für alle ab sechzehn Jahren. Vorkenntnisse braucht man nicht.\n\nModeration: Wann ist der Raum geöffnet?\n\nFrau: Dienstag und Freitag, jeweils von drei bis sechs. Montags gibt es einen Kurs nur für Schulen.\n\nModeration: Was üben die Besucher oft?\n\nFrau: Viele wollen ein Formular ausfüllen. Andere möchten Fotos als E-Mail senden.\n\nModeration: Brauchen Besucher einen eigenen Computer?\n\nFrau: Nein, es gibt hier sechs Geräte. Wenn alle besetzt sind, warten neue Besucher im Flur.\n\nModeration: Wie viel kostet die Beratung?\n\nFrau: Sie ist kostenlos. Nur für Ausdrucke bezahlt man einen kleinen Betrag.",
+            "questions": [
+              {
+                "text": "Nur Personen mit Erfahrung dürfen kommen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Für alle ab sechzehn Jahren. Vorkenntnisse braucht man nicht."
+              },
+              {
+                "text": "Freitags ist der Raum ab 15 Uhr geöffnet.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Dienstag und Freitag, jeweils von drei bis sechs. Montags gibt es einen Kurs nur für Schulen."
+              },
+              {
+                "text": "Beim Ausfüllen von Formularen bekommen Besucher Hilfe.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Viele wollen ein Formular ausfüllen. Andere möchten Fotos als E-Mail senden."
+              },
+              {
+                "text": "Besucher müssen ihren eigenen Computer mitbringen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Nein, es gibt hier sechs Geräte. Wenn alle besetzt sind, warten neue Besucher im Flur."
+              },
+              {
+                "text": "Die Beratung kostet nichts.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Sie ist kostenlos. Nur für Ausdrucke bezahlt man einen kleinen Betrag."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 11 · Sprechen · Digital im Alltag",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Handy?\nKarte 2 · E-Mail?\nKarte 3 · Fotos?\nKarte 4 · Internet?",
+        "partnerQuestions": [
+          {
+            "text": "Wofür benutzt du dein Handy?",
+            "audio": "exam/audio/goethe-a2-11/partner-1.mp3"
+          },
+          {
+            "text": "Wann schreibst du lieber eine E-Mail?",
+            "audio": "exam/audio/goethe-a2-11/partner-2.mp3"
+          },
+          {
+            "text": "Hörst du Radio am Computer?",
+            "audio": "exam/audio/goethe-a2-11/partner-3.mp3"
+          },
+          {
+            "text": "Wie findest du neue Adressen im Internet?",
+            "audio": "exam/audio/goethe-a2-11/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nHast du ein Handy? Schreibst du oft E-Mails? Wie machst du Fotos? Was machst du im Internet?\n\nBeispielantworten auf die Partnerfragen:\nIch benutze mein Handy für kleine Karten und Nachrichten. Lange Texte schicke ich per E-Mail. Am Computer höre ich selten Radio. Ich suche neue Adressen mit einem Stadtplan im Internet.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Wie helfen Ihnen Geräte im Alltag? Sprechen Sie über diese Punkte:\n\n• Morgens\n• Unterwegs\n• Zu Hause\n• Probleme",
+        "model": "Morgens sehe ich auf dem Handy nach dem Wetter. Wenn ich unterwegs bin, suche ich dort eine Busverbindung. Zu Hause schreibe ich am Computer E-Mails. Wenn mein Handy keinen Strom hat, benutze ich manchmal einen Fahrplan aus Papier.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie gemeinsam einen Besuch im Computerraum. Wählen Sie Uhrzeit, Aufgaben, Geräte und Material.\n\nIhr Kalender\nDienstag · bis 17 Uhr Arbeit\nMittwoch · ab 16 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Mittwoch ab halb fünf passt mir. Sollen wir die Computer in der Bibliothek nutzen? Ich kann die Anleitung ausdrucken.",
+        "cueAudio": "exam/audio/goethe-a2-11/partner-5.mp3",
+        "model": "A: Am Mittwoch um halb fünf kann ich.\nB: Dann treffen wir uns in der Bücherei.\nA: Ich möchte ein Formular drucken und Fotos verschicken.\nB: Ich bringe die Anleitung. Dort gibt es Computer, du brauchst nur deinen USB-Stick.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 11 · Lesen · Digital im Alltag",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Computer für Anfänger\n\nIn der Stadtbücherei gibt es seit April einen kostenlosen Computerraum. Man kann dort E-Mails schreiben und Fahrpläne suchen. Wer noch nie am Computer gearbeitet hat, bekommt am Mittwoch Hilfe. Die Mitarbeiterin zeigt zuerst, wie man die Maus benutzt. Ein Mann aus der Gruppe möchte danach Fotos an seine Enkel schicken. Eine Frau braucht Hilfe bei einem Formular. Beide können nächste Woche wiederkommen. Der Raum ist auch freitags offen, dann arbeitet aber jeder allein. Papier zum Ausdrucken muss man am Empfang holen. Pro Person dürfen nur zehn Seiten gedruckt werden.",
+        "questions": [
+          {
+            "text": "Seit wann gibt es den Raum?",
+            "options": [
+              "Seit April",
+              "Seit Februar",
+              "Seit Freitag"
+            ],
+            "answer": 0,
+            "clue": "Seit April."
+          },
+          {
+            "text": "Wann bekommt man Hilfe als Anfänger?",
+            "options": [
+              "Am Mittwoch",
+              "Am Freitag",
+              "An jedem Tag"
+            ],
+            "answer": 0,
+            "clue": "Am Mittwoch."
+          },
+          {
+            "text": "Was möchte der Mann machen?",
+            "options": [
+              "Fotos an seine Enkel schicken",
+              "Eine Maus kaufen",
+              "Seinen Fahrplan drucken"
+            ],
+            "answer": 0,
+            "clue": "Fotos an seine Enkel schicken."
+          },
+          {
+            "text": "Wo bekommt man Papier?",
+            "options": [
+              "Bei der Frau aus dem Kurs",
+              "Im Computerraum im Schrank",
+              "Am Empfang"
+            ],
+            "answer": 2,
+            "clue": "Am Empfang."
+          },
+          {
+            "text": "Wie viele Seiten sind pro Person erlaubt?",
+            "options": [
+              "Höchstens zehn",
+              "Genau zwanzig",
+              "So viele man möchte"
+            ],
+            "answer": 0,
+            "clue": "Höchstens zehn."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nSchalter A\nGeräte ausleihen; Tablets für bis zu zwei Stunden\n\nSchalter B\nHilfe mit E-Mails; Termin am Donnerstag\n\nRaum 8\nDrucken; schwarz-weiße Kopien und Formulare\n\nRaum 9\nPassfotos; Fotos von der Kamera speichern\n\nRaum 10\nVideoanrufe; Kopfhörer und Kamera vorhanden",
+        "questions": [
+          {
+            "text": "Sie möchten ein Tablet leihen. Wohin gehen Sie?",
+            "options": [
+              "Schalter A",
+              "Raum 10",
+              "Raum 9"
+            ],
+            "answer": 0,
+            "clue": "Schalter A · Geräte ausleihen; Tablets für bis zu zwei Stunden."
+          },
+          {
+            "text": "Sie können eine Datei nicht per E-Mail schicken. Wohin gehen Sie?",
+            "options": [
+              "Raum 10",
+              "Schalter B",
+              "Raum 9"
+            ],
+            "answer": 1,
+            "clue": "Schalter B · Hilfe mit E-Mails; Termin am Donnerstag."
+          },
+          {
+            "text": "Sie möchten ein Formular ausdrucken. Wohin gehen Sie?",
+            "options": [
+              "Raum 8",
+              "Schalter B",
+              "Raum 10"
+            ],
+            "answer": 0,
+            "clue": "Raum 8 · Drucken; schwarz-weiße Kopien und Formulare."
+          },
+          {
+            "text": "Sie brauchen ein neues Bild für Ihren Ausweis. Wohin gehen Sie?",
+            "options": [
+              "Raum 8",
+              "Raum 9",
+              "Schalter B"
+            ],
+            "answer": 1,
+            "clue": "Raum 9 · Passfotos; Fotos von der Kamera speichern."
+          },
+          {
+            "text": "Sie möchten mit einer Person per Video sprechen. Wohin gehen Sie?",
+            "options": [
+              "Schalter B",
+              "Raum 8",
+              "Raum 10"
+            ],
+            "answer": 2,
+            "clue": "Raum 10 · Videoanrufe; Kopfhörer und Kamera vorhanden."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Jakob,\n\nich habe für morgen einen Termin im Computerraum gebucht. Wir können dort endlich die Urlaubsfotos ansehen. Der Raum ist in der Bücherei oben neben der Treppe. Bring deine Zugangskarte mit, sonst geht die Tür nicht auf. Mein Gerät ist nach der Reparatur noch im Laden. Wir können aber einen Computer dort benutzen. Ich habe die Bilder auf einem kleinen USB-Stick. Treffen wir uns um drei am Eingang? Wenn ich verspätet bin, warte bitte im Café. Der Termin ist bis halb fünf. Danach muss ich meine Tochter von der Schule holen.\n\nBis morgen\nIpek",
+        "questions": [
+          {
+            "text": "Was wollen die beiden ansehen?",
+            "options": [
+              "Urlaubsfotos",
+              "Einen Film",
+              "Ein neues Formular"
+            ],
+            "answer": 0,
+            "clue": "Urlaubsfotos."
+          },
+          {
+            "text": "Was soll Jakob für die Tür mitnehmen?",
+            "options": [
+              "Einen Schlüssel aus dem Laden",
+              "Seine Zugangskarte",
+              "Einen USB-Stick"
+            ],
+            "answer": 1,
+            "clue": "Seine Zugangskarte."
+          },
+          {
+            "text": "Warum bringt Ipek ihr Gerät nicht?",
+            "options": [
+              "Sie hat es verkauft",
+              "Es ist noch im Laden",
+              "Es gehört ihrer Tochter"
+            ],
+            "answer": 1,
+            "clue": "Es ist noch im Laden."
+          },
+          {
+            "text": "Wann möchte sie sich treffen?",
+            "options": [
+              "Um drei",
+              "Um zwei",
+              "Um halb fünf"
+            ],
+            "answer": 0,
+            "clue": "Um drei."
+          },
+          {
+            "text": "Was muss sie nach dem Termin machen?",
+            "options": [
+              "Ihre Tochter abholen",
+              "Ein Foto ausdrucken",
+              "In die Reparaturwerkstatt gehen"
+            ],
+            "answer": 0,
+            "clue": "Ihre Tochter abholen."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Wolle zu verschenken\nIm Handarbeitsraum liegen Wollreste kostenlos für Besucher bereit. Öffnung am Donnerstag.\n\nB · Computerraum ohne Gerät\nAm Freitag sind Computer und Drucker für neue Besucher ab 15 Uhr frei. Bitte Ausweis zeigen.\n\nC · Tee aus dem Garten\nAm Sonntag erklären wir im Park, wie aus frischen Kräutern Tee gemacht wird.\n\nD · Früh am Sportbecken\nDienstags öffnet das Becken schon um sechs Uhr. Eine normale Eintrittskarte reicht.\n\nE · Fotos per E-Mail\nMontags zeigen wir im Kurs, wie man mehrere Fotos per E-Mail verschickt. Geräte gibt es im Raum.\n\nF · Batterien richtig abgeben\nIm Laden am Ring steht eine Box für alte Batterien. Der Laden hat auch am Samstag offen.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Eine Person sucht donnerstags kostenlose Wolle für ein kleines Handarbeitsprojekt.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 0,
+            "clue": "Wolle zu verschenken · Im Handarbeitsraum liegen Wollreste kostenlos für Besucher bereit. Öffnung am Donnerstag."
+          },
+          {
+            "text": "Eine Kundin möchte für eine Nacht einen großen Kühlschrank ausleihen, der per Video bedient werden kann.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Eine Rentnerin möchte montags lernen, Bilder als E-Mail zu schicken.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Fotos per E-Mail · Montags zeigen wir im Kurs, wie man mehrere Fotos per E-Mail verschickt. Geräte gibt es im Raum."
+          },
+          {
+            "text": "Eine Person ohne eigenen Computer will am Freitag nachmittags ein Dokument drucken.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 1,
+            "clue": "Computerraum ohne Gerät · Am Freitag sind Computer und Drucker für neue Besucher ab 15 Uhr frei. Bitte Ausweis zeigen."
+          },
+          {
+            "text": "Ein Frühaufsteher möchte am Dienstag vor sieben schwimmen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 3,
+            "clue": "Früh am Sportbecken · Dienstags öffnet das Becken schon um sechs Uhr. Eine normale Eintrittskarte reicht."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 11 · Schreiben · Digital im Alltag",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Deine Freundin Ana kann die Fotos nicht öffnen. Schreib ihr.\n\n• Sag, was du noch einmal schickst.\n• Frag nach ihrer E-Mail-Adresse.\n• Biete Hilfe an.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Ana, ich schicke dir die Fotos noch einmal als kleine Dateien. Welche E-Mail-Adresse benutzt du jetzt? Wenn es nicht klappt, können wir später telefonieren.",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie möchten Hilfe beim Drucken. Schreiben Sie Herrn Ernst von der Stadtbibliothek.\n\n• Nennen Sie das Dokument.\n• Beschreiben Sie kurz das Problem.\n• Fragen Sie nach einem Termin.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Sehr geehrter Herr Ernst, ich möchte ein Formular auf meinem Handy ausdrucken. Leider kann ich es nicht mit dem Drucker verbinden. Kann mir am Dienstagvormittag jemand in der Bibliothek helfen? Vielen Dank und freundliche Grüße",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}

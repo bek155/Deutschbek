@@ -1,0 +1,766 @@
+{
+  "hoeren": {
+    "title": "A2 · Übungssatz 10 · Hören · Kultur erleben",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Durchsagen und Nachrichten",
+        "instruction": "Sie hören fünf kurze Texte jeweils zweimal. Wählen Sie A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-10/01.mp3",
+            "plays": 2,
+            "transcript": "Der Film mit Untertiteln beginnt im Kino Zwei um siebzehn Uhr. Im Kino Eins läuft derselbe Film ohne Untertitel erst um neunzehn Uhr.",
+            "questions": [
+              {
+                "text": "Wo läuft die Vorstellung mit Untertiteln?",
+                "options": [
+                  "Im Freiluftkino",
+                  "Im Kino Zwei",
+                  "Im Kino Eins"
+                ],
+                "answer": 1,
+                "clue": "Der Film mit Untertiteln beginnt im Kino Zwei um siebzehn Uhr. Im Kino Eins läuft derselbe Film ohne Untertitel erst um neunzehn Uhr."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-10/02.mp3",
+            "plays": 2,
+            "transcript": "Heute kostet der Eintritt ins Museum nichts. Wer eine Führung möchte, meldet sich vor der Kasse an. Sie beginnt am Bild mit dem roten Boot.",
+            "questions": [
+              {
+                "text": "Was ist heute kostenlos?",
+                "options": [
+                  "Die Getränke an der Kasse",
+                  "Das rote Boot",
+                  "Der Eintritt"
+                ],
+                "answer": 2,
+                "clue": "Heute kostet der Eintritt ins Museum nichts. Wer eine Führung möchte, meldet sich vor der Kasse an. Sie beginnt am Bild mit dem roten Boot."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-10/03.mp3",
+            "plays": 2,
+            "transcript": "Das Konzert am Sonntag findet trotz leichten Regens auf dem Marktplatz statt. Bitte bringen Sie eine Jacke mit. In der Aula wird nur bei Gewitter gespielt.",
+            "questions": [
+              {
+                "text": "Wo findet das Konzert bei leichtem Regen statt?",
+                "options": [
+                  "In der Aula",
+                  "Auf dem Marktplatz",
+                  "Im Café"
+                ],
+                "answer": 1,
+                "clue": "Das Konzert am Sonntag findet trotz leichten Regens auf dem Marktplatz statt. Bitte bringen Sie eine Jacke mit. In der Aula wird nur bei Gewitter gespielt."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-10/04.mp3",
+            "plays": 2,
+            "transcript": "Hallo Feli, ich habe die Karten für Samstag online bezahlt. Warte bitte am rechten Eingang. Den Papierausdruck musst du nicht mitbringen.",
+            "questions": [
+              {
+                "text": "Wo soll Feli warten?",
+                "options": [
+                  "Am rechten Eingang",
+                  "Im Kartenbüro",
+                  "Auf dem Parkplatz"
+                ],
+                "answer": 0,
+                "clue": "Hallo Feli, ich habe die Karten für Samstag online bezahlt. Warte bitte am rechten Eingang. Den Papierausdruck musst du nicht mitbringen."
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-10/05.mp3",
+            "plays": 2,
+            "transcript": "Die Probe für den Chor verschiebt sich von Montag auf Dienstag. Beginn ist wie immer um sieben Uhr. Wir benutzen den Raum links im Erdgeschoss.",
+            "questions": [
+              {
+                "text": "An welchem Tag probt der Chor?",
+                "options": [
+                  "Montag",
+                  "Dienstag",
+                  "Mittwoch"
+                ],
+                "answer": 1,
+                "clue": "Die Probe für den Chor verschiebt sich von Montag auf Dienstag. Beginn ist wie immer um sieben Uhr. Wir benutzen den Raum links im Erdgeschoss."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Pläne für die Woche",
+        "instruction": "Sie hören ein Gespräch einmal. Welche Aktivität passt zu welchem Tag? Wählen Sie fünf verschiedene Buchstaben.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-10/06.mp3",
+            "plays": 1,
+            "transcript": "Mann: Lass uns kurz über die Woche sprechen. Es geht darum, was die Gruppe für den Auftritt braucht.\n\nMann: Womit fangen wir am Montag an?\n\nFrau: Am Montag bekommen wir die Musik vom Kursleiter.\n\nMann: Gut. Was steht für Dienstag im Plan?\n\nFrau: Am Dienstag leiht uns Rosa ihre Gitarre für die Probe.\n\nMann: Und was machen wir in der Mitte der Woche?\n\nFrau: Mittwoch kommt das Mikrofon aus dem Jugendhaus.\n\nMann: Was ist am Donnerstag wichtig?\n\nFrau: Für Donnerstag bringt Eli einen gelben Schal für ihre Rolle.\n\nMann: Was fehlt dann noch am Freitag?\n\nFrau: Am Freitag fotografieren wir den Auftritt mit meiner Kamera.",
+            "questions": [
+              {
+                "text": "Montag – was ist geplant?",
+                "options": [
+                  "A · Kirschen",
+                  "B · Ein Schal",
+                  "C · Eine Gitarre",
+                  "D · Ein Fotoapparat",
+                  "E · Eine Gabel",
+                  "F · Ein Mikrofon",
+                  "G · Ein Bus",
+                  "H · Ein Sandwich",
+                  "I · Ein Konzert"
+                ],
+                "answer": 8,
+                "clue": "Am Montag bekommen wir die Musik vom Kursleiter.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Dienstag – was ist geplant?",
+                "options": [
+                  "A · Kirschen",
+                  "B · Ein Schal",
+                  "C · Eine Gitarre",
+                  "D · Ein Fotoapparat",
+                  "E · Eine Gabel",
+                  "F · Ein Mikrofon",
+                  "G · Ein Bus",
+                  "H · Ein Sandwich",
+                  "I · Ein Konzert"
+                ],
+                "answer": 2,
+                "clue": "Am Dienstag leiht uns Rosa ihre Gitarre für die Probe.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Mittwoch – was ist geplant?",
+                "options": [
+                  "A · Kirschen",
+                  "B · Ein Schal",
+                  "C · Eine Gitarre",
+                  "D · Ein Fotoapparat",
+                  "E · Eine Gabel",
+                  "F · Ein Mikrofon",
+                  "G · Ein Bus",
+                  "H · Ein Sandwich",
+                  "I · Ein Konzert"
+                ],
+                "answer": 5,
+                "clue": "Mittwoch kommt das Mikrofon aus dem Jugendhaus.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Donnerstag – was ist geplant?",
+                "options": [
+                  "A · Kirschen",
+                  "B · Ein Schal",
+                  "C · Eine Gitarre",
+                  "D · Ein Fotoapparat",
+                  "E · Eine Gabel",
+                  "F · Ein Mikrofon",
+                  "G · Ein Bus",
+                  "H · Ein Sandwich",
+                  "I · Ein Konzert"
+                ],
+                "answer": 1,
+                "clue": "Für Donnerstag bringt Eli einen gelben Schal für ihre Rolle.",
+                "dropdown": true,
+                "unique": true
+              },
+              {
+                "text": "Freitag – was ist geplant?",
+                "options": [
+                  "A · Kirschen",
+                  "B · Ein Schal",
+                  "C · Eine Gitarre",
+                  "D · Ein Fotoapparat",
+                  "E · Eine Gabel",
+                  "F · Ein Mikrofon",
+                  "G · Ein Bus",
+                  "H · Ein Sandwich",
+                  "I · Ein Konzert"
+                ],
+                "answer": 3,
+                "clue": "Am Freitag fotografieren wir den Auftritt mit meiner Kamera.",
+                "dropdown": true,
+                "unique": true
+              }
+            ]
+          }
+        ],
+        "visualBank": [
+          {
+            "letter": "A",
+            "icon": "🍒",
+            "label": "Kirschen"
+          },
+          {
+            "letter": "B",
+            "icon": "🧣",
+            "label": "Ein Schal"
+          },
+          {
+            "letter": "C",
+            "icon": "🎸",
+            "label": "Eine Gitarre"
+          },
+          {
+            "letter": "D",
+            "icon": "📷",
+            "label": "Ein Fotoapparat"
+          },
+          {
+            "letter": "E",
+            "icon": "🍴",
+            "label": "Eine Gabel"
+          },
+          {
+            "letter": "F",
+            "icon": "🎙️",
+            "label": "Ein Mikrofon"
+          },
+          {
+            "letter": "G",
+            "icon": "🚌",
+            "label": "Ein Bus"
+          },
+          {
+            "letter": "H",
+            "icon": "🥪",
+            "label": "Ein Sandwich"
+          },
+          {
+            "letter": "I",
+            "icon": "🎶",
+            "label": "Ein Konzert"
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Kurze Gespräche",
+        "instruction": "Sie hören fünf kurze Gespräche jeweils einmal. Wählen Sie Bild A, B oder C.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-10/07.mp3",
+            "plays": 1,
+            "transcript": "Frau: Wollen wir morgen singen oder einen Film sehen?\n\nMann: Der Film beginnt zu spät. Gehen wir zum Konzert. Dort spielt eine Gruppe aus der Schule.",
+            "questions": [
+              {
+                "text": "Wohin gehen die beiden?",
+                "options": [
+                  "Ein Museum",
+                  "Ein Konzert",
+                  "Ein Kino"
+                ],
+                "answer": 1,
+                "clue": "Der Film beginnt zu spät. Gehen wir zum Konzert. Dort spielt eine Gruppe aus der Schule.",
+                "pictures": [
+                  "🏛️",
+                  "🎶",
+                  "🎬"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-10/08.mp3",
+            "plays": 1,
+            "transcript": "Frau: Bastelst du eine Karte für die Aufführung?\n\nMann: Die Karte ist fertig. Heute male ich mit diesem Pinsel das Plakat.",
+            "questions": [
+              {
+                "text": "Was benutzt sie gerade?",
+                "options": [
+                  "Ein Pinsel",
+                  "Eine Karte",
+                  "Eine Schere"
+                ],
+                "answer": 0,
+                "clue": "Die Karte ist fertig. Heute male ich mit diesem Pinsel das Plakat.",
+                "pictures": [
+                  "🖌️",
+                  "✉️",
+                  "✂️"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-10/09.mp3",
+            "plays": 1,
+            "transcript": "Frau: Soll ich die Eintrittskarte auf Papier drucken?\n\nMann: Das brauchst du nicht. Ich zeige den Code auf meinem Handy.",
+            "questions": [
+              {
+                "text": "Was zeigt er am Eingang vor?",
+                "options": [
+                  "Ein Handy",
+                  "Papier",
+                  "Eine Armbanduhr"
+                ],
+                "answer": 0,
+                "clue": "Das brauchst du nicht. Ich zeige den Code auf meinem Handy.",
+                "pictures": [
+                  "📱",
+                  "📄",
+                  "⌚"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-10/10.mp3",
+            "plays": 1,
+            "transcript": "Frau: Wie kommt Ida zum Theater?\n\nMann: Sie fährt mit dem Bus. Das Rad lässt sie wegen des Regens zu Hause.",
+            "questions": [
+              {
+                "text": "Womit kommt Ida?",
+                "options": [
+                  "Ein Fahrrad",
+                  "Ein Taxi",
+                  "Ein Bus"
+                ],
+                "answer": 2,
+                "clue": "Sie fährt mit dem Bus. Das Rad lässt sie wegen des Regens zu Hause.",
+                "pictures": [
+                  "🚲",
+                  "🚕",
+                  "🚌"
+                ]
+              }
+            ]
+          },
+          {
+            "audio": "exam/audio/goethe-a2-10/11.mp3",
+            "plays": 1,
+            "transcript": "Frau: Da vorne sind nur noch Stühle ohne Lehne. Ist das für dich bequem?\n\nMann: Nein, ich setze mich lieber auf die Bank im Hof und höre von dort zu.",
+            "questions": [
+              {
+                "text": "Wo wartet die Person?",
+                "options": [
+                  "Ein Stuhl",
+                  "Draußen im Hof",
+                  "Der Schreibtisch"
+                ],
+                "answer": 1,
+                "clue": "Nein, ich setze mich lieber auf die Bank im Hof und höre von dort zu.",
+                "pictures": [
+                  "🪑",
+                  "🏞️",
+                  "🖥️"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Ein kleines Kino",
+        "instruction": "Sie hören das Interview zweimal. Wählen Sie Ja oder Nein.",
+        "tracks": [
+          {
+            "audio": "exam/audio/goethe-a2-10/12.mp3",
+            "plays": 2,
+            "transcript": "Moderation: Willkommen im Radio. Unser Thema heute: Ein kleines Kino. Schön, dass Sie da sind.\n\nModeration: Wie groß ist Ihr Kino?\n\nFrau: Wir haben einen Saal mit fünfundvierzig Plätzen. Einen zweiten Saal brauchen wir nicht.\n\nModeration: Wann zeigen Sie Filme?\n\nFrau: Jeden Abend außer Montag. Montags machen wir sauber und prüfen die Technik.\n\nModeration: Wie kauft man Karten?\n\nFrau: Online oder an der Kasse. Die meisten kaufen ihre Karte erst kurz vor dem Film.\n\nModeration: Gibt es auch Filme am Nachmittag?\n\nFrau: Ja, samstags zeigen wir um drei oft einen Film für Kinder.\n\nModeration: Was wünschen Sie sich?\n\nFrau: Ich möchte nächstes Jahr ein Fest für Nachbarn organisieren.",
+            "questions": [
+              {
+                "text": "Das Kino hat zwei Säle.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Wir haben einen Saal mit fünfundvierzig Plätzen. Einen zweiten Saal brauchen wir nicht."
+              },
+              {
+                "text": "Am Montag laufen dort keine Filme.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Jeden Abend außer Montag. Montags machen wir sauber und prüfen die Technik."
+              },
+              {
+                "text": "Alle Besucher müssen online bezahlen.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 1,
+                "clue": "Online oder an der Kasse. Die meisten kaufen ihre Karte erst kurz vor dem Film."
+              },
+              {
+                "text": "Samstags gibt es manchmal einen Kinderfilm um 15 Uhr.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Ja, samstags zeigen wir um drei oft einen Film für Kinder."
+              },
+              {
+                "text": "Für nächstes Jahr ist ein Nachbarschaftsfest geplant.",
+                "options": [
+                  "Ja",
+                  "Nein"
+                ],
+                "answer": 0,
+                "clue": "Ich möchte nächstes Jahr ein Fest für Nachbarn organisieren."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sprechen": {
+    "title": "A2 · Übungssatz 10 · Sprechen · Kultur erleben",
+    "format": "goethe-a2",
+    "mins": 15,
+    "prep": 0,
+    "tasks": [
+      {
+        "title": "Teil 1 · Fragen zur Person",
+        "prompt": "Stellen Sie zu jeder Karte eine passende Frage. Beantworten Sie dann die vier Fragen Ihres Partners oder Ihrer Partnerin. Wenn Sie allein üben, hören Sie die Fragen einzeln an und antworten Sie laut.\n\nKarte 1 · Kino?\nKarte 2 · Musik?\nKarte 3 · Museum?\nKarte 4 · Karte?",
+        "partnerQuestions": [
+          {
+            "text": "Wann warst du zuletzt im Kino?",
+            "audio": "exam/audio/goethe-a2-10/partner-1.mp3"
+          },
+          {
+            "text": "Welche Musik hörst du zu Hause?",
+            "audio": "exam/audio/goethe-a2-10/partner-2.mp3"
+          },
+          {
+            "text": "Welche Ausstellung hat dir gefallen?",
+            "audio": "exam/audio/goethe-a2-10/partner-3.mp3"
+          },
+          {
+            "text": "Was machst du nach einem Konzert?",
+            "audio": "exam/audio/goethe-a2-10/partner-4.mp3"
+          }
+        ],
+        "model": "So können Sie Fragen zu den Karten stellen:\nGehst du gern ins Kino? Welche Musik magst du? Gibt es ein Museum bei dir? Wo kaufst du Eintrittskarten?\n\nBeispielantworten auf die Partnerfragen:\nIch war letzten Samstag im Kino. Zu Hause höre ich Jazz. Die Fotoausstellung am Bahnhof hat mir gefallen. Nach einem Konzert fahre ich meistens direkt heim.",
+        "checks": [
+          "Har bir kartochka bo‘yicha nemischa savol tuzdim.",
+          "Suhbatdoshning to‘rtta savoliga to‘liq gap bilan javob berdim."
+        ]
+      },
+      {
+        "title": "Teil 2 · Über sich erzählen",
+        "prompt": "Erzählen Sie von einem Kulturbesuch. Sprechen Sie über diese Punkte:\n\n• Ort\n• Begleitung\n• Zeit\n• Eindruck",
+        "model": "Am Freitag war ich mit meiner Freundin im Kino. Der Film begann um acht. Wir saßen weit hinten, aber der Ton war gut. Der Film war lustig und hatte deutsche Untertitel. Danach haben wir im Bus noch über die Geschichte gesprochen.",
+        "checks": [
+          "To‘rtta band bo‘yicha gapirdim va o‘z hayotimdan misol keltirdim.",
+          "Fikrlarimni ketma-ket va tushunarli aytdim."
+        ]
+      },
+      {
+        "title": "Teil 3 · Zusammen etwas planen",
+        "prompt": "Planen Sie einen Filmabend für Ihren Kurs. Klären Sie Tag, Raum, Film mit Untertiteln und Verpflegung.\n\nIhr Kalender\nDonnerstag · bis 19 Uhr Unterricht\nFreitag · ab 17 Uhr frei\n\nMachen Sie eigene Vorschläge und reagieren Sie auf Ihren Partner oder Ihre Partnerin. Für die Einzelübung hören Sie den Vorschlag nach Ihrem ersten Beitrag.",
+        "cue": "Ich kann am Freitagabend. Können wir einen kurzen Film mit deutschen Untertiteln wählen? Wer bringt Getränke?",
+        "cueAudio": "exam/audio/goethe-a2-10/partner-5.mp3",
+        "model": "A: Freitag um sieben passt gut.\nB: Wir können den Film im Jugendhaus zeigen.\nA: Suchen wir eine kurze Komödie mit Untertiteln.\nB: Ich bringe Saft.\nA: Und ich kümmere mich um den Projektor.",
+        "checks": [
+          "Topshiriqdagi bandlarni suhbatdosh bilan kelishib oldim.",
+          "Taklif berdim, javob qaytardim va qarorni yakunda aytdim."
+        ]
+      }
+    ]
+  },
+  "lesen": {
+    "title": "A2 · Übungssatz 10 · Lesen · Kultur erleben",
+    "format": "goethe-a2",
+    "mins": 30,
+    "parts": [
+      {
+        "title": "Teil 1 · Ein Artikel",
+        "instruction": "Lesen Sie den Artikel. Wählen Sie für jede Aufgabe A, B oder C.",
+        "text": "Musik auf dem Platz\n\nSeit Juni spielt jeden Freitag eine kleine Gruppe auf dem Platz vor dem Rathaus. Die Musiker beginnen um fünf und spielen eine Stunde. Ein Verein hat die Idee gehabt. Im Winter sang die Gruppe noch in einem kleinen Raum, aber dort gab es nicht genug Platz für Gäste. Auf dem Platz kann jeder ohne Karte zuhören. Die Stühle sind für ältere Besucher gedacht. Jüngere Leute bringen oft eine Decke mit und sitzen auf der Wiese. Wenn es stark regnet, fällt das Konzert aus. Der Verein schreibt eine Änderung spätestens um drei im Internet.",
+        "questions": [
+          {
+            "text": "An welchem Tag spielt die Gruppe?",
+            "options": [
+              "Freitag",
+              "Samstag",
+              "Sonntag"
+            ],
+            "answer": 0,
+            "clue": "Freitag."
+          },
+          {
+            "text": "Wie lange dauert das Konzert?",
+            "options": [
+              "Drei Stunden",
+              "Zwei Stunden",
+              "Eine Stunde"
+            ],
+            "answer": 2,
+            "clue": "Eine Stunde."
+          },
+          {
+            "text": "Warum spielt sie nicht mehr im kleinen Raum?",
+            "options": [
+              "Die Gruppe ist zu laut",
+              "Es gab dort wenig Platz",
+              "Der Raum hat keine Fenster"
+            ],
+            "answer": 1,
+            "clue": "Es gab dort wenig Platz."
+          },
+          {
+            "text": "Wer darf auf den Stühlen sitzen?",
+            "options": [
+              "Nur Kinder",
+              "Nur Musiker",
+              "Vor allem ältere Gäste"
+            ],
+            "answer": 2,
+            "clue": "Vor allem ältere Gäste."
+          },
+          {
+            "text": "Wo meldet der Verein eine Absage?",
+            "options": [
+              "Im Radio",
+              "Am Bahnhof",
+              "Im Internet"
+            ],
+            "answer": 2,
+            "clue": "Im Internet."
+          }
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine Informationstafel",
+        "instruction": "Lesen Sie die Informationstafel. Entscheiden Sie für jede Person, wohin sie gehen muss.",
+        "text": "Infotafel\n\nRaum Rot\nFotoausstellung; Bilder von der Stadt im Winter\n\nRaum Blau\nKurzfilme mit Untertiteln; jederzeit einsetzen\n\nHof\nKonzert; Gitarrenmusik ab 17 Uhr\n\nRaum Grün\nZeichenkurs für Kinder; Stifte liegen bereit\n\nFoyer\nKarten kaufen; Programmhefte und Garderobe",
+        "questions": [
+          {
+            "text": "Sie möchten Winterfotos aus der Stadt sehen. Wohin gehen Sie?",
+            "options": [
+              "Hof",
+              "Raum Rot",
+              "Foyer"
+            ],
+            "answer": 1,
+            "clue": "Raum Rot · Fotoausstellung; Bilder von der Stadt im Winter."
+          },
+          {
+            "text": "Sie suchen einen Film mit Untertiteln. Wohin gehen Sie?",
+            "options": [
+              "Hof",
+              "Foyer",
+              "Raum Blau"
+            ],
+            "answer": 2,
+            "clue": "Raum Blau · Kurzfilme mit Untertiteln; jederzeit einsetzen."
+          },
+          {
+            "text": "Sie möchten am frühen Abend Gitarren hören. Wohin gehen Sie?",
+            "options": [
+              "Raum Blau",
+              "Hof",
+              "Raum Grün"
+            ],
+            "answer": 1,
+            "clue": "Hof · Konzert; Gitarrenmusik ab 17 Uhr."
+          },
+          {
+            "text": "Ihr Kind möchte zeichnen und hat keine Stifte. Wohin gehen Sie?",
+            "options": [
+              "Raum Blau",
+              "Raum Rot",
+              "Raum Grün"
+            ],
+            "answer": 2,
+            "clue": "Raum Grün · Zeichenkurs für Kinder; Stifte liegen bereit."
+          },
+          {
+            "text": "Sie möchten Ihren Mantel abgeben. Wohin gehen Sie?",
+            "options": [
+              "Foyer",
+              "Raum Rot",
+              "Hof"
+            ],
+            "answer": 0,
+            "clue": "Foyer · Karten kaufen; Programmhefte und Garderobe."
+          }
+        ]
+      },
+      {
+        "title": "Teil 3 · Eine persönliche E-Mail",
+        "instruction": "Lesen Sie die E-Mail. Wählen Sie jeweils A, B oder C.",
+        "text": "Hallo Selma, wir haben Karten für das Theater am Samstag. Es beginnt erst um halb acht. Ich hatte dir gestern sieben Uhr geschrieben. Wollen wir trotzdem schon um sieben am Eingang sein? Dann können wir unsere Jacken abgeben und noch etwas trinken. Ich habe die Karten auf Papier. Du musst also nichts ausdrucken. Nach dem Theater kann ich leider nicht lange bleiben. Mein letzter Bus fährt um halb elf. Wenn du die Aufführung nicht magst, können wir nächste Woche auch in die Fotoausstellung gehen. Die ist donnerstags kostenlos. Schreib mir bitte heute, ob wir uns um sieben sehen.\n\nViele Grüße\nBirgit",
+        "questions": [
+          {
+            "text": "Wann beginnt das Theaterstück?",
+            "options": [
+              "Um halb acht",
+              "Um sieben",
+              "Um halb elf"
+            ],
+            "answer": 0,
+            "clue": "Um halb acht."
+          },
+          {
+            "text": "Wo schlägt Birgit ein Treffen vor?",
+            "options": [
+              "An der Bushaltestelle",
+              "Am Eingang",
+              "In der Fotoausstellung"
+            ],
+            "answer": 1,
+            "clue": "Am Eingang."
+          },
+          {
+            "text": "Was muss Selma nicht machen?",
+            "options": [
+              "Ihre Jacke abgeben",
+              "Nachrichten schreiben",
+              "Karten ausdrucken"
+            ],
+            "answer": 2,
+            "clue": "Karten ausdrucken."
+          },
+          {
+            "text": "Warum bleibt Birgit am Ende nicht lange?",
+            "options": [
+              "Sie hat am frühen Abend einen Termin",
+              "Sie muss den Bus nehmen",
+              "Sie geht zur Arbeit"
+            ],
+            "answer": 1,
+            "clue": "Sie muss den Bus nehmen."
+          },
+          {
+            "text": "Wann ist die Fotoausstellung kostenlos?",
+            "options": [
+              "Donnerstags",
+              "Samstags",
+              "Jeden Abend"
+            ],
+            "answer": 0,
+            "clue": "Donnerstags."
+          }
+        ]
+      },
+      {
+        "title": "Teil 4 · Anzeigen im Internet",
+        "instruction": "Welche Anzeige passt? Wählen Sie A bis F. Für eine Person gibt es kein passendes Angebot. Wählen Sie dann X.",
+        "text": "A · Tickets wechseln\nMit einer Karte für Samstag können Sie an der Kasse einen Platz für Sonntag bekommen, wenn noch Plätze frei sind.\n\nB · Chor ohne Noten\nDienstags ab 19 Uhr singt die Gruppe im Hinterhaus. Notenlesen ist nicht nötig.\n\nC · Museum bei Nacht\nDie Fotoausstellung ist am Freitag bis 22 Uhr geöffnet. Die Führung beginnt um 20 Uhr.\n\nD · Reisebuch auf Englisch\nGebrauchte englische Reiseführer werden am Freitag im Café verkauft.\n\nE · Hilfe bei der Fahrt\nAn Donnerstagen begleiten Freiwillige ältere Leute mit dem Bus zum Einkauf.\n\nF · Kuchen für eine Feier\nAm Freitag backen wir für Feiern Blechkuchen und liefern in der Stadt. Bestellungen nehmen wir bis Mittwoch an.",
+        "unique": true,
+        "questions": [
+          {
+            "text": "Eine Person möchte nach 19 Uhr eine Führung mit Stadtfotos besuchen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 2,
+            "clue": "Museum bei Nacht · Die Fotoausstellung ist am Freitag bis 22 Uhr geöffnet. Die Führung beginnt um 20 Uhr."
+          },
+          {
+            "text": "Eine ältere Person möchte donnerstags beim Weg mit dem Bus zum Einkaufen begleitet werden.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 4,
+            "clue": "Hilfe bei der Fahrt · An Donnerstagen begleiten Freiwillige ältere Leute mit dem Bus zum Einkauf."
+          },
+          {
+            "text": "Eine Gruppe möchte ein Klavier für drei Monate mieten und kostenlos in eine andere Stadt liefern lassen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 6,
+            "clue": "Keine Anzeige erfüllt diese Bedingungen."
+          },
+          {
+            "text": "Ein Mann möchte am Dienstagabend mit anderen singen, obwohl er keine Noten lesen kann.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 1,
+            "clue": "Chor ohne Noten · Dienstags ab 19 Uhr singt die Gruppe im Hinterhaus. Notenlesen ist nicht nötig."
+          },
+          {
+            "text": "Ein Besucher kann am Samstag nicht mehr kommen und möchte seine Karte für Sonntag nutzen.",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "X · Keine Anzeige passt"
+            ],
+            "answer": 0,
+            "clue": "Tickets wechseln · Mit einer Karte für Samstag können Sie an der Kasse einen Platz für Sonntag bekommen, wenn noch Plätze frei sind."
+          }
+        ]
+      }
+    ]
+  },
+  "schreiben": {
+    "title": "A2 · Übungssatz 10 · Schreiben · Kultur erleben",
+    "format": "goethe-a2",
+    "mins": 30,
+    "tasks": [
+      {
+        "title": "Teil 1 · Eine Nachricht an einen Freund",
+        "minutes": 10,
+        "words": "20–30",
+        "prompt": "Deine Freundin Lina hat eine Konzertkarte gekauft. Schreib ihr.\n\n• Bedanke dich.\n• Schlag einen Treffpunkt und eine Zeit vor.\n• Frag nach dem Preis.\n\nSchreiben Sie 20–30 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Hallo Lina, danke für die Konzertkarte! Treffen wir uns am Freitag um sechs am Eingang zum Park? Sag mir bitte noch, was die Karte kostet. Grüße, Sina",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 20–30 oralig‘ida."
+        ]
+      },
+      {
+        "title": "Teil 2 · Eine E-Mail an die Kursleiterin",
+        "minutes": 20,
+        "words": "30–40",
+        "prompt": "Sie können eine Theaterkarte für Freitag nicht nutzen. Schreiben Sie Frau Held an der Kasse.\n\n• Nennen Sie die gebuchte Vorstellung.\n• Bitten Sie um einen Wechsel.\n• Fragen Sie nach dem Preis.\n\nSchreiben Sie 30–40 Wörter und gehen Sie auf alle drei Punkte ein.",
+        "model": "Guten Tag, Frau Held, ich habe eine Karte für Freitag um neunzehn Uhr. An diesem Tag kann ich nicht kommen. Kann ich die Karte gegen eine für Samstag tauschen? Kostet der Wechsel etwas? Freundliche Grüße, Sina",
+        "checks": [
+          "Uchala bandga javob berdim.",
+          "Murojaat va ohang xabar kimga yozilganiga mos.",
+          "So‘zlar soni 30–40 oralig‘ida."
+        ]
+      }
+    ]
+  }
+}
