@@ -1,5 +1,5 @@
-// Deutschbek's original practice exams, using the Goethe B1 module structure.
-function runGoetheB1(item, skill, key, back) {
+// Deutschbek's original Goethe-format practice exams.
+function runGoetheExam(item, skill, key, back) {
   var practice=EX.mode==="practice";
   var objective=skill==="lesen"||skill==="hoeren";
   var speaking=skill==="sprechen";
@@ -11,21 +11,31 @@ function runGoetheB1(item, skill, key, back) {
   var drafts=store.get(draftKey)||[];
   var resultKey="exdone:"+key;
 
-  function questionHtml(question, choices, unique) {
+  function picture(icon,label){
+    return '<span role="img" aria-label="'+esc(label)+'">'+esc(icon)+'</span>';
+  }
+
+  function questionHtml(question, dropdown, unique, visualBank) {
     var i=questions.push(question)-1;
     var label=(i+1)+". "+esc(question.text);
-    if(choices) {
+    if(dropdown) {
       return '<div class="exq" data-answer="'+i+'"><label for="goethe-answer-'+i+'"><b>'+label+'</b></label>'+
         '<select id="goethe-answer-'+i+'" class="sel" '+(unique?'data-unique ':'')+'><option value="">Bitte wählen</option>'+
         question.options.map(function(option,j){
-          return '<option value="'+j+'"'+(option.startsWith("0 ·")?' data-repeatable':'')+'>'+esc(option)+'</option>';
+          return '<option value="'+j+'"'+(option.startsWith("0 ·")||option.startsWith("X ·")?' data-repeatable':'')+
+            (visualBank?' aria-label="'+esc(option)+'"':'')+'>'+esc(visualBank?option[0]:option)+'</option>';
         }).join("")+'</select></div>';
     }
     return '<fieldset class="exq goethe-question" data-answer="'+i+'"><legend><b>'+label+'</b></legend>'+
+      (question.pictures?'<div class="goethe-pictures">':'')+
       question.options.map(function(option,j){
+        if(question.pictures){
+          return '<label class="goethe-picture"><b>'+"ABC"[j]+'</b>'+
+            picture(question.pictures[j],option)+'<input type="radio" name="goethe-'+i+'" value="'+j+'"></label>';
+        }
         var text=question.options.length===3&&!/^[ABC] · /.test(option)?"ABC"[j]+" · "+option:option;
         return '<label><input type="radio" name="goethe-'+i+'" value="'+j+'"> <span>'+esc(text)+'</span></label>';
-      }).join("")+'</fieldset>';
+      }).join("")+(question.pictures?'</div>':'')+'</fieldset>';
   }
 
   function trackButton(track, label) {
@@ -38,10 +48,17 @@ function runGoetheB1(item, skill, key, back) {
     return item.parts.map(function(part,index){
       var body='<h3 id="goethe-part-'+index+'">'+esc(part.title)+'</h3><p>'+esc(part.instruction)+'</p>';
       if(part.text)body+='<div class="goethe-text">'+esc(part.text)+'</div>';
+      if(part.visualBank){
+        body+='<div class="goethe-pictures">'+part.visualBank.map(function(choice){
+          return '<div class="goethe-picture"><b>'+esc(choice.letter)+'</b>'+picture(choice.icon,choice.label)+'</div>';
+        }).join("")+'</div>';
+      }
       if(part.tracks){
         body+=part.tracks.map(function(track,j){
           return trackButton(track,"🔊 Hörtext"+(part.tracks.length>1?" "+(j+1):""))+
-            track.questions.map(function(question){return questionHtml(question,false,false)}).join("");
+            track.questions.map(function(question){
+              return questionHtml(question,question.dropdown,question.unique,part.visualBank);
+            }).join("");
         }).join("");
       }else{
         body+=part.questions.map(function(question){return questionHtml(question,part.unique,part.unique)}).join("");
@@ -72,6 +89,12 @@ function runGoetheB1(item, skill, key, back) {
           }).join("")+'</fieldset>';
       }
       if(task.cue)body+='<p lang="de">'+esc(task.cue)+'</p>'+trackButton({audio:task.cueAudio},"🔊 Suhbatdoshni tinglash");
+      if(task.partnerQuestions){
+        body+=task.partnerQuestions.map(function(question,i){
+          var label="🔊 Suhbatdosh savoli "+(i+1);
+          return trackButton(question,label)+(practice?'<p lang="de">'+esc(question.text)+'</p>':'');
+        }).join("");
+      }
       if(task.cues){
         body+=Object.keys(task.cues).map(function(topic){
           return '<div data-cue="'+topic+'"'+(topic==="A"?"":" hidden")+'>'+
@@ -264,8 +287,11 @@ function runGoetheB1(item, skill, key, back) {
       });
       var score=Math.round(100*correct/questions.length);
       store.set(resultKey,correct);
+      var scoreNote=item.format==="goethe-a2"?
+        "Ushbu bo‘lim bo‘yicha "+String(25*correct/questions.length).replace(".",",")+" / 25 ball.":
+        "Mashq chegarasi: 60 ball / 100.";
       result.innerHTML='<section class="card"><h3>Natija: '+correct+' / '+questions.length+' · '+score+'%</h3>'+
-        '<p class="m">Mashq chegarasi: 60 ball / 100.</p></section>';
+        '<p class="m">'+esc(scoreNote)+'</p></section>';
       if(skill==="hoeren"){
         result.innerHTML+=item.parts.map(function(part){
           return '<details class="card"><summary>'+esc(part.title)+' · Transkript</summary>'+
@@ -313,10 +339,11 @@ function runGoetheB1(item, skill, key, back) {
       all("[data-cue]").forEach(function(cue){cue.hidden=cue.dataset.cue!==topic()});
       updateTracks();
     }});
-    find("#goethe-prep").textContent=practice?"Topshiriqlarni o‘qing, so‘ng gapirishni boshlang.":"Tayyorgarlik · 15 daqiqa";
+    find("#goethe-prep").textContent=practice?"Topshiriqlarni o‘qing, so‘ng gapirishni boshlang.":"Tayyorgarlik · "+item.prep+" daqiqa";
     find("#goethe-submit").disabled=true;
-    if(practice)find("#goethe-time").textContent="15:00";
-    else clock(item.prep,true,startSpeaking);
+    if(practice)find("#goethe-time").textContent=fmt((item.prep||0)*60);
+    else if(item.prep)clock(item.prep,true,startSpeaking);
+    else startSpeaking();
   }else{
     if(objective){
       root.addEventListener("change",updateAnswers);
