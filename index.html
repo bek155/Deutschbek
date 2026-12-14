@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 246;
+var APP_VERSION = 247;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":247,"notes":["Asosiy B2 kursiga Aspekte neu B2 tartibida 40 ta dars qo‘shildi.","Har darsda nemischa matn, o‘zbekcha tahlil, grammatika, talaffuzli misollar va alohida lug‘at bor."]},
   {"version":246,"notes":["Goethe A2 sinovlarining 2–15-variantlari qo‘shildi. Lesen, Hören, Schreiben va Sprechen bo‘limlarining har birida 15 ta variant tayyor."]},
   {"version":245,"notes":["Goethe A2 uchun 1-sinov varianti qo‘shildi: Lesen, Hören, Schreiben va Sprechen.","O‘qish va tinglashda 20 tadan savol, rasmli topshiriqlar, audio, yozma namunalar va gapirish mashqlari bor."]},
   {"version":244,"notes":["Goethe B1 sinovlarining 2–15-variantlari qo‘shildi. To‘rtta bo‘limning har birida 15 ta variant tayyor.","Yangi variantlarda 30 tadan Lesen va Hören savoli, audio, yozma javob namunalari va gapirish mashqlari bor."]},
@@ -8998,6 +8999,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 </script>
 <script src="./exam/goethe-b1-1.js"></script>
 <script src="./exam/goethe-a2-1.js"></script>
+<script src="./course/b2.js"></script>
 <script src="./exam/goethe-run.js"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
@@ -9019,7 +9021,7 @@ var LEVELS = [
   {id:"A1",name:"Boshlang‘ich"},{id:"A2",name:"Elementar"},
   {id:"B1",name:"O‘rta"},{id:"B2",name:"O‘rta-yuqori"},{id:"C1",name:"Ilg‘or"}
 ];
-var TOPICS_BY_LEVEL = {A1:30,A2:40,B1:50,B2:60,C1:70};
+var TOPICS_BY_LEVEL = {A1:30,A2:40,B1:50,B2:40,C1:70};
 function tpl(id){ return TOPICS_BY_LEVEL[id]||30; }
 var TOPICS_PER_LEVEL = 30;
 // Ichki darslar. Keyin content.json orqali yangilanadi. quiz: o[0] — to‘g‘ri javob.
@@ -9087,13 +9089,20 @@ function courseLessonDoc(lesson){
     ["h","Dars maqsadi"], ["p",esc(lesson.goal)+"."],
   ];
   if(lesson.passages){
-    doc.push(["h","Nemischa o‘qish matnlari"],["p",
-      'Deutschbek uchun tayyorlangan matn. <a href="https://www.klett-sprachen.de/aspekte-neu/r-1/15" target="_blank" rel="noopener noreferrer">Aspekte neu B1+</a> mavzulariga asoslangan.']);
+    doc.push(["h","Nemischa o‘qish matnlari"]);
+    if(lesson.source){
+      var s=lesson.source;
+      doc.push(["p",'Deutschbek uchun yozilgan matn. <a href="https://www.klett-sprachen.de/downloads/5861/lehrbuch-inhaltsverzeichnis-aspekte-neu-b2/pdf" target="_blank" rel="noopener noreferrer">Aspekte neu B2 mundarijasi</a> · '+
+        esc(s[0]+"-bob «"+s[1]+"», "+s[2]+"-modul «"+s[3]+"» ("+s[4]+"-bet).")]);
+    }else{
+      doc.push(["p",'Deutschbek uchun tayyorlangan matn. <a href="https://www.klett-sprachen.de/aspekte-neu/r-1/15" target="_blank" rel="noopener noreferrer">Aspekte neu B1+</a> mavzulariga asoslangan.']);
+    }
     lesson.passages.forEach(function(passage){
       if(passage[0]) doc.push(["h2",passage[0]]);
       doc.push(["coursePassage",passage.slice(1)]);
     });
-    doc.push(["h","Namunaviy fikr"],["coursePassage",lesson.opinion]);
+    if(lesson.analysis)doc.push(["h","Matnning o‘zbekcha tahlili"],["p",esc(lesson.analysis)]);
+    if(lesson.opinion)doc.push(["h","Namunaviy fikr"],["coursePassage",lesson.opinion]);
   }
   if(lesson.explanation) doc.push(["h","Qisqacha qoida"],["n",esc(lesson.explanation)]);
   doc.push(["h","Grammatika va qo‘llanish"]);
@@ -9138,6 +9147,7 @@ function courseLesson(lesson){
 BUILTIN.A1 = JSON.parse(document.getElementById("a1Course").textContent).map(courseLesson);
 BUILTIN.A2 = JSON.parse(document.getElementById("a2Course").textContent).map(courseLesson);
 BUILTIN.B1 = JSON.parse(document.getElementById("b1Course").textContent).map(courseLesson);
+BUILTIN.B2 = typeof B2_COURSE==="undefined"?[]:B2_COURSE.map(courseLesson);
 function VQ(w){
   var uz=w.map(function(x){return x[1]}), de=w.map(function(x){return x[0]});
   function pick(pool,ok){var r=[];pool.slice().sort(function(){return Math.random()-.5}).forEach(function(v){if(r.length<3&&v!==ok&&r.indexOf(v)<0)r.push(v)});return r}
@@ -9197,7 +9207,7 @@ function speak(t, queue, force){
   }
 }
 // Eski mavzularning natijalari to‘liq kursdagi boshqa darsga biriktirilmaydi.
-var COURSE_PROGRESS_VERSIONS={A1:'a1v2',A2:'a2v1',B1:'b1v1'};
+var COURSE_PROGRESS_VERSIONS={A1:'a1v2',A2:'a2v1',B1:'b1v1',B2:'b2v1'};
 function lessonProgressKey(prefix,id,i,suffix){
   return prefix+':'+id+':'+i+(COURSE_PROGRESS_VERSIONS[id]||'')+(suffix||'');
 }
@@ -11331,10 +11341,10 @@ function doc(id,i,t,automatic){
     else if(k=='p')h+='<p class="dp">'+c+'</p>';
     else if(k=='n')h+='<div class="nt">'+c+'</div>';
     else if(k==='coursePassage')h+='<div class="card course-passage"><p class="dp">'+
-      lessonSpokenGerman(c[0])+'</p><p class="dp">'+esc(c[1])+'</p></div>';
+      lessonSpokenGerman(c[0])+'</p>'+(c[1]?'<p class="dp">'+esc(c[1])+'</p>':'')+'</div>';
     else if(k==='courseChecks')h+=c.map(function(row){
       return '<details class="card lesson-check"><summary>'+esc(row[0])+'</summary><p>'+
-        lessonSpokenGerman(row[1])+' <span class="c2" translate="no">['+esc(row[2])+']</span></p><p>'+esc(row[3])+'</p></details>';
+        lessonSpokenGerman(row[1])+(row[2]?' <span class="c2" translate="no">['+esc(row[2])+']</span>':'')+'</p><p>'+esc(row[3])+'</p></details>';
     }).join('');
     else h+='<div class="tb"><table><thead><tr>'+c[0].map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+c[1].map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
   });
