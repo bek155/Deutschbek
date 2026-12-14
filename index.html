@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 247;
+var APP_VERSION = 249;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":249,"notes":["C1 darajasiga Artikel lesen bo‘limi qo‘shildi. Maqolani boshidan oxirigacha tinglash va yangi so‘zlarni matndagi gaplar bilan mashq qilish mumkin."]},
   {"version":247,"notes":["Asosiy B2 kursiga Aspekte neu B2 tartibida 40 ta dars qo‘shildi.","Har darsda nemischa matn, o‘zbekcha tahlil, grammatika, talaffuzli misollar va alohida lug‘at bor."]},
   {"version":246,"notes":["Goethe A2 sinovlarining 2–15-variantlari qo‘shildi. Lesen, Hören, Schreiben va Sprechen bo‘limlarining har birida 15 ta variant tayyor."]},
   {"version":245,"notes":["Goethe A2 uchun 1-sinov varianti qo‘shildi: Lesen, Hören, Schreiben va Sprechen.","O‘qish va tinglashda 20 tadan savol, rasmli topshiriqlar, audio, yozma namunalar va gapirish mashqlari bor."]},
@@ -9000,6 +9001,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 <script src="./exam/goethe-b1-1.js"></script>
 <script src="./exam/goethe-a2-1.js"></script>
 <script src="./course/b2.js"></script>
+<script src="./course/c1-run.js"></script>
 <script src="./exam/goethe-run.js"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
@@ -9414,7 +9416,7 @@ function gmExchange(){
   return true;
 }
 function ordTxt(o){return o.kind=='pro'?'Plus · '+o.amount+' oy':o.kind=='gems'?o.amount+' olmos 💎':o.amount+' token'}
-function lockAsk(id,i){
+function lockAsk(id,i,showTopics){
   var m=$("#tm");
   var c=gmCost(id,i);
   if(gmBal()<c){
@@ -9427,7 +9429,7 @@ function lockAsk(id,i){
     var b=this; b.disabled=true;
     gmOpen(id,i,c).then(function(){
       if(!b.isConnected) return;
-      toast('Dars ochildi 🎉'); level(id);
+      toast('Dars ochildi 🎉'); if(showTopics)showTopics(); else level(id);
     }).catch(function(e){
       if(!b.isConnected) return;
       b.disabled=false; toast(e.message);
@@ -9451,6 +9453,7 @@ function home(){
   syncLessons().then(function(c){ if(c&&document.querySelector("#view .lv")) home(); });
 }
 function level(id){
+  if(id==="C1"){c1Home();return;}
   var n=topicCount(id), items=getMergedLessons(id);
   var h='<button class="back" id="bk">‹ Darajalar</button><h2>'+id+' darajasi</h2><p class="m">Mavzuni tanlang. 💎 Sizda: <b id="gbal">'+gmBal()+'</b></p><div class="grid" data-level="'+id+'" data-plan="'+currentPlan()+'">';
   for(var i=0;i<n;i++) h+='<button class="tp'+((items[i]&&items[i].v7?store.get(lessonProgressKey("done",id,i,"f"))!=null:(store.get("done:"+id+":"+i)!=null||(items[i]&&!items[i].words&&anyDone(id,i))))?' done':'')+(isLocked(id,i)?' lk':'')+'" data-i="'+i+'">'+(isLocked(id,i)?'💎<small>'+(i+1)+'</small>':(i+1))+'</button>';
@@ -9517,14 +9520,17 @@ function quiz(id,i,t,k,s){
     var kk=lessonProgressKey("done",id,i,t.key), best=store.get(kk);
     if(best==null||s>best) store.set(kk,s);
     sync();
-    $("#view").innerHTML='<h2>Natija: '+s+' / '+N+'</h2><p class="m">'+(s==N?'Zo‘r! Hammasi to‘g‘ri.':s>=N-2?'Yaxshi natija.':'So‘zlarni yana bir bor ko‘rib chiqing.')+'</p>'+(t.final?'<p class="m">Shu urinishda: <b>'+((t.earned||0)>0?'+':'')+(t.earned||0)+' token</b></p>':'')+'<button class="btn" id="r1">Qayta urinish</button><button class="btn alt" id="r2">'+(t.parent?'Dars menyusi':'Mavzular ro‘yxati')+'</button>';
-    $("#r1").onclick=function(){t.again?t.again():quiz(id,i,t,0,0)}; $("#r2").onclick=function(){t.parent?back2(id,i,t.parent):level(id)}; return;
+    var message=s===N?"Zo‘r! Hammasi to‘g‘ri.":s>=N-2?"Yaxshi natija.":"So‘zlarni yana bir bor ko‘rib chiqing.";
+    $("#view").innerHTML='<h2>Natija: '+s+' / '+N+'</h2><p class="m">'+message+'</p>'+(t.final?'<p class="m">Shu urinishda: <b>'+((t.earned||0)>0?'+':'')+(t.earned||0)+' token</b></p>':'')+'<button class="btn" id="r1">Qayta urinish</button><button class="btn alt" id="r2">'+(t.onBack?'Darsga qaytish':t.parent?'Dars menyusi':'Mavzular ro‘yxati')+'</button>';
+    $("#r1").onclick=function(){t.again?t.again():quiz(id,i,t,0,0)}; $("#r2").onclick=t.onBack||function(){t.parent?back2(id,i,t.parent):level(id)}; return;
   }
   var q=t.quiz[k], right=q.o[0], opts=q.o.slice().sort(function(){return Math.random()-.5});
-  if(!q.sq&&!q.sa){var gm=/[„«“]([^“»”]+)[“»”]/.exec(q.q); if(gm)q.sq=gm[1];}
-  var h='<p class="m">Savol '+(k+1)+' / '+N+'</p><h2>'+esc(q.q)+'</h2>'+(VOICE&&CAN&&q.sq?'<button class="btn alt" id="spq" style="margin:0 0 10px">🔊 Eshitish</button>':'')+'<div id="ops">';
+  if(!q.sq&&!q.sa&&!q.noSpeech){var gm=/[„«“]([^“»”]+)[“»”]/.exec(q.q); if(gm)q.sq=gm[1];}
+  var h=(t.onBack?'<button class="back" id="quiz-back">‹ Dars</button>':'')+'<p class="m">Savol '+(k+1)+' / '+N+'</p><h2>'+esc(q.q)+'</h2>'+(VOICE&&CAN&&q.sq?'<button class="btn alt" id="spq" style="margin:0 0 10px">🔊 Eshitish</button>':'');
+  h+='<div id="ops">';
   opts.forEach(function(o,j){h+='<button class="btn alt op" data-j="'+j+'">'+esc(o)+'</button>'});
   $("#view").innerHTML=h+'</div><div id="nx"></div>';
+  if(t.onBack)$("#quiz-back").onclick=t.onBack;
   var sb=$("#spq"); if(sb)sb.onclick=function(){speak(q.sq)}; if(q.sq)speak(q.sq);
   document.querySelectorAll(".op").forEach(function(b){b.onclick=function(){
     var good=opts[+b.dataset.j]===right, points=t.pts||[3,-1];
@@ -9534,6 +9540,7 @@ function quiz(id,i,t,k,s){
     document.querySelectorAll(".op").forEach(function(x){x.disabled=true; if(opts[+x.dataset.j]===right) x.classList.add("ok");});
     if(!good) b.classList.add("no");
     $("#nx").innerHTML='<p class="msg"><b>'+(good?'✓ To‘g‘ri! +'+earned+' token':'✗ Noto‘g‘ri. −1 token')+'</b>'+(q.e?'<br><span style="color:var(--mute)">'+esc(q.e)+'</span>':'')+'</p><button class="btn" style="margin-top:14px" id="nb">'+(k+1<N?'Keyingi savol':'Natijani ko‘rish')+'</button>';
+    if(good&&q.example)$("#nb").insertAdjacentHTML("beforebegin",'<div class="card"><small class="m">Matndagi misol</small><p lang="de">'+esc(q.example)+'</p></div>');
     sfx(good); if(q.sa)setTimeout(function(){speak(q.sa)},good?550:450); $("#nb").onclick=function(){quiz(id,i,t,k+1,s+(good?1:0))};
   }});
 }
