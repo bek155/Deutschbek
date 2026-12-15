@@ -1,9 +1,9 @@
 // Deutschbek service worker.
 // Har yangi versiyada VERSION raqamini o'zgartiring (masalan "214").
-const VERSION = "250";
+const VERSION = "251";
 const CACHE = "deutschbek-" + VERSION;
 const SHELL = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
-  "./course/b2.js", "./course/c1-run.js?v=250", "./exam/goethe-b1-1.js", "./exam/goethe-a2-1.js", "./exam/goethe-run.js",
+  "./course/b2.js", "./course/c1-run.js?v=251", "./exam/goethe-b1-1.js", "./exam/goethe-a2-1.js", "./exam/goethe-run.js",
   ...Array.from({length:11}, (_, i) => "./exam/audio/goethe-b1-1/" + String(i+1).padStart(2,"0") + ".mp3"),
   ...Array.from({length:12}, (_, i) => "./exam/audio/goethe-a2-1/" + String(i+1).padStart(2,"0") + ".mp3"),
   ...Array.from({length:5}, (_, i) => "./exam/audio/goethe-a2-1/partner-" + (i+1) + ".mp3")];

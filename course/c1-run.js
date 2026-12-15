@@ -170,14 +170,11 @@ function c1Listen(article,button,status){
 function c1Words(i){
   exStop();
   var article=c1Collection[i];
-  store.set(lessonProgressKey("done","C1",i,"w"),1);
-  $("#view").innerHTML='<button class="back" id="bk">‹ '+(i+1)+'-mavzu</button><h2>Mavzudagi so‘zlar ('+article.words.length+' ta)</h2>'+
-    article.words.map(function(row){
-      return '<div class="card"><b lang="de">'+esc(row[0])+'</b><p>'+esc(row[1])+'</p><p class="m" lang="de">'+esc(row[3])+'</p></div>';
-    }).join("")+c1Source(article)+'<button class="btn" id="c1-test">So‘zlar testi</button>';
-  $("#bk").onclick=function(){c1Lesson(i);};
-  $("#c1-test").onclick=function(){c1WordTest(i);};
-  window.scrollTo(0,0);
+  wview("C1",i,{
+    title:article.title,
+    words:article.words.map(function(row){return row.slice(0,2);}),
+    onBack:function(){c1Lesson(i);}
+  },"words","Mavzudagi so‘zlar","w");
 }
 
 function c1WordQuestions(words){

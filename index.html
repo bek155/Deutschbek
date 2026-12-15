@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 250;
+var APP_VERSION = 251;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":251,"notes":["C1 mavzu so‘zlari odatiy ixcham ro‘yxatga o‘tkazildi. Talaffuz, kartochkalar va moslashtirish qo‘shildi."]},
   {"version":250,"notes":["C1 Artikel lesen darslari raqamli kataklar va besh bo‘limli menyuga o‘tkazildi. Har maqolaga o‘zbekcha tahlil, grammatika va izohli testlar qo‘shildi."]},
   {"version":249,"notes":["C1 darajasiga Artikel lesen bo‘limi qo‘shildi. Maqolani boshidan oxirigacha tinglash va yangi so‘zlarni matndagi gaplar bilan mashq qilish mumkin."]},
   {"version":247,"notes":["Asosiy B2 kursiga Aspekte neu B2 tartibida 40 ta dars qo‘shildi.","Har darsda nemischa matn, o‘zbekcha tahlil, grammatika, talaffuzli misollar va alohida lug‘at bor."]},
@@ -9002,7 +9003,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 <script src="./exam/goethe-b1-1.js"></script>
 <script src="./exam/goethe-a2-1.js"></script>
 <script src="./course/b2.js"></script>
-<script src="./course/c1-run.js?v=250"></script>
+<script src="./course/c1-run.js?v=251"></script>
 <script src="./exam/goethe-run.js"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
@@ -11362,7 +11363,7 @@ function doc(id,i,t,automatic){
   window.scrollTo(0,0);
 }
 // ===== 7 bo‘limli dars tuzilmasi (A1 va admin yuklagan darslar) =====
-function back2(id,i,p){ if(p&&p.v7)menu7(id,i,p); else menuV(id,i,p); }
+function back2(id,i,p){ if(p&&p.onBack)p.onBack(); else if(p&&p.v7)menu7(id,i,p); else menuV(id,i,p); }
 function nz(a){ return a&&a.length?a.length:0 }
 function shuf(a){ return a.slice().sort(function(){return Math.random()-.5}) }
 // Umumiy test: 30 savol. Admin "final" bergan bo‘lsa shundan, aks holda mavzu testi + so‘zlar + majburiy so‘zlardan aralash tuziladi.
@@ -11411,7 +11412,7 @@ function wview(id,i,t,f,label,key){
       '<button type="button" class="sp-list" data-de="'+esc(x[0])+'" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:var(--ac);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;padding:0">🔊</button></div>';
   });
   $("#view").innerHTML=h;
-  $("#bk").onclick=function(){menu7(id,i,t)};
+  $("#bk").onclick=t.onBack||function(){menu7(id,i,t)};
   $("#wc").onclick=function(){cards(id,i,p,0,false)};
   $("#wm").onclick=function(){matchGame(id,i,p,'meaning')};
   document.querySelectorAll('.sp-list').forEach(function(b){ b.onclick=function(e){e.stopPropagation(); speak(b.getAttribute('data-de'),false,true);}; });
