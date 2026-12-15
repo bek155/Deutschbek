@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 249;
+var APP_VERSION = 250;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":250,"notes":["C1 Artikel lesen darslari raqamli kataklar va besh bo‘limli menyuga o‘tkazildi. Har maqolaga o‘zbekcha tahlil, grammatika va izohli testlar qo‘shildi."]},
   {"version":249,"notes":["C1 darajasiga Artikel lesen bo‘limi qo‘shildi. Maqolani boshidan oxirigacha tinglash va yangi so‘zlarni matndagi gaplar bilan mashq qilish mumkin."]},
   {"version":247,"notes":["Asosiy B2 kursiga Aspekte neu B2 tartibida 40 ta dars qo‘shildi.","Har darsda nemischa matn, o‘zbekcha tahlil, grammatika, talaffuzli misollar va alohida lug‘at bor."]},
   {"version":246,"notes":["Goethe A2 sinovlarining 2–15-variantlari qo‘shildi. Lesen, Hören, Schreiben va Sprechen bo‘limlarining har birida 15 ta variant tayyor."]},
@@ -9001,7 +9002,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 <script src="./exam/goethe-b1-1.js"></script>
 <script src="./exam/goethe-a2-1.js"></script>
 <script src="./course/b2.js"></script>
-<script src="./course/c1-run.js"></script>
+<script src="./course/c1-run.js?v=250"></script>
 <script src="./exam/goethe-run.js"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
@@ -11433,9 +11434,9 @@ function finalIntro(id,i,t){
     '<div class="card"><dl><dt>1-urinish</dt><dd>+'+quizReward(3)+' / −1</dd><dt>2-urinish</dt><dd>+'+quizReward(2)+' / −1</dd><dt>3-urinish va keyingilari</dt><dd>+'+quizReward(1)+' / −1</dd></dl></div>'+
     '<button class="btn" id="go">Boshlash</button>';
   $("#view").innerHTML=h;
-  $("#bk").onclick=function(){menu7(id,i,t)};
+  $("#bk").onclick=t.onBack||function(){menu7(id,i,t)};
   $("#go").onclick=function(){
-    quiz(id,i,{quiz:qs,parent:t,key:'f',title:t.title,final:true,pts:[pt,-1],
+    quiz(id,i,{quiz:qs,parent:t,key:'f',title:t.title,final:true,pts:[pt,-1],onBack:t.onBack,
       onFirst:function(){store.set(attemptKey,att)},
       again:function(){finalIntro(id,i,t)}},0,0);
   };
