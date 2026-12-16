@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 251;
+var APP_VERSION = 253;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":253,"notes":["Dars testlarini uzilgan joyidan davom ettirish mumkin.","C1 maqolalariga nemischa audio, oflayn tinglash, tahrirlangan lug‘at va matnni tushunish savollari qo‘shildi.","Imtihonlarda tayyor variantlar soni va bo‘lim holati ko‘rsatiladi."]},
+  {"version":252,"notes":["C1 Hören bo‘limiga audio, transkript va izohli test bilan birinchi mashq qo‘shildi.","Birinchi mashqda vaqt va ketma-ket to‘g‘ri javoblar hisoblanadigan Tezkor test rejimi bor."]},
   {"version":251,"notes":["C1 mavzu so‘zlari odatiy ixcham ro‘yxatga o‘tkazildi. Talaffuz, kartochkalar va moslashtirish qo‘shildi."]},
   {"version":250,"notes":["C1 Artikel lesen darslari raqamli kataklar va besh bo‘limli menyuga o‘tkazildi. Har maqolaga o‘zbekcha tahlil, grammatika va izohli testlar qo‘shildi."]},
   {"version":249,"notes":["C1 darajasiga Artikel lesen bo‘limi qo‘shildi. Maqolani boshidan oxirigacha tinglash va yangi so‘zlarni matndagi gaplar bilan mashq qilish mumkin."]},
@@ -9003,7 +9005,10 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 <script src="./exam/goethe-b1-1.js"></script>
 <script src="./exam/goethe-a2-1.js"></script>
 <script src="./course/b2.js"></script>
-<script src="./course/c1-run.js?v=251"></script>
+<link rel="stylesheet" href="./course/c1-hoeren.css">
+<script src="./course/c1-hoeren-data.js"></script>
+<script src="./course/c1-hoeren.js"></script>
+<script src="./course/c1-run.js?v=253"></script>
 <script src="./exam/goethe-run.js"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
@@ -9469,7 +9474,7 @@ function level(id){
   }});
 }
 function updates(){
-  $("#view").innerHTML='<h2>Yangilanish</h2><p class="m">Yangi darslar chiqqanda shu tugma bilan yuklab oling. Yuklangan versiya internetsiz ham ishlaydi, natijalaringiz saqlanib qoladi.</p><div class="card"><dl><dt>Ilova versiyasi</dt><dd>'+APP_VERSION+'</dd></dl></div><button class="btn" id="up">Yangilashni tekshirish</button><p class="msg" id="um" aria-live="polite"></p><button class="btn alt" id="inst" hidden>📲 Ilovani o‘rnatish</button><p class="m" id="ih"></p>';
+  $("#view").innerHTML='<h2>Yangilanish</h2><p class="m">Yangi darslar chiqqanda shu tugma bilan yuklab oling. Oflayn rejimda ilova va yuklangan darslar ochiladi. C1 maqola audiosini darsdan yuklab oling. Yangi imtihon materiallarini birinchi marta internet orqali oching.</p><div class="card"><dl><dt>Ilova versiyasi</dt><dd>'+APP_VERSION+'</dd></dl></div><button class="btn" id="up">Yangilashni tekshirish</button><p class="msg" id="um" aria-live="polite"></p><button class="btn alt" id="inst" hidden>📲 Ilovani o‘rnatish</button><p class="m" id="ih"></p>';
   $("#up").onclick=checkUpdate;
   var ib=$("#inst"), ih=$("#ih");
   if(window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone){ ih.textContent="Ilova o‘rnatilgan ✔"; }
@@ -9507,7 +9512,7 @@ function lesson(id,i,t,skip){ if(t.text){menu(id,i,t);return;} if((t.sets||t.doc
   h+='<button class="btn" id="qs">Testni boshlash</button><button class="btn alt" id="mcard">Kartochkalar 🃏</button><button class="btn alt" id="mmatch">Moslashtirish 🔗</button>';
   $("#view").innerHTML=h;
   $("#bk").onclick=function(){skip?back2(id,i,t.parent||t):level(id)};
-  $("#qs").onclick=function(){quiz(id,i,t,0,0)};
+  $("#qs").onclick=function(){quiz(id,i,t)};
   $("#mcard").onclick=function(){cards(id,i,t,0,false)};
   $("#mmatch").onclick=function(){matchGame(id,i,t,'meaning')};
   document.querySelectorAll('.sp-list').forEach(function(b){
@@ -9515,35 +9520,77 @@ function lesson(id,i,t,skip){ if(t.text){menu(id,i,t);return;} if((t.sets||t.doc
   });
   window.scrollTo(0,0);
 }
-function quiz(id,i,t,k,s){
-  var N=t.quiz.length; if(k===0)t.earned=0;
+function quizDraftKey(id,i,key){
+  var owner=user&&(user.type==="cloud"?user.uid:"guest:"+user.name);
+  return "quiz-draft:"+encodeURIComponent(owner||"guest")+":"+lessonProgressKey("run",id,i,key);
+}
+function quiz(id,i,t,run){
+  var draftKey=quizDraftKey(id,i,t.key);
+  if(!run){
+    run=store.get(draftKey)||{id:Date.now()+":"+Math.random(),questions:t.quiz,answers:[],earned:0,points:t.pts};
+  }
+  var k=run.answers.length, s=run.answers.filter(Boolean).length;
+  var N=run.questions.length, staged=!t.final&&!!(run.questions[0]&&run.questions[0].stage);
   if(k>=N){
+    var completed=store.get(draftKey);
+    if(completed&&completed.id!==run.id || !completed&&run.persisted&&!run.inMemory)return;
+    store.del(draftKey);
     actAdd(1,0,0);
     var kk=lessonProgressKey("done",id,i,t.key), best=store.get(kk);
     if(best==null||s>best) store.set(kk,s);
     sync();
-    var message=s===N?"Zo‘r! Hammasi to‘g‘ri.":s>=N-2?"Yaxshi natija.":"So‘zlarni yana bir bor ko‘rib chiqing.";
-    $("#view").innerHTML='<h2>Natija: '+s+' / '+N+'</h2><p class="m">'+message+'</p>'+(t.final?'<p class="m">Shu urinishda: <b>'+((t.earned||0)>0?'+':'')+(t.earned||0)+' token</b></p>':'')+'<button class="btn" id="r1">Qayta urinish</button><button class="btn alt" id="r2">'+(t.onBack?'Darsga qaytish':t.parent?'Dars menyusi':'Mavzular ro‘yxati')+'</button>';
-    $("#r1").onclick=function(){t.again?t.again():quiz(id,i,t,0,0)}; $("#r2").onclick=t.onBack||function(){t.parent?back2(id,i,t.parent):level(id)}; return;
+    var message=s===N?"Zo‘r! Hammasi to‘g‘ri.":s>=N-2?"Yaxshi natija.":staged?"Har bosqichdagi natijangizni tekshiring.":"So‘zlarni yana bir bor ko‘rib chiqing.";
+    $("#view").innerHTML='<h2>Natija: '+s+' / '+N+'</h2><p class="m">'+message+'</p>'+(t.final?'<p class="m">Shu urinishda: <b>'+((run.earned>0?'+':'')+run.earned)+' token</b></p>':'')+'<button class="btn" id="r1">Qayta urinish</button><button class="btn alt" id="r2">'+(t.onBack?'Darsga qaytish':t.parent?'Dars menyusi':'Mavzular ro‘yxati')+'</button>';
+    if(staged){
+      var stageScores=new Map();
+      run.questions.forEach(function(question,index){
+        if(!question.stage)return;
+        if(!stageScores.has(question.stage))stageScores.set(question.stage,{correct:0,total:0});
+        var stageScore=stageScores.get(question.stage);
+        stageScore.correct+=Number(run.answers[index]);
+        stageScore.total++;
+      });
+      $("#r1").insertAdjacentHTML("beforebegin",'<div class="card"><dl>'+
+        Array.from(stageScores,function(pair){
+          return '<dt>'+esc(pair[0])+'</dt><dd>'+pair[1].correct+' / '+pair[1].total+'</dd>';
+        }).join("")+'</dl></div>');
+    }
+    $("#r1").onclick=function(){t.again?t.again():quiz(id,i,t)}; $("#r2").onclick=t.onBack||function(){t.parent?back2(id,i,t.parent):level(id)}; return;
   }
-  var q=t.quiz[k], right=q.o[0], opts=q.o.slice().sort(function(){return Math.random()-.5});
+  var q=run.questions[k], right=q.o[0], opts=q.o.slice().sort(function(){return Math.random()-.5});
   if(!q.sq&&!q.sa&&!q.noSpeech){var gm=/[„«“]([^“»”]+)[“»”]/.exec(q.q); if(gm)q.sq=gm[1];}
-  var h=(t.onBack?'<button class="back" id="quiz-back">‹ Dars</button>':'')+'<p class="m">Savol '+(k+1)+' / '+N+'</p><h2>'+esc(q.q)+'</h2>'+(VOICE&&CAN&&q.sq?'<button class="btn alt" id="spq" style="margin:0 0 10px">🔊 Eshitish</button>':'');
+  var h=(t.onBack?'<button class="back" id="quiz-back">‹ Dars</button>':'')+'<p class="m">Savol '+(k+1)+' / '+N+(staged&&q.stage?' · '+esc(q.stage):'')+'</p><h2'+(q.stage||q.lang==='de'?' lang="de"':'')+'>'+esc(q.q)+'</h2>'+(VOICE&&CAN&&q.sq?'<button class="btn alt" id="spq" style="margin:0 0 10px">🔊 Eshitish</button>':'');
+  var reading=t.reading||(staged&&t.parent&&t.parent.article&&t.parent.article.paragraphs);
+  if(reading){
+    h+='<details class="card"><summary>Maqolani qayta o‘qish</summary>'+
+      reading.map(function(text){return '<p lang="de" class="dp">'+esc(text)+'</p>';}).join("")+'</details>';
+  }
   h+='<div id="ops">';
-  opts.forEach(function(o,j){h+='<button class="btn alt op" data-j="'+j+'">'+esc(o)+'</button>'});
+  opts.forEach(function(o,j){h+='<button class="btn alt op" data-j="'+j+'"'+(q.stage||q.lang==='de'||q.optionLang==='de'?' lang="de"':'')+'>'+esc(o)+'</button>'});
   $("#view").innerHTML=h+'</div><div id="nx"></div>';
   if(t.onBack)$("#quiz-back").onclick=t.onBack;
   var sb=$("#spq"); if(sb)sb.onclick=function(){speak(q.sq)}; if(q.sq)speak(q.sq);
   document.querySelectorAll(".op").forEach(function(b){b.onclick=function(){
-    var good=opts[+b.dataset.j]===right, points=t.pts||[3,-1];
+    var saved=store.get(draftKey);
+    if(saved&&(saved.id!==run.id||saved.answers.length!==k)||!saved&&k&&run.persisted&&!run.inMemory){
+      quiz(id,i,t);
+      return;
+    }
+    var good=opts[+b.dataset.j]===right, points=run.points||[3,-1];
     var earned=good?quizReward(points[0]):points[1];
     if(k===0&&t.onFirst)t.onFirst();
-    t.earned=(t.earned||0)+earned; actAdd(0,0,earned);
+    run.answers.push(good);
+    run.earned+=earned;
+    run.persisted=true;
+    delete run.inMemory;
+    store.set(draftKey,run);
+    if(!store.get(draftKey))run.inMemory=true;
+    actAdd(0,0,earned);
     document.querySelectorAll(".op").forEach(function(x){x.disabled=true; if(opts[+x.dataset.j]===right) x.classList.add("ok");});
     if(!good) b.classList.add("no");
     $("#nx").innerHTML='<p class="msg"><b>'+(good?'✓ To‘g‘ri! +'+earned+' token':'✗ Noto‘g‘ri. −1 token')+'</b>'+(q.e?'<br><span style="color:var(--mute)">'+esc(q.e)+'</span>':'')+'</p><button class="btn" style="margin-top:14px" id="nb">'+(k+1<N?'Keyingi savol':'Natijani ko‘rish')+'</button>';
     if(good&&q.example)$("#nb").insertAdjacentHTML("beforebegin",'<div class="card"><small class="m">Matndagi misol</small><p lang="de">'+esc(q.example)+'</p></div>');
-    sfx(good); if(q.sa)setTimeout(function(){speak(q.sa)},good?550:450); $("#nb").onclick=function(){quiz(id,i,t,k+1,s+(good?1:0))};
+    sfx(good); if(q.sa)setTimeout(function(){speak(q.sa)},good?550:450); $("#nb").onclick=function(){quiz(id,i,t,run)};
   }});
 }
 function menu(id,i,t){
@@ -9554,7 +9601,7 @@ function menu(id,i,t){
     '<button class="btn alt" id="m4">4. Moslashtirish (Quizlet) 🔗</button>';
   $("#bk").onclick=function(){level(id)};
   $("#m1").onclick=function(){read(id,i,t)};
-  $("#m2").onclick=function(){quiz(id,i,t,0,0)};
+  $("#m2").onclick=function(){quiz(id,i,t)};
   $("#m3").onclick=function(){cards(id,i,t,0,false)};
   $("#m4").onclick=function(){matchGame(id,i,t,'meaning')};
   window.scrollTo(0,0);
@@ -9563,7 +9610,7 @@ function read(id,i,t){
   var h='<button class="back" id="bk">‹ Menyu</button><h2>'+esc(t.title)+'</h2>';
   if(VOICE&&CAN)h+='<button class="btn alt" id="sall">🔊 Hammasini tinglash</button><p class="m" style="margin-top:10px">Band ustini bossangiz, shu band o‘qiladi.</p>'; t.text.forEach(function(p,k){h+='<p class="art"><b>'+(k+1)+'.</b> '+esc(p)+'</p>'});
   $("#view").innerHTML=h+'<button class="btn" id="go">Testga o‘tish</button>';
-  $("#bk").onclick=function(){menu(id,i,t)}; $("#go").onclick=function(){quiz(id,i,t,0,0)};
+  $("#bk").onclick=function(){menu(id,i,t)}; $("#go").onclick=function(){quiz(id,i,t)};
   var sl=$("#sall"); if(sl)sl.onclick=function(){speechSynthesis.cancel(); t.text.forEach(function(p){speak(p,true)})}; window.scrollTo(0,0);
 }
 function cards(id,i,t,k,flip){
@@ -10259,16 +10306,29 @@ function examHome(){
 function examLevels(eid){
   exStop(); var e=EXAMS.filter(function(x){return x.id===eid})[0];
   var h='<button class="back" id="bk">‹ Imtihonlar</button><h2 translate="no">'+e.name+'</h2><p class="m">Darajani tanlang.</p>';
-  e.levels.forEach(function(l){ h+='<button class="lv" data-l="'+l+'"><i translate="no">'+l.replace("TDN ","")+'</i><div><span translate="no">'+e.name+' '+l+'</span></div></button>'; });
+  e.levels.forEach(function(l){
+    var ready=EX_SKILLS.reduce(function(count,skill){return count+examReadyCount(eid,l,skill.id);},0);
+    h+='<button class="lv" data-l="'+l+'"><i translate="no">'+l.replace("TDN ","")+'</i><div><span translate="no">'+e.name+' '+l+'</span><small>'+examReadiness(ready,EXAM_TOPICS*EX_SKILLS.length)+'</small></div></button>';
+  });
   $("#view").innerHTML=h; $("#bk").onclick=examHome;
   document.querySelectorAll(".lv[data-l]").forEach(function(b){ b.onclick=function(){ examSkills(eid,b.dataset.l); }; });
+  var heading=$("#view h2");
+  syncLessons().then(function(changed){if(changed&&heading.isConnected)examLevels(eid);});
+}
+function examReadyCount(eid,lv,skill){
+  var ready=0;
+  for(var i=0;i<EXAM_TOPICS;i++)if(getExamItem(exKey(eid,lv,skill,i)))ready++;
+  return ready;
+}
+function examReadiness(ready,total){
+  return ready?ready+' / '+total+' ta topshiriq tayyor':'Tayyorlanmoqda';
 }
 function examSkills(eid,lv){
   exStop(); var e=EXAMS.filter(function(x){return x.id===eid})[0];
   var h='<button class="back" id="bk">‹ '+(lv?"Darajalar":"Imtihonlar")+'</button><h2 translate="no" data-exskills="'+esc(eid+"|"+(lv||"-"))+'">'+e.name+(lv?" "+lv:"")+'</h2>'+(e.note?'<p class="m">'+e.note+'</p>':'');
   EX_SKILLS.forEach(function(s){
-    var ready=0; for(var i=0;i<EXAM_TOPICS;i++) if(getExamItem(exKey(eid,lv,s.id,i))) ready++;
-    h+='<button class="lv" data-s="'+s.id+'"><i>'+s.ic+'</i><div><span translate="no">'+s.name+'</span><small>'+s.uz+' · '+(ready?ready+'/'+EXAM_TOPICS+' tayyor':EXAM_TOPICS+' mavzu')+'</small></div></button>';
+    var ready=examReadyCount(eid,lv,s.id);
+    h+='<button class="lv" data-s="'+s.id+'"><i>'+s.ic+'</i><div><span translate="no">'+s.name+'</span><small>'+s.uz+' · '+examReadiness(ready,EXAM_TOPICS)+'</small></div></button>';
   });
   $("#view").innerHTML=h; $("#bk").onclick=function(){ lv?examLevels(eid):examHome() };
   document.querySelectorAll(".lv[data-s]").forEach(function(b){ b.onclick=function(){ examTopics(eid,lv,b.dataset.s); }; });
@@ -10277,12 +10337,15 @@ function examSkills(eid,lv){
 function examTopics(eid,lv,sk){
   exStop(); var s=EX_SKILLS.filter(function(x){return x.id===sk})[0];
   var pref=eid+"|"+(lv||"-")+"|"+sk;
-  var description=eid==="goethe"&&(lv==="A2"||lv==="B1")?
-    EXAM_TOPICS+" ta sinov variantidan birini tanlang.":"Mavzuni tanlang. Bo‘sh mavzular admin tomonidan to‘ldiriladi.";
+  var ready=examReadyCount(eid,lv,sk);
+  var description=ready?"Tayyor variantlardan birini tanlang.":"Tayyorlanmoqda. Bu bo‘limga sinov variantlari qo‘shiladi.";
   var h='<button class="back" id="bk">‹ Bo‘limlar</button><h2 translate="no">'+s.ic+' '+s.name+'</h2><p class="m">'+description+'</p><div class="grid" data-ex="'+esc(pref)+'">';
-  for(var i=0;i<EXAM_TOPICS;i++){ var k=exKey(eid,lv,sk,i); h+='<button class="tp'+(store.get("exdone:"+k)!=null?" done":"")+(getExamItem(k)?"":" lk")+'" data-i="'+i+'">'+(i+1)+'</button>'; }
-  $("#view").innerHTML=h+'</div><p class="msg m" id="tm" aria-live="polite"></p>'; $("#bk").onclick=function(){ examSkills(eid,lv) };
-  document.querySelectorAll(".tp").forEach(function(b){ b.onclick=function(){ var k=exKey(eid,lv,sk,+b.dataset.i); if(!getExamItem(k)){ $("#tm").textContent="Bu mavzu hali yuklanmagan."; return; } examStart(eid,lv,sk,+b.dataset.i); }; });
+  for(var i=0;i<EXAM_TOPICS;i++){
+    var k=exKey(eid,lv,sk,i);
+    if(getExamItem(k))h+='<button class="tp'+(store.get("exdone:"+k)!=null?" done":"")+'" data-i="'+i+'">'+(i+1)+'</button>';
+  }
+  $("#view").innerHTML=h+'</div>'; $("#bk").onclick=function(){ examSkills(eid,lv) };
+  document.querySelectorAll(".tp").forEach(function(b){ b.onclick=function(){ examStart(eid,lv,sk,+b.dataset.i); }; });
   syncLessons().then(function(c){ var g=document.querySelector("#view .grid[data-ex]"); if(c&&g&&g.dataset.ex===pref) examTopics(eid,lv,sk); });
 }
 function examStart(eid,lv,sk,i){
@@ -10570,7 +10633,7 @@ function settings(){
       return;
     }
     if(!sure){sure=true; $("#rm").textContent="Ishonchingiz komilmi? Natijalar, marra va tokenlar o‘chadi. Tasdiqlash uchun yana bosing."; return}
-    try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i); if(k&&(k.indexOf('done:')==0||k.indexOf('att:')==0||k=='act'))localStorage.removeItem(k)}}catch(e){}
+    try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i); if(k&&(k.indexOf('done:')==0||k.indexOf('att:')==0||k.indexOf('quiz-draft:'+encodeURIComponent('guest:'+user.name)+':')==0||k=='act'))localStorage.removeItem(k)}}catch(e){}
     tokUpd(); settings(); toast('Natijalar tozalandi.');
   };
   window.scrollTo(0,0);
@@ -11325,12 +11388,12 @@ function menuV(id,i,t){
     acts.push(['🔗 Moslashtirish (Quizlet usuli)'+dn('m'),function(){matchGame(id,i,{words:t.words,parent:t,key:'',title:t.title},'meaning')}]);
     acts.push(['📝 So‘zlar ro‘yxati + test'+dn(''),function(){lesson(id,i,t,true)}]);
   }
-  if(t.ex) acts.push(['Mashqlar ('+t.ex.length+' savol)'+dn('x'),function(){quiz(id,i,{quiz:t.ex,parent:t,key:'x',title:t.title},0,0)}]);
+  if(t.ex) acts.push(['Mashqlar ('+t.ex.length+' savol)'+dn('x'),function(){quiz(id,i,{quiz:t.ex,parent:t,key:'x',title:t.title})}]);
   (t.sets||[]).forEach(function(s,k){
     var p={words:s.w,parent:t,key:'v'+k,title:t.title}; p.quiz=VQ(s.w);
     acts.push(['🃏 So‘zlar: '+esc(s.n)+' ('+s.w.length+' ta)',function(){cards(id,i,p,0,false)}]);
     acts.push(['🔗 Moslashtirish: '+esc(s.n),function(){matchGame(id,i,p,'meaning')}]);
-    acts.push(['Test: '+esc(s.n)+' ('+p.quiz.length+' savol)'+dn('v'+k),function(){quiz(id,i,p,0,0)}]);
+    acts.push(['Test: '+esc(s.n)+' ('+p.quiz.length+' savol)'+dn('v'+k),function(){quiz(id,i,p)}]);
   });
   var h='<button class="back" id="bk">‹ '+id+' mavzulari</button><h2>'+(i+1)+'-mavzu: '+esc(t.title)+'</h2><p class="m">Bo‘limni tanlang. Audio nemischa so‘zlar uchun ishlaydi.</p>';
   acts.forEach(function(a,k){h+='<button class="btn'+(k?' alt':'')+'" id="a'+k+'">'+a[0]+'</button>'});
@@ -11359,7 +11422,7 @@ function doc(id,i,t,automatic){
   });
   $("#view").innerHTML=h+(nz(t.ex)?'<button class="btn" id="go">'+(t.v7?'Mavzu testiga o‘tish':'Mashqlarga o‘tish')+'</button>':'');
   $("#bk").onclick=function(){back2(id,i,t)};
-  var g=$("#go"); if(g)g.onclick=function(){markRead();quiz(id,i,{quiz:t.ex,parent:t,key:'x',title:t.title},0,0)};
+  var g=$("#go"); if(g)g.onclick=function(){markRead();quiz(id,i,{quiz:t.ex,parent:t,key:'x',title:t.title})};
   window.scrollTo(0,0);
 }
 // ===== 7 bo‘limli dars tuzilmasi (A1 va admin yuklagan darslar) =====
@@ -11383,7 +11446,7 @@ function menu7(id,i,t){
   var T=nz(t.final)?Math.min(30,nz(t.final)):Math.min(30,E+Math.min(W,30)+Math.min(M,30));
   var S=[
     ['📖 1. Mavzuni o‘qish'+dn('r'), nz(t.doc)>0, function(){doc(id,i,t)}],
-    ['📝 2. Mavzu testi ('+E+' savol)'+dn('x'), E>0, function(){quiz(id,i,{quiz:t.ex,parent:t,key:'x',title:t.title},0,0)}],
+    ['📝 2. Mavzu testi ('+E+' savol)'+dn('x'), E>0, function(){quiz(id,i,{quiz:t.ex,parent:t,key:'x',title:t.title})}],
     ['🔤 3. Mavzudagi so‘zlar ('+W+' ta)'+dn('w'), W>0, function(){wview(id,i,t,'words','Mavzudagi so‘zlar','w')}],
     ['✍️ 4. Mavzudagi so‘zlar testi'+dn('wt'), W>1, function(){wtest(id,i,t,'words','wt')}],
     ['⭐ 5. Majburiy so‘zlar ('+M+' ta)'+dn('m'), M>0, function(){wview(id,i,t,'must','Majburiy so‘zlar','m')}],
@@ -11422,24 +11485,26 @@ function wview(id,i,t,f,label,key){
 function wtest(id,i,t,f,key){
   var w=t[f]||[];
   if(w.length<2){ toast('Test uchun kamida 2 ta so‘z kerak.'); return; }
-  quiz(id,i,{quiz:VQ(w),parent:t,key:key,title:t.title,again:function(){wtest(id,i,t,f,key)}},0,0);
+  quiz(id,i,{quiz:VQ(w),parent:t,key:key,title:t.title,again:function(){wtest(id,i,t,f,key)}});
 }
 // 7-bo‘lim: umumiy test. 1-urinish +3/−1, 2-urinish +2/−1, 3 va keyingilari +1/−1
 function finalIntro(id,i,t){
-  var qs=finalPool(t,id);
+  var draft=store.get(quizDraftKey(id,i,"f"));
+  var qs=draft?draft.questions:finalPool(t,id);
   if(!qs.length){ toast('Umumiy test uchun savol yo‘q.'); return; }
   var attemptKey=lessonProgressKey('att',id,i);
-  var att=(store.get(attemptKey)||0)+1, pt=att==1?3:att==2?2:1;
+  var att=(store.get(attemptKey)||0)+(draft?0:1), pt=att==1?3:att==2?2:1;
   var h='<button class="back" id="bk">‹ '+(i+1)+'-mavzu</button><h2>🏆 Umumiy test</h2>'+
     '<p class="m">'+qs.length+' ta savol. Bu sizning <b>'+att+'-urinishingiz</b>: to‘g‘ri javob <b>+'+quizReward(pt)+'</b> token, xato javob <b>−1</b> token.</p>'+
     '<div class="card"><dl><dt>1-urinish</dt><dd>+'+quizReward(3)+' / −1</dd><dt>2-urinish</dt><dd>+'+quizReward(2)+' / −1</dd><dt>3-urinish va keyingilari</dt><dd>+'+quizReward(1)+' / −1</dd></dl></div>'+
-    '<button class="btn" id="go">Boshlash</button>';
+    (draft?'<p class="m">'+draft.answers.length+' / '+qs.length+' savolga javob saqlandi.</p>':'')+
+    '<button class="btn" id="go">'+(draft?(draft.answers.length===qs.length?'Natijani ko‘rish':'Davom ettirish'):'Boshlash')+'</button>';
   $("#view").innerHTML=h;
   $("#bk").onclick=t.onBack||function(){menu7(id,i,t)};
   $("#go").onclick=function(){
     quiz(id,i,{quiz:qs,parent:t,key:'f',title:t.title,final:true,pts:[pt,-1],onBack:t.onBack,
       onFirst:function(){store.set(attemptKey,att)},
-      again:function(){finalIntro(id,i,t)}},0,0);
+      again:function(){finalIntro(id,i,t)}});
   };
   window.scrollTo(0,0);
 }

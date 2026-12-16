@@ -1,13 +1,16 @@
 // The first C1 section loads its reading collection on demand.
 var c1Collection;
 var c1Loading;
+var C1_COLLECTION_URL="./course/c1-lesen.json?v=253";
 
 function c1Home(){
   exStop();
   $("#view").innerHTML='<button class="back" id="bk">‹ Darajalar</button><h2>C1 darajasi</h2>'+
-    '<button class="lv" id="c1-artikel"><i>📖</i><div><span lang="de">Artikel lesen</span><small>70 ta mavzu</small></div></button>';
+    '<button class="lv" id="c1-artikel"><i>📖</i><div><span lang="de">Artikel lesen</span><small>70 ta mavzu</small></div></button>'+
+    '<button class="lv" id="c1-hoeren"><i>🎧</i><div><span lang="de">Hören</span><small>1 / 70 ta mavzu tayyor</small></div></button>';
   $("#bk").onclick=home;
   $("#c1-artikel").onclick=c1Topics;
+  $("#c1-hoeren").onclick=c1HoerenTopics;
 }
 
 function c1Topics(){
@@ -43,12 +46,12 @@ function c1Topics(){
   }
   marker.textContent="Maqolalar yuklanmoqda…";
   if(!c1Loading){
-    c1Loading=fetch("./course/c1-lesen.json?v=250").then(function(response){
+    c1Loading=fetch(C1_COLLECTION_URL).then(function(response){
       if(!response.ok)throw new Error("C1 collection unavailable");
       return response.json();
     }).then(function(articles){
       if(!Array.isArray(articles)||articles.length!==70||!articles.every(function(article){
-        return article.title&&article.paras.length&&article.words.length===50&&article.grammar.length===2&&article.quiz.length===10;
+        return article.title&&article.audio&&article.paras.length&&article.words.length===50&&article.grammar.length===2&&article.quiz.length===10;
       }))throw new Error("Unexpected C1 collection");
       c1Collection=articles;
     }).finally(function(){c1Loading=null;});
@@ -95,76 +98,64 @@ function c1Read(i){
   var article=c1Collection[i];
   $("#view").innerHTML='<button class="back" id="bk">‹ '+(i+1)+'-mavzu</button><h2 lang="de">'+esc(article.title)+'</h2>'+
     '<button class="btn alt" id="c1-listen" type="button">🔊 Butun maqolani tinglash</button>'+
+    '<audio id="c1-article-audio" preload="none" controls hidden aria-label="Nemischa maqola"></audio>'+
+    '<button class="btn alt" id="c1-offline" type="button">Audioni oflayn uchun yuklash</button>'+
     '<p class="m" id="c1-audio-status" role="status"></p>'+
     '<p class="m">'+article.length+' so‘z</p><article lang="de" id="c1-text">'+
     article.paras.map(function(text){return '<p class="art">'+esc(text)+'</p>';}).join("")+'</article>'+
     c1Source(article)+'<h3>Matnning o‘zbekcha tahlili</h3><p class="dp">'+esc(article.analysis)+'</p>'+
     '<h3>Grammatika va qo‘llanish</h3>'+article.grammar.map(function(rule){
       return '<section class="card"><h4>'+esc(rule.title)+'</h4><p>'+esc(rule.note)+'</p><p lang="de">'+esc(rule.example)+
-        '</p><p class="m">'+esc(rule.use)+'</p></section>';
+        '</p><p>'+esc(rule.detail)+'</p><ul>'+rule.examples.map(function(example){
+          return '<li><b lang="de">'+esc(example[0])+'</b><br>'+esc(example[1])+'</li>';
+        }).join("")+'</ul><p class="m">'+esc(rule.use)+'</p></section>';
     }).join("")+'<h3>Mustaqil mashq</h3><p class="dp">'+esc(article.practice)+'</p>'+
     '<button class="btn" id="go">Mavzu testiga o‘tish</button>';
   store.set(lessonProgressKey("done","C1",i,"r"),1);
   $("#bk").onclick=function(){c1Lesson(i);};
   $("#go").onclick=function(){c1TopicTest(i);};
-  c1Listen(article,$("#c1-listen"),$("#c1-audio-status"));
+  c1Listen(article.audio,$("#c1-listen"),$("#c1-article-audio"),$("#c1-offline"),$("#c1-audio-status"));
   window.scrollTo(0,0);
 }
 
-function c1Listen(article,button,status){
-  var speaking=false, run=0;
-  var synth=window.speechSynthesis;
-  function stop(){
-    run++;
-    speaking=false;
-    if(synth)synth.cancel();
-    button.textContent="🔊 Butun maqolani tinglash";
-    status.textContent="";
-  }
+function c1Listen(url,button,audio,download,status){
+  var cacheName="deutschbek-offline-audio";
+  audio.src=url;
+  audio.style.width="100%";
   button.onclick=function(){
-    if(speaking){stop();return;}
-    if(!synth||!window.SpeechSynthesisUtterance){
-      status.textContent="Bu brauzerda maqolani ovozli o‘qish mavjud emas.";
-      return;
-    }
-    var chunks=[];
-    article.paras.forEach(function(paragraph){
-      // Short utterances avoid the browser's long-utterance cutoff.
-      var words=paragraph.split(/\s+/), part="";
-      words.forEach(function(word){
-        if(part.length+word.length>155){chunks.push(part);part="";}
-        part+=(part?" ":"")+word;
-      });
-      if(part)chunks.push(part);
+    if(!audio.paused){audio.pause();return;}
+    audio.hidden=false;
+    audio.play().catch(function(error){
+      if(error.name!=="AbortError"&&audio.isConnected)status.textContent="Audio ijro etilmadi. Internetni tekshirib, qayta urinib ko‘ring.";
     });
-    var current=++run;
-    var voice=synth.getVoices().find(function(candidate){return /^de(?:[-_]|$)/i.test(candidate.lang);});
-    if(synth.getVoices().length&&!voice){
-      status.textContent="Qurilmangizda nemischa TTS ovozini yoqing.";
-      return;
-    }
-    synth.cancel();
-    speaking=true;
-    button.textContent="⏹ Tinglashni to‘xtatish";
-    status.textContent="Maqola o‘qilmoqda…";
-    function next(index){
-      if(current!==run||!button.isConnected)return;
-      if(index===chunks.length){stop();status.textContent="Maqola tugadi.";return;}
-      var utterance=new SpeechSynthesisUtterance(chunks[index]);
-      utterance.lang="de-DE";
-      if(voice)utterance.voice=voice;
-      utterance.rate=.9;
-      utterance.onend=function(){next(index+1);};
-      utterance.onerror=function(){
-        if(current!==run)return;
-        stop();
-        status.textContent="Ovoz ijro etilmadi. Nemischa TTS ovozini tekshiring.";
-      };
-      synth.speak(utterance);
-    }
-    next(0);
   };
-  EX.variantCleanup=stop;
+  function updateButton(){button.textContent=audio.paused?"🔊 Butun maqolani tinglash":"⏸ Tinglashni to‘xtatib turish";}
+  audio.onplay=audio.onpause=audio.onended=updateButton;
+  audio.onplaying=function(){status.textContent="Nemischa maqola sun’iy ovozda o‘qilmoqda."};
+  function markDownloaded(){
+    download.textContent="Audio oflayn uchun yuklangan ✓";
+    download.disabled=true;
+  }
+  if(!window.caches){download.hidden=true;}
+  else{
+    caches.open(cacheName).then(function(cache){return cache.match(url);}).then(function(response){
+      if(response)markDownloaded();
+    }).catch(function(){});
+    download.onclick=async function(){
+      download.disabled=true;
+      status.textContent="Audio yuklanmoqda…";
+      try{
+        var cache=await caches.open(cacheName);
+        await cache.add(url);
+        markDownloaded();
+        status.textContent="";
+      }catch(error){
+        download.disabled=false;
+        status.textContent="Yuklash amalga oshmadi. Internetni tekshirib, qayta urinib ko‘ring.";
+      }
+    };
+  }
+  EX.variantCleanup=function(){audio.pause();};
 }
 
 function c1Words(i){
@@ -183,25 +174,26 @@ function c1WordQuestions(words){
     var wrong=shuf(words.filter(function(other){return other!==row;})).slice(0,3).map(function(other){return other[side];});
     return {
       q:"„"+row[1-side]+"“ — "+(deToUz?"o‘zbekcha ma’nosi?":"nemischasi?"),
-      o:[row[side]].concat(wrong), example:row[3], noSpeech:true
+      o:[row[side]].concat(wrong), example:row[3], optionLang:deToUz?"uz":"de", noSpeech:true
     };
   }));
 }
 
 function c1TopicQuestions(article){
   return article.quiz.map(function(row){
-    return {q:row[0],o:row[1],e:row[2],example:row[3],noSpeech:true};
+    return {q:row[0],o:row[1],e:row[2],example:row[3],lang:"de",noSpeech:true};
   });
 }
 
-function c1Quiz(i,questions,key){
+function c1Quiz(i,questions,key,reading){
   exStop();
-  quiz("C1",i,{quiz:questions,key:key,onBack:function(){c1Lesson(i);}},0,0);
+  quiz("C1",i,{quiz:questions,key:key,reading:reading,onBack:function(){c1Lesson(i);}});
   window.scrollTo(0,0);
 }
 
 function c1TopicTest(i){
-  c1Quiz(i,c1TopicQuestions(c1Collection[i]),"x");
+  var article=c1Collection[i];
+  c1Quiz(i,c1TopicQuestions(article),"x",article.paras);
 }
 
 function c1WordTest(i){
