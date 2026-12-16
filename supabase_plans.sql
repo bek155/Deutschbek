@@ -126,7 +126,7 @@ begin
   end if;
   level_id := split_part(p_key, ':', 1);
   slot := split_part(p_key, ':', 2)::integer;
-  if slot >= (case level_id when 'A1' then 30 when 'A2' then 40 when 'B1' then 50
+  if slot >= (case level_id when 'A1' then 50 when 'A2' then 40 when 'B1' then 50
                            when 'B2' then 60 else 70 end) then
     raise invalid_parameter_value;
   end if;
@@ -142,7 +142,7 @@ begin
     else profile.plan
   end;
   cost := case
-    when plan = 'pro_plus' or (level_id = 'A1' and (slot = 0 or plan = 'plus')) then 0
+    when plan = 'pro_plus' or (level_id = 'A1' and ((slot < 20 and mod(slot, 2) = 0) or plan = 'plus')) then 0
     when plan = 'plus' or (plan = 'pro' and level_id = 'A1' and slot < 6) then 1
     else 2
   end;
