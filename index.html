@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 256;
+var APP_VERSION = 257;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":257,"notes":["A1–C1 darajalarida dars yoki butun daraja so‘z audiosini birato‘la oflayn uchun yuklash mumkin."]},
   {"version":256,"notes":["A1–C1 lug‘atlarining nemischa talaffuzi tayyor MP3 fayllardan ijro etiladi.","Eshitilgan talaffuzlar qurilmada keyingi oflayn tinglash uchun saqlanadi."]},
   {"version":254,"notes":["A1 kursi 50 mavzugacha kengaydi.","A1 1–10-mavzulariga o‘qilish qoidalari, grammatika, audio misollar va mustaqil mashqlar qo‘shildi.","A1 darslaridan 1, 3, 5, 7, 9, 11, 13, 15, 17 va 19-mavzular olmossiz ochiladi."]},
   {"version":253,"notes":["Dars testlarini uzilgan joyidan davom ettirish mumkin.","C1 maqolalariga nemischa audio, oflayn tinglash, tahrirlangan lug‘at va matnni tushunish savollari qo‘shildi.","Imtihonlarda tayyor variantlar soni va bo‘lim holati ko‘rsatiladi."]},
@@ -11315,10 +11316,11 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 <script src="./exam/goethe-a2-1.js"></script>
 <script src="./course/b2.js"></script>
 <script src="./course/pronunciation-data.js?v=1"></script>
+<script src="./course/pronunciation-offline.js?v=257"></script>
 <link rel="stylesheet" href="./course/c1-hoeren.css">
 <script src="./course/c1-hoeren-data.js"></script>
 <script src="./course/c1-hoeren.js"></script>
-<script src="./course/c1-run.js?v=253"></script>
+<script src="./course/c1-run.js?v=257"></script>
 <script src="./exam/goethe-run.js"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
@@ -11476,7 +11478,8 @@ function courseLesson(lesson){
   return {
     title:lesson.title, lesson:lesson.goal, v7:true,
     doc:courseLessonDoc(lesson),
-    words:lesson.words, must:lesson.must, ex:questions
+    words:lesson.words, must:lesson.must, ex:questions,
+    audioWords:lesson.pronunciation?.flatMap(section=>section[2])
   };
 }
 BUILTIN.A1 = JSON.parse(document.getElementById("a1Course").textContent).map(courseLesson);
@@ -11527,13 +11530,13 @@ function stopPronunciation(){
 }
 function speak(t,queue,force){
   if((!VOICE&&!force)||!t)return;
-  var text=String(t).normalize("NFC").trim().replace(/\s+/g," ");
+  var text=pronunciationKey(String(t));
   if(!text)return;
   if(!queue)stopPronunciation();
   var id=pronunciationIds.get(text);
   if(!queue&&id&&typeof Audio==="function"){
     if(HAS_TTS)speechSynthesis.cancel();
-    var audio=new Audio("./course/audio/pronunciation/v1/"+String(id).padStart(5,"0")+".mp3");
+    var audio=new Audio(pronunciationPath(id));
     pronunciationClip=audio;
     function fallback(){
       if(pronunciationClip!==audio)return;
@@ -11825,6 +11828,7 @@ function level(id){
     '<div class="grid" data-level="'+id+'" data-plan="'+currentPlan()+'">';
   for(var i=0;i<n;i++) h+='<button class="tp'+((items[i]&&items[i].v7?store.get(lessonProgressKey("done",id,i,"f"))!=null:(store.get("done:"+id+":"+i)!=null||(items[i]&&!items[i].words&&anyDone(id,i))))?' done':'')+(isLocked(id,i)?' lk':'')+'" data-i="'+i+'">'+(isLocked(id,i)?'💎<small>'+(i+1)+'</small>':(i+1))+'</button>';
   $("#view").innerHTML=h+'</div><p class="msg m" id="tm" aria-live="polite"></p>';
+  mountOfflinePronunciation($("#view"),items,id,$("#view .grid"));
   $("#bk").onclick=home;
   syncLessons().then(function(c){ var h2=document.querySelector("#view h2"); if(c&&h2&&h2.textContent.indexOf(id+" ")===0&&document.querySelector("#view .grid .tp")) level(id); });
   document.querySelectorAll(".tp").forEach(function(b){b.onclick=function(){
@@ -13816,6 +13820,7 @@ function menu7(id,i,t){
     '<p class="m">'+(t.lesson?esc(t.lesson)+'. ':'')+'7 ta bo‘lim, ketma-ket bajaring. ✓ — bajarilgan.</p>';
   S.forEach(function(s,k){ h+='<button class="btn'+(k?' alt':'')+'" id="a'+k+'"'+(s[1]?'':' style="opacity:.5"')+'>'+s[0]+'</button>' });
   $("#view").innerHTML=h;
+  mountOfflinePronunciation($("#view"),[t]);
   $("#bk").onclick=function(){level(id)};
   S.forEach(function(s,k){ $("#a"+k).onclick=function(){ if(!s[1]){toast('Bu bo‘lim hali to‘ldirilmagan.');return} s[2](); } });
   window.scrollTo(0,0);

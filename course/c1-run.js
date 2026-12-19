@@ -31,6 +31,7 @@ function c1Topics(){
     // Keep the unlock prompt above the list, where both mouse and keyboard users can reach it.
     marker.id="tm";
     marker.insertAdjacentHTML("afterend",list+'</div>');
+    mountOfflinePronunciation(view,c1Collection,"C1",marker.nextElementSibling);
     view.querySelectorAll("[data-c1-topic]").forEach(function(button){
       button.onclick=function(){
         var i=Number(button.dataset.c1Topic);
@@ -88,6 +89,7 @@ function c1Lesson(i){
       var done=store.get(lessonProgressKey("done","C1",i,section[1]))!=null;
       return '<button class="btn'+(k?' alt':'')+'" id="a'+k+'">'+section[0]+(done?' ✓':'')+'</button>';
     }).join("");
+  mountOfflinePronunciation($("#view"),[article]);
   $("#bk").onclick=c1Topics;
   sections.forEach(function(section,k){$("#a"+k).onclick=section[2];});
   window.scrollTo(0,0);
