@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 254;
+var APP_VERSION = 256;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":256,"notes":["A1–C1 lug‘atlarining nemischa talaffuzi tayyor MP3 fayllardan ijro etiladi.","Eshitilgan talaffuzlar qurilmada keyingi oflayn tinglash uchun saqlanadi."]},
   {"version":254,"notes":["A1 kursi 50 mavzugacha kengaydi.","A1 1–10-mavzulariga o‘qilish qoidalari, grammatika, audio misollar va mustaqil mashqlar qo‘shildi.","A1 darslaridan 1, 3, 5, 7, 9, 11, 13, 15, 17 va 19-mavzular olmossiz ochiladi."]},
   {"version":253,"notes":["Dars testlarini uzilgan joyidan davom ettirish mumkin.","C1 maqolalariga nemischa audio, oflayn tinglash, tahrirlangan lug‘at va matnni tushunish savollari qo‘shildi.","Imtihonlarda tayyor variantlar soni va bo‘lim holati ko‘rsatiladi."]},
   {"version":252,"notes":["C1 Hören bo‘limiga audio, transkript va izohli test bilan birinchi mashq qo‘shildi.","Birinchi mashqda vaqt va ketma-ket to‘g‘ri javoblar hisoblanadigan Tezkor test rejimi bor."]},
@@ -11313,6 +11314,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 <script src="./exam/goethe-b1-1.js"></script>
 <script src="./exam/goethe-a2-1.js"></script>
 <script src="./course/b2.js"></script>
+<script src="./course/pronunciation-data.js?v=1"></script>
 <link rel="stylesheet" href="./course/c1-hoeren.css">
 <script src="./course/c1-hoeren-data.js"></script>
 <script src="./course/c1-hoeren.js"></script>
@@ -11492,7 +11494,11 @@ var $ = function(s){return document.querySelector(s)};
 var VOICE = (function(){try{var v=JSON.parse(localStorage.getItem('voice'));return v==null?true:v}catch(e){return true}})();
 var HAS_TTS = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
 var HAS_BRIDGE = !!(window.AndroidBridge && typeof window.AndroidBridge.speakDe === 'function');
-var CAN = HAS_BRIDGE || HAS_TTS;
+var pronunciationIds = new Map(
+  (typeof PRONUNCIATION_TERMS==="undefined"?[]:PRONUNCIATION_TERMS).map(function(term,index){return [term,index+1]})
+);
+var pronunciationClip = null;
+var CAN = pronunciationIds.size>0 || HAS_BRIDGE || HAS_TTS;
 var DE_VOICES = [];
 function loadVoices(){
   if(!HAS_TTS) return;
@@ -11510,34 +11516,61 @@ loadVoices();
 if(HAS_TTS && typeof speechSynthesis.addEventListener === 'function'){
   speechSynthesis.addEventListener('voiceschanged', loadVoices);
 }
-function hasDe(){
-  if(HAS_BRIDGE) return true;
-  loadVoices();
-  return DE_VOICES.length > 0;
-}
-function speak(t, queue, force){
-  if((!VOICE && !force) || !t) return;
-  var txt = String(t).trim();
-  if(!txt) return;
-  if(HAS_BRIDGE){
-    try{ window.AndroidBridge.speakDe(txt); return; }catch(e){}
+function stopPronunciation(){
+  var audio=pronunciationClip;
+  pronunciationClip=null;
+  if(audio){
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
   }
-  if(!HAS_TTS){
-    toast('Qurilmada ovoz tizimi (TTS) topilmadi. Android TextToSpeech ulash kerak.');
+}
+function speak(t,queue,force){
+  if((!VOICE&&!force)||!t)return;
+  var text=String(t).normalize("NFC").trim().replace(/\s+/g," ");
+  if(!text)return;
+  if(!queue)stopPronunciation();
+  var id=pronunciationIds.get(text);
+  if(!queue&&id&&typeof Audio==="function"){
+    if(HAS_TTS)speechSynthesis.cancel();
+    var audio=new Audio("./course/audio/pronunciation/v1/"+String(id).padStart(5,"0")+".mp3");
+    pronunciationClip=audio;
+    function fallback(){
+      if(pronunciationClip!==audio)return;
+      stopPronunciation();
+      speakOnDevice(text,false,force,true);
+    }
+    audio.onerror=fallback;
+    audio.onended=function(){if(pronunciationClip===audio)pronunciationClip=null;};
+    var playback=audio.play();
+    if(playback)playback.catch(fallback);
     return;
   }
-  try{
-    loadVoices();
-    if(!queue) speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(txt);
-    u.lang = 'de-DE';
-    u.rate = 0.88;
-    u.pitch = 1.0;
-    if(DE_VOICES.length > 0) u.voice = DE_VOICES[0];
-    speechSynthesis.speak(u);
-  }catch(e){
-    toast('Ovozni ijro etishda xato yuz berdi.');
+  speakOnDevice(text,queue,force,false);
+}
+function speakOnDevice(text,queue,force,clipFailed){
+  if(HAS_BRIDGE){
+    try{window.AndroidBridge.speakDe(text);return;}catch(e){}
   }
+  function report(){
+    if(!force)return;
+    toast(clipFailed?"Ovoz yuklanmadi. Internetga ulang va qayta bosing.":
+      "Bu matn uchun tayyor audio mavjud emas. Qurilmadagi nemischa ovozni tekshiring.");
+  }
+  if(!HAS_TTS){report();return;}
+  loadVoices();
+  if(!DE_VOICES.length){report();return;}
+  try{
+    if(!queue)speechSynthesis.cancel();
+    var utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang="de-DE";
+    utterance.rate=.88;
+    utterance.voice=DE_VOICES[0];
+    utterance.onerror=function(event){
+      if(event.error!=="canceled"&&event.error!=="interrupted")report();
+    };
+    speechSynthesis.speak(utterance);
+  }catch(e){report();}
 }
 // Eski mavzularning natijalari to‘liq kursdagi boshqa darsga biriktirilmaydi.
 var COURSE_PROGRESS_VERSIONS={A1:'a1v2',A2:'a2v1',B1:'b1v1',B2:'b2v1'};
@@ -11683,7 +11716,7 @@ $("#goUser").onclick=function(){
 };
 $("#out").onclick=function(){ store.del("user"); store.del("sb"); user=null; show(); };
 
-function setTab(n){if(EX.variantCleanup)exStop();[1,2,3,4].forEach(function(k){$("#t"+k).setAttribute("aria-current",String(k==n))})}
+function setTab(n){stopPronunciation();if(EX.variantCleanup)exStop();[1,2,3,4].forEach(function(k){$("#t"+k).setAttribute("aria-current",String(k==n))})}
 $("#t1").onclick=function(){setTab(1);home()};
 $("#t2").onclick=function(){setTab(2);updates()};
 $("#t3").onclick=function(){setTab(3);marra()};
@@ -11935,10 +11968,10 @@ function menu(id,i,t){
 }
 function read(id,i,t){
   var h='<button class="back" id="bk">‹ Menyu</button><h2>'+esc(t.title)+'</h2>';
-  if(VOICE&&CAN)h+='<button class="btn alt" id="sall">🔊 Hammasini tinglash</button><p class="m" style="margin-top:10px">Band ustini bossangiz, shu band o‘qiladi.</p>'; t.text.forEach(function(p,k){h+='<p class="art"><b>'+(k+1)+'.</b> '+esc(p)+'</p>'});
+  if(VOICE&&(HAS_BRIDGE||HAS_TTS))h+='<button class="btn alt" id="sall">🔊 Hammasini tinglash</button><p class="m" style="margin-top:10px">Band ustini bossangiz, shu band o‘qiladi.</p>'; t.text.forEach(function(p,k){h+='<p class="art"><b>'+(k+1)+'.</b> '+esc(p)+'</p>'});
   $("#view").innerHTML=h+'<button class="btn" id="go">Testga o‘tish</button>';
   $("#bk").onclick=function(){menu(id,i,t)}; $("#go").onclick=function(){quiz(id,i,t)};
-  var sl=$("#sall"); if(sl)sl.onclick=function(){speechSynthesis.cancel(); t.text.forEach(function(p){speak(p,true)})}; window.scrollTo(0,0);
+  var sl=$("#sall"); if(sl)sl.onclick=function(){stopPronunciation(); if(HAS_TTS)speechSynthesis.cancel(); t.text.forEach(function(p){speak(p,true)})}; window.scrollTo(0,0);
 }
 function cards(id,i,t,k,flip){
   var w=t.words[k], n=t.words.length; if(!flip)actAdd(0,1,0);
@@ -11978,7 +12011,6 @@ function cards(id,i,t,k,flip){
     sp.onclick=function(e){
       e.stopPropagation();
       speak(de,false,true);
-      if(!HAS_BRIDGE && HAS_TTS && !hasDe()) toast('Nemis ovozi topilmadi. Sozlamalar → Til → Matnni ovozga aylantirish → Nemis tilini yuklang.');
     };
   }
   if(front) speak(de);
@@ -12617,7 +12649,7 @@ function loadGoethePack(level,slot,entry){
 }
 var EX = {t:null, mode:store.get("exmode")||"practice", rec:null, au:null, variantCleanup:null};
 function exKey(e,l,s,i){ return e+"|"+(l||"-")+"|"+s+"|"+i; }
-function exStop(){ if(EX.variantCleanup){EX.variantCleanup();EX.variantCleanup=null} if(EX.t){clearInterval(EX.t);EX.t=null} if(EX.au){ try{EX.au.pause()}catch(x){} EX.au=null; } try{ if(window.speechSynthesis) speechSynthesis.cancel() }catch(x){} if(EX.rec&&EX.rec.state==="recording"){ try{EX.rec.stop()}catch(x){} } }
+function exStop(){ stopPronunciation(); if(EX.variantCleanup){EX.variantCleanup();EX.variantCleanup=null} if(EX.t){clearInterval(EX.t);EX.t=null} if(EX.au){ try{EX.au.pause()}catch(x){} EX.au=null; } try{ if(window.speechSynthesis) speechSynthesis.cancel() }catch(x){} if(EX.rec&&EX.rec.state==="recording"){ try{EX.rec.stop()}catch(x){} } }
 function exTimer(sec,el,onEnd,down){
   var s=down?sec:0; function f(){ var v=down?s:s; el.textContent=Math.floor(v/60)+":"+("0"+(v%60)).slice(-2); }
   f(); if(EX.t) clearInterval(EX.t);
@@ -13863,16 +13895,18 @@ $("#vz").onclick=function(){
   VOICE=!VOICE; store.set('voice',VOICE); vIcon();
   if(VOICE){
     speak('Guten Tag!',false,true);
-    toast(hasDe()?'Ovoz yoqildi.':'Ovoz yoqildi. Telefonda nemis ovozi topilmasa: Sozlamalar → Til → Matnni ovozga aylantirish bo‘limidan nemis tilini yuklab oling.');
+    toast('Ovoz yoqildi.');
   } else {
+    stopPronunciation();
     try{if(HAS_TTS)speechSynthesis.cancel()}catch(e){}
     toast('Ovoz o‘chirildi.');
   }
 };
 document.addEventListener('click',function(e){
-  if(!VOICE)return; var el=e.target; if(!el.closest)return;
+  var el=e.target; if(!el.closest)return;
   var spoken=el.closest('.lesson-audio');
   if(spoken){speak(spoken.textContent,false,true);return}
+  if(!VOICE)return;
   var w=el.closest('.w'); if(w){var b0=w.querySelector('b'); if(b0)speak(b0.textContent); return}
   var a=el.closest('.art'); if(a){speak(a.textContent.replace(/^\d+\.\s*/,'')); return}
   var b=el.closest('.tb b, .dp b'); if(b){var t=b.textContent.trim(); if(t&&!/[‘’]/.test(t.replace(/\w’s/g,'')))speak(t)}
