@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 257;
+var APP_VERSION = 258;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":258,"notes":["2, 4 va 6-bo‘lim testlarida to‘g‘ri javob +1, yakuniy umumiy testda +3 token. Barcha testlarda xato javob −1 token, urinish va tarifdan qat’i nazar.","Marra bo‘limi barcha foydalanuvchilarga birinchi kundan ochiq."]},
   {"version":257,"notes":["A1–C1 darajalarida dars yoki butun daraja so‘z audiosini birato‘la oflayn uchun yuklash mumkin."]},
   {"version":256,"notes":["A1–C1 lug‘atlarining nemischa talaffuzi tayyor MP3 fayllardan ijro etiladi.","Eshitilgan talaffuzlar qurilmada keyingi oflayn tinglash uchun saqlanadi."]},
   {"version":254,"notes":["A1 kursi 50 mavzugacha kengaydi.","A1 1–10-mavzulariga o‘qilish qoidalari, grammatika, audio misollar va mustaqil mashqlar qo‘shildi.","A1 darslaridan 1, 3, 5, 7, 9, 11, 13, 15, 17 va 19-mavzular olmossiz ochiladi."]},
@@ -11649,7 +11650,7 @@ function activePlan(p,admin){
   return assignedPlan(p);
 }
 function currentPlan(){return activePlan(user,isAdmin())}
-function quizReward(base){return currentPlan()==='pro'?base*2:base}
+function quizReward(t){return t.final?3:1}
 function planClass(plan){return plan==='free'?'':' plan-'+plan}
 function avKey(){ return "avatar:"+((user&&(user.uid||user.email))||"guest"); }
 function getMergedLessons(id,noRemote){
@@ -11891,7 +11892,7 @@ function quizDraftKey(id,i,key){
 function quiz(id,i,t,run){
   var draftKey=quizDraftKey(id,i,t.key);
   if(!run){
-    run=store.get(draftKey)||{id:Date.now()+":"+Math.random(),questions:t.quiz,answers:[],earned:0,points:t.pts};
+    run=store.get(draftKey)||{id:Date.now()+":"+Math.random(),questions:t.quiz,answers:[],earned:0};
   }
   var k=run.answers.length, s=run.answers.filter(Boolean).length;
   var N=run.questions.length, staged=!t.final&&!!(run.questions[0]&&run.questions[0].stage);
@@ -11940,8 +11941,8 @@ function quiz(id,i,t,run){
       quiz(id,i,t);
       return;
     }
-    var good=opts[+b.dataset.j]===right, points=run.points||[3,-1];
-    var earned=good?quizReward(points[0]):points[1];
+    var good=opts[+b.dataset.j]===right;
+    var earned=good?quizReward(t):-1;
     if(k===0&&t.onFirst)t.onFirst();
     run.answers.push(good);
     run.earned+=earned;
@@ -12130,18 +12131,8 @@ function tokUpd(){
   if(header)header.textContent='🪙 '+tokens;
   if(marketBalance)marketBalance.textContent=tokens;
 }
-var MARRA_DAILY_SECONDS=300, MARRA_ACCESS_DAYS=7;
+var MARRA_DAILY_SECONDS=300;
 function isAct(r){return !!r&&(r.t||0)>=MARRA_DAILY_SECONDS}
-function marraAccessDays(activity,now){
-  var day=new Date(now), count=0;
-  // Bugungi reja tugamagan bo‘lsa, kechagacha bo‘lgan ketma-ketlik hali davom etadi.
-  if(!isAct(activity.d[dstr(day)]))day.setDate(day.getDate()-1);
-  while(count<MARRA_ACCESS_DAYS&&isAct(activity.d[dstr(day)])){
-    count++;
-    day.setDate(day.getDate()-1);
-  }
-  return count;
-}
 function totalSecs(a){return Object.keys(a.d).reduce(function(s,k){return s+(a.d[k].t||0)},0)}
 function streakInfo(a){
   var cur=0,d=new Date(); if(!isAct(a.d[dstr(d)]))d.setDate(d.getDate()-1);
@@ -12532,23 +12523,10 @@ function calMonth(y,m,a){
 }
 function fmt(x){return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2)}
 function refreshMarra(opening){
-  var locked=$("#marraLock"), progress=$("#marraProgress");
-  if(!user||(!opening&&!locked&&!progress))return;
+  var progress=$("#marraProgress");
+  if(!user||(!opening&&!progress))return;
   var a=sharedActivity(), now=new Date(), today=a.d[dstr(now)];
-  var activeDays=marraAccessDays(a,now), sec=today&&today.t||0;
-  if(activeDays<MARRA_ACCESS_DAYS&&!isAdmin()){
-    if(!locked){
-      var iceDialog=$("#icem");
-      if(iceDialog)iceDialog.remove();
-      $("#view").innerHTML='<h2>Marra 🔒</h2><div class="card" id="marraLock"><p class="m">Marra ochilishi uchun ketma-ket 7 kun, har kuni kamida 5 daqiqa faol bo‘ling. Muzlatilgan kun faol kun hisoblanmaydi.</p>'+
-        '<dl><dt>Ketma-ket faol kunlar</dt><dd id="marraLockDays"></dd><dt>Bugungi faol vaqt</dt><dd id="marraLockTime"></dd></dl>'+
-        '</div><button class="btn" id="marraLearn">Darslarga o‘tish</button>';
-      $("#marraLearn").onclick=$("#t1").onclick;
-    }
-    $("#marraLockDays").textContent=activeDays+' / '+MARRA_ACCESS_DAYS;
-    $("#marraLockTime").textContent=fmt(Math.min(sec,MARRA_DAILY_SECONDS))+' / '+fmt(MARRA_DAILY_SECONDS);
-    return;
-  }
+  var sec=today&&today.t||0;
   if(opening||!progress){
     renderMarra();
     progress=$("#marraProgress");
@@ -12567,7 +12545,6 @@ function refreshMarra(opening){
 function marra(){
   refreshMarra(true);
   window.scrollTo(0,0);
-  if($("#marraLock"))sync();
 }
 function renderMarra(){
   $("#view").innerHTML='<div class="mt"><h2>Marra</h2><button class="icechip" id="ice" aria-label="Muz sotib olish">❄️ <b id="icen">'+streakInfo(actLoad()).ice+'</b></button></div><div id="marraProgress"></div>'+
@@ -12883,7 +12860,7 @@ function profil(){
     '<div class="mc" style="margin-bottom:12px">'+
       '<div class="mh"><b>Daraja '+lv+'</b><span style="font-weight:700">'+a.xp+' 🪙</span></div>'+
       '<div class="bar"><i style="width:'+pr+'%"></i></div>'+
-      '<small style="color:var(--mute)">Keyingi darajagacha '+(100-pr)+' token · Testda to‘g‘ri +'+quizReward(3)+' · Xato −1</small>'+
+      '<small style="color:var(--mute)">Keyingi darajagacha '+(100-pr)+' token · Oddiy test +1 · Umumiy test +3 · Xato −1</small>'+
     '</div>'+
     '<div class="sg" style="margin-bottom:14px">'+
       '<div class="sc"><b>'+si.cur+'</b><small>Joriy marra 🔥</small></div>'+
@@ -13014,7 +12991,7 @@ function market(){
       '<button class="btn" id="gx" style="margin-top:12px">🪙 '+GEM_TOKENS+' token → 1 💎</button>'+
       '<small style="display:block;color:var(--mute);margin-top:6px">Tokeningiz: <span id="marketTokens">'+actLoad().xp+'</span> 🪙</small></div>'+
     '<div class="mk"><h3>Tariflar</h3>'+
-      '<p class="m"><span class="pb plan-pro">Pro</span> A1: 1 dan 19 gacha 10 ta toq mavzu bepul. 2, 4 va 6-mavzular 1 💎. Qolgan mavzular 2 💎. Testda to‘g‘ri javob uchun ×2 token.</p>'+
+      '<p class="m"><span class="pb plan-pro">Pro</span> A1: 1 dan 19 gacha 10 ta toq mavzu bepul. 2, 4 va 6-mavzular 1 💎. Qolgan mavzular 2 💎.</p>'+
       '<p class="m"><span class="pb plan-plus">Plus</span> A1 ochiq. A2 dan C1 70-mavzugacha 1 💎.</p>'+
       '<small>Pro va Plus tariflarini admin paneldan faollashtiradi.</small></div>'+
     '<div class="mk"><h3>🪙 '+TOKENS_PACK+' token</h3>'+
@@ -13851,22 +13828,22 @@ function wtest(id,i,t,f,key){
   if(w.length<2){ toast('Test uchun kamida 2 ta so‘z kerak.'); return; }
   quiz(id,i,{quiz:VQ(w),parent:t,key:key,title:t.title,again:function(){wtest(id,i,t,f,key)}});
 }
-// 7-bo‘lim: umumiy test. 1-urinish +3/−1, 2-urinish +2/−1, 3 va keyingilari +1/−1
+// Umumiy test: barcha urinishlarda +3/−1
 function finalIntro(id,i,t){
   var draft=store.get(quizDraftKey(id,i,"f"));
   var qs=draft?draft.questions:finalPool(t,id);
   if(!qs.length){ toast('Umumiy test uchun savol yo‘q.'); return; }
   var attemptKey=lessonProgressKey('att',id,i);
-  var att=(store.get(attemptKey)||0)+(draft?0:1), pt=att==1?3:att==2?2:1;
+  var att=(store.get(attemptKey)||0)+(draft?0:1);
   var h='<button class="back" id="bk">‹ '+(i+1)+'-mavzu</button><h2>🏆 Umumiy test</h2>'+
-    '<p class="m">'+qs.length+' ta savol. Bu sizning <b>'+att+'-urinishingiz</b>: to‘g‘ri javob <b>+'+quizReward(pt)+'</b> token, xato javob <b>−1</b> token.</p>'+
-    '<div class="card"><dl><dt>1-urinish</dt><dd>+'+quizReward(3)+' / −1</dd><dt>2-urinish</dt><dd>+'+quizReward(2)+' / −1</dd><dt>3-urinish va keyingilari</dt><dd>+'+quizReward(1)+' / −1</dd></dl></div>'+
+    '<p class="m">'+qs.length+' ta savol. Bu sizning <b>'+att+'-urinishingiz</b>: to‘g‘ri javob <b>+'+quizReward({final:true})+'</b> token, xato javob <b>−1</b> token.</p>'+
+    '<div class="card"><dl><dt>Barcha urinishlar</dt><dd>+'+quizReward({final:true})+' / −1</dd></dl></div>'+
     (draft?'<p class="m">'+draft.answers.length+' / '+qs.length+' savolga javob saqlandi.</p>':'')+
     '<button class="btn" id="go">'+(draft?(draft.answers.length===qs.length?'Natijani ko‘rish':'Davom ettirish'):'Boshlash')+'</button>';
   $("#view").innerHTML=h;
   $("#bk").onclick=t.onBack||function(){menu7(id,i,t)};
   $("#go").onclick=function(){
-    quiz(id,i,{quiz:qs,parent:t,key:'f',title:t.title,final:true,pts:[pt,-1],onBack:t.onBack,
+    quiz(id,i,{quiz:qs,parent:t,key:'f',title:t.title,final:true,onBack:t.onBack,
       onFirst:function(){store.set(attemptKey,att)},
       again:function(){finalIntro(id,i,t)}});
   };
