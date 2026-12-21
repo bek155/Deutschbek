@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 258;
+var APP_VERSION = 259;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":259,"notes":["Darajalar sahifasiga maqsad kalkulyatori qo‘shildi: daraja, haftalik kunlar va kunlik soatlar bo‘yicha taxminiy muddat hisoblanadi. Saqlangan maqsadda bugungi faol o‘qish vaqti ko‘rinadi."]},
   {"version":258,"notes":["2, 4 va 6-bo‘lim testlarida to‘g‘ri javob +1, yakuniy umumiy testda +3 token. Barcha testlarda xato javob −1 token, urinish va tarifdan qat’i nazar.","Marra bo‘limi barcha foydalanuvchilarga birinchi kundan ochiq."]},
   {"version":257,"notes":["A1–C1 darajalarida dars yoki butun daraja so‘z audiosini birato‘la oflayn uchun yuklash mumkin."]},
   {"version":256,"notes":["A1–C1 lug‘atlarining nemischa talaffuzi tayyor MP3 fayllardan ijro etiladi.","Eshitilgan talaffuzlar qurilmada keyingi oflayn tinglash uchun saqlanadi."]},
@@ -266,6 +267,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 #updatesList .releaseSource{color:var(--ink)}
 #updatesReload{margin-bottom:12px}
 @media(max-width:400px){header.top{padding-inline:10px;gap:6px}header.top .tk{margin-right:0}}
+</style>
+<style>
+.goal-card h3{margin:0 0 12px}.goal-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.goal-top h3{margin:0}.goal-edit{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 10px}.goal-card label{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-top:18px}.goal-card select{width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--card);font:inherit}.goal-card input[type=range]{width:100%;accent-color:var(--ac,#d4a000);margin:16px 0 4px}.goal-marks{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-bottom:16px}.goal-estimate{display:grid;gap:5px;margin:16px 0;padding:16px;border-radius:12px;background:var(--bg);color:var(--ink)}.goal-estimate strong{font-size:30px}.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.goal-grid div{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px}.goal-grid small{display:block;color:var(--mute)}.goal-grid b{display:block;margin-top:6px;font-size:20px}.goal-note{color:var(--mute);line-height:1.5;font-size:13px}.goal-card progress{display:block;width:100%;height:16px;accent-color:var(--ac,#1f8a3b)}#goalToday p{margin:8px 0}.goal-card .btn{margin-top:8px}
 </style>
 </head>
 <body>
@@ -11810,13 +11814,88 @@ function topicCount(id){
   var m = getMergedLessons(id);
   return Math.max(tpl(id), m.length);
 }
+
+/* ===== Maqsad kalkulyatori (Goethe-Institut taxminiy o‘quv soatlari) ===== */
+var GOAL_HOURS={A1:[60,150],A2:[150,260],B1:[260,490],B2:[450,600],C1:[600,750]};
+function goalKey(){
+  return 'study-goal:'+encodeURIComponent(user.type==='cloud'&&user.uid?'cloud:'+user.uid:'guest:'+user.name);
+}
+function savedGoal(){
+  if(!user)return null;
+  var g=store.get(goalKey());
+  return g&&Object.prototype.hasOwnProperty.call(GOAL_HOURS,g.level)&&Number.isInteger(g.days)&&g.days>=1&&g.days<=7&&Number.isFinite(g.hours)&&g.hours>=0.5&&g.hours<=6?g:null;
+}
+function goalNumbers(level,days,hours){
+  var range=GOAL_HOURS[level],total=(range[0]+range[1])/2,weekly=days*hours;
+  return {range:range,total:total,weekly:weekly,monthly:Math.round(weekly*4.345),weeks:Math.ceil(total/weekly),
+    months:(total/(weekly*4.345)).toFixed(1),low:(range[0]/(weekly*4.345)).toFixed(1),high:(range[1]/(weekly*4.345)).toFixed(1)};
+}
+function goalTime(seconds){
+  var mins=Math.floor(Math.max(0,seconds)/60),hours=Math.floor(mins/60);
+  return (hours?hours+' soat ':'')+(mins%60)+' daqiqa';
+}
+function refreshGoalToday(){
+  var panel=$('#goalToday'), g=savedGoal();
+  if(!panel||!g)return;
+  var day=sharedActivity().d[dstr()]||{}, seconds=Math.max(0,day.t||0), target=g.hours*3600;
+  var pct=Math.min(100,Math.floor(seconds/target*100));
+  panel.querySelector('[data-goal-time]').textContent=goalTime(seconds)+' / '+goalTime(target);
+  panel.querySelector('[data-goal-progress]').value=pct;
+  panel.querySelector('[data-goal-percent]').textContent=pct+'%';
+  panel.querySelector('[data-goal-remaining]').textContent=seconds>=target?'✓ Bugungi maqsad bajarildi!':'Qoldi: '+goalTime(target-seconds);
+}
+function goalCard(){
+  var g=savedGoal();
+  if(!g)return '<button class="lv goal-open" id="goalOpen"><i>🎯</i><div><span>Maqsadni belgilash</span><small>O‘qish rejangizni hisoblang</small></div></button>';
+  var n=goalNumbers(g.level,g.days,g.hours);
+  return '<section class="card goal-card"><div class="goal-top"><h3>🎯 Maqsad: '+g.level+'</h3><button class="goal-edit" id="goalOpen" type="button">Tahrirlash</button></div>'+
+    '<p class="m">'+g.days+' kun/hafta · '+g.hours+' soat/kun · Taxminan '+n.months+' oy</p>'+
+    '<div id="goalToday"><div class="goal-top"><b>Bugungi faol o‘qish</b><b data-goal-percent></b></div><p data-goal-time></p><progress data-goal-progress max="100" value="0" aria-label="Bugungi maqsad bajarilishi"></progress><p class="m" data-goal-remaining></p></div></section>';
+}
+function goalEditor(){
+  var g=savedGoal()||{level:'B2',days:6,hours:2};
+  $('#view').innerHTML='<button class="back" id="goalBack">‹ Darajalar</button><h2>🎯 Maqsadni belgilash</h2>'+
+    '<section class="card goal-card"><label for="goalLevel">Maqsad darajasi</label><select id="goalLevel">'+LEVELS.map(function(l){return '<option value="'+l.id+'"'+(l.id===g.level?' selected':'')+'>'+l.id+' — '+esc(l.name)+'</option>'}).join('')+'</select>'+
+    '<div class="goal-estimate"><small>Taxminiy umumiy o‘quv vaqti (noldan)</small><strong id="goalTotal"></strong><small id="goalRange"></small></div>'+
+    '<label for="goalDays">Haftada necha kun? <b id="goalDaysLabel"></b></label><input type="range" id="goalDays" min="1" max="7" step="1" value="'+g.days+'"><div class="goal-marks"><span>1</span><span>7</span></div>'+
+    '<label for="goalHours">Kuniga necha soat? <b id="goalHoursLabel"></b></label><input type="range" id="goalHours" min="0.5" max="6" step="0.5" value="'+g.hours+'"><div class="goal-marks"><span>0,5</span><span>6</span></div>'+
+    '<h3>Natijangiz</h3><div class="goal-grid"><div><small>Haftalik mashg‘ulot</small><b id="goalWeekly"></b></div><div><small>Oylik mashg‘ulot</small><b id="goalMonthly"></b></div><div><small>Kerakli haftalar</small><b id="goalWeeks"></b></div><div><small>Taxminiy muddat</small><b id="goalMonths"></b></div></div>'+
+    '<p class="goal-estimate" id="goalSummary" aria-live="polite"></p>'+
+    '<p class="goal-note">Eslatma: bu qat’iy me’yor yoki kafolatlangan natija emas. Muddat o‘quvchining qobiliyati, avvalgi bilimlari, mashg‘ulot sifati, muntazamligi va tavsiyalarga amal qilishiga bog‘liq. Soatlar Goethe-Institutning taxminiy ko‘rsatkichlariga asoslangan.</p>'+
+    '<button class="btn" id="goalSave">Maqsadni saqlash</button></section>';
+  function values(){return {level:$('#goalLevel').value,days:+$('#goalDays').value,hours:+$('#goalHours').value}}
+  function update(){
+    var v=values(), n=goalNumbers(v.level,v.days,v.hours);
+    $('#goalTotal').textContent=n.total+' soat';
+    $('#goalRange').textContent=n.range[0]+'–'+n.range[1]+' soat';
+    $('#goalDaysLabel').textContent=v.days+' kun';
+    $('#goalHoursLabel').textContent=v.hours+' soat';
+    $('#goalWeekly').textContent=n.weekly+' soat';
+    $('#goalMonthly').textContent=n.monthly+' soat';
+    $('#goalWeeks').textContent=n.weeks+' hafta';
+    $('#goalMonths').textContent=n.months+' oy';
+    $('#goalSummary').textContent=v.level+' darajasi: taxminan '+n.low+'–'+n.high+' oy.';
+  }
+  $('#goalBack').onclick=home;
+  ['#goalLevel','#goalDays','#goalHours'].forEach(function(id){$(id).addEventListener('input',update);$(id).addEventListener('change',update)});
+  $('#goalSave').onclick=function(){
+    var v=values();store.set(goalKey(),v);
+    if(!savedGoal()){toast('Maqsad saqlanmadi. Qayta urinib ko‘ring.');return}
+    home();toast('Maqsad saqlandi! 🎯');
+    var panel=$('#goalToday');if(panel)panel.scrollIntoView({block:'nearest'});
+  };
+  update();window.scrollTo(0,0);
+}
+
 function home(){
   var h='<h2>Darajani tanlang</h2><p class="m">Mavzular soni: A1 – '+tpl('A1')+', A2 – '+tpl('A2')+', B1 – '+tpl('B1')+', B2 – '+tpl('B2')+', C1 – '+tpl('C1')+'.</p>';
   LEVELS.forEach(function(l){
     h+='<button class="lv" data-l="'+l.id+'"><i>'+l.id+'</i><div><span>'+l.name+'</span><small>'+topicCount(l.id)+' mavzu</small></div></button>';
   });
   h+='<button class="lv" id="exm"><i>🎓</i><div><span>Imtihonga tayyorgarlik</span><small>Milliy sertifikat · Goethe · ÖSD · telc · TestDaF</small></div></button>';
+  h+=goalCard();
   $("#view").innerHTML=h;
+  $("#goalOpen").onclick=goalEditor;refreshGoalToday();
   document.querySelectorAll(".lv[data-l]").forEach(function(b){b.onclick=function(){level(b.dataset.l)}});
   $("#exm").onclick=examHome;
   syncLessons().then(function(c){ if(c&&document.querySelector("#view .lv")) home(); });
@@ -12300,7 +12379,7 @@ function applySrv(r,pendingTokens){
   var a=actLoad(); a.xp=Math.max(0,r.tokens+(pendingTokens||0));
   store.set('act',a); store.set(gmK('gb'),r.gems||0);
   if(typeof r.unlocked==='string')store.set(gmK('ul'),r.unlocked.split(',').filter(Boolean));
-  store.set('srv',Object.assign({},store.get('srv'),r)); tokUpd(); gmUpd(); iceUpd(); refreshMarra();
+  store.set('srv',Object.assign({},store.get('srv'),r)); tokUpd(); gmUpd(); iceUpd(); refreshMarra(); refreshGoalToday();
   if(r.welcome)toast('🎁 Xush kelibsiz! +300 🪙 token, +2 💎 olmos, +1 ❄️ muz!');
   return r;
 }
@@ -12391,21 +12470,21 @@ function startTimer(){
   setInterval(function(){
     if(!user||document.visibilityState!=='visible')return;
     var t=dstr();
-    if(t!==lastDay){lastDay=t;refreshMarra()}
+    if(t!==lastDay){lastDay=t;refreshMarra();refreshGoalToday()}
     if(Date.now()-IDLE>60000)return;
     var a=actLoad(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0}), b=r.t||0; r.t=b+5; pendAdd('s',5,t);
     var got=b<MARRA_DAILY_SECONDS&&isAct(r); if(got&&!isCloud())a.xp+=5;
-    store.set('act',a); refreshMarra();
+    store.set('act',a); refreshMarra();refreshGoalToday();
     if(got){tokUpd(); toast('Bugungi 5 daqiqa bajarildi! 🎉'); sync()}
   },5000);
   setInterval(sync,60000);
   setInterval(function(){if(document.visibilityState==='visible'){applyOrders(); refreshPlan()}},30000);
   document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState==='visible'){refreshMarra();applyOrders();refreshPlan()}
+    if(document.visibilityState==='visible'){refreshMarra();refreshGoalToday();applyOrders();refreshPlan()}
     else sync();
   });
   window.addEventListener('storage',function(e){
-    if(e.key===scopedKey('act')||e.key===scopedKey('srv'))refreshMarra();
+    if(e.key===scopedKey('act')||e.key===scopedKey('srv')){refreshMarra();refreshGoalToday()}
   });
   window.addEventListener('online',function(){
     refreshPlan();
