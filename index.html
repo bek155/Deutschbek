@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 280;
+var APP_VERSION = 281;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":281,"notes":["Aqlli takrorlash: bugungi navbat, 10 ta yangi so‘z, 1–3–7–14–30 kunlik bosqichlar, qiyin so‘zlar 10 daqiqadan keyin va shaxsiy lug‘at statistikasi. Darajalar sahifasidan tezkor kirish."]},
   {"version":280,"notes":["Ichki yangilanish sinovi: 279-versiyadagi APK endi 280-versiyani qayta o‘rnatmasdan yuklab olishi mumkin. Yangilangach, ilova versiyasi 280 bo‘lib ko‘rinadi."]},
   {"version":279,"notes":["Android ilovasiga ichki yangilash imkoniyati tayyorlandi: yangi veb-versiyalar APKni qayta o‘rnatmasdan yuklanadi."]},
   {"version":278,"notes":["Bozorga Marra uchun muz bo‘limi qo‘shildi: 100 token evaziga 1 ta muz, muz va token balanslari yangilanadi."]},
@@ -12687,9 +12688,48 @@ function dictFold(v){return String(v||'').toLowerCase().replace(/[‘’ʻʼ'´]
 function dictArticle(de){var m=/^(der|die|das)\s/i.exec(de);return m?m[1].toLowerCase():'other'}
 function dictAccount(){return 'dictionary:v1:'+JSON.stringify([user&&user.type||'guest',user&&(user.uid||user.email||user.name)||'guest'])}
 function dictSaved(){var d=store.get(dictAccount());return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}
+var DICT_STEPS=[1,3,7,14,30];
+function dictMark(prev){
+  var p=prev&&typeof prev==='object'?prev:{};
+  return {stage:Number.isInteger(p.stage)?Math.max(0,Math.min(5,p.stage)):0,
+    due:Number.isFinite(p.due)&&p.due>=0?p.due:0,
+    lapses:Number.isInteger(p.lapses)?Math.max(0,p.lapses):0};
+}
 function dictNext(prev,good,now){
-  var steps=[1,3,7,14,30],stage=good?Math.min(5,Math.max(0,prev&&Number.isInteger(prev.stage)?prev.stage:0)+1):0;
-  return {stage:stage,due:now+(good?steps[stage-1]*86400000:600000)};
+  var p=dictMark(prev);
+  if(good&&prev&&p.due>now)return p;
+  var stage=good?Math.min(5,p.stage+1):0;
+  return {stage:stage,due:now+(good?DICT_STEPS[stage-1]*86400000:600000),lapses:p.lapses+(good?0:1)};
+}
+function dictHas(saved,key){return Object.prototype.hasOwnProperty.call(saved,key)}
+function dictDueDeck(items,saved,now){
+  return items.filter(function(w){return dictHas(saved,w.key)&&dictMark(saved[w.key]).due<=now})
+    .sort(function(a,b){var x=dictMark(saved[a.key]),y=dictMark(saved[b.key]);return x.due-y.due||y.lapses-x.lapses||a.de.localeCompare(b.de,'de')});
+}
+function dictNewDeck(items,saved){
+  return items.filter(function(w){return !dictHas(saved,w.key)}).sort(function(a,b){
+    function first(w){return w.sources.reduce(function(n,s){var level=['A1','A2','B1','B2','C1'].indexOf(s.level);return Math.min(n,(level<0?5:level)*1000+Math.max(0,s.topic))},99999)}
+    return first(a)-first(b)||a.de.localeCompare(b.de,'de');
+  }).slice(0,10);
+}
+function dictStats(items,saved,now){
+  var stats={due:0,learning:0,mastered:0,newWords:0,next:Infinity};
+  items.forEach(function(w){
+    if(!dictHas(saved,w.key)){stats.newWords++;return}
+    var p=dictMark(saved[w.key]);
+    if(p.stage===5)stats.mastered++;else stats.learning++;
+    if(p.due<=now)stats.due++;else stats.next=Math.min(stats.next,p.due);
+  });
+  return stats;
+}
+function dictDueLabel(due,now){
+  if(due<=now)return 'Hozir takrorlash mumkin';
+  var minutes=Math.max(1,Math.ceil((due-now)/60000));
+  return minutes<60?minutes+' daqiqadan keyin':minutes<1440?Math.ceil(minutes/60)+' soatdan keyin':Math.ceil(minutes/1440)+' kundan keyin';
+}
+function dictStageLabel(prev,now){
+  var p=dictMark(prev);
+  return (p.stage===5?'30 kunlik bosqich':p.stage===0?'O‘rganilmoqda':DICT_STEPS[p.stage-1]+' kunlik bosqich')+' · '+dictDueLabel(p.due,now);
 }
 function dictIndex(){
   var map=new Map();
@@ -12724,7 +12764,7 @@ function dictFilter(items,f,saved,now){
     return (!q||q.split(' ').every(function(x){return w.search.includes(x)}))&&
       (f.level==='all'||w.sources.some(function(s){return s.level===f.level}))&&
       (f.article==='all'||w.article===f.article)&&
-      (f.mode==='all'||f.mode==='illustrated'&&!!dictVisual(w.de)||mark&&f.mode!=='illustrated'&&(f.mode!=='due'||Number(saved[w.key].due)<=now));
+      (f.mode==='all'||f.mode==='illustrated'&&!!dictVisual(w.de)||mark&&f.mode!=='illustrated'&&(f.mode!=='due'||dictMark(saved[w.key]).due<=now));
   });
 }
 function dictCard(){return '<button class="lv" id="dictionaryOpen"><i>📖</i><div><span>Deutschbek lug‘ati</span><small>A1–C1 · Qidiruv · Shaxsiy takrorlash</small></div></button>'}
@@ -12734,6 +12774,10 @@ function dictionaryHome(){
   var account=dictAccount(),view=$("#view"),all=dictIndex(),page=0,size=30,f={query:'',level:'all',article:'all',mode:'all'};
   var style='width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit';
   view.innerHTML='<h2>Deutschbek lug‘ati</h2><p class="m">Ochilgan darslardagi so‘zlar va bepul rasmli namunalar. Saqlangan so‘zlar shu qurilmada hisobingizga alohida yoziladi.</p>'+
+    '<section class="card" id="dictSmart" style="margin:12px 0"><h3 style="margin-top:0">🧠 Aqlli takrorlash</h3>'+
+    '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center"><div><b id="dictDueCount" style="font-size:24px">0</b><small class="m" style="display:block">Takrorlash kerak</small></div><div><b id="dictLearningCount" style="font-size:24px">0</b><small class="m" style="display:block">O‘rganilmoqda</small></div><div><b id="dictMasteredCount" style="font-size:24px">0</b><small class="m" style="display:block">30 kunlik bosqich</small></div></div>'+
+    '<button class="btn" id="dictDueStart" style="margin-top:14px">🔁 Bugungi takrorlash</button><button class="btn alt" id="dictNewStart">+ 10 ta yangi so‘z</button>'+
+    '<p class="m" id="dictSmartNext" aria-live="polite" style="margin-bottom:0"></p><details style="margin-top:8px"><summary>Takrorlash rejasi</summary><p class="m">Bilaman: 1 → 3 → 7 → 14 → 30 kun. Qiyin: 10 daqiqadan keyin qayta chiqadi. Muddatidan oldin bilaman desangiz, reja o‘zgarmaydi. Mashq tokensiz va faqat shu qurilmada saqlanadi.</p></details></section>'+
     '<button class="btn" id="dictPicturePack">🖼 Rasmli kartochkalar · 9 ta namuna</button><div style="margin-top:12px">'+mistakesCard()+'</div><div class="card"><label for="dictQuery">So‘z qidirish</label><input type="search" id="dictQuery" placeholder="Nemischa yoki o‘zbekcha" autocomplete="off" style="'+style+';margin-top:6px">'+
     '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px"><label>Daraja<select id="dictLevel" style="'+style+'"><option value="all">Hammasi</option>'+['A1','A2','B1','B2','C1'].map(function(l){return '<option value="'+l+'">'+l+'</option>'}).join('')+'</select></label>'+
     '<label>Artikl<select id="dictArticle" style="'+style+'"><option value="all">Hammasi</option><option value="der" lang="de">der</option><option value="die" lang="de">die</option><option value="das" lang="de">das</option><option value="other">Boshqa</option></select></label></div>'+
@@ -12745,7 +12789,7 @@ function dictionaryHome(){
   function update(){
     if(!active())return;
     var saved=dictSaved(),now=Date.now(),results=dictFilter(all,f,saved,now),pages=Math.max(1,Math.ceil(results.length/size));
-    var due=dictFilter(all,{query:'',level:'all',article:'all',mode:'due'},saved,now).length;
+    var due=updateSmart(saved,now).due;
     page=Math.max(0,Math.min(page,pages-1));var shown=results.slice(page*size,(page+1)*size);
     $("#dictSummary").textContent=results.length+' / '+all.length+' ta so‘z · Takrorlash kerak: '+due;
     $("#dictPractice").disabled=!results.length;$("#dictPrev").disabled=page===0;$("#dictNext").disabled=page>=pages-1;$("#dictPage").textContent=(page+1)+' / '+pages;
@@ -12758,6 +12802,7 @@ function dictionaryHome(){
         (w.example?'<p lang="de">'+esc(w.example)+'</p>':'<p class="m">Darsda namunaviy gap kiritilmagan.</p>')+
         '<p class="m">Dars: '+w.sources.map(function(s){return s.sample?esc(s.level)+' · Rasmli lug‘at':esc(s.level)+' · '+(s.topic+1)+'-mavzu: <span translate="no">'+esc(s.title)+'</span>'}).join('<br>')+'</p></details>'+
         ('<button class="btn alt" data-dict-picture="'+j+'">'+(dictVisual(w.de)?'🖼 Rasmli kartochkani ochish':'Kartochkani ochish · rasm izlash')+'</button>')+
+       (mark?'<p class="m" style="margin:6px 0">'+esc(dictStageLabel(saved[w.key],now))+'</p>':'')+
         '<button class="btn alt" data-dict-save="'+j+'" aria-pressed="'+mark+'">'+(mark?'✓ Saqlangan · olib tashlash':'+ Shaxsiy lug‘atga saqlash')+'</button></article>';
     }).join(''):'<div class="card"><p>So‘z topilmadi.</p><p class="m">Filtrlarni o‘zgartiring yoki kerakli darsni oching.</p></div>';
     view.querySelectorAll('[data-dict-speak]').forEach(function(b){b.onclick=function(){speak(shown[Number(b.dataset.dictSpeak)].de,false,true)}});
@@ -12769,6 +12814,27 @@ function dictionaryHome(){
     }});
     $("#dictPractice").onclick=function(){if(active())dictReview(placementShuffle(results).slice(0,50),0,false,0,account)};
   }
+  function updateSmart(saved,now){
+    var stats=dictStats(all,saved,now),due=stats.due;
+    $("#dictDueCount").textContent=due;
+    $("#dictLearningCount").textContent=stats.learning;
+    $("#dictMasteredCount").textContent=stats.mastered;
+    $("#dictDueStart").disabled=!due;
+    $("#dictDueStart").textContent='🔁 Bugungi takrorlash'+(due?' · '+Math.min(50,due)+' ta':'');
+    $("#dictNewStart").disabled=!stats.newWords;
+    $("#dictNewStart").textContent='+ '+Math.min(10,stats.newWords)+' ta yangi so‘z';
+    $("#dictSmartNext").textContent=due?'Avval muddati kelgan so‘zlarni takrorlang.':Number.isFinite(stats.next)?'Keyingi takrorlash: '+dictDueLabel(stats.next,now):'Boshlash uchun yangi so‘zlarni tanlang.';
+    return stats;
+  }
+  $("#dictDueStart").onclick=function(){
+    if(!active())return;var deck=dictDueDeck(all,dictSaved(),Date.now()).slice(0,50);
+    if(deck.length)dictReview(deck,0,false,0,account);else update();
+  };
+  $("#dictNewStart").onclick=function(){
+    if(!active())return;var deck=dictNewDeck(all,dictSaved());
+    if(deck.length)dictReview(deck,0,false,0,account);else update();
+  };
+  var smartTimer=setInterval(function(){if(!active()){clearInterval(smartTimer);return}if(document.visibilityState==='visible')updateSmart(dictSaved(),Date.now())},30000);
   $("#dictPicturePack").onclick=function(){
     var deck=all.filter(function(w){return w.sources.some(function(s){return s.sample})});
     deck.sort(function(a,b){return Number(b.de==='die Verantwortung')-Number(a.de==='die Verantwortung')||a.de.localeCompare(b.de,'de')});
@@ -12801,9 +12867,11 @@ function dictReview(deck,index,flipped,known,account){
   }
   var w=deck[index];
   if(!w.sources.some(function(s){return s.sample||!isLocked(s.level,s.topic)}))return dictionaryHome();
+  var current=dictSaved()[w.key], ratingTime=Date.now(), nextGood=dictNext(current,true,ratingTime);
+  var goodLabel=current&&dictMark(current).due>ratingTime?'Bilaman ✓ · muddat saqlanadi':'Bilaman ✓ · '+DICT_STEPS[nextGood.stage-1]+' kundan keyin';
   $("#view").innerHTML='<button class="back" id="dictReviewBack">‹ Lug‘at</button><h2>So‘z kartochkalari</h2><p class="m">'+(index+1)+' / '+deck.length+' · Tokensiz mashq</p>'+
     '<button class="card fc" id="dictFlip" aria-label="Tarjimani ko‘rsatish yoki yashirish" style="width:100%;min-height:200px;overflow-wrap:anywhere">'+dictVisualPhoto(w)+'<div lang="de" style="font-size:27px;font-weight:800">'+(w.article==="other"?esc(w.de):'<span style="color:'+({der:"#3973c6",die:"#cf4f59",das:"#21866b"}[w.article]||"inherit")+'">'+esc(w.de.slice(0,w.article.length))+'</span>'+esc(w.de.slice(w.article.length)))+'</div>'+(flipped?'<p style="font-size:20px">'+esc(w.uz)+'</p>':'<small>Tarjimani ko‘rish uchun bosing</small>')+'</button>'+
-    '<button class="btn alt" id="dictAudio">🔊 Talaffuz</button>'+(!dictVisual(w.de)?'<div id="dictRemotePanel"></div>':'')+(flipped?(typeof dictLexicalDetails==='function'?dictLexicalDetails(w):dictVisualDetails(w)):'')+(flipped?'<button class="btn alt" id="dictHard">Qiyin ekan · 10 daqiqadan keyin</button><button class="btn" id="dictKnown">Bilaman ✓</button>':'');
+    '<button class="btn alt" id="dictAudio">🔊 Talaffuz</button>'+(!dictVisual(w.de)?'<div id="dictRemotePanel"></div>':'')+(flipped?(typeof dictLexicalDetails==='function'?dictLexicalDetails(w):dictVisualDetails(w)):'')+(flipped?'<button class="btn alt" id="dictHard">Qiyin ekan · 10 daqiqadan keyin</button><button class="btn" id="dictKnown">'+esc(goodLabel)+'</button>':'');
   $("#dictReviewBack").onclick=dictionaryHome;$("#dictFlip").onclick=function(){dictReview(deck,index,!flipped,known,account)};$("#dictAudio").onclick=function(){speak(w.de,false,true)};
   if(!dictVisual(w.de))dictRemoteMount(w);
   if(flipped){
@@ -12822,7 +12890,7 @@ function home(){
     h+='<button class="lv" data-l="'+l.id+'"><i>'+l.id+'</i><div><span>'+l.name+'</span><small>'+topicCount(l.id)+' mavzu</small></div></button>';
   });
   h+='<button class="lv" id="asakaOpen"><i>Asaka</i><div><span>Asaka kurs</span><small>Begegnungen A1 · So‘z yodlash</small></div></button></div>'+
-    '<h3 class="db-home-section">Qo‘shimcha ta’lim</h3><button class="lv" id="exm"><i>🎓</i><div><span>Imtihonga tayyorgarlik</span><small>Milliy sertifikat · Goethe · ÖSD · telc · TestDaF</small></div></button>'+placementCard()+bigPlanCard();
+    '<h3 class="db-home-section">Qo‘shimcha ta’lim</h3><button class="lv" id="homeSmartReview"><i>🧠</i><div><span>Aqlli takrorlash</span><small>Bugungi so‘zlar · 1, 3, 7, 14, 30 kun</small></div></button><button class="lv" id="exm"><i>🎓</i><div><span>Imtihonga tayyorgarlik</span><small>Milliy sertifikat · Goethe · ÖSD · telc · TestDaF</small></div></button>'+placementCard()+bigPlanCard();
   $("#view").innerHTML=h;
   $("#goalOpen").onclick=goalEditor;refreshGoalToday();
   $("#dbStartLesson").onclick=function(){doc("A1",0,getMergedLessons("A1")[0],true);window.scrollTo(0,0)};
@@ -12830,6 +12898,7 @@ function home(){
   $("#bigPlanOpen").onclick=bigPlanOpen;
   $("#asakaOpen").onclick=asakaHome;
   document.querySelectorAll(".lv[data-l]").forEach(function(b){b.onclick=function(){level(b.dataset.l)}});
+  $("#homeSmartReview").onclick=dictionaryHome;
   $("#exm").onclick=examHome;
   syncLessons().then(function(c){ if(c&&document.querySelector("#view .db-level-grid")) home(); });
 }
