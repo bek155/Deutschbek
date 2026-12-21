@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 277;
+var APP_VERSION = 278;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":278,"notes":["Bozorga Marra uchun muz bo‘limi qo‘shildi: 100 token evaziga 1 ta muz, muz va token balanslari yangilanadi."]},
   {"version":277,"notes":["Yangi Cosmic D Deutschbek ikonkasi: neon binafsha va moviy dizayn, PWA va bosh ekran ikonkasi yangilandi."]},
   {"version":276,"notes":["275-versiya sinovi: Arena grammatik savollarining dars formatlari va grammatika xatolarini takrorlash tuzatildi; mavzu almashish kontrasti va oflayn kesh yangilanishi yaxshilandi."]},
   {"version":275,"notes":["Aurora Glass × Cosmic Bento: tungi va kunduzgi shishasimon dizayn, yangi Darajalar sahifasi, Arena, Marra, Lug‘at va Profil navigatsiyasi. Yangilanishlar qo‘ng‘iroqda; mavjud darslar, hisoblar va funksiyalar saqlandi."]},
@@ -13138,9 +13139,10 @@ function sharedActivity(){
 }
 function actAdd(q,c,x){var a=actLoad(),t=dstr(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0}); r.q+=q; r.c+=c; a.xp=Math.max(0,a.xp+x); store.set('act',a); tokUpd(); if(x>0)pendAdd('p',x); else if(x<0)pendAdd('m',-x)}
 function tokUpd(){
-  var tokens=actLoad().xp, header=$("#tk"), marketBalance=$("#marketTokens");
+  var tokens=actLoad().xp, header=$("#tk"), marketBalance=$("#marketTokens"), iceBalance=$("#marketIceTokens");
   if(header)header.textContent='🪙 '+tokens;
   if(marketBalance)marketBalance.textContent=tokens;
+  if(iceBalance)iceBalance.textContent=tokens;
 }
 var MARRA_DAILY_SECONDS=300;
 function isAct(r){return !!r&&(r.t||0)>=MARRA_DAILY_SECONDS}
@@ -13315,7 +13317,12 @@ function applySrv(r,pendingTokens){
   if(r.welcome)toast('🎁 Xush kelibsiz! +300 🪙 token, +2 💎 olmos, +1 ❄️ muz!');
   return r;
 }
-function iceUpd(){ var e=$("#icen"); var r=store.get('srv'); if(e&&r) e.textContent=r.ice||0 }
+function iceUpd(){
+  var r=isCloud()&&store.get('srv'), n=r&&r.ice||0;
+  var e=$("#icen"), marketIce=$("#marketIce");
+  if(e)e.textContent=n;
+  if(marketIce)marketIce.textContent=n;
+}
 function iceModal(){
   if(!isCloud()){ toast('Muz uchun email bilan ro‘yxatdan o‘ting. Mehmonlarga muz berilmaydi.'); return }
   var old=$("#icem"); if(old) old.remove();
@@ -13996,12 +14003,17 @@ var ST_TXT={pending:'⏳ Kutilmoqda',approved:'✅ Tasdiqlandi',done:'✅ Tasdiq
 function market(){
   VK='ui';
   var adm=isAdmin();
-  var h='<button class="back" id="bk">‹ Profil</button><h2>Bozor 🛒</h2><p class="m">Olmos, token va tariflar</p>'+
+  var h='<button class="back" id="bk">‹ Profil</button><h2>Bozor 🛒</h2><p class="m">Olmos, muz, token va tariflar</p>'+
     '<div class="mk gem"><span class="pro" style="background:linear-gradient(90deg,#8fe3ff,#a58bff)">💎 Olmos</span><h3 style="margin-top:8px">Sizda: <span id="gbal">'+gmBal()+'</span> 💎</h3>'+
       '<p class="m" style="margin:0 0 6px">Oddiy tarifda A1’ning 1 dan 19 gacha bo‘lgan 10 ta toq mavzusi bepul. Qolgan mavzular 2 💎.</p>'+
       GEM_PACKS.map(function(p){ return '<button class="btn alt gp"'+(adm?' disabled':'')+' data-n="'+p.n+'"><span>💎 '+p.n+' olmos</span><b>'+fm(p.p)+' so‘m</b></button>'; }).join('')+
       '<button class="btn" id="gx" style="margin-top:12px">🪙 '+GEM_TOKENS+' token → 1 💎</button>'+
       '<small style="display:block;color:var(--mute);margin-top:6px">Tokeningiz: <span id="marketTokens">'+actLoad().xp+'</span> 🪙</small></div>'+
+    '<div class="mk gem"><span class="pro" style="background:linear-gradient(90deg,#8fe3ff,#a58bff)">❄️ Muz</span><h3 style="margin-top:8px">Sizda: <span id="marketIce">'+streakInfo(actLoad()).ice+'</span> ❄️</h3>'+
+      '<p class="m" style="margin:0 0 6px">Bir kun dars qilolmasangiz, 1 ta muz marrangizni uzilishdan saqlaydi. Muz avtomatik sarflanadi.</p>'+
+      '<button class="btn" id="marketBuyIce" style="margin-top:12px">🪙 100 token → 1 ❄️</button>'+
+      '<small style="display:block;color:var(--mute);margin-top:6px">Tokeningiz: <span id="marketIceTokens">'+actLoad().xp+'</span> 🪙</small>'+
+      '<p class="msg" id="marketIceMsg" aria-live="polite" style="margin:8px 0 0" hidden></p></div>'+
     '<div class="mk"><h3>Tariflar</h3>'+
       '<p class="m"><span class="pb plan-pro">Pro</span> A1: 1 dan 19 gacha 10 ta toq mavzu bepul. 2, 4 va 6-mavzular 1 💎. Qolgan mavzular 2 💎.</p>'+
       '<p class="m"><span class="pb plan-plus">Plus</span> A1 ochiq. A2 dan C1 70-mavzugacha 1 💎.</p>'+
@@ -14014,6 +14026,7 @@ function market(){
   $("#bk").onclick=profil;
   document.querySelectorAll('.gp').forEach(function(b){ b.onclick=function(){ var n=+b.dataset.n; buy('gems',GEM_PACKS.filter(function(p){return p.n===n})[0]); }; });
   $("#gx").onclick=function(){ if(gmExchange()){ toast('1 💎 olmos olindi'); market(); } else toast(GEM_TOKENS+' token kerak. Sizda '+actLoad().xp+' 🪙'); };
+  $("#marketBuyIce").onclick=marketBuyIce;
   $("#b2").onclick=function(){ buy('tokens'); };
   window.scrollTo(0,0);
   if(user&&user.type=='cloud'&&sbOn()&&navigator.onLine){
@@ -14023,6 +14036,23 @@ function market(){
       $("#myol").innerHTML=rows.map(function(o){ return '<div class="ad-row"><div class="t"><span>'+ordTxt(o)+'</span><span>'+(ST_TXT[o.status]||esc(o.status))+'</span></div><div class="s">'+fm(o.price)+' so‘m · '+dt(o.created_at)+'</div></div>'; }).join('');
     }).catch(function(){});
   }
+}
+function marketBuyIce(){
+  var b=$("#marketBuyIce"), msg=$("#marketIceMsg");
+  if(!b||!msg||b.disabled)return;
+  function show(message){msg.hidden=false;msg.textContent=message}
+  if(!isCloud()){show('Muz uchun email bilan ro‘yxatdan o‘ting.');return}
+  if(!navigator.onLine){show('Muz sotib olish uchun internetga ulaning.');return}
+  var account=user.uid;
+  b.disabled=true;
+  show('Xarid tekshirilmoqda…');
+  return srvCall('buy_ice',{p_n:1}).then(function(r){
+    if(!sameCloudAccount(account))return;
+    if(!r||typeof r.ice!=='number'||typeof r.tokens!=='number')throw new Error('Xarid natijasi tasdiqlanmadi. Balansingizni tekshiring.');
+    show('✓ 1 ta ❄️ muz olindi!');
+  }).catch(function(e){
+    if(sameCloudAccount(account))show((e&&e.message)||'Xarid amalga oshmadi.');
+  }).then(function(){b.disabled=false});
 }
 function shrinkImg(file,cb,err){
   var rd=new FileReader();
