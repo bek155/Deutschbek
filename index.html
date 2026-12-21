@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 266;
+var APP_VERSION = 267;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":267,"notes":["Asaka kurs: 4–8-kapitellar, 271 ta alohida mashq. Yangi lug‘atlar takrorsiz; avvalgi so‘zlar alohida mustahkamlash rejimida."]},
   {"version":266,"notes":["Asaka kurs: Begegnungen A1 3-kapitelidagi 58 ta mashq uchun alohida lug‘at, talaffuz, kartochka, moslashtirish va test qo‘shildi."]},
   {"version":265,"notes":["Asaka kurs: Begegnungen A1 2-kapitelidagi 49 ta mashq uchun alohida lug‘at, talaffuz, kartochka, moslashtirish va test. Oldingi 160 ta so‘zli mavzu ham saqlandi."]},
   {"version":264,"notes":["Asaka kurs: Begegnungen A1 1-kapitelidagi 63 ta mashq uchun alohida lug‘at, talaffuz, kartochka, moslashtirish va test qo‘shildi. 2-kapitel saqlandi."]},
@@ -11359,6 +11360,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 <script src="./course/asaka-kapitel1.js?v=264"></script>
 <script src="./course/asaka-kapitel2.js?v=265"></script>
 <script src="./course/asaka-kapitel3.js?v=266"></script>
+<script src="./course/asaka-kapitel4-8.js?v=267"></script>
 <script src="./course/pronunciation-offline.js?v=257"></script>
 <link rel="stylesheet" href="./course/c1-hoeren.css">
 <script src="./course/c1-hoeren-data.js"></script>
@@ -12152,11 +12154,18 @@ Object.assign(ASAKA_AUDIO_ALIASES,{"wo":"wo?","woher":"woher?","sein (Possessiva
 function asakaKey(name){return 'asaka:'+goalKey().slice('study-goal:'.length)+':'+name+':'+(name==='half'?'1':ASAKA_CONTEXT.id)}
 Object.assign(ASAKA_AUDIO_ALIASES,{"willkommen":"Willkommen!","wo":"wo?","bitte":"Bitte!","sein (Possessivartikel)":"sein","Gießen":"gießen","woher":"woher?","Bis später.":"Bis später!"});
 Object.assign(ASAKA_AUDIO_ALIASES,{"unternehmen":"Unternehmen","viele Grüße":"Viele Grüße","liebe Grüße":"Liebe Grüße","russisch":"Russisch"});
-function asakaSetExercise(ex,chapter){
-  chapter=chapter===3?3:chapter===2?2:1;
-  ASAKA_CONTEXT={id:'k'+chapter+'-'+ex.id,chapter:chapter,title:ex.id+' · '+ex.title};
-  ASAKA_WORDS=ex.words; ASAKA_GROUPS=[[ex.id+' · '+ex.title,ex.words.length]]; asakaTopic();
+Object.assign(ASAKA_AUDIO_ALIASES,{});
+function asakaSetExercise(ex,chapter,review){
+  chapter=Number(chapter);if(!Number.isInteger(chapter)||chapter<1||chapter>8)chapter=1;
+  ASAKA_CONTEXT={id:'k'+chapter+'-'+ex.id+(review?'-review':''),chapter:chapter,title:ex.id+' · '+ex.title+(review?' · Mustahkamlash':''),ex:ex,review:!!review};
+  ASAKA_WORDS=review?asakaReviewWords(ex):ex.words; ASAKA_GROUPS=[[ex.id+' · '+ex.title,ASAKA_WORDS.length]]; asakaTopic();
 }
+function asakaAllWords(){
+  var map=new Map();for(var ch=1;ch<=8;ch++){asakaGroups(ch).forEach(function(ex){ex.words.forEach(function(w){if(!map.has(w[0]))map.set(w[0],w)})})}
+  return map;
+}
+function asakaReviewWords(ex){var map=asakaAllWords();return (ex.review||[]).map(function(de){return map.get(de)}).filter(Boolean)}
+
 function asakaSetLegacy(){
   ASAKA_CONTEXT={id:'1',chapter:2,title:'Kapitel 2 · Avvalgi umumiy lug‘at'};
   ASAKA_WORDS=ASAKA_LEGACY_WORDS;ASAKA_GROUPS=ASAKA_LEGACY_GROUPS;asakaTopic();
@@ -12199,25 +12208,25 @@ function asakaAward(){
 }
 function asakaHalfText(){return asakaHalf()?'0,5 tanga keyingi to‘g‘ri javob bilan balansga o‘tadi.':'Yarim tanga qoldig‘i: 0.'}
 function asakaGroups(chapter){
-  return chapter===3?(typeof ASAKA_KAPITEL3==='undefined'?[]:ASAKA_KAPITEL3):chapter===2?(typeof ASAKA_KAPITEL2==='undefined'?[]:ASAKA_KAPITEL2):(typeof ASAKA_KAPITEL1==='undefined'?[]:ASAKA_KAPITEL1);
+  return chapter>=4?(typeof ASAKA_REST==='undefined'?[]:(ASAKA_REST[chapter]||[])):chapter===3?(typeof ASAKA_KAPITEL3==='undefined'?[]:ASAKA_KAPITEL3):chapter===2?(typeof ASAKA_KAPITEL2==='undefined'?[]:ASAKA_KAPITEL2):(typeof ASAKA_KAPITEL1==='undefined'?[]:ASAKA_KAPITEL1);
 }
 function asakaHome(){
-  var chapters=[{n:1,title:'Tanishuv'},{n:2,title:'Ilk aloqalar · Ish va bo‘sh vaqt'},{n:3,title:'Myunxen bo‘ylab · Mehmonxona va shahar'}];
+  var chapters=[{n:1,title:'Tanishuv'},{n:2,title:'Ilk aloqalar · Ish va bo‘sh vaqt'},{n:3,title:'Myunxen bo‘ylab · Mehmonxona va shahar'},{n:4,title:'Ovqat va ichimliklar'},{n:5,title:'Kundalik hayot'},{n:6,title:'Sayohat'},{n:7,title:'Uy-joy'},{n:8,title:'Uchrashuvlar va voqealar'}];
   $('#view').innerHTML='<button class="back" id="asakaBack">‹ Darajalar</button><h2>📚 Asaka kurs</h2><p class="m">Begegnungen A1 · So‘z yodlash</p>'+
-    chapters.map(function(c){var groups=asakaGroups(c.n);return '<button type="button" class="lv asaka-topic" data-asaka-chapter="'+c.n+'"><i>'+c.n+'</i><div><span>Kapitel '+c.n+' · '+esc(c.title)+'</span><small>'+groups.length+' ta alohida mashq · '+groups.reduce(function(n,g){return n+g.words.length},0)+' ta lug‘at yozuvi</small></div></button>'}).join('');
+    chapters.map(function(c){var groups=asakaGroups(c.n);return '<button type="button" class="lv asaka-topic" data-asaka-chapter="'+c.n+'"><i>'+c.n+'</i><div><span>Kapitel '+c.n+' · '+esc(c.title)+'</span><small>'+groups.length+' ta alohida mashq · '+groups.reduce(function(n,g){return n+g.words.length},0)+(c.n>=4?' ta yangi so‘z':' ta lug‘at yozuvi')+'</small></div></button>'}).join('');
   asakaBack(home);document.querySelectorAll('[data-asaka-chapter]').forEach(function(b){b.onclick=function(){asakaChapter(+b.dataset.asakaChapter)}});window.scrollTo(0,0);
 }
 function asakaChapterOne(){asakaChapter(1)}
 function asakaChapterTwo(){asakaChapter(2)}
 function asakaChapter(chapter){
-  var groups=asakaGroups(chapter),title=chapter===3?'Kapitel 3 · Myunxen bo‘ylab':chapter===2?'Kapitel 2 · Ilk aloqalar':'Kapitel 1 · Tanishuv';
+  var groups=asakaGroups(chapter),title='Kapitel '+chapter+' · '+(['','Tanishuv','Ilk aloqalar','Myunxen bo‘ylab','Ovqat va ichimliklar','Kundalik hayot','Sayohat','Uy-joy','Uchrashuvlar va voqealar'][chapter]||'');
   var heads={A:'A · Asosiy mavzular',B:chapter!==1?'B · Qiziqarli ma’lumotlar':'B · Mamlakatlar haqida',C:'C · Mustahkamlash',D:'D · Yakuniy takrorlash'};
   $('#view').innerHTML='<button class="back" id="asakaBack">‹ Asaka kurs</button><h2>'+esc(title)+'</h2><p class="m">Mashqni tanlang. Har birining lug‘ati va yodlash natijalari alohida.</p>'+
     (!groups.length?'<p>Lug‘at yuklanmadi. Internetga ulanib sahifani qayta oching.</p>':'')+
     Object.keys(heads).map(function(letter){return '<section class="asaka-group"><h3>'+heads[letter]+'</h3>'+
       groups.filter(function(ex){return ex.id[0]===letter}).map(function(ex){
         var d=store.get('asaka:'+goalKey().slice('study-goal:'.length)+':deck:k'+chapter+'-'+ex.id),known=d&&Array.isArray(d.known)?Math.min(ex.words.length,d.known.length):0;
-        return '<button type="button" class="lv asaka-topic" data-asaka-ex="'+ex.id+'"><i>'+ex.id+'</i><div><span>'+esc(ex.title)+'</span><small>'+ex.words.length+' ta so‘z · '+known+' ta yodlangan</small></div></button>';
+        return '<button type="button" class="lv asaka-topic" data-asaka-ex="'+ex.id+'"><i>'+ex.id+'</i><div><span>'+esc(ex.title)+'</span><small>'+ex.words.length+(chapter>=4?' ta yangi':' ta so‘z')+' · '+known+' ta yodlangan'+(chapter>=4&&ex.review&&ex.review.length?' · '+ex.review.length+' ta mustahkamlash':'')+'</small></div></button>';
       }).join('')+'</section>'}).join('')+
     (chapter===2?'<section class="asaka-group"><h3>Avvalgi umumiy lug‘at</h3><button type="button" class="lv asaka-topic" id="asakaLegacy"><i>📖</i><div><span>160 ta so‘z va ibora</span><small>Oldingi yodlash natijalaringiz saqlangan</small></div></button></section>':'');
   asakaBack(asakaHome);
@@ -12225,13 +12234,15 @@ function asakaChapter(chapter){
   if(chapter===2)$('#asakaLegacy').onclick=asakaSetLegacy;window.scrollTo(0,0);
 }
 function asakaTopic(){
-  var d=asakaDeck(),n=ASAKA_WORDS.length;
-  $('#view').innerHTML='<button class="back" id="asakaBack">‹ '+('Kapitel '+ASAKA_CONTEXT.chapter)+'</button><h2>'+esc(ASAKA_CONTEXT.title)+'</h2><p class="m">Begegnungen A1 · '+n+' ta so‘z va ibora</p>'+
-    '<section class="card"><div class="goal-top"><b>Yodlangan so‘zlar</b><b>'+d.known.length+' / '+n+'</b></div><progress class="placement-progress" max="'+n+'" value="'+d.known.length+'"></progress><p class="m">'+esc(asakaHalfText())+'</p></section>'+
+  var d=asakaDeck(),n=ASAKA_WORDS.length,ctx=ASAKA_CONTEXT,reviewCount=ctx.ex&&!ctx.review?(ctx.ex.review||[]).length:0;
+  $('#view').innerHTML='<button class="back" id="asakaBack">‹ '+(ctx.review?'Mashq':'Kapitel '+ctx.chapter)+'</button><h2>'+esc(ctx.title)+'</h2><p class="m">Begegnungen A1 · '+n+(ctx.chapter>=4&&!ctx.review?' ta yangi so‘z':' ta so‘z va ibora')+'</p>'+
+    (n?'<section class="card"><div class="goal-top"><b>Yodlangan so‘zlar</b><b>'+d.known.length+' / '+n+'</b></div><progress class="placement-progress" max="'+n+'" value="'+d.known.length+'"></progress><p class="m">'+esc(asakaHalfText())+'</p></section>'+
     '<button class="btn" id="asakaWords">📖 So‘zlar ro‘yxati va talaffuz</button><button class="btn alt" id="asakaCards">🃏 Kartochkalar · aqlli takrorlash</button>'+
-    '<button class="btn alt" id="asakaMatch">🔗 So‘zlarni moslashtirish</button><button class="btn alt" id="asakaQuiz">📝 So‘z yodlash testi (+0,5 tanga)</button>';
-  asakaBack(function(){asakaChapter(ASAKA_CONTEXT.chapter)});$('#asakaWords').onclick=asakaWords;$('#asakaCards').onclick=function(){asakaCards(asakaDeck(),false)};
-  $('#asakaQuiz').onclick=asakaQuizIntro;$('#asakaMatch').onclick=function(){asakaMatch()};window.scrollTo(0,0);
+    (n>1?'<button class="btn alt" id="asakaMatch">🔗 So‘zlarni moslashtirish</button>':'')+'<button class="btn alt" id="asakaQuiz">📝 So‘z yodlash testi (+0,5 tanga)</button>':'<div class="card"><b>Yangi so‘z yo‘q</b><p>Bu mashqdagi lug‘at oldingi mashqlarda kiritilgan.</p></div>')+
+    (reviewCount?'<button class="btn alt" id="asakaReview">🔁 Mustahkamlash · '+reviewCount+' ta avvalgi so‘z</button>':'');
+  asakaBack(function(){if(ctx.review)asakaSetExercise(ctx.ex,ctx.chapter,false);else asakaChapter(ctx.chapter)});
+  if(n){$('#asakaWords').onclick=asakaWords;$('#asakaCards').onclick=function(){asakaCards(asakaDeck(),false)};$('#asakaQuiz').onclick=asakaQuizIntro;if(n>1)$('#asakaMatch').onclick=asakaMatch}
+  if(reviewCount)$('#asakaReview').onclick=function(){asakaSetExercise(ctx.ex,ctx.chapter,true)};window.scrollTo(0,0);
 }
 function asakaWords(){
   var index=0;
@@ -12300,6 +12311,7 @@ function asakaQuiz(run){
     asakaBack(asakaTopic);$('#asakaRetry').onclick=asakaQuizIntro;return;
   }
   var q=run.bank[run.index],wrong=Array.from(new Set(asakaTestBank().filter(function(x){return x.de!==q.de}).map(function(x){return x.uz}).filter(function(x){return x!==q.uz})));
+  if(wrong.length<3){var extra=Array.from(asakaAllWords().values()).filter(function(w){return w[0]!==q.de&&w[1]!==q.uz}).map(function(w){return w[1]});wrong=Array.from(new Set(wrong.concat(asakaShuffle(extra))));}
   var options=asakaShuffle([q.uz].concat(asakaShuffle(wrong).slice(0,3))), answered=false;
   $('#view').innerHTML='<button class="back" id="asakaBack">‹ Mashq</button><p class="m">Savol '+(run.index+1)+' / '+run.bank.length+' · '+(run.correct/2).toLocaleString('uz-UZ')+' 🪙</p>'+
     '<h2 lang="de">'+esc(q.de)+'</h2><button type="button" class="btn alt" id="asakaQuizSpeak">🔊 Eshitish</button><p>O‘zbekcha tarjimasini toping.</p>'+
