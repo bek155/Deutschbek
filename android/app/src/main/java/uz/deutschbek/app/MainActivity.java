@@ -2,6 +2,7 @@ package uz.deutschbek.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.ProgressDialog;
 import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.Network;
@@ -31,6 +32,8 @@ public final class MainActivity extends Activity {
     private static final String HOME = "https://" + HOST + ROOT + "index.html";
     private static final int CHOOSE_FILE = 41;
     private WebView web;
+    private WebUpdates updates;
+    private boolean updateBusy;
     private ConnectivityManager connectivity;
     private ConnectivityManager.NetworkCallback networkCallback;
     private ValueCallback<Uri[]> chooser;
@@ -50,8 +53,10 @@ public final class MainActivity extends Activity {
         String path = url.getPath().substring(ROOT.length());
         if (path.isEmpty()) path = "index.html";
         if (path.contains("..") || path.indexOf('\\') >= 0) return null;
+        // The bell may read the live Pages version; other local assets stay on the active bundle.
+        if ("index.html".equals(path) && url.getQueryParameter("release-check") != null) return null;
         try {
-            InputStream data = getAssets().open("web/" + path);
+            InputStream data = updates.hasActive() ? updates.asset(path) : getAssets().open("web/" + path);
             String lower = path.toLowerCase(Locale.ROOT);
             String mime = lower.endsWith(".html") ? "text/html"
                 : lower.endsWith(".js") ? "application/javascript"
@@ -60,7 +65,7 @@ public final class MainActivity extends Activity {
                 : lower.endsWith(".webmanifest") ? "application/manifest+json"
                 : lower.endsWith(".png") ? "image/png" : "application/octet-stream";
             Map<String, String> headers = new HashMap<>();
-            headers.put("Cache-Control", "no-cache");
+            headers.put("Cache-Control", "no-store");
             headers.put("X-Content-Type-Options", "nosniff");
             return new WebResourceResponse(mime,
                 mime.startsWith("image/") || mime.equals("application/octet-stream") ? null : "UTF-8",
@@ -83,10 +88,15 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         connectivity = (ConnectivityManager)getSystemService(CONNECTIVITY_SERVICE);
+        int bundledVersion;
+        try { bundledVersion = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; }
+        catch (Exception e) { throw new IllegalStateException(e); }
+        updates = new WebUpdates(this, bundledVersion);
         web = new WebView(this);
         web.setBackgroundColor(0xff0c0d1c);
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setAllowFileAccess(false);
@@ -107,7 +117,12 @@ public final class MainActivity extends Activity {
                 return localAsset(request);
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                if (!request.isForMainFrame() || appUrl(request.getUrl())) return false;
+                if (!request.isForMainFrame()) return false;
+                if (appUrl(request.getUrl()) && (ROOT + "__android_update").equals(request.getUrl().getPath())) {
+                    checkWebUpdate();
+                    return true;
+                }
+                if (appUrl(request.getUrl())) return false;
                 String scheme = request.getUrl().getScheme();
                 if ("https".equals(scheme) || "http".equals(scheme) || "mailto".equals(scheme)) {
                     try { startActivity(new Intent(Intent.ACTION_VIEW, request.getUrl())); }
@@ -134,6 +149,69 @@ public final class MainActivity extends Activity {
         };
         connectivity.registerDefaultNetworkCallback(networkCallback);
         if (state == null || web.restoreState(state) == null) web.loadUrl(HOME);
+    }
+
+    private void checkWebUpdate() {
+        if (updateBusy) return;
+        if (!connected()) {
+            new AlertDialog.Builder(this).setTitle("Yangilanish")
+                .setMessage("Internetga ulaning va qayta urinib ko‘ring.")
+                .setPositiveButton("OK", null).show();
+            return;
+        }
+        updateBusy = true;
+        ProgressDialog progress = ProgressDialog.show(this, "Yangilanish", "Yangi versiya tekshirilmoqda…", true, false);
+        new Thread(() -> {
+            try {
+                WebUpdates.Release r = updates.check();
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    progress.dismiss();
+                    updateBusy = false;
+                    if (r.version <= updates.version()) {
+                        new AlertDialog.Builder(this).setTitle("Yangilanish")
+                            .setMessage("Sizda eng so‘nggi " + updates.version() + "-versiya o‘rnatilgan.")
+                            .setPositiveButton("OK", null).show();
+                    } else {
+                        double mb = r.size / (1024.0 * 1024.0);
+                        new AlertDialog.Builder(this).setTitle("Yangi " + r.version + "-versiya")
+                            .setMessage(String.format(Locale.ROOT, "%.1f MB. Hisobingiz, natijalaringiz va oflayn audio saqlanadi. Yangilaysizmi?", mb))
+                            .setNegativeButton("Keyinroq", null)
+                            .setPositiveButton("Yangilash", (d,w) -> installWebUpdate(r)).show();
+                    }
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> updateError(progress, e));
+            }
+        }, "deutschbek-update-check").start();
+    }
+    private void installWebUpdate(WebUpdates.Release release) {
+        if (updateBusy) return;
+        updateBusy = true;
+        ProgressDialog progress = ProgressDialog.show(this, "Yangilanish", "Yuklanmoqda va tekshirilmoqda…", true, false);
+        new Thread(() -> {
+            try {
+                updates.install(release);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    progress.dismiss();
+                    updateBusy = false;
+                    // Retain WebView origin, localStorage, IndexedDB, cookies and offline audio.
+                    web.loadUrl(HOME + "?web-version=" + updates.version());
+                    Toast.makeText(this, updates.version() + "-versiya yangilandi!", Toast.LENGTH_LONG).show();
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> updateError(progress, e));
+            }
+        }, "deutschbek-update-download").start();
+    }
+    private void updateError(ProgressDialog progress, Exception e) {
+        if (isFinishing() || isDestroyed()) return;
+        progress.dismiss();
+        updateBusy = false;
+        new AlertDialog.Builder(this).setTitle("Yangilab bo‘lmadi")
+            .setMessage("Eski versiya saqlanib qoldi. Internet yoki xotirani tekshirib, qayta urinib ko‘ring.\n" + (e.getMessage() == null ? "" : e.getMessage()))
+            .setPositiveButton("OK", null).show();
     }
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {

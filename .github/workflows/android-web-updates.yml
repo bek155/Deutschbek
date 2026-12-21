@@ -1,0 +1,39 @@
+name: Deutschbek in-app web updates
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deutschbek-web-updates
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build offline web bundle
+        run: python3 tools/prepare_android_web.py --web /tmp/deutschbek-web --output /tmp/deutschbek-update
+      - name: Publish versioned bundle and metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=android-web-updates
+          cd /tmp/deutschbek-update
+          version=$(python3 -c 'import json; print(json.load(open("web-version.json"))["version"])')
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Deutschbek Android web updates" --notes "In-app offline web updates. These archives are not APK installers."
+          fi
+          mkdir -p previous
+          if gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern web-version.json --dir previous 2>/dev/null; then
+            old=$(python3 -c 'import json; print(json.load(open("previous/web-version.json"))["version"])')
+            if [ "$old" -ge "$version" ]; then
+              echo "Version $old is already published; increment APP_VERSION and sw.js VERSION for a new update."
+              exit 0
+            fi
+          fi
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" "Deutschbek-web-$version.zip" --clobber
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" web-version.json --clobber
