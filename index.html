@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 271;
+var APP_VERSION = 272;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":272,"notes":["A1–C1 lug‘at va dars kartochkalari: ko‘plik, namunaviy gap, tarjima, zarur iboralar. Yetishmayotgan ma’lumot alohida belgilandi."]},
   {"version":271,"notes":["Lug‘at: barcha kartochkalarda ochiq litsenziyali rasm nomzodlarini Wikimedia’dan qidirish, tanlash va mualliflik ma’lumotini ko‘rish."]},
   {"version":270,"notes":["Rasmli lug‘at: 9 ta original foto, artikl va ko‘plik, so‘z birikmasi, tarjimali misol va bog‘liq so‘zlar."]},
   {"version":269,"notes":["Deutschbek lug‘ati: A1–C1 dars so‘zlari, qidiruv, artikl filtri, audio, shaxsiy lug‘at va oraliqli takrorlash."]},
@@ -11372,6 +11373,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 <script src="./course/c1-run.js?v=257"></script>
 <script src="./exam/goethe-run.js"></script>
 <script src="./course/dictionary-pictures.js?v=270"></script>
+<script src="./course/dictionary-lexical.js?v=272"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
 // Yangilanish manzili: GitHub Pages’dagi content.json. Hozircha bo‘sh.
@@ -12645,8 +12647,8 @@ function dictReview(deck,index,flipped,known,account){
   var w=deck[index];
   if(!w.sources.some(function(s){return s.sample||!isLocked(s.level,s.topic)}))return dictionaryHome();
   $("#view").innerHTML='<button class="back" id="dictReviewBack">‹ Lug‘at</button><h2>So‘z kartochkalari</h2><p class="m">'+(index+1)+' / '+deck.length+' · Tokensiz mashq</p>'+
-    '<button class="card fc" id="dictFlip" aria-label="Tarjimani ko‘rsatish yoki yashirish" style="width:100%;min-height:200px;overflow-wrap:anywhere">'+dictVisualPhoto(w)+'<div lang="de" style="font-size:27px;font-weight:800">'+(w.article==="other"?esc(w.de):'<span style="color:'+({der:"#3973c6",die:"#cf4f59",das:"#21866b"}[w.article]||"inherit")+'">'+esc(w.de.slice(0,w.article.length))+'</span>'+esc(w.de.slice(w.article.length)))+'</div>'+(flipped?'<p style="font-size:20px">'+esc(w.uz)+'</p>'+(!dictVisual(w.de)&&w.example?'<p lang="de">'+esc(w.example)+'</p>':''):'<small>Tarjimani ko‘rish uchun bosing</small>')+'</button>'+
-    '<button class="btn alt" id="dictAudio">🔊 Talaffuz</button>'+(!dictVisual(w.de)?'<div id="dictRemotePanel"></div>':'')+(flipped?dictVisualDetails(w):'')+(flipped?'<button class="btn alt" id="dictHard">Qiyin ekan · 10 daqiqadan keyin</button><button class="btn" id="dictKnown">Bilaman ✓</button>':'');
+    '<button class="card fc" id="dictFlip" aria-label="Tarjimani ko‘rsatish yoki yashirish" style="width:100%;min-height:200px;overflow-wrap:anywhere">'+dictVisualPhoto(w)+'<div lang="de" style="font-size:27px;font-weight:800">'+(w.article==="other"?esc(w.de):'<span style="color:'+({der:"#3973c6",die:"#cf4f59",das:"#21866b"}[w.article]||"inherit")+'">'+esc(w.de.slice(0,w.article.length))+'</span>'+esc(w.de.slice(w.article.length)))+'</div>'+(flipped?'<p style="font-size:20px">'+esc(w.uz)+'</p>':'<small>Tarjimani ko‘rish uchun bosing</small>')+'</button>'+
+    '<button class="btn alt" id="dictAudio">🔊 Talaffuz</button>'+(!dictVisual(w.de)?'<div id="dictRemotePanel"></div>':'')+(flipped?(typeof dictLexicalDetails==='function'?dictLexicalDetails(w):dictVisualDetails(w)):'')+(flipped?'<button class="btn alt" id="dictHard">Qiyin ekan · 10 daqiqadan keyin</button><button class="btn" id="dictKnown">Bilaman ✓</button>':'');
   $("#dictReviewBack").onclick=dictionaryHome;$("#dictFlip").onclick=function(){dictReview(deck,index,!flipped,known,account)};$("#dictAudio").onclick=function(){speak(w.de,false,true)};
   if(!dictVisual(w.de))dictRemoteMount(w);
   if(flipped){
@@ -12848,10 +12850,10 @@ function cards(id,i,t,k,flip){
           '<div style="margin-top:16px"><span class="sp-btn" id="spw" style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;font-size:24px;box-shadow:0 4px 12px rgba(88,204,2,.4)">🔊</span></div>'
         : '<div style="font-size:24px;font-weight:700;color:var(--ac);line-height:1.3">'+esc(uz)+'</div>'+
           '<small style="margin-top:8px">O‘zbekcha</small>'+
-          (ex ? '<p style="margin:12px 0 0;font-size:15px;color:var(--mute);font-weight:400;line-height:1.4">'+esc(ex)+'</p>' : '')+
           '<div style="margin-top:16px"><span class="sp-btn" id="spw" style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--line);font-size:22px">🔊</span></div>'
       )+
     '</button>'+
+    (flip&&typeof dictLexicalDetails==='function'?dictLexicalDetails({de:de,uz:uz,example:ex}):'')+
     '<div style="display:flex;gap:8px;margin-top:6px">'+
       '<button class="btn alt" id="pv" style="flex:1">‹ Oldingi</button>'+
       '<button class="btn alt" id="nx2" style="flex:1">Keyingi ›</button>'+
