@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 272;
+var APP_VERSION = 273;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":273,"notes":["Arena: A1–C1 va Asaka mashqlari, yakka testlar, moslashtirish, tezkor lug‘at, bir ekranda poyga, xatolar va shaxsiy tarix. Onlayn turnir RPC va SQL migratsiyalari tayyor; Supabase’da faollashtirish talab etiladi."]},
   {"version":272,"notes":["A1–C1 lug‘at va dars kartochkalari: ko‘plik, namunaviy gap, tarjima, zarur iboralar. Yetishmayotgan ma’lumot alohida belgilandi."]},
   {"version":271,"notes":["Lug‘at: barcha kartochkalarda ochiq litsenziyali rasm nomzodlarini Wikimedia’dan qidirish, tanlash va mualliflik ma’lumotini ko‘rish."]},
   {"version":270,"notes":["Rasmli lug‘at: 9 ta original foto, artikl va ko‘plik, so‘z birikmasi, tarjimali misol va bog‘liq so‘zlar."]},
@@ -280,6 +281,10 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 #updatesList .releaseSource{color:var(--ink)}
 #updatesReload{margin-bottom:12px}
 @media(max-width:400px){header.top{padding-inline:10px;gap:6px}header.top .tk{margin-right:0}}
+
+/* Arena v273: follows existing dark/light theme and German flag accents. */
+.arena{padding-bottom:18px}.arena h3{margin:18px 0 9px}.arena .ar-hero{padding:20px;border-radius:20px;background:#211a2c;color:#fff;border-top:4px solid #e00000;margin-bottom:15px}.arena .ar-hero h2{color:#ffce35;font-size:31px;margin:8px 0}.ar-kicker{letter-spacing:.14em;font-size:11px;color:#ffce35;font-weight:700}.ar-stats{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0}.ar-stats span{font-size:13px}.ar-stats b{display:inline-block;margin-left:5px}.ar-levels,.ar-grid,.ar-race{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ar-levels{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}.ar-choice,.ar-tile{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:13px;font:inherit;cursor:pointer;text-align:left}.ar-choice{text-align:center;font-weight:700}.arena .sel{background:#ffce35!important;color:#151515!important;border-color:#ffce35!important}.ar-tile{display:flex;flex-direction:column;gap:8px;min-height:95px;word-break:normal;overflow-wrap:anywhere}.ar-tile i{font-style:normal;font-size:25px}.ar-tile:hover{border-color:#ffce35}.ar-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px}.arena select,.arena input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:11px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;font:inherit}.ar-ex{max-height:230px;overflow:auto;padding:8px}.ar-ex label{display:block;padding:7px 0;font-size:13px;overflow-wrap:anywhere}.ar-ex input{accent-color:#e3ac00}.ar-question{text-align:center;overflow-wrap:anywhere}.arena progress{width:100%;height:10px;accent-color:#efbc14}.ar-player{min-width:0;border-top:4px solid #da3838;padding:10px!important;overflow-wrap:anywhere}.ar-player:nth-child(2){border-top-color:#438dea}.ar-player:nth-child(3){border-top-color:#37b76b}.ar-player:nth-child(4){border-top-color:#e7bb28}.ar-player .btn,.ar-mde,.ar-muz{font-size:13px;padding:10px 6px;min-height:46px;height:auto;white-space:normal;overflow-wrap:anywhere}.ar-line{display:flex;justify-content:space-between;padding:13px;border-bottom:1px solid var(--line);gap:8px}.arena button:disabled{opacity:.55}.arena .card{overflow-wrap:anywhere}.arena .btn{white-space:normal}nav.tabs button{min-width:0}
+
 </style>
 <style>
 .goal-card h3{margin:0 0 12px}.goal-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.goal-top h3{margin:0}.goal-edit{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 10px}.goal-card label{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-top:18px}.goal-card select{width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--card);font:inherit}.goal-card input[type=range]{width:100%;accent-color:var(--ac,#d4a000);margin:16px 0 4px}.goal-marks{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-bottom:16px}.goal-estimate{display:grid;gap:5px;margin:16px 0;padding:16px;border-radius:12px;background:var(--bg);color:var(--ink)}.goal-estimate strong{font-size:30px}.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.goal-grid div{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px}.goal-grid small{display:block;color:var(--mute)}.goal-grid b{display:block;margin-top:6px;font-size:20px}.goal-note{color:var(--mute);line-height:1.5;font-size:13px}.goal-card progress{display:block;width:100%;height:16px;accent-color:var(--ac,#1f8a3b)}#goalToday p{margin:8px 0}.goal-card .btn{margin-top:8px}
@@ -336,7 +341,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 <section id="app" class="hide">
   <header class="top"><span class="stripe"></span><b id="who" translate="no">Deutschbek</b><span id="tk" class="tk"></span><button id="vz" aria-label="Ovoz" hidden>🔊</button><button id="updatesOpen" type="button" aria-label="Yangilanishlar" aria-haspopup="dialog" aria-controls="updatesDialog"><span aria-hidden="true">🔔</span><span id="updatesDot" aria-hidden="true" hidden></span></button><button id="chatOpen" type="button" aria-haspopup="dialog">💬 Chat</button><button id="out">Chiqish</button></header>
   <main id="view"></main>
-  <nav class="tabs"><button id="t1" aria-current="true">Darajalar</button><button id="t3">Marra</button><button id="t4">Profil</button><button id="t2">Yangilanish</button></nav>
+  <nav class="tabs"><button id="t1" aria-current="true">Darajalar</button><button id="t5">⚔ Arena</button><button id="t3">Marra</button><button id="t4">Profil</button><button id="t2">Yangilanish</button></nav>
 </section>
 
 <dialog id="adminChat" aria-labelledby="chatTitle">
@@ -11726,6 +11731,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 
 function enter(u){user=u; store.set("user",u); show()}
 function show(){
+  if(typeof arenaStop==="function")arenaStop();
   if(EX.variantCleanup)exStop();
   var loginEl = $("#login"), appEl = $("#app");
   if(user){
@@ -11750,6 +11756,7 @@ function show(){
     updateNotices.accountChanged();
     setTab(1);
     doc("A1",0,getMergedLessons("A1")[0],true);
+    if(typeof arenaInvite==="function")arenaInvite();
   } else {
     if($("#adminChat").open) $("#adminChat").close();
     if($("#updatesDialog").open) $("#updatesDialog").close();
@@ -11771,8 +11778,9 @@ $("#goUser").onclick=function(){
 };
 $("#out").onclick=function(){ store.del("user"); store.del("sb"); user=null; show(); };
 
-function setTab(n){stopPronunciation();if(EX.variantCleanup)exStop();[1,2,3,4].forEach(function(k){$("#t"+k).setAttribute("aria-current",String(k==n))})}
+function setTab(n){stopPronunciation();if(typeof arenaStop==="function")arenaStop();if(EX.variantCleanup)exStop();[1,2,3,4,5].forEach(function(k){$("#t"+k).setAttribute("aria-current",String(k==n))})}
 $("#t1").onclick=function(){setTab(1);home()};
+$("#t5").onclick=function(){setTab(5);arenaHome()};
 $("#t2").onclick=function(){setTab(2);updates()};
 $("#t3").onclick=function(){setTab(3);marra()};
 $("#t4").onclick=function(){setTab(4);profil()};
@@ -15244,6 +15252,7 @@ migratePending();
 show();
 cloudInit(); startTimer();
 </script>
+<script src="./course/arena.js?v=273"></script>
 <script>
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__ip=e;var b=document.getElementById("inst");if(b){b.hidden=false;b.onclick=function(){e.prompt();e.userChoice.then(function(){window.__ip=null;b.hidden=true})}}});
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
