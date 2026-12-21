@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 269;
+var APP_VERSION = 270;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":270,"notes":["Rasmli lug‘at: 9 ta original foto, artikl va ko‘plik, so‘z birikmasi, tarjimali misol va bog‘liq so‘zlar."]},
   {"version":269,"notes":["Deutschbek lug‘ati: A1–C1 dars so‘zlari, qidiruv, artikl filtri, audio, shaxsiy lug‘at va oraliqli takrorlash."]},
   {"version":268,"notes":["Xatolar daftari: dars testidagi xato javoblarni saqlash va tokensiz qayta mashq qilish."]},
   {"version":267,"notes":["Asaka kurs: 4–8-kapitellar, 271 ta alohida mashq. Yangi lug‘atlar takrorsiz; avvalgi so‘zlar alohida mustahkamlash rejimida."]},
@@ -11369,6 +11370,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 <script src="./course/c1-hoeren.js"></script>
 <script src="./course/c1-run.js?v=257"></script>
 <script src="./exam/goethe-run.js"></script>
+<script src="./course/dictionary-pictures.js?v=270"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
 // Yangilanish manzili: GitHub Pages’dagi content.json. Hozircha bo‘sh.
@@ -12421,6 +12423,29 @@ function mistakesPractice(list,index,correct,removed,account){
 
 
 // ===== Deutschbek lug‘ati =====
+
+function dictVisual(de){
+  if(typeof DICT_PICTURE_DATA==='undefined')return null;
+  var idx=DICT_PICTURE_DATA.findIndex(function(row){return row[0].toLowerCase()===String(de).trim().toLowerCase()});
+  return idx<0?null:{row:DICT_PICTURE_DATA[idx],index:idx};
+}
+function dictVisualPhoto(w){
+  var v=dictVisual(w.de);
+  if(!v||typeof DICT_PICTURE_SPRITE==='undefined')return '';
+  if(!document.getElementById('dictPhotoStyle')){
+    var style=document.createElement('style');style.id='dictPhotoStyle';
+    style.textContent='.dict-word-photo{width:100%;max-width:320px;aspect-ratio:1;border-radius:16px;background-image:url("'+DICT_PICTURE_SPRITE+'");background-size:300% 300%;background-repeat:no-repeat;margin:0 auto 14px;background-color:var(--line)}';
+    document.head.appendChild(style);
+  }
+  return '<div class="dict-word-photo" role="img" aria-label="'+esc(v.row[9])+'" style="background-position:'+((v.index%3)*50)+'% '+(Math.floor(v.index/3)*50)+'%"></div>';
+}
+function dictVisualDetails(w){
+  var v=dictVisual(w.de);if(!v)return '';
+  var a=v.row;
+  return '<section class="card" style="text-align:left;margin-top:12px"><p class="m">Ko‘plik / shakl</p><b lang="de">'+esc(a[3])+'</b><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h3 style="font-size:16px">So‘z birikmasi</h3><p><b lang="de">'+esc(a[4])+'</b> — '+esc(a[5])+'</p><p lang="de">'+esc(a[6])+'</p><p class="m">'+esc(a[7])+'</p><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h3 style="font-size:16px">Bog‘liq so‘zlar</h3>'+
+    a[8].map(function(pair){return '<p><b lang="de">'+esc(pair[0])+'</b> — '+esc(pair[1])+'</p>'}).join('')+'</section>';
+}
+
 function dictFold(v){return String(v||'').toLowerCase().replace(/[‘’ʻʼ'´]/g,'').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim()}
 function dictArticle(de){var m=/^(der|die|das)\s/i.exec(de);return m?m[1].toLowerCase():'other'}
 function dictAccount(){return 'dictionary:v1:'+JSON.stringify([user&&user.type||'guest',user&&(user.uid||user.email||user.name)||'guest'])}
@@ -12447,6 +12472,12 @@ function dictIndex(){
       });
     });
   });
+  // Nine independently authored free sample cards, without unlocking any course lesson.
+  if(typeof DICT_PICTURE_DATA!=='undefined')DICT_PICTURE_DATA.forEach(function(a){
+    var de=a[0],uz=a[1],key=JSON.stringify([de.toLowerCase(),uz.toLowerCase()]),item=map.get(key);
+    if(!item){item={key:key,de:de,uz:uz,article:dictArticle(de),phon:'',example:a[6],sources:[],search:dictFold(de+' '+uz)};map.set(key,item)}
+    item.sources.push({level:a[2],topic:-1,title:'Rasmli lug‘at',sample:true});
+  });
   return Array.from(map.values()).sort(function(a,b){return a.de.localeCompare(b.de,'de')||a.uz.localeCompare(b.uz,'uz')});
 }
 function dictFilter(items,f,saved,now){
@@ -12456,7 +12487,7 @@ function dictFilter(items,f,saved,now){
     return (!q||q.split(' ').every(function(x){return w.search.includes(x)}))&&
       (f.level==='all'||w.sources.some(function(s){return s.level===f.level}))&&
       (f.article==='all'||w.article===f.article)&&
-      (f.mode==='all'||mark&&(f.mode!=='due'||Number(saved[w.key].due)<=now));
+      (f.mode==='all'||f.mode==='illustrated'&&!!dictVisual(w.de)||mark&&f.mode!=='illustrated'&&(f.mode!=='due'||Number(saved[w.key].due)<=now));
   });
 }
 function dictCard(){return '<button class="lv" id="dictionaryOpen"><i>📖</i><div><span>Deutschbek lug‘ati</span><small>A1–C1 · Qidiruv · Shaxsiy takrorlash</small></div></button>'}
@@ -12464,11 +12495,11 @@ function dictionaryHome(){
   VK='lesson';stopPronunciation();
   var account=dictAccount(),view=$("#view"),all=dictIndex(),page=0,size=30,f={query:'',level:'all',article:'all',mode:'all'};
   var style='width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit';
-  view.innerHTML='<button class="back" id="dictBack">‹ Darajalar</button><h2>Deutschbek lug‘ati</h2><p class="m">Ochilgan darslardagi so‘zlar. Saqlangan so‘zlar shu qurilmada hisobingizga alohida yoziladi.</p>'+
-    '<div class="card"><label for="dictQuery">So‘z qidirish</label><input type="search" id="dictQuery" placeholder="Nemischa yoki o‘zbekcha" autocomplete="off" style="'+style+';margin-top:6px">'+
+  view.innerHTML='<button class="back" id="dictBack">‹ Darajalar</button><h2>Deutschbek lug‘ati</h2><p class="m">Ochilgan darslardagi so‘zlar va bepul rasmli namunalar. Saqlangan so‘zlar shu qurilmada hisobingizga alohida yoziladi.</p>'+
+    '<button class="btn" id="dictPicturePack">🖼 Rasmli kartochkalar · 9 ta namuna</button><div class="card"><label for="dictQuery">So‘z qidirish</label><input type="search" id="dictQuery" placeholder="Nemischa yoki o‘zbekcha" autocomplete="off" style="'+style+';margin-top:6px">'+
     '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px"><label>Daraja<select id="dictLevel" style="'+style+'"><option value="all">Hammasi</option>'+['A1','A2','B1','B2','C1'].map(function(l){return '<option value="'+l+'">'+l+'</option>'}).join('')+'</select></label>'+
     '<label>Artikl<select id="dictArticle" style="'+style+'"><option value="all">Hammasi</option><option value="der" lang="de">der</option><option value="die" lang="de">die</option><option value="das" lang="de">das</option><option value="other">Boshqa</option></select></label></div>'+
-    '<label style="display:block;margin-top:10px">Ro‘yxat<select id="dictMode" style="'+style+'"><option value="all">Barcha so‘zlar</option><option value="saved">Saqlangan so‘zlar</option><option value="due">Takrorlash vaqti kelgan</option></select></label>'+
+    '<label style="display:block;margin-top:10px">Ro‘yxat<select id="dictMode" style="'+style+'"><option value="all">Barcha so‘zlar</option><option value="illustrated">Rasmli so‘zlar</option><option value="saved">Saqlangan so‘zlar</option><option value="due">Takrorlash vaqti kelgan</option></select></label>'+
     '<p class="m" id="dictSummary" role="status"></p><button class="btn" id="dictPractice">Kartochkalarda takrorlash (50 tagacha)</button></div>'+
     '<p class="m" id="dictStatus" role="status"></p><div id="dictResults"></div><div style="display:flex;gap:8px;align-items:center"><button class="btn alt" id="dictPrev" style="flex:1">‹ Oldingi</button><span id="dictPage" class="m"></span><button class="btn alt" id="dictNext" style="flex:1">Keyingi ›</button></div>';
   var marker=$("#dictStatus");
@@ -12487,10 +12518,12 @@ function dictionaryHome(){
         '<button class="btn alt" style="width:auto;margin:0;padding:8px 12px" data-dict-speak="'+j+'" aria-label="Talaffuz">🔊</button></div>'+
         '<details style="margin-top:8px"><summary>Batafsil</summary>'+(w.phon?'<p class="m">Taxminiy o‘qilishi: <span translate="no">'+esc(w.phon)+'</span></p>':'')+
         (w.example?'<p lang="de">'+esc(w.example)+'</p>':'<p class="m">Darsda namunaviy gap kiritilmagan.</p>')+
-        '<p class="m">Dars: '+w.sources.map(function(s){return esc(s.level)+' · '+(s.topic+1)+'-mavzu: <span translate="no">'+esc(s.title)+'</span>'}).join('<br>')+'</p></details>'+
+        '<p class="m">Dars: '+w.sources.map(function(s){return s.sample?esc(s.level)+' · Rasmli lug‘at':esc(s.level)+' · '+(s.topic+1)+'-mavzu: <span translate="no">'+esc(s.title)+'</span>'}).join('<br>')+'</p></details>'+
+        (dictVisual(w.de)?'<button class="btn alt" data-dict-picture="'+j+'">🖼 Rasmli kartochkani ochish</button>':'')+
         '<button class="btn alt" data-dict-save="'+j+'" aria-pressed="'+mark+'">'+(mark?'✓ Saqlangan · olib tashlash':'+ Shaxsiy lug‘atga saqlash')+'</button></article>';
     }).join(''):'<div class="card"><p>So‘z topilmadi.</p><p class="m">Filtrlarni o‘zgartiring yoki kerakli darsni oching.</p></div>';
     view.querySelectorAll('[data-dict-speak]').forEach(function(b){b.onclick=function(){speak(shown[Number(b.dataset.dictSpeak)].de,false,true)}});
+    view.querySelectorAll('[data-dict-picture]').forEach(function(b){b.onclick=function(){if(active())dictReview([shown[Number(b.dataset.dictPicture)]],0,false,0,account)}});
     view.querySelectorAll('[data-dict-save]').forEach(function(b){b.onclick=function(){
       if(!active())return;var key=shown[Number(b.dataset.dictSave)].key,data=dictSaved();
       if(Object.prototype.hasOwnProperty.call(data,key))delete data[key];else data[key]={stage:0,due:Date.now()};
@@ -12498,6 +12531,11 @@ function dictionaryHome(){
     }});
     $("#dictPractice").onclick=function(){if(active())dictReview(placementShuffle(results).slice(0,50),0,false,0,account)};
   }
+  $("#dictPicturePack").onclick=function(){
+    var deck=all.filter(function(w){return w.sources.some(function(s){return s.sample})});
+    deck.sort(function(a,b){return Number(b.de==='die Verantwortung')-Number(a.de==='die Verantwortung')||a.de.localeCompare(b.de,'de')});
+    if(deck.length)dictReview(deck,0,false,0,account);else toast('Rasmli lug‘at fayli yuklanmadi. Qayta urinib ko‘ring.');
+  };
   $("#dictBack").onclick=function(){stopPronunciation();home()};
   [['#dictQuery','query','input'],['#dictLevel','level','change'],['#dictArticle','article','change'],['#dictMode','mode','change']].forEach(function(r){$(r[0]).addEventListener(r[2],function(){f[r[1]]=this.value;page=0;update()})});
   $("#dictPrev").onclick=function(){page--;update();$("#dictResults").scrollIntoView({block:'start'})};
@@ -12524,10 +12562,10 @@ function dictReview(deck,index,flipped,known,account){
     $("#dictReviewBack").onclick=dictionaryHome;return;
   }
   var w=deck[index];
-  if(!w.sources.some(function(s){return !isLocked(s.level,s.topic)}))return dictionaryHome();
+  if(!w.sources.some(function(s){return s.sample||!isLocked(s.level,s.topic)}))return dictionaryHome();
   $("#view").innerHTML='<button class="back" id="dictReviewBack">‹ Lug‘at</button><h2>So‘z kartochkalari</h2><p class="m">'+(index+1)+' / '+deck.length+' · Tokensiz mashq</p>'+
-    '<button class="card fc" id="dictFlip" style="width:100%;min-height:200px;overflow-wrap:anywhere"><div lang="de" style="font-size:27px;font-weight:800">'+esc(w.de)+'</div>'+(flipped?'<p style="font-size:20px">'+esc(w.uz)+'</p>'+(w.example?'<p lang="de">'+esc(w.example)+'</p>':''):'<small>Tarjimani ko‘rish uchun bosing</small>')+'</button>'+
-    '<button class="btn alt" id="dictAudio">🔊 Talaffuz</button>'+(flipped?'<button class="btn alt" id="dictHard">Qiyin ekan · 10 daqiqadan keyin</button><button class="btn" id="dictKnown">Bilaman ✓</button>':'');
+    '<button class="card fc" id="dictFlip" aria-label="Tarjimani ko‘rsatish yoki yashirish" style="width:100%;min-height:200px;overflow-wrap:anywhere">'+dictVisualPhoto(w)+'<div lang="de" style="font-size:27px;font-weight:800">'+(w.article==="other"?esc(w.de):'<span style="color:'+({der:"#3973c6",die:"#cf4f59",das:"#21866b"}[w.article]||"inherit")+'">'+esc(w.de.slice(0,w.article.length))+'</span>'+esc(w.de.slice(w.article.length)))+'</div>'+(flipped?'<p style="font-size:20px">'+esc(w.uz)+'</p>'+(!dictVisual(w.de)&&w.example?'<p lang="de">'+esc(w.example)+'</p>':''):'<small>Tarjimani ko‘rish uchun bosing</small>')+'</button>'+
+    '<button class="btn alt" id="dictAudio">🔊 Talaffuz</button>'+(flipped?dictVisualDetails(w):'')+(flipped?'<button class="btn alt" id="dictHard">Qiyin ekan · 10 daqiqadan keyin</button><button class="btn" id="dictKnown">Bilaman ✓</button>':'');
   $("#dictReviewBack").onclick=dictionaryHome;$("#dictFlip").onclick=function(){dictReview(deck,index,!flipped,known,account)};$("#dictAudio").onclick=function(){speak(w.de,false,true)};
   if(flipped){
     var rated=false;
