@@ -1,6 +1,6 @@
 // Deutschbek service worker.
 // Har yangi versiyada VERSION raqamini o'zgartiring (masalan "214").
-const VERSION = "262";
+const VERSION = "263";
 const CACHE = "deutschbek-" + VERSION;
 const OFFLINE_AUDIO = "deutschbek-offline-audio";
 const SHELL = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",

@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 262;
+var APP_VERSION = 263;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":263,"notes":["Asaka kurs qo‘shildi: 1-mavzuda 160 ta so‘z va ibora, talaffuz, kartochkalarda Bilaman / Qiyin ekan, aqlli takrorlash va testda to‘g‘ri javob uchun 0,5 tanga."]},
   {"version":262,"notes":["Katta maqsad: boshlang‘ich va maqsad darajasi, haftaning o‘quv kunlari va muddatni tanlab, avtomatik kunlik dars rejasini faollashtirish mumkin."]},
   {"version":261,"notes":["Maqsadni belgilash bo‘limiga A1–C1 darajalari uchun taxminiy umumiy so‘z boyligi qo‘shildi."]},
   {"version":260,"notes":["Darajalar sahifasida Maqsad ostiga A1–C1 darajani aniqlash testi qo‘shildi. 8 savoldan iborat bosqichlar natijasiga qarab tavsiya beriladi."]},
@@ -288,6 +289,19 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 .big-day input:focus-visible+span{outline:3px solid var(--ac,#d4a000);outline-offset:2px}
 #bigDuration{width:100%;box-sizing:border-box;margin:8px 0 14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
 .big-task{text-align:left}.big-delete{display:block;margin:16px auto 0;border:0;background:none;color:var(--red);font:inherit;text-decoration:underline}
+</style>
+<style>
+.asaka-pron{display:block;color:#15803d;font-style:italic;font-weight:600;margin:5px 0}:root[data-theme="dark"] .asaka-pron{color:#86efac}
+.asaka-word{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px}.asaka-word b{font-size:19px}.asaka-word span{display:block}
+.asaka-speaker{flex:none;background:var(--ac,#3b2a8c);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:21px;cursor:pointer}
+.asaka-flash{display:flex;min-height:230px;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:15px}
+.asaka-flip{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;width:100%;min-height:155px;background:none;border:0;color:var(--ink);text-align:center;padding:8px}
+.asaka-flip b{font-size:30px;overflow-wrap:anywhere}.asaka-flip small{font-size:13px;color:var(--mute)}.asaka-flip .asaka-pron{font-size:20px}
+.asaka-controls,.asaka-match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.asaka-controls .btn{margin:0;padding:13px 6px}
+.asaka-known{background:#15803d!important;color:white!important;border-color:#15803d!important}.asaka-hard{background:#dc2626!important;color:white!important;border-color:#dc2626!important}
+.asaka-match .btn{height:auto;min-height:56px;font-size:14px;padding:10px 6px;overflow-wrap:anywhere}.asaka-selected{outline:3px solid var(--ac,#3b2a8c)}
+#asakaSearch{width:100%;box-sizing:border-box;margin:10px 0;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.asaka-group[hidden],.asaka-word[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -12121,20 +12135,180 @@ function refreshBigPlanDay(){
   if(dash&&dash.dataset.day!==dstr())bigPlanDashboard(bigPlanSaved());
 }
 
+
+/* ===== Asaka kurs: PDF asosidagi 1-mavzu ===== */
+var ASAKA_WORDS=[["suchen","qidirmoq","zuxen"],["etwas","biror narsa","etvas"],["das Büro","ofis, ishxona","das byuroo"],["neu","yangi","noy"],["hier","bu yerda","hiir"],["herzlich","samimiy","hertslih"],["willkommen","xush kelibsiz","vilkommen"],["arbeiten","ishlamoq","arbayten"],["die Sekretärin","kotiba","dii zekreteerin"],["kommen","kelmoq","kommen"],["schön","chiroyli","shyoon"],["das Zimmer","xona","das tsimmer"],["hoffentlich","umid qilamanki","hoffentlih"],["alles","hamma narsa","alles"],["dort","u yerda","dort"],["stehen","turmoq","shteen"],["fehlen","yetishmaslik","feelen"],["glauben","ishonmoq, deb o‘ylamoq","glauben"],["vielleicht","balki, ehtimol","filayht"],["können","qila olmoq","kyonnen"],["später","keyinroq","shpeeter"],["zusammen","birgalikda","tsuzammen"],["der Kaffee","qahva","der kafee"],["trinken","ichmoq","trinken"],["gerne","bajonidil","gerne"],["die Telefonnummer","telefon raqami","dii telefonnummer"],["ganz","butunlay, juda","gants"],["einfach","oddiy, oson","aynfax"],["Vielen Dank!","katta rahmat!","fiilen dank"],["Bis später!","keyin ko‘rishguncha!","bis shpeeter"],["Herzlich willkommen!","xush kelibsiz!","hertslih vilkommen"],["das Telefon","telefon","das telefon"],["die Lampe","chiroq","dii lampe"],["der Stuhl","stul","der shtuul"],["der Bleistift","qalam","der blayshtift"],["der Terminkalender","uchrashuvlar taqvimi","der terminkalender"],["das Wörterbuch","lug‘at","das vyorterbuux"],["der Computer","kompyuter","der kompyuter"],["die Maus","sichqoncha","dii maus"],["der Drucker","printer","der druker"],["der Schreibtisch","yozuv stoli","der shraybtish"],["die Brille","ko‘zoynak","dii brille"],["die Kaffeemaschine","qahva mashinasi","dii kafemashiine"],["das Buch","kitob","das buux"],["das Regal","javon","das regaal"],["der Kugelschreiber","sharikli ruchka","der kuugelshrayber"],["wo","qayerda","voo"],["diese","bu, bular","diize"],["die Sachen","narsalar","dii zaxen"],["hören","tinglamoq","hyooren"],["ankreuzen","belgilamoq","ankroytsen"],["die Fotos","suratlar","dii footos"],["die Dokumente","hujjatlar","dii dokumente"],["die Bücher","kitoblar","dii byuuher"],["das Faxgerät","faks apparati","das faksgereet"],["die Leute","odamlar","dii loyte"],["der Beruf","kasb","der beruuf"],["meinen","fikr bildirmoq","maynen"],["denken","o‘ylamoq","denken"],["Ich denke","menimcha","ih denke"],["Was meinen Sie?","Siz nima deb o‘ylaysiz?","vas maynen zii"],["von Beruf","kasbi bo‘yicha","fon beruuf"],["berichten","bayon qilmoq","berihten"],["im Büro","ofisda","im byuroo"],["ein","bir (noaniq artikl)","ayn"],["eine","bir (noaniq artikl)","ayne"],["kein","yo‘q, emas","kayn"],["keine","yo‘q, emas","kayne"],["mein","mening","mayn"],["meine","mening","mayne"],["ist","bor, hisoblanadi","ist"],["sind","bor (ko‘plikda)","zint"],["die Kantine","oshxona","dii kantiine"],["die Sporthalle","sport zali","dii shporthalle"],["die Universität","universitet","dii universitet"],["die Bibliothek","kutubxona","dii biblioteek"],["die Verwaltung","ma’muriyat","dii fervaltung"],["der Sprachkurs","til kursi","der shpraaxkurs"],["das Sprachenzentrum","tillar markazi","das shpraaxen tsentrum"],["die Zeitung","gazeta","dii tsaytung"],["das Problem","muammo","das probleem"],["das Bild","rasm","das bilt"],["der Name","ism","der naame"],["notieren","yozib olmoq","notiiren"],["lernen","o‘rganmoq","lernen"],["immer","har doim","immer"],["das Wort","so‘z","das vort"],["der Artikel","artikl","der artikel"],["die Regel","qoida","dii reegel"],["ergänzen","to‘ldirmoq","ergentsen"],["viele","ko‘p","fiile"],["schön","chiroyli","shyoon"],["interessant","qiziqarli","interessant"],["neu","yangi","noy"],["modern","zamonaviy","modern"],["klein","kichik","klayn"],["preiswert","hamyonbop","praysvert"],["alt","eski, qari","alt"],["hell","yorug‘","hell"],["langweilig","zerikarli","langvaylih"],["praktisch","qulay, amaliy","praktish"],["bequem","shinam, qulay","bekveem"],["hässlich","xunuk","heslih"],["die Uhr","soat","dii uur"],["kombinieren","birlashtirmoq","kombiniiren"],["der Satz","gap","der zats"],["das Beispiel","misol","das bayshpiil"],["bilden","tuzmoq, shakllantirmoq","bilden"],["zufrieden","mamnun","tsufriiden"],["unzufrieden","norozi","untsufriiden"],["sehr","juda","zeer"],["sagen","aytmoq","zaagen"],["warm","iliq","varm"],["kalt","sovuq","kalt"],["groß","katta","groos"],["perfekt","mukammal","perfekt"],["nichts","hech narsa","nihts"],["der Sommer","yoz fasli","der zommer"],["der Winter","qish fasli","der vinter"],["bestimmt","aniq, muayyan","beshtimmt"],["das Adjektiv","sifat","das adyektiv"],["warm – kalt","iliq – sovuq","varm – kalt"],["neu – alt","yangi – eski","noy – alt"],["schön – hässlich","chiroyli – xunuk","shyoon – heslih"],["interessant – langweilig","qiziqarli – zerikarli","interessant – langvaylih"],["groß – klein","katta – kichik","groos – klayn"],["modern – altmodisch","zamonaviy – eskicha","modern – altmodish"],["hell – dunkel","yorug‘ – qorong‘i","hell – dunkel"],["bequem – unbequem","qulay – noqulay","bekveem – unbekveem"],["mein","mening","mayn"],["dein","sening","dayn"],["sein","uning (erkak)","zayn"],["ihr","uning (ayol)","iir"],["unser","bizning","unzer"],["euer","sizlarning","oyer"],["ihr","ularning","iir"],["Ihr","Sizning (hurmat)","iir"],["der Vater","ota","der faater"],["die Mutter","ona","dii mutter"],["das Kind","bola","das kint"],["die Freunde","do‘stlar","dii froynde"],["die Freundin","dugona","dii froyndin"],["der Bruder","aka, uka","der bruuder"],["der Arzt","shifokor","der artst"],["der Sohn","o‘g‘il","der zoon"],["die Violine","skripka","dii violiine"],["spielen","o‘ynamoq, chalmoq","shpiilen"],["gut","yaxshi","guut"],["gehen","bormoq, yurmoq","geen"],["nicht","emas","niht"],["informell","norasmiy","informell"],["formell","rasmiy","formell"],["beziehungsweise (bzw.)","mos ravishda","betsiungs-vayze"],["das Auto","avtomobil","das auto"],["der Laptop","noutbuk","der leptop"],["die Kinder","bolalar","dii kinder"],["dein","sening","dayn"],["deine","sening","dayne"],["eure","sizlarning","oyre"],["Ihre","Sizning (hurmat)","iire"]];
+var ASAKA_AUDIO_ALIASES={"willkommen":"Willkommen!","wo":"wo?"};
+var ASAKA_GROUPS=[['A1 · Tinglang va o‘qing',31],['A2 · Ofis jihozlari',15],['A3 · Narsalar qayerda?',9],['A4 · Kasblar',7],['A5 · Gapirib bering',10],['C1 · Otlar guruhi',19],['C2 · Sifatlar',17],['C3 · Artikllar va sifatlar',13],['C3+ · Qarama-qarshi sifatlar',8],['C4 · Egalik artikllari',21],['C5 · Murojaat shakllari',10]];
+function asakaKey(name){return 'asaka:'+goalKey().slice('study-goal:'.length)+':'+name+':1'}
+function asakaBack(to){$('#asakaBack').onclick=function(){stopPronunciation();to()}}
+function asakaSpeak(de){speak(ASAKA_AUDIO_ALIASES[de]||de,false,true)}
+function asakaSpeakButtons(){
+  document.querySelectorAll('[data-asaka-speak]').forEach(function(b){b.onclick=function(e){e.stopPropagation();asakaSpeak(ASAKA_WORDS[+b.dataset.asakaSpeak][0])}});
+}
+function asakaSpeaker(i){return '<button type="button" class="asaka-speaker" data-asaka-speak="'+i+'" aria-label="Nemischa talaffuz">🔊</button>'}
+function asakaDefaultDeck(){return {known:[],queue:ASAKA_WORDS.map(function(_,i){return i}),index:0}}
+function asakaDeck(){
+  var d=store.get(asakaKey('deck')), n=ASAKA_WORDS.length;
+  if(!d||!Array.isArray(d.known)||!Array.isArray(d.queue)||!Number.isInteger(d.index)||
+     d.known.concat(d.queue).length!==n||new Set(d.known.concat(d.queue)).size!==n||
+     !d.known.concat(d.queue).every(function(i){return Number.isInteger(i)&&i>=0&&i<n})||
+     (d.queue.length&&(d.index<0||d.index>=d.queue.length)))return asakaDefaultDeck();
+  return d;
+}
+function asakaRate(d,known){
+  if(!d.queue.length)return d;
+  var id=d.queue[d.index],row=ASAKA_WORDS[id],remaining=d.queue.slice(d.index+1).concat(d.queue.slice(0,d.index));
+  if(known){
+    // Bir xil so‘z va tarjima takrorlangan qatorlar ham qayta ko‘rsatilmaydi.
+    var same=remaining.filter(function(i){return ASAKA_WORDS[i][0]===row[0]&&ASAKA_WORDS[i][1]===row[1]});
+    d.known=d.known.concat([id],same);
+    d.queue=remaining.filter(function(i){return same.indexOf(i)<0});
+  }else{
+    var pos=Math.min(5,remaining.length);remaining.splice(pos,0,id);d.queue=remaining;
+  }
+  d.index=0;return d;
+}
+function asakaSaveDeck(d){store.set(asakaKey('deck'),d)}
+function asakaHalf(){return store.get(asakaKey('half'))===1?1:0}
+function asakaAward(){
+  // Supabase tokenlari butun son. Ikki yarim tanga bir butun tangaga aylanadi.
+  var half=asakaHalf();
+  if(half===1){store.set(asakaKey('half'),0);actAdd(0,0,1);sync();}
+  else store.set(asakaKey('half'),1);
+}
+function asakaHalfText(){return asakaHalf()?'0,5 tanga keyingi to‘g‘ri javob bilan balansga o‘tadi.':'Yarim tanga qoldig‘i: 0.'}
+function asakaHome(){
+  $('#view').innerHTML='<button class="back" id="asakaBack">‹ Darajalar</button><h2>📚 Asaka kurs</h2><p class="m">So‘z yodlash uchun maxsus kurs</p>'+
+    '<button type="button" class="lv asaka-topic" id="asakaOne"><i>1</i><div><span>Begegnungen A1 · Kapitel 2</span><small>160 ta so‘z va ibora</small></div></button>';
+  asakaBack(home);$('#asakaOne').onclick=asakaTopic;window.scrollTo(0,0);
+}
+function asakaTopic(){
+  var d=asakaDeck();
+  $('#view').innerHTML='<button class="back" id="asakaBack">‹ Asaka kurs</button><h2>1-mavzu: So‘zlarni yodlash</h2><p class="m">Begegnungen A1 · Kapitel 2 · 160 ta so‘z va ibora</p>'+
+    '<section class="card"><div class="goal-top"><b>Yodlangan so‘zlar</b><b>'+d.known.length+' / 160</b></div><progress class="placement-progress" max="160" value="'+d.known.length+'"></progress><p class="m">'+esc(asakaHalfText())+'</p></section>'+
+    '<button class="btn" id="asakaWords">📖 So‘zlar ro‘yxati va talaffuz</button><button class="btn alt" id="asakaCards">🃏 Kartochkalar · aqlli takrorlash</button>'+
+    '<button class="btn alt" id="asakaQuiz">📝 So‘z yodlash testi (+0,5 tanga)</button><button class="btn alt" id="asakaMatch">🔗 So‘zlarni moslashtirish</button>';
+  asakaBack(asakaHome);$('#asakaWords').onclick=asakaWords;$('#asakaCards').onclick=function(){asakaCards(asakaDeck(),false)};
+  $('#asakaQuiz').onclick=asakaQuizIntro;$('#asakaMatch').onclick=function(){asakaMatch()};window.scrollTo(0,0);
+}
+function asakaWords(){
+  var index=0;
+  $('#view').innerHTML='<button class="back" id="asakaBack">‹ 1-mavzu</button><h2>So‘zlar ro‘yxati</h2><p class="m">160 ta so‘z va ibora. Har birining ovoz belgisini bosing.</p>'+
+    '<input type="search" id="asakaSearch" placeholder="So‘z yoki tarjimani qidirish" aria-label="So‘z qidirish">'+
+    ASAKA_GROUPS.map(function(group){
+      var start=index;index+=group[1];
+      return '<section class="asaka-group"><h3>'+esc(group[0])+'</h3>'+ASAKA_WORDS.slice(start,index).map(function(row,k){
+        return '<div class="card asaka-word" data-asaka-index="'+(start+k)+'"><div><b lang="de">'+esc(row[0])+'</b><em class="asaka-pron">['+esc(row[2])+']</em><span>'+esc(row[1])+'</span></div>'+asakaSpeaker(start+k)+'</div>';
+      }).join('')+'</section>';
+    }).join('');
+  asakaBack(asakaTopic);asakaSpeakButtons();
+  $('#asakaSearch').oninput=function(){
+    var term=this.value.toLocaleLowerCase();
+    document.querySelectorAll('.asaka-word').forEach(function(el){
+      el.hidden=!ASAKA_WORDS[+el.dataset.asakaIndex].join(' ').toLocaleLowerCase().includes(term);
+    });
+    document.querySelectorAll('.asaka-group').forEach(function(g){g.hidden=!g.querySelector('.asaka-word:not([hidden])')});
+  };
+  window.scrollTo(0,0);
+}
+function asakaCards(d,flip){
+  stopPronunciation();
+  var h='<button class="back" id="asakaBack">‹ 1-mavzu</button><h2>Kartochkalar</h2><p class="m">Bilaman: '+d.known.length+' · Qoldi: '+d.queue.length+'</p>';
+  if(!d.queue.length){
+    $('#view').innerHTML=h+'<div class="card" style="text-align:center"><h2>🎉 Barakalla!</h2><p>Barcha kartochkalar yodlandi.</p><button class="btn" id="asakaReset">Qaytadan boshlash</button></div>';
+    asakaBack(asakaTopic);$('#asakaReset').onclick=function(){if(confirm('Barcha yodlangan so‘zlarni yana takrorlaysizmi?')){var fresh=asakaDefaultDeck();asakaSaveDeck(fresh);asakaCards(fresh,false)}};return;
+  }
+  var id=d.queue[d.index],row=ASAKA_WORDS[id];
+  h+='<p class="m" style="text-align:center">Kartochka '+(d.index+1)+' / '+d.queue.length+'</p>'+
+    '<div class="card asaka-flash"><button type="button" class="asaka-flip" id="asakaFlip"><b '+(!flip?'lang="de"':'')+'>'+esc(flip?row[1]:row[0])+'</b><em class="asaka-pron">'+(flip?esc(row[0]):'['+esc(row[2])+']')+'</em><small>'+(flip?'Nemischa so‘zni ko‘rish uchun bosing':'Tarjimasini ko‘rish uchun bosing')+'</small></button>'+asakaSpeaker(id)+'</div>'+
+    '<div class="asaka-controls"><button type="button" class="btn alt" id="asakaPrev">Oldingi</button><button type="button" class="btn" id="asakaNext">Keyingi</button></div>'+
+    '<div class="asaka-controls"><button type="button" class="btn asaka-known" id="asakaKnow">✓ Bilaman</button><button type="button" class="btn asaka-hard" id="asakaHard">✗ Qiyin ekan</button></div>'+
+    '<p class="m">Bilaman — qayta chiqmaydi. Qiyin ekan — 5 ta boshqa kartochkadan keyin (kam qolganida, mavjud kartochkalardan keyin) qaytariladi. Bu tugmalar uchun tanga berilmaydi.</p><button class="back" id="asakaRestart">Kartochkalarni qayta boshlash</button>';
+  $('#view').innerHTML=h;asakaBack(asakaTopic);asakaSpeakButtons();
+  $('#asakaFlip').onclick=function(){asakaCards(d,!flip)};
+  function shift(n){d.index=(d.index+n+d.queue.length)%d.queue.length;asakaSaveDeck(d);asakaCards(d,false)}
+  $('#asakaPrev').onclick=function(){shift(-1)};$('#asakaNext').onclick=function(){shift(1)};
+  $('#asakaKnow').onclick=function(){asakaRate(d,true);asakaSaveDeck(d);asakaCards(d,false)};
+  $('#asakaHard').onclick=function(){asakaRate(d,false);asakaSaveDeck(d);asakaCards(d,false)};
+  $('#asakaRestart').onclick=function(){if(confirm('Yodlangan so‘zlarni ham qayta boshlaysizmi?')){var fresh=asakaDefaultDeck();asakaSaveDeck(fresh);asakaCards(fresh,false)}};
+  window.scrollTo(0,0);
+}
+function asakaShuffle(items){var a=items.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=a[i];a[i]=a[j];a[j]=v}return a}
+function asakaTestBank(){
+  var by=new Map();
+  ASAKA_WORDS.forEach(function(row){
+    if(!by.has(row[0]))by.set(row[0],[]);
+    var meanings=by.get(row[0]);if(meanings.indexOf(row[1])<0)meanings.push(row[1]);
+  });
+  return Array.from(by,function(entry){return {de:entry[0],uz:entry[1].join(' / ')}});
+}
+function asakaQuizIntro(){
+  $('#view').innerHTML='<button class="back" id="asakaBack">‹ 1-mavzu</button><h2>So‘z yodlash testi</h2>'+
+   '<div class="card"><p>Har bir to‘g‘ri javob uchun <b>+0,5 tanga</b>. Xato javob uchun tanga ayirilmaydi.</p><p class="m">Bir xil nemischa so‘zlarning turli ma’nolari bitta savolda jamlanadi. '+esc(asakaHalfText())+'</p>'+
+   '<button class="btn" id="asaka30">30 ta savol</button><button class="btn alt" id="asakaAll">Barcha '+asakaTestBank().length+' ta savol</button></div>';
+  asakaBack(asakaTopic);function start(n){asakaQuiz({bank:asakaShuffle(asakaTestBank()).slice(0,n),index:0,correct:0})}
+  $('#asaka30').onclick=function(){start(30)};$('#asakaAll').onclick=function(){start(ASAKA_WORDS.length)};window.scrollTo(0,0);
+}
+function asakaQuiz(run){
+  stopPronunciation();
+  if(run.index>=run.bank.length){
+    actAdd(1,0,0);sync();
+    $('#view').innerHTML='<button class="back" id="asakaBack">‹ 1-mavzu</button><h2>Test natijasi</h2><div class="card"><h2>'+run.correct+' / '+run.bank.length+'</h2><p>Topilgan tangalar: <b>+'+(run.correct/2).toLocaleString('uz-UZ')+'</b> 🪙</p><p class="m">'+esc(asakaHalfText())+'</p></div>'+
+      '<button class="btn" id="asakaRetry">Qayta test ishlash</button>';
+    asakaBack(asakaTopic);$('#asakaRetry').onclick=asakaQuizIntro;return;
+  }
+  var q=run.bank[run.index],wrong=Array.from(new Set(asakaTestBank().map(function(x){return x.uz}).filter(function(x){return x!==q.uz})));
+  var options=asakaShuffle([q.uz].concat(asakaShuffle(wrong).slice(0,3))), answered=false;
+  $('#view').innerHTML='<button class="back" id="asakaBack">‹ 1-mavzu</button><p class="m">Savol '+(run.index+1)+' / '+run.bank.length+' · '+(run.correct/2).toLocaleString('uz-UZ')+' 🪙</p>'+
+    '<h2 lang="de">'+esc(q.de)+'</h2><button type="button" class="btn alt" id="asakaQuizSpeak">🔊 Eshitish</button><p>O‘zbekcha tarjimasini toping.</p>'+
+    options.map(function(x,i){return '<button type="button" class="btn alt op asaka-answer" data-answer="'+i+'">'+esc(x)+'</button>'}).join('')+'<div id="asakaFeedback" aria-live="polite"></div>';
+  asakaBack(asakaTopic);$('#asakaQuizSpeak').onclick=function(){asakaSpeak(q.de)};
+  document.querySelectorAll('.asaka-answer').forEach(function(b){b.onclick=function(){
+    if(answered)return;answered=true;var good=options[+b.dataset.answer]===q.uz;
+    if(good){run.correct++;asakaAward();}
+    document.querySelectorAll('.asaka-answer').forEach(function(x){x.disabled=true;if(options[+x.dataset.answer]===q.uz)x.classList.add('ok')});
+    if(!good)b.classList.add('no');
+    $('#asakaFeedback').innerHTML='<p class="msg"><b>'+(good?'✓ To‘g‘ri! +0,5 tanga':'✗ Noto‘g‘ri. To‘g‘ri javob: '+esc(q.uz))+'</b></p><button type="button" class="btn" id="asakaQuizNext">Keyingi</button>';
+    $('#asakaQuizNext').onclick=function(){run.index++;asakaQuiz(run)};sfx(good);
+  }});
+  window.scrollTo(0,0);
+}
+function asakaMatch(){
+  var pool=asakaShuffle(asakaTestBank()),pairs=[],meanings=new Set();
+  for(var k=0;k<pool.length&&pairs.length<6;k++){if(meanings.has(pool[k].uz))continue;meanings.add(pool[k].uz);pairs.push(pool[k])}
+  var order=asakaShuffle(pairs.map(function(_,i){return i})),selected=null,done=new Set();
+  $('#view').innerHTML='<button class="back" id="asakaBack">‹ 1-mavzu</button><h2>Moslashtirish</h2><p class="m">Nemischa so‘zni, so‘ng tarjimasini bosing. Tanga berilmaydi.</p>'+
+    '<div class="asaka-match"><div>'+pairs.map(function(x,i){return '<button class="btn alt asaka-match-de" data-match="'+i+'" lang="de">'+esc(x.de)+'</button>'}).join('')+'</div><div>'+
+    order.map(function(i){return '<button class="btn alt asaka-match-uz" data-match="'+i+'">'+esc(pairs[i].uz)+'</button>'}).join('')+'</div></div><p id="asakaMatchStatus" class="msg" aria-live="polite"></p><button class="btn alt" id="asakaMatchNew">Yangi so‘zlar</button>';
+  asakaBack(asakaTopic);$('#asakaMatchNew').onclick=asakaMatch;
+  document.querySelectorAll('.asaka-match-de').forEach(function(b){b.onclick=function(){selected=+b.dataset.match;document.querySelectorAll('.asaka-match-de').forEach(function(x){x.classList.toggle('asaka-selected',x===b)});}});
+  document.querySelectorAll('.asaka-match-uz').forEach(function(b){b.onclick=function(){
+    if(selected===null)return;
+    var i=+b.dataset.match;
+    if(i===selected){
+      done.add(i);b.disabled=true;b.classList.add('ok');var de=document.querySelector('.asaka-match-de[data-match="'+i+'"]');de.disabled=true;de.classList.add('ok');de.classList.remove('asaka-selected');selected=null;
+      $('#asakaMatchStatus').textContent=done.size===pairs.length?'✓ Barakalla! Hammasi to‘g‘ri.':'✓ '+done.size+' / '+pairs.length;
+    }else $('#asakaMatchStatus').textContent='Mos kelmadi, yana urinib ko‘ring.';
+  }});
+  window.scrollTo(0,0);
+}
+
 function home(){
   var h='<h2>Darajani tanlang</h2><p class="m">Mavzular soni: A1 – '+tpl('A1')+', A2 – '+tpl('A2')+', B1 – '+tpl('B1')+', B2 – '+tpl('B2')+', C1 – '+tpl('C1')+'.</p>';
   LEVELS.forEach(function(l){
     h+='<button class="lv" data-l="'+l.id+'"><i>'+l.id+'</i><div><span>'+l.name+'</span><small>'+topicCount(l.id)+' mavzu</small></div></button>';
   });
   h+='<button class="lv" id="exm"><i>🎓</i><div><span>Imtihonga tayyorgarlik</span><small>Milliy sertifikat · Goethe · ÖSD · telc · TestDaF</small></div></button>';
-  h+=goalCard()+placementCard()+bigPlanCard();
+  h+=goalCard()+placementCard()+bigPlanCard()+'<button class="lv" id="asakaOpen"><i>📚</i><div><span>Asaka kurs</span><small>So‘z yodlash · 1-mavzu</small></div></button>';
   $("#view").innerHTML=h;
   $("#goalOpen").onclick=goalEditor;refreshGoalToday();
   $("#placementOpen").onclick=placementIntro;
   $("#bigPlanOpen").onclick=bigPlanOpen;
+  $("#asakaOpen").onclick=asakaHome;
   document.querySelectorAll(".lv[data-l]").forEach(function(b){b.onclick=function(){level(b.dataset.l)}});
   $("#exm").onclick=examHome;
-  syncLessons().then(function(c){ if(c&&document.querySelector("#view .lv")) home(); });
+  syncLessons().then(function(c){ if(c&&document.querySelector("#view .lv[data-l]")) home(); });
 }
 function level(id){
   if(id==="C1"){c1Home();return;}
