@@ -1,4 +1,4 @@
-/* Deutschbek Arena v274. Local practice never changes tokens or online ratings. */
+/* Deutschbek Arena v276. Local practice never changes tokens or online ratings. */
 (function(){
 'use strict';
 const root=()=>document.getElementById('view'), active=()=>!!user&&document.getElementById('t5').getAttribute('aria-current')==='true';
@@ -8,7 +8,7 @@ const modes=[['test','📝','Test'],['reverse','🔄','Teskari tarjima'],['match
 let cfg={level:'Asaka',chapter:1,selected:[],count:20,seconds:15}, timer, run, onlineTimer, room, busy=false, generation=0;
 let c1Load, asakaMap, realtimeSocket, realtimeHeartbeat, realtimeRetry, realtimeUp=false, onlineDraft=null;
 const key=()=> 'arena:v273:'+dictAccount();
-function data(){return store.get(key())||{history:[],mistakes:{}}}
+function data(){const d=store.get(key())||{history:[],mistakes:{}};d.grammarMistakes=d.grammarMistakes||{};return d}
 function save(d){store.set(key(),d)}
 function clear(){clearInterval(timer);clearTimeout(onlineTimer);generation++;closeRealtime();run=null;busy=false;onlineDraft=null;stopPronunciation()}
 window.arenaStop=clear;
@@ -21,7 +21,7 @@ const title=(t)=>back()+'<h2>'+E(t)+'</h2>';
 function lessons(){
  if(cfg.level==='Asaka'){asakaMap=asakaMap||asakaAllWords();return asakaGroups(cfg.chapter).map((x,i)=>({id:x.id,title:x.title,words:(x.words||[]).concat((x.review||[]).map(w=>asakaMap.get(w)).filter(Boolean)),questions:[],topic:i}));}
  const a=cfg.level==='C1'?(typeof c1Collection!=='undefined'&&c1Collection||[]):getMergedLessons(cfg.level);
- return a.map((x,i)=>x&&!isLocked(cfg.level,i)?{id:String(i),title:x.title,words:(x.words||[]).concat(x.must||[]),questions:x.questions||x.quiz||[],topic:i}:null).filter(Boolean);
+ return a.map((x,i)=>x&&!isLocked(cfg.level,i)?{id:String(i),title:x.title,words:(x.words||[]).concat(x.must||[]),questions:[x.questions,x.ex,x.quiz].flatMap(q=>Array.isArray(q)?q:[]),topic:i}:null).filter(Boolean);
 }
 function selectedLessons(){return lessons().filter(x=>!cfg.selected.length||cfg.selected.includes(x.id))}
 function words(){return unique(selectedLessons().flatMap(x=>x.words.map(w=>({de:w[0],uz:w[1],phon:w[2]||'',level:cfg.level}))).filter(w=>typeof w.de==='string'&&typeof w.uz==='string'&&w.de.trim()&&w.uz.trim()),w=>norm(w.de))}
@@ -31,7 +31,7 @@ function menu(){
  clear(); room=null;
  if(!active())return;
  let a=lessons(), w=words(),d=data(),best=Math.max(0,...d.history.map(x=>x.score||0));
- page('<div class="ar-hero"><div class="ar-kicker">DEUTSCHBEK</div><h2>⚔️ Arena</h2><p>Bilimingizni sinang va bellashing.</p><div class="ar-stats"><span>Shaxsiy rekord <b>'+best+'</b></span><span>Xatolar <b>'+Object.keys(d.mistakes).length+'</b></span></div></div>'+
+ page('<div class="ar-hero"><div class="ar-kicker">DEUTSCHBEK</div><h2>⚔️ Arena</h2><p>Bilimingizni sinang va bellashing.</p><div class="ar-stats"><span>Shaxsiy rekord <b>'+best+'</b></span><span>Xatolar <b>'+(Object.keys(d.mistakes).length+Object.keys(d.grammarMistakes).length)+'</b></span></div></div>'+
  '<div class="card"><h3>Kursni tanlang</h3><div class="ar-levels">'+['A1','A2','B1','B2','C1','Asaka'].map(l=>'<button class="ar-choice '+(cfg.level===l?'sel':'')+'" data-ar-level="'+l+'">'+l+(l==='Asaka'?' kurs':'')+'</button>').join('')+'</div>'+
  (cfg.level==='Asaka'?'<label>Kapitel '+formSelect('arChapter',Array.from({length:8},(_,i)=>[i+1,'Kapitel '+(i+1)]),cfg.chapter)+'</label>':'')+
  '<details><summary>Mashqlar va darslar · '+(cfg.selected.length||'Barchasi')+'</summary><div class="ar-ex"><button class="back" id="arAll">Barchasini tanlash</button>'+a.map(x=>'<label><input type="checkbox" data-ar-ex="'+E(x.id)+'" '+(cfg.selected.includes(x.id)?'checked':'')+'> '+E(x.id)+' · '+E(x.title||'')+' ('+x.words.length+')</label>').join('')+'</div></details>'+
@@ -46,7 +46,13 @@ function menu(){
  root().querySelectorAll('[data-ar-action]').forEach(b=>b.onclick=()=>({race:raceSetup,online:()=>onlineSetup(false),duel:()=>onlineSetup(true),events:events,ranking:ranking,history:history,mistakes:mistakes,achievements:achievements}[b.dataset.arAction])());
 }
 function bank(mode,pool=words()){
- if(mode==='grammar')return unique(selectedLessons().flatMap(x=>x.questions).filter(q=>Array.isArray(q)&&q.length>=3&&(q.every(z=>typeof z==='string')||Array.isArray(q[1]))).map(q=>{let o=Array.isArray(q[1])?q[1]:q.slice(1);return {prompt:q[0],answer:o[0],options:shuffle(unique(o,norm)),mode}}),q=>norm(q.prompt));
+ if(mode==='grammar')return unique(selectedLessons().flatMap(x=>x.questions).map(q=>{
+  const prompt=Array.isArray(q)?q[0]:q?.q;
+  const raw=Array.isArray(q)?(Array.isArray(q[1])?q[1]:q.slice(1)):q?.o;
+  if(typeof prompt!=='string'||!prompt.trim()||!Array.isArray(raw)||typeof raw[0]!=='string'||!raw[0].trim())return null;
+  const choices=unique(raw.filter(o=>typeof o==='string'&&o.trim()),norm);
+  return choices.length>=2?{prompt,answer:raw[0],options:shuffle(choices),mode}:null;
+ }).filter(Boolean),q=>norm(q.prompt));
  let list=mode==='article'?pool.filter(w=>/^(der|die|das)\s/i.test(w.de)):pool;
  return shuffle(list).map(w=>{
  let kind=mode==='speed'||mode==='match'?'test':mode, reverse=kind==='reverse'||kind==='write',article=kind==='article';
@@ -56,7 +62,8 @@ function bank(mode,pool=words()){
  }).filter(q=>q.mode==='write'||q.options.length>=2);
 }
 function points(correct,ms,seconds){return correct&&ms<seconds*1000?Math.max(1,Math.round(50*(1-ms/(seconds*1000)))):0}
-function start(mode,pool){if(mode==='match')return matching(pool||words());const q=bank(mode,pool);if(!q.length){toast('Bu tanlovda savollar yetarli emas.');return}if(q.length<cfg.count&&!confirm('Faqat '+q.length+' ta savol mavjud. Davom etamizmi?'))return;clear();run={mode,qs:q.slice(0,cfg.count),i:0,score:0,correct:0,ms:0,wrong:[],account:key(),seconds:mode==='speed'?10:cfg.seconds};question()}
+function start(mode,pool){if(mode==='match')return matching(pool||words());return startQuestions(mode,bank(mode,pool))}
+function startQuestions(mode,q){if(!q.length){toast('Bu tanlovda savollar yetarli emas.');return}if(q.length<cfg.count&&!confirm('Faqat '+q.length+' ta savol mavjud. Davom etamizmi?'))return;clear();run={mode,qs:q.slice(0,cfg.count),i:0,score:0,correct:0,ms:0,wrong:[],account:key(),seconds:mode==='speed'?10:cfg.seconds};question()}
 function question(){
  if(!active()||!run||run.account!==key())return clear();
  const r=run;if(r.i>=r.qs.length)return finish();const q=r.qs[r.i],start=performance.now();let answered=false;
@@ -70,10 +77,11 @@ function question(){
  if(by('arWrite'))by('arWrite').onsubmit=e=>{e.preventDefault();answer(by('arInput').value)};
  timer=setInterval(()=>{if(!active()||run!==r||!by('arTime'))return clear();let left=Math.max(0,r.seconds*1000-(performance.now()-start));by('arTime').value=left;by('arClock').textContent=Math.ceil(left/1000)+' s';if(!left)answer('')},100);
 }
-function finish(){const r=run;clearInterval(timer);if(!r||r.account!==key())return menu();const d=data();d.history.unshift({date:Date.now(),mode:r.mode,score:r.score,correct:r.correct,total:r.qs.length,ms:r.ms});d.history=d.history.slice(0,100);r.qs.forEach(q=>{if(q.word&&!r.wrong.includes(q)&&d.mistakes[norm(q.word.de)]){let m=d.mistakes[norm(q.word.de)];m.stage=(m.stage||0)+1;if(m.stage>=3)delete d.mistakes[norm(q.word.de)];else m.due=Date.now()+86400000*m.stage}});r.wrong.forEach(q=>{if(q.word)d.mistakes[norm(q.word.de)]={...q.word,due:Date.now(),stage:0}});save(d);run=null;
+function finish(){const r=run;clearInterval(timer);if(!r||r.account!==key())return menu();const d=data();d.history.unshift({date:Date.now(),mode:r.mode,score:r.score,correct:r.correct,total:r.qs.length,ms:r.ms});d.history=d.history.slice(0,100);r.qs.forEach(q=>{if(q.word&&!r.wrong.includes(q)&&d.mistakes[norm(q.word.de)]){let m=d.mistakes[norm(q.word.de)];m.stage=(m.stage||0)+1;if(m.stage>=3)delete d.mistakes[norm(q.word.de)];else m.due=Date.now()+86400000*m.stage}});r.wrong.forEach(q=>{if(q.word)d.mistakes[norm(q.word.de)]={...q.word,due:Date.now(),stage:0};else if(q.mode==='grammar')d.grammarMistakes[norm(q.prompt)]={...q,due:Date.now(),stage:0}});r.qs.forEach(q=>{if(q.mode==='grammar'&&!r.wrong.includes(q)){const k=norm(q.prompt),m=d.grammarMistakes[k];if(m){m.stage=(m.stage||0)+1;if(m.stage>=3)delete d.grammarMistakes[k];else m.due=Date.now()+86400000*m.stage}}});save(d);run=null;
  page(title('🏆 Natija')+'<div class="ar-hero"><h2>'+r.score+' ball</h2><p>'+r.correct+' / '+r.qs.length+' to‘g‘ri · '+(r.ms/r.qs.length/1000).toFixed(1)+' s o‘rtacha</p></div><h3>Xatolar</h3>'+r.wrong.map(q=>'<div class="card">'+E(q.word?.de||q.prompt)+' — '+E(q.answer)+'</div>').join('')+btn('arAgain','Qayta mashq'));bind('arenaBack',menu);bind('arAgain',()=>start(r.mode))}
 function history(){clear();page(title('📜 Mahalliy tarix')+(data().history.map(x=>'<div class="card"><b>'+E(new Date(x.date).toLocaleString('uz-UZ'))+'</b><p>'+E(x.mode)+' · '+x.score+' ball · '+x.correct+'/'+x.total+'</p></div>').join('')||'<p>Hali natija yo‘q.</p>')+btn('arOnlineHistory','Onlayn tarix',true));bind('arenaBack',menu);bind('arOnlineHistory',onlineHistory)}
-function mistakes(){clear();let m=Object.values(data().mistakes),due=m.filter(x=>x.due<=Date.now());page(title('🔁 Xatolarim')+'<p>'+m.length+' ta so‘z · '+due.length+' ta takrorlash vaqti kelgan</p>'+m.map(w=>'<div class="card"><b>'+E(w.de)+'</b><p>'+E(w.uz)+'</p></div>').join('')+btn('arReview','Takrorlash')+(isCloud()?btn('arOnlineMistakes','Onlayn turnirlardagi xatolar',true):''));bind('arenaBack',menu);bind('arReview',()=>start('test',due.length?due:m));bind('arOnlineMistakes',onlineMistakes)}
+function mistakes(){clear();let d=data(),m=Object.values(d.mistakes),g=Object.values(d.grammarMistakes),due=m.filter(x=>x.due<=Date.now()),gdue=g.filter(x=>x.due<=Date.now());page(title('🔁 Xatolarim')+'<p>'+m.length+' ta so‘z · '+due.length+' ta takrorlash vaqti kelgan</p>'+m.map(w=>'<div class="card"><b>'+E(w.de)+'</b><p>'+E(w.uz)+'</p></div>').join('')+(m.length?btn('arReview','So‘zlarni takrorlash'):'')+'<h3>Grammatika xatolari · '+g.length+'</h3>'+g.map(q=>'<div class="card"><b>'+E(q.prompt)+'</b><p>'+E(q.answer)+'</p></div>').join('')+(g.length?btn('arGrammarReview','Grammatikani takrorlash'):'')+(isCloud()?btn('arOnlineMistakes','Onlayn turnirlardagi xatolar',true):''));bind('arenaBack',menu);bind('arReview',()=>start('test',due.length?due:m));bind('arGrammarReview',()=>startQuestions('grammar',shuffle(gdue.length?gdue:g).map(q=>({...q,options:shuffle(q.options)}))));bind('arOnlineMistakes',onlineMistakes)}
+
 function achievements(){clear();page(title('🏅 Arena unvonlari')+[['Bronza','0–499'],['Kumush','500–999'],['Oltin','1000–1999'],['Olmos','2000–4999'],['Afsona','5000+']].map(x=>'<div class="card"><b>'+x[0]+'</b><p>'+x[1]+' onlayn Arena balli</p></div>').join('')+btn('arRating','Reyting'));bind('arenaBack',menu);bind('arRating',ranking)}
 
 function matching(pool){
