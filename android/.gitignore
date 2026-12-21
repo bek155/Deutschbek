@@ -1,0 +1,5 @@
+/.gradle/
+/app/build/
+/app/src/main/assets/web/
+/app/src/main/res/drawable-nodpi/deutschbek_icon.png
+/local.properties

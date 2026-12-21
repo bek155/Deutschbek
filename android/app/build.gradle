@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+def webIndex = new File(rootProject.projectDir.parentFile, 'index.html')
+def webVersion = (webIndex.getText('UTF-8') =~ /var APP_VERSION = (\d+);/)[0][1].toInteger()
+android {
+    namespace 'uz.deutschbek.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'uz.deutschbek.app'
+        minSdk 26
+        targetSdk 34
+        versionCode webVersion
+        versionName webVersion.toString()
+    }
+}
