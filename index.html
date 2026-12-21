@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 275;
+var APP_VERSION = 276;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":276,"notes":["275-versiya sinovi: Arena grammatik savollarining dars formatlari va grammatika xatolarini takrorlash tuzatildi; mavzu almashish kontrasti va oflayn kesh yangilanishi yaxshilandi."]},
   {"version":275,"notes":["Aurora Glass × Cosmic Bento: tungi va kunduzgi shishasimon dizayn, yangi Darajalar sahifasi, Arena, Marra, Lug‘at va Profil navigatsiyasi. Yangilanishlar qo‘ng‘iroqda; mavjud darslar, hisoblar va funksiyalar saqlandi."]},
   {"version":274,"notes":["Arena onlayn: 9 ta savol rejimi, Realtime xabarlari, uzilgan xonaga qaytish, kunlik va haftalik avtomatik musobaqalar, onlayn xatolar va g‘oliblar shohsupasi."]},
   {"version":273,"notes":["Arena: A1–C1 va Asaka mashqlari, yakka testlar, moslashtirish, tezkor lug‘at, bir ekranda poyga, xatolar va shaxsiy tarix. Onlayn Arena Supabase’da faollashtirildi: server ballari, xona kodi, jonli natijalar, avtomatik yakunlash va reyting."]},
@@ -346,7 +347,7 @@ p.m { line-height:1.5; }
 button, input, select, textarea { font-family:inherit; }
 :focus-visible { outline:3px solid var(--tint); outline-offset:3px; }
 button:disabled { opacity:.5; cursor:not-allowed; }
-button:not(:disabled) { transition:background-color .16s,border-color .16s,box-shadow .16s,transform .16s; }
+button:not(:disabled) { transition:transform .16s; }
 @media(hover:hover){button:not(:disabled):hover{filter:brightness(1.035)}}
 .db-icon { width:21px; height:21px; flex:none; vertical-align:middle; }
 header.top { padding:14px 16px; gap:8px; border:1px solid var(--line); border-top:0;
@@ -15397,7 +15398,7 @@ migratePending();
 show();
 cloudInit(); startTimer();
 </script>
-<script src="./course/arena.js?v=275"></script>
+<script src="./course/arena.js?v=276"></script>
 <script>
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__ip=e;var b=document.getElementById("inst");if(b){b.hidden=false;b.onclick=function(){e.prompt();e.userChoice.then(function(){window.__ip=null;b.hidden=true})}}});
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
