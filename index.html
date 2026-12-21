@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 261;
+var APP_VERSION = 262;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":262,"notes":["Katta maqsad: boshlang‘ich va maqsad darajasi, haftaning o‘quv kunlari va muddatni tanlab, avtomatik kunlik dars rejasini faollashtirish mumkin."]},
   {"version":261,"notes":["Maqsadni belgilash bo‘limiga A1–C1 darajalari uchun taxminiy umumiy so‘z boyligi qo‘shildi."]},
   {"version":260,"notes":["Darajalar sahifasida Maqsad ostiga A1–C1 darajani aniqlash testi qo‘shildi. 8 savoldan iborat bosqichlar natijasiga qarab tavsiya beriladi."]},
   {"version":259,"notes":["Darajalar sahifasiga maqsad kalkulyatori qo‘shildi: daraja, haftalik kunlar va kunlik soatlar bo‘yicha taxminiy muddat hisoblanadi. Saqlangan maqsadda bugungi faol o‘qish vaqti ko‘rinadi."]},
@@ -278,6 +279,15 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 .placement-option[aria-pressed=true]{outline:3px solid var(--ac,#1f8a3b);outline-offset:1px}
 #placementNext:disabled{opacity:.45;cursor:not-allowed}
 .placement-result{font-size:40px;font-weight:800;margin:10px 0;color:var(--ink)}
+</style>
+<style>
+.big-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 20px}
+.goal-card .big-day{display:block;margin:0;cursor:pointer;position:relative}.big-day input{position:absolute;opacity:0;width:1px;height:1px}
+.big-day span{display:block;text-align:center;font-size:13px;padding:10px 0;border:1px solid var(--line);border-radius:8px}
+.big-day input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.big-day input:focus-visible+span{outline:3px solid var(--ac,#d4a000);outline-offset:2px}
+#bigDuration{width:100%;box-sizing:border-box;margin:8px 0 14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.big-task{text-align:left}.big-delete{display:block;margin:16px auto 0;border:0;background:none;color:var(--red);font:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -11972,16 +11982,156 @@ function placementResult(run){
   $('#placementRetry').onclick=placementIntro;window.scrollTo(0,0);
 }
 
+
+/* ===== Katta maqsad: muddatga mos shaxsiy dars rejalari ===== */
+var BIG_LEVELS=['A1','A2','B1','B2','C1'];
+var BIG_WEEK=['Du','Se','Ch','Pa','Ju','Sh','Ya'];
+var BIG_DAY_MS=86400000;
+function bigPlanKey(){return 'big-plan:'+goalKey().slice('study-goal:'.length)}
+function bigPlanOrdinal(day){return Math.floor(Date.parse(day+'T00:00:00Z')/BIG_DAY_MS)}
+function bigPlanDate(n){return new Date(n*BIG_DAY_MS).toISOString().slice(0,10)}
+function bigPlanWeekday(n){return (new Date(n*BIG_DAY_MS).getUTCDay()+6)%7}
+function bigPlanSchedule(start,duration,days){
+  var first=bigPlanOrdinal(start),out=[];
+  for(var i=0;i<duration;i++)if(days.indexOf(bigPlanWeekday(first+i))!==-1)out.push(first+i);
+  return out;
+}
+function bigPlanDone(task){return store.get(lessonProgressKey('done',task[0],task[1],'f'))!=null}
+function bigPlanCatalogue(from,to){
+  var out=[];
+  BIG_LEVELS.slice(BIG_LEVELS.indexOf(from),BIG_LEVELS.indexOf(to)+1).forEach(function(id){
+    if(id==='C1'){
+      // C1 Artikel lesen: 70 ta yakuniy testli dars. Hören to‘plami alohida.
+      for(var i=0;i<70;i++)out.push([id,i]);
+    }else{
+      getMergedLessons(id).forEach(function(t,i){if(t&&t.v7&&(nz(t.final)||nz(t.ex)+nz(t.words)+nz(t.must)>1))out.push([id,i])});
+    }
+  });
+  return out;
+}
+function bigPlanSaved(){
+  if(!user)return null;var p=store.get(bigPlanKey());
+  if(!p||!BIG_LEVELS.includes(p.from)||!BIG_LEVELS.includes(p.to)||BIG_LEVELS.indexOf(p.from)>BIG_LEVELS.indexOf(p.to)||
+    !/^\d{4}-\d{2}-\d{2}$/.test(p.start)||!Number.isFinite(bigPlanOrdinal(p.start))||
+    !Number.isInteger(p.duration)||p.duration<1||p.duration>1095||!Array.isArray(p.days)||!p.days.length||
+    !p.days.every(function(x){return Number.isInteger(x)&&x>=0&&x<=6})||!Array.isArray(p.tasks)||
+    !p.tasks.every(function(t){return Array.isArray(t)&&BIG_LEVELS.includes(t[0])&&Number.isInteger(t[1])&&t[1]>=0&&t[1]<1000}))return null;
+  return p;
+}
+function bigPlanState(p,today){
+  var schedule=bigPlanSchedule(p.start,p.duration,p.days),day=bigPlanOrdinal(today),end=bigPlanOrdinal(p.start)+p.duration-1,
+      elapsed=schedule.filter(function(d){return d<=day}).length,
+      due=schedule.length?Math.ceil(p.tasks.length*elapsed/schedule.length):0,
+      done=p.tasks.filter(bigPlanDone).length,
+      pending=p.tasks.slice(0,due).filter(function(t){return !bigPlanDone(t)}),
+      study=p.days.indexOf(bigPlanWeekday(day))!==-1&&day>=bigPlanOrdinal(p.start);
+  return {end:bigPlanDate(end),slots:schedule.length,done:done,total:p.tasks.length,due:due,pending:pending,study:study,overdue:day>end,
+    percent:p.tasks.length?Math.round(done/p.tasks.length*100):100,
+    next:schedule.find(function(d){return d>day})};
+}
+function bigPlanTaskTitle(task){
+  var id=task[0],i=task[1],t=id==='C1'?(typeof c1Collection!=='undefined'&&c1Collection?c1Collection[i]:null):getMergedLessons(id)[i];
+  return id+' · '+(i+1)+'-dars'+(t&&t.title?' — '+t.title:'');
+}
+function bigPlanCard(){
+  var p=bigPlanSaved();
+  if(!p)return '<button class="lv" id="bigPlanOpen"><i>🏆</i><div><span>Katta maqsad</span><small>Shaxsiy dars rejasini tuzing</small></div></button>';
+  var s=bigPlanState(p,dstr()),detail=s.done===s.total?'Maqsad bajarildi! 🎉':!s.study?'Bugun dam olish kuni':s.pending.length?'Bugun: '+s.pending.length+' ta bajarilmagan vazifa':'Bugun: takrorlash yoki yakunlangan vazifalar';
+  return '<section class="card goal-card" id="bigPlanHomeCard"><div class="goal-top"><h3>🏆 Katta maqsad · '+p.to+'</h3><button type="button" class="goal-edit" id="bigPlanOpen">Reja</button></div>'+
+    '<p class="m">'+detail+'</p><progress aria-label="Katta maqsad bajarilishi" max="100" value="'+s.percent+'"></progress><p class="m">'+s.done+' / '+s.total+' dars · '+s.percent+'%</p>'+
+    (s.study&&s.pending.length?'<p><b>'+esc(bigPlanTaskTitle(s.pending[0]))+'</b></p>':'')+'</section>';
+}
+function bigPlanOpen(){var p=bigPlanSaved();if(p)bigPlanDashboard(p);else bigPlanEditor()}
+function bigPlanEditor(){
+  var old=bigPlanSaved(),g=savedGoal(),placement=placementSaved(),defaults=old||{from:placement?placement.level:'A1',to:g?g.level:'B2',duration:180,days:Array.from({length:g?g.days:6},function(_,i){return i})};
+  if(BIG_LEVELS.indexOf(defaults.from)>BIG_LEVELS.indexOf(defaults.to))defaults=Object.assign({},defaults,{to:defaults.from});
+  function options(v){return BIG_LEVELS.map(function(id){return '<option value="'+id+'"'+(id===v?' selected':'')+'>'+id+'</option>'}).join('')}
+  $('#view').innerHTML='<button class="back" id="bigBack">‹ '+(old?'Reja':'Darajalar')+'</button><h2>🏆 Katta maqsad</h2>'+
+    '<section class="card goal-card"><label for="bigFrom">Qaysi darajadan boshlaysiz?</label><select id="bigFrom">'+options(defaults.from)+'</select>'+
+    '<label for="bigTo">Qaysi darajani egallamoqchisiz?</label><select id="bigTo">'+options(defaults.to)+'</select>'+
+    '<label>Haftaning qaysi kunlarida o‘qiysiz?</label><div class="big-weekdays">'+BIG_WEEK.map(function(d,i){return '<label class="big-day"><input type="checkbox" value="'+i+'"'+(defaults.days.includes(i)?' checked':'')+'><span>'+d+'</span></label>'}).join('')+'</div>'+
+    '<label for="bigDuration">Maqsad muddati (kalendar kunlari)</label><input id="bigDuration" type="number" min="1" max="1095" step="1" value="'+defaults.duration+'">'+
+    '<p class="m" id="bigPlanPreview" aria-live="polite"></p><p class="goal-note">Reja tayyor darslarga asoslanadi. C1 uchun Artikel lesen bo‘limi kiritiladi. Bu muddat til darajasini egallash kafolati emas. Darslardagi odatdagi olmos cheklovlari saqlanadi.</p>'+
+    '<button class="btn" id="bigActivate">'+(old?'Rejani yangilash':'Maqsadni faollashtirish')+'</button></section>';
+  function values(){return {from:$('#bigFrom').value,to:$('#bigTo').value,days:Array.from(document.querySelectorAll('.big-day input:checked'),function(x){return +x.value}),duration:+$('#bigDuration').value,start:dstr()}}
+  function validate(v){
+    if(BIG_LEVELS.indexOf(v.from)>BIG_LEVELS.indexOf(v.to))return 'Maqsad darajasi boshlang‘ich darajadan past bo‘lmasin.';
+    if(!v.days.length)return 'Kamida bitta o‘quv kunini tanlang.';
+    if(!Number.isInteger(v.duration)||v.duration<1||v.duration>1095)return 'Muddatni 1–1095 kun oralig‘ida belgilang.';
+    if(!bigPlanSchedule(v.start,v.duration,v.days).length)return 'Tanlangan muddatda o‘quv kuni yo‘q. Muddat yoki kunlarni o‘zgartiring.';
+    return '';
+  }
+  function preview(){
+    var v=values(),error=validate(v),out=$('#bigPlanPreview');$('#bigActivate').disabled=!!error;
+    if(error){out.textContent=error;return;}
+    var all=bigPlanCatalogue(v.from,v.to),tasks=all.filter(function(t){return !bigPlanDone(t)}),slots=bigPlanSchedule(v.start,v.duration,v.days).length;
+    out.textContent=tasks.length+' ta qolgan dars · '+slots+' o‘quv kuni · O‘quv kuniga o‘rtacha '+(tasks.length/slots).toFixed(1)+' dars. Tugash sanasi: '+bigPlanDate(bigPlanOrdinal(v.start)+v.duration-1)+'.'+(tasks.length/slots>3?' Reja juda zich: muddatni uzaytirishni ko‘rib chiqing.':'');
+  }
+  $('#bigBack').onclick=function(){if(old)bigPlanDashboard(old);else home()};
+  ['#bigFrom','#bigTo','#bigDuration'].forEach(function(id){$(id).addEventListener('input',preview);$(id).addEventListener('change',preview)});
+  document.querySelectorAll('.big-day input').forEach(function(b){b.addEventListener('change',preview)});
+  $('#bigActivate').onclick=function(){
+    var v=values(),error=validate(v);if(error){toast(error);return;}
+    if(old&&!confirm('Yangi reja bugundan boshlanadi. Avvalgi test natijalari saqlanadi. Davom etasizmi?'))return;
+    v.tasks=bigPlanCatalogue(v.from,v.to).filter(function(t){return !bigPlanDone(t)});
+    store.set(bigPlanKey(),v);var saved=bigPlanSaved();
+    if(!saved||JSON.stringify(saved)!==JSON.stringify(v)){toast('Reja saqlanmadi. Qayta urinib ko‘ring.');return;}
+    bigPlanDashboard(saved);toast('Katta maqsad faollashtirildi! 🎯');
+  };
+  preview();window.scrollTo(0,0);
+}
+function bigPlanGoTask(task){
+  var id=task[0],i=task[1];
+  if(id==='C1'){
+    c1Topics();
+    if(typeof c1Collection==='undefined'||!c1Collection){toast('C1 Artikel lesen bo‘limidagi '+(i+1)+'-mavzuni tanlang.');return;}
+    if(isLocked(id,i)){lockAsk(id,i,function(){c1Lesson(i)});return;}
+    c1Lesson(i);return;
+  }
+  var t=getMergedLessons(id)[i];
+  if(!t||!t.v7){toast('Bu dars hozir mavjud emas. Rejani yangilang.');return;}
+  var open=function(){menu7(id,i,t)};
+  if(isLocked(id,i)){level(id);lockAsk(id,i,open);var m=$('#tm');if(m)m.scrollIntoView({block:'nearest'});}
+  else open();
+}
+function bigPlanDashboard(p){
+  p=p||bigPlanSaved();if(!p){bigPlanEditor();return;}
+  var today=dstr(),s=bigPlanState(p,today),finished=s.done===s.total;
+  var text=finished?'Barcha rejalashtirilgan darslarning yakuniy testlari bajarildi!':!s.study?'Bugun dam olish kuni. Reja keyingi tanlangan o‘quv kunida davom etadi.':s.pending.length?'Bugungi reja va avvaldan qolgan darslar. Darsning yakuniy testi tugallanganda avtomatik bajarilgan deb belgilanadi.':s.overdue?'Muddat tugadi, ammo barcha rejalashtirilgan vazifalar bajarilgan.':'Bugungi reja bajarilgan. Qo‘shimcha ravishda oldingi darslarni takrorlashingiz mumkin.';
+  var list=s.study&&!finished?s.pending.slice(0,12):[];
+  $('#view').innerHTML='<button class="back" id="bigDashBack">‹ Darajalar</button><h2>🏆 Katta maqsad</h2><div id="bigPlanDash" data-day="'+today+'" class="card goal-card">'+
+    '<div class="goal-top"><h3>'+p.from+' → '+p.to+'</h3><button class="goal-edit" id="bigEdit" type="button">Tahrirlash</button></div>'+
+    '<p class="m">Muddat: '+p.duration+' kun · '+p.days.map(function(d){return BIG_WEEK[d]}).join(', ')+'<br>Boshlanish: '+p.start+' · Tugash: '+s.end+'</p>'+
+    '<div class="goal-top"><b>Umumiy natija</b><b>'+s.percent+'%</b></div><progress max="100" value="'+s.percent+'" aria-label="Maqsad bajarilishi"></progress>'+
+    '<p>'+s.done+' / '+s.total+' dars yakunlandi</p>'+(s.overdue&&!finished?'<p class="m">Belgilangan muddat tugagan. Qolgan darslarni davom ettiring yoki rejani yangilang.</p>':'')+
+    '<h3>Bugungi vazifalar</h3><p class="m">'+today+' · '+text+'</p>'+
+    list.map(function(task,i){return '<button class="btn alt big-task" data-task="'+i+'">'+esc(bigPlanTaskTitle(task))+(isLocked(task[0],task[1])?' · 💎':'')+'</button>'}).join('')+
+    (s.study&&s.pending.length>list.length?'<p class="m">Yana '+(s.pending.length-list.length)+' ta vazifa bor. Birinchilarini yakunlagach keyingilari chiqadi.</p>':'')+
+    (!s.study&&s.next!==undefined?'<p class="m">Keyingi o‘quv kuni: '+bigPlanDate(s.next)+'</p>':'')+
+    '<button class="btn alt" id="bigRefresh">Natijani yangilash</button><button class="big-delete" id="bigStop" type="button">Rejani bekor qilish</button></div>';
+  $('#bigDashBack').onclick=home;$('#bigEdit').onclick=bigPlanEditor;
+  $('#bigRefresh').onclick=function(){bigPlanDashboard(bigPlanSaved())};
+  $('#bigStop').onclick=function(){if(confirm('Katta maqsad rejasini bekor qilasizmi? Dars natijalari o‘chmaydi.')){store.del(bigPlanKey());home()}};
+  document.querySelectorAll('.big-task').forEach(function(b){b.onclick=function(){bigPlanGoTask(list[+b.dataset.task])}});
+  window.scrollTo(0,0);
+}
+function refreshBigPlanDay(){
+  var card=$('#bigPlanHomeCard'),dash=$('#bigPlanDash');
+  if(card){card.outerHTML=bigPlanCard();$('#bigPlanOpen').onclick=bigPlanOpen;}
+  if(dash&&dash.dataset.day!==dstr())bigPlanDashboard(bigPlanSaved());
+}
+
 function home(){
   var h='<h2>Darajani tanlang</h2><p class="m">Mavzular soni: A1 – '+tpl('A1')+', A2 – '+tpl('A2')+', B1 – '+tpl('B1')+', B2 – '+tpl('B2')+', C1 – '+tpl('C1')+'.</p>';
   LEVELS.forEach(function(l){
     h+='<button class="lv" data-l="'+l.id+'"><i>'+l.id+'</i><div><span>'+l.name+'</span><small>'+topicCount(l.id)+' mavzu</small></div></button>';
   });
   h+='<button class="lv" id="exm"><i>🎓</i><div><span>Imtihonga tayyorgarlik</span><small>Milliy sertifikat · Goethe · ÖSD · telc · TestDaF</small></div></button>';
-  h+=goalCard()+placementCard();
+  h+=goalCard()+placementCard()+bigPlanCard();
   $("#view").innerHTML=h;
   $("#goalOpen").onclick=goalEditor;refreshGoalToday();
   $("#placementOpen").onclick=placementIntro;
+  $("#bigPlanOpen").onclick=bigPlanOpen;
   document.querySelectorAll(".lv[data-l]").forEach(function(b){b.onclick=function(){level(b.dataset.l)}});
   $("#exm").onclick=examHome;
   syncLessons().then(function(c){ if(c&&document.querySelector("#view .lv")) home(); });
@@ -12556,7 +12706,7 @@ function startTimer(){
   setInterval(function(){
     if(!user||document.visibilityState!=='visible')return;
     var t=dstr();
-    if(t!==lastDay){lastDay=t;refreshMarra();refreshGoalToday()}
+    if(t!==lastDay){lastDay=t;refreshMarra();refreshGoalToday();refreshBigPlanDay()}
     if(Date.now()-IDLE>60000)return;
     var a=actLoad(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0}), b=r.t||0; r.t=b+5; pendAdd('s',5,t);
     var got=b<MARRA_DAILY_SECONDS&&isAct(r); if(got&&!isCloud())a.xp+=5;
