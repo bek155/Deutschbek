@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 260;
+var APP_VERSION = 261;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":261,"notes":["Maqsadni belgilash bo‘limiga A1–C1 darajalari uchun taxminiy umumiy so‘z boyligi qo‘shildi."]},
   {"version":260,"notes":["Darajalar sahifasida Maqsad ostiga A1–C1 darajani aniqlash testi qo‘shildi. 8 savoldan iborat bosqichlar natijasiga qarab tavsiya beriladi."]},
   {"version":259,"notes":["Darajalar sahifasiga maqsad kalkulyatori qo‘shildi: daraja, haftalik kunlar va kunlik soatlar bo‘yicha taxminiy muddat hisoblanadi. Saqlangan maqsadda bugungi faol o‘qish vaqti ko‘rinadi."]},
   {"version":258,"notes":["2, 4 va 6-bo‘lim testlarida to‘g‘ri javob +1, yakuniy umumiy testda +3 token. Barcha testlarda xato javob −1 token, urinish va tarifdan qat’i nazar.","Marra bo‘limi barcha foydalanuvchilarga birinchi kundan ochiq."]},
@@ -11824,6 +11825,9 @@ function topicCount(id){
 
 /* ===== Maqsad kalkulyatori (Goethe-Institut taxminiy o‘quv soatlari) ===== */
 var GOAL_HOURS={A1:[60,150],A2:[150,260],B1:[260,490],B2:[450,600],C1:[600,750]};
+// Tschirner (2017): nemis tilidagi retseptiv lug‘at hajmi, yaxlitlangan.
+var GOAL_VOCABULARY={A1:800,A2:1600,B1:3200,B2:4000,C1:5700};
+function goalVocabLabel(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ta so‘z";}
 function goalKey(){
   return 'study-goal:'+encodeURIComponent(user.type==='cloud'&&user.uid?'cloud:'+user.uid:'guest:'+user.name);
 }
@@ -11834,7 +11838,7 @@ function savedGoal(){
 }
 function goalNumbers(level,days,hours){
   var range=GOAL_HOURS[level],total=(range[0]+range[1])/2,weekly=days*hours;
-  return {range:range,total:total,weekly:weekly,monthly:Math.round(weekly*4.345),weeks:Math.ceil(total/weekly),
+  return {range:range,total:total,vocabulary:GOAL_VOCABULARY[level],weekly:weekly,monthly:Math.round(weekly*4.345),weeks:Math.ceil(total/weekly),
     months:(total/(weekly*4.345)).toFixed(1),low:(range[0]/(weekly*4.345)).toFixed(1),high:(range[1]/(weekly*4.345)).toFixed(1)};
 }
 function goalTime(seconds){
@@ -11857,6 +11861,7 @@ function goalCard(){
   var n=goalNumbers(g.level,g.days,g.hours);
   return '<section class="card goal-card"><div class="goal-top"><h3>🎯 Maqsad: '+g.level+'</h3><button class="goal-edit" id="goalOpen" type="button">Tahrirlash</button></div>'+
     '<p class="m">'+g.days+' kun/hafta · '+g.hours+' soat/kun · Taxminan '+n.months+' oy</p>'+
+    '<p class="m">📚 Taxminiy so‘z boyligi: <b>'+goalVocabLabel(n.vocabulary)+'</b></p>'+
     '<div id="goalToday"><div class="goal-top"><b>Bugungi faol o‘qish</b><b data-goal-percent></b></div><p data-goal-time></p><progress data-goal-progress max="100" value="0" aria-label="Bugungi maqsad bajarilishi"></progress><p class="m" data-goal-remaining></p></div></section>';
 }
 function goalEditor(){
@@ -11864,17 +11869,19 @@ function goalEditor(){
   $('#view').innerHTML='<button class="back" id="goalBack">‹ Darajalar</button><h2>🎯 Maqsadni belgilash</h2>'+
     '<section class="card goal-card"><label for="goalLevel">Maqsad darajasi</label><select id="goalLevel">'+LEVELS.map(function(l){return '<option value="'+l.id+'"'+(l.id===g.level?' selected':'')+'>'+l.id+' — '+esc(l.name)+'</option>'}).join('')+'</select>'+
     '<div class="goal-estimate"><small>Taxminiy umumiy o‘quv vaqti (noldan)</small><strong id="goalTotal"></strong><small id="goalRange"></small></div>'+
+    '<div class="goal-estimate"><small>📚 Taxminiy so‘z boyligi (noldan)</small><strong id="goalVocabulary"></strong><small>Avvalgi darajalardagi so‘zlar ham kiradi.</small></div>'+
     '<label for="goalDays">Haftada necha kun? <b id="goalDaysLabel"></b></label><input type="range" id="goalDays" min="1" max="7" step="1" value="'+g.days+'"><div class="goal-marks"><span>1</span><span>7</span></div>'+
     '<label for="goalHours">Kuniga necha soat? <b id="goalHoursLabel"></b></label><input type="range" id="goalHours" min="0.5" max="6" step="0.5" value="'+g.hours+'"><div class="goal-marks"><span>0,5</span><span>6</span></div>'+
     '<h3>Natijangiz</h3><div class="goal-grid"><div><small>Haftalik mashg‘ulot</small><b id="goalWeekly"></b></div><div><small>Oylik mashg‘ulot</small><b id="goalMonthly"></b></div><div><small>Kerakli haftalar</small><b id="goalWeeks"></b></div><div><small>Taxminiy muddat</small><b id="goalMonths"></b></div></div>'+
     '<p class="goal-estimate" id="goalSummary" aria-live="polite"></p>'+
-    '<p class="goal-note">Eslatma: bu qat’iy me’yor yoki kafolatlangan natija emas. Muddat o‘quvchining qobiliyati, avvalgi bilimlari, mashg‘ulot sifati, muntazamligi va tavsiyalarga amal qilishiga bog‘liq. Soatlar Goethe-Institutning taxminiy ko‘rsatkichlariga asoslangan.</p>'+
+    '<p class="goal-note">Eslatma: bu qat’iy me’yor yoki kafolatlangan natija emas. Muddat o‘quvchining qobiliyati, avvalgi bilimlari, mashg‘ulot sifati, muntazamligi va tavsiyalarga amal qilishiga bog‘liq. Soatlar Goethe-Institutning taxminiy ko‘rsatkichlariga asoslangan. So‘z boyligi Tschirner (2017) tadqiqotidagi tushunib bilish uchun taxminiy lug‘at hajmidan yaxlitlangan. Bu raqamlar qat’iy CEFR talabi emas.</p>'+
     '<button class="btn" id="goalSave">Maqsadni saqlash</button></section>';
   function values(){return {level:$('#goalLevel').value,days:+$('#goalDays').value,hours:+$('#goalHours').value}}
   function update(){
     var v=values(), n=goalNumbers(v.level,v.days,v.hours);
     $('#goalTotal').textContent=n.total+' soat';
     $('#goalRange').textContent=n.range[0]+'–'+n.range[1]+' soat';
+    $('#goalVocabulary').textContent=goalVocabLabel(n.vocabulary);
     $('#goalDaysLabel').textContent=v.days+' kun';
     $('#goalHoursLabel').textContent=v.hours+' soat';
     $('#goalWeekly').textContent=n.weekly+' soat';
