@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 267;
+var APP_VERSION = 268;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":268,"notes":["Xatolar daftari: dars testidagi xato javoblarni saqlash va tokensiz qayta mashq qilish."]},
   {"version":267,"notes":["Asaka kurs: 4–8-kapitellar, 271 ta alohida mashq. Yangi lug‘atlar takrorsiz; avvalgi so‘zlar alohida mustahkamlash rejimida."]},
   {"version":266,"notes":["Asaka kurs: Begegnungen A1 3-kapitelidagi 58 ta mashq uchun alohida lug‘at, talaffuz, kartochka, moslashtirish va test qo‘shildi."]},
   {"version":265,"notes":["Asaka kurs: Begegnungen A1 2-kapitelidagi 49 ta mashq uchun alohida lug‘at, talaffuz, kartochka, moslashtirish va test. Oldingi 160 ta so‘zli mavzu ham saqlandi."]},
@@ -12347,16 +12348,87 @@ function asakaMatch(){
   window.scrollTo(0,0);
 }
 
+// ===== Shaxsiy xatolar daftari (faqat ushbu qurilmada) =====
+function mistakeKey(){
+  return 'mistakes:v1:'+JSON.stringify([user&&user.type||'guest',user&&(user.uid||user.email||user.name)||'guest']);
+}
+function mistakesLoad(){
+  var list=store.get(mistakeKey());
+  return Array.isArray(list)?list.filter(function(m){
+    return m&&typeof m.key==='string'&&typeof m.question==='string'&&Array.isArray(m.options)&&m.options.length>1&&m.options.every(function(o){return typeof o==='string'})&&typeof m.right==='string';
+  }):[];
+}
+function mistakeRecord(id,i,t,q,wrong){
+  if(!q||typeof q.q!=='string'||!Array.isArray(q.o)||q.o.length<2||!q.o.every(function(x){return typeof x==='string'}))return false;
+  var key=JSON.stringify([id,i,t.key||'',q.q,q.o[0]]);
+  var list=mistakesLoad(), old=list.find(function(m){return m.key===key});
+  var item={key:key,level:String(id),topic:Number(i)+1,question:q.q,options:q.o.slice(),right:q.o[0],wrong:wrong,explanation:typeof q.e==='string'?q.e:'',lang:q.stage||q.lang==='de'?'de':'',optionLang:q.stage||q.lang==='de'||q.optionLang==='de'?'de':'',count:old?old.count+1:1,updated:Date.now()};
+  list=list.filter(function(m){return m.key!==key});
+  list.unshift(item);
+  store.set(mistakeKey(),list.slice(0,300));
+  return mistakesLoad().some(function(m){return m.key===key&&m.count===item.count});
+}
+function mistakesCard(){
+  var num=mistakesLoad().length;
+  return '<button class="lv" id="mistakesOpen"><i>↻</i><div><span>Xatolar daftari</span><small>'+num+' ta takrorlanadigan savol · Tokensiz mashq</small></div></button>';
+}
+function mistakesHome(){
+  VK='lesson';
+  var list=mistakesLoad();
+  var h='<button class="back" id="mistakesBack">‹ Darajalar</button><h2>Xatolar daftari</h2><p class="m">Dars testlaridagi xato javoblar shu qurilmada, hisobingiz uchun alohida saqlanadi. So‘nggi 300 ta savol saqlanadi. Takrorlashda token berilmaydi va yechilmaydi.</p>';
+  if(!list.length)h+='<div class="card"><b>Hozircha takrorlanadigan savol yo‘q.</b><p class="m">Dars testida xato qilsangiz, savol shu yerga qo‘shiladi.</p></div>';
+  else{
+    h+='<button class="btn" id="mistakesStart">Takrorlash · '+list.length+' ta savol</button>';
+    list.forEach(function(m){
+      h+='<button type="button" class="lv" data-mistake-index="'+list.indexOf(m)+'"><i>↻</i><div><span'+(m.lang?' lang="de"':'')+'>'+esc(m.question)+'</span><small>'+esc(m.level)+' · '+m.topic+'-mavzu · '+m.count+' marta xato</small></div></button>';
+    });
+  }
+  $("#view").innerHTML=h;
+  $("#mistakesBack").onclick=home;
+  if($("#mistakesStart"))$("#mistakesStart").onclick=function(){mistakesPractice(list,0,0,0,mistakeKey())};
+  document.querySelectorAll('[data-mistake-index]').forEach(function(b){b.onclick=function(){mistakesPractice([list[Number(b.dataset.mistakeIndex)]],0,0,0,mistakeKey())}});
+  window.scrollTo(0,0);
+}
+function mistakesPractice(list,index,correct,removed,account){
+  if(account!==mistakeKey())return mistakesHome();
+  if(index>=list.length){
+    $("#view").innerHTML='<button class="back" id="mistakesBack">‹ Xatolar daftari</button><h2>Mashq tugadi</h2><div class="card"><p>To‘g‘ri javoblar: <b>'+correct+' / '+list.length+'</b></p><p>Daftardan chiqarilganlar: <b>'+removed+'</b></p><p class="m">Qolgan xatolarni keyin yana takrorlang.</p></div>';
+    $("#mistakesBack").onclick=mistakesHome;
+    return;
+  }
+  var m=list[index], options=placementShuffle(m.options), h='<button class="back" id="mistakesBack">‹ Xatolar daftari</button><p class="m">'+(index+1)+' / '+list.length+' · '+esc(m.level)+'</p><h2'+(m.lang?' lang="de"':'')+'>'+esc(m.question)+'</h2>';
+  options.forEach(function(o,j){h+='<button type="button" class="btn alt op" data-mistake-option="'+j+'"'+(m.optionLang?' lang="de"':'')+'>'+esc(o)+'</button>'});
+  $("#view").innerHTML=h+'<div id="mistakesFeedback" aria-live="polite"></div>';
+  $("#mistakesBack").onclick=mistakesHome;
+  var locked=false;
+  document.querySelectorAll('[data-mistake-option]').forEach(function(b){b.onclick=function(){
+    if(locked||account!==mistakeKey())return;
+    locked=true;
+    var answer=options[Number(b.dataset.mistakeOption)],good=answer===m.right;
+    var current=mistakesLoad(), saved=current.find(function(x){return x.key===m.key});
+    if(saved){
+      if(good){store.set(mistakeKey(),current.filter(function(x){return x.key!==m.key}));if(!mistakesLoad().some(function(x){return x.key===m.key}))removed++}
+      else{saved.count++;saved.wrong=answer;saved.updated=Date.now();store.set(mistakeKey(),current)}
+    }
+    document.querySelectorAll('[data-mistake-option]').forEach(function(x){x.disabled=true;if(options[Number(x.dataset.mistakeOption)]===m.right)x.classList.add('ok')});
+    if(!good)b.classList.add('no');
+    $("#mistakesFeedback").innerHTML='<div class="card"><b>'+(good?'To‘g‘ri!':'Noto‘g‘ri. Qayta takrorlang.')+'</b><p>To‘g‘ri javob: <span'+(m.optionLang?' lang="de"':'')+'>'+esc(m.right)+'</span></p>'+(m.explanation?'<p>'+esc(m.explanation)+'</p>':'')+'</div><button class="btn" id="mistakesNext">'+(index+1===list.length?'Natija':'Keyingi savol')+'</button>';
+    $("#mistakesNext").onclick=function(){mistakesPractice(list,index+1,correct+Number(good),removed,account)};
+  }});
+  window.scrollTo(0,0);
+}
+
 function home(){
   var h='<h2>Darajani tanlang</h2><p class="m">Mavzular soni: A1 – '+tpl('A1')+', A2 – '+tpl('A2')+', B1 – '+tpl('B1')+', B2 – '+tpl('B2')+', C1 – '+tpl('C1')+'.</p>';
   LEVELS.forEach(function(l){
     h+='<button class="lv" data-l="'+l.id+'"><i>'+l.id+'</i><div><span>'+l.name+'</span><small>'+topicCount(l.id)+' mavzu</small></div></button>';
   });
   h+='<button class="lv" id="exm"><i>🎓</i><div><span>Imtihonga tayyorgarlik</span><small>Milliy sertifikat · Goethe · ÖSD · telc · TestDaF</small></div></button>';
-  h+=goalCard()+placementCard()+bigPlanCard()+'<button class="lv" id="asakaOpen"><i>📚</i><div><span>Asaka kurs</span><small>So‘z yodlash · 1-mavzu</small></div></button>';
+  h+=goalCard()+placementCard()+bigPlanCard()+mistakesCard()+'<button class="lv" id="asakaOpen"><i>📚</i><div><span>Asaka kurs</span><small>So‘z yodlash · 1-mavzu</small></div></button>';
   $("#view").innerHTML=h;
   $("#goalOpen").onclick=goalEditor;refreshGoalToday();
   $("#placementOpen").onclick=placementIntro;
+  $("#mistakesOpen").onclick=mistakesHome;
   $("#bigPlanOpen").onclick=bigPlanOpen;
   $("#asakaOpen").onclick=asakaHome;
   document.querySelectorAll(".lv[data-l]").forEach(function(b){b.onclick=function(){level(b.dataset.l)}});
@@ -12462,6 +12534,7 @@ function quiz(id,i,t,run){
           return '<dt>'+esc(pair[0])+'</dt><dd>'+pair[1].correct+' / '+pair[1].total+'</dd>';
         }).join("")+'</dl></div>');
     }
+    if(mistakesLoad().length){$("#r2").insertAdjacentHTML("afterend",'<button class="btn alt" id="quizMistakes">Xatolarni takrorlash</button>');$("#quizMistakes").onclick=mistakesHome;}
     $("#r1").onclick=function(){t.again?t.again():quiz(id,i,t)}; $("#r2").onclick=t.onBack||function(){t.parent?back2(id,i,t.parent):level(id)}; return;
   }
   var q=run.questions[k], right=q.o[0], opts=q.o.slice().sort(function(){return Math.random()-.5});
@@ -12486,6 +12559,7 @@ function quiz(id,i,t,run){
     var good=opts[+b.dataset.j]===right;
     var earned=good?quizReward(t):-1;
     if(k===0&&t.onFirst)t.onFirst();
+    if(!good)mistakeRecord(id,i,t,q,opts[+b.dataset.j]);
     run.answers.push(good);
     run.earned+=earned;
     run.persisted=true;
