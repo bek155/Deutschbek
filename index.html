@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 274;
-try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
+var APP_VERSION = 275;
+try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":275,"notes":["Aurora Glass × Cosmic Bento: tungi va kunduzgi shishasimon dizayn, yangi Darajalar sahifasi, Arena, Marra, Lug‘at va Profil navigatsiyasi. Yangilanishlar qo‘ng‘iroqda; mavjud darslar, hisoblar va funksiyalar saqlandi."]},
   {"version":274,"notes":["Arena onlayn: 9 ta savol rejimi, Realtime xabarlari, uzilgan xonaga qaytish, kunlik va haftalik avtomatik musobaqalar, onlayn xatolar va g‘oliblar shohsupasi."]},
   {"version":273,"notes":["Arena: A1–C1 va Asaka mashqlari, yakka testlar, moslashtirish, tezkor lug‘at, bir ekranda poyga, xatolar va shaxsiy tarix. Onlayn Arena Supabase’da faollashtirildi: server ballari, xona kodi, jonli natijalar, avtomatik yakunlash va reyting."]},
   {"version":272,"notes":["A1–C1 lug‘at va dars kartochkalari: ko‘plik, namunaviy gap, tarjima, zarur iboralar. Yetishmayotgan ma’lumot alohida belgilandi."]},
@@ -52,7 +53,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deutschbek</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ffd93d">
+<meta name="theme-color" content="#0c0d1c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deutschbek">
@@ -318,6 +319,141 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 #asakaSearch{width:100%;box-sizing:border-box;margin:10px 0;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
 .asaka-group[hidden],.asaka-word[hidden]{display:none!important}
 </style>
+<style id="aurora-glass-275">
+
+/* Deutschbek 275 · Aurora Glass × Cosmic Bento. Shared, offline-first visual layer. */
+:root {
+  --bg:#f2f2fb; --card:rgba(255,255,255,.86); --ink:#282541; --mute:#65627d;
+  --line:#d7d3e7; --ac:#6350cb; --gold:#f4c75f; --red:#c02c49; --blk:#35304d;
+  --glass-solid:#ffffff; --glass-soft:#e9e6f5; --tint:#6250c8; --primary-text:#fff;
+  --aurora:radial-gradient(ellipse at 0 0,#c8c0ff 0,transparent 48%),radial-gradient(ellipse at 100% 40%,#e9c5f65c,transparent 50%);
+  --glass-shadow:0 5px 20px #4737740b; color-scheme:light; accent-color:var(--ac);
+}
+:root[data-theme="dark"] {
+  --bg:#0c0d1c; --card:rgba(29,30,51,.85); --ink:#f5f4ff; --mute:#b0b0ca;
+  --line:#3c3c5e; --ac:#7565d8; --gold:#f4c75f; --red:#ff8299; --blk:#25213c;
+  --glass-solid:#1a1b2f; --glass-soft:#24253e; --tint:#b0a6ff;
+  --aurora:radial-gradient(ellipse at 0 0,#4938a064 0,transparent 48%),radial-gradient(ellipse at 100% 48%,#6026604d,transparent 50%);
+  --glass-shadow:0 5px 22px #0003; color-scheme:dark;
+}
+html { background:var(--bg); background-image:var(--aurora); background-attachment:fixed; }
+body { background:transparent; max-width:760px; font-family:system-ui,-apple-system,"Segoe UI",Archivo,sans-serif; }
+#app { min-height:100vh; min-width:0; }
+main { padding:22px 20px calc(105px + env(safe-area-inset-bottom,0px)); min-width:0; overflow-wrap:anywhere; }
+h2 { font-size:clamp(22px,5.5vw,30px); letter-spacing:-.035em; line-height:1.17; margin-bottom:8px; }
+h3 { letter-spacing:-.015em; }
+p.m { line-height:1.5; }
+button, input, select, textarea { font-family:inherit; }
+:focus-visible { outline:3px solid var(--tint); outline-offset:3px; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+button:not(:disabled) { transition:background-color .16s,border-color .16s,box-shadow .16s,transform .16s; }
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.035)}}
+.db-icon { width:21px; height:21px; flex:none; vertical-align:middle; }
+header.top { padding:14px 16px; gap:8px; border:1px solid var(--line); border-top:0;
+  background:var(--card); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border-radius:0 0 22px 22px; box-shadow:var(--glass-shadow); }
+header.top .stripe { width:34px; height:34px; border-radius:11px; flex:none; display:grid; place-items:center;
+  background:linear-gradient(135deg,#a69aff,#6955d4); color:white; font-size:20px; font-weight:800; }
+header.top .stripe::after {content:"D"}
+.db-identity { flex:1; min-width:0; display:grid; gap:1px; }
+.db-identity strong { font-size:15px; letter-spacing:-.6px; white-space:nowrap; }
+header.top #who { font-size:11px; color:var(--mute); font-weight:500; }
+header.top .tk { margin:0; padding:6px 8px; border:1px solid var(--line); background:var(--glass-soft); border-radius:14px; font-size:12px; }
+header.top #updatesOpen,header.top #chatOpen,header.top #out,header.top #themeToggle {
+  display:grid; place-items:center; width:36px; min-height:38px; padding:5px; flex:0 0 36px;
+  color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:12px; }
+header.top #themeToggle .db-sun, :root[data-theme="dark"] header.top #themeToggle .db-moon {display:none}
+:root[data-theme="dark"] header.top #themeToggle .db-sun {display:block}
+nav.tabs { max-width:760px; gap:0; background:var(--card); border:1px solid var(--line); border-bottom:0;
+  border-radius:22px 22px 0 0; padding:8px 5px calc(8px + env(safe-area-inset-bottom,0px)); z-index:20;
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); box-shadow:0 -4px 26px #16112a12; }
+nav.tabs button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:3px 0; min-height:55px; font-size:11px; white-space:nowrap; font-weight:650; }
+nav.tabs button .db-navicon { width:46px; height:32px; display:grid; place-items:center; border-radius:12px; }
+nav.tabs button[aria-current=true] { color:var(--tint); box-shadow:none; }
+nav.tabs button[aria-current=true] .db-navicon { background:var(--glass-soft); outline:1px solid var(--line); }
+.card,.mc,.sc,.lv,.navbtn,.ar-tile { backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+:root[data-theme="dark"] nav.tabs button[aria-current=true] .db-navicon { background:#8674ff38; }
+.card,.mc,.sc,.lv,.navbtn,.mk,.opt,.tp,.mini,.lesson-check,.ar-choice,.ar-tile,.goal-grid div,.goethe-picture {
+  background:var(--card); border-width:1px; border-color:var(--line); border-radius:19px;
+  box-shadow:var(--glass-shadow);
+}
+.card,.mc,.mk { padding:17px; }
+.lv,.navbtn { padding:14px; gap:12px; }
+.lv i,.navbtn i { flex:none; display:grid; place-items:center; width:46px; min-width:46px; height:46px; padding:0;
+  background:var(--glass-soft); border-radius:14px; color:var(--tint); font-size:24px; }
+.lv span,.navbtn span { font-weight:700; overflow-wrap:anywhere; }
+.lv small,.navbtn small { display:block; line-height:1.4; font-size:12px; margin-top:3px; }
+.btn { background:linear-gradient(120deg,#6855dc,#8d55d4); border:1px solid #9079dc; color:#fff; border-radius:14px;
+  min-height:46px; box-shadow:0 4px 14px #6350cb20; }
+.btn.alt,.mini,.opt,.seg button,.pe,.goal-edit,.icechip,.chatHead button,.chatMore { background:var(--glass-soft); color:var(--ink); border:1px solid var(--line); border-radius:13px; box-shadow:none; }
+.btn.alt[aria-pressed=true],.opt[aria-pressed=true],.seg button[aria-pressed=true],.exo[aria-pressed=true] { background:var(--glass-soft); color:var(--tint); border-color:var(--tint); }
+.btn.op.ok,.asaka-known,.pe.ok,.mini.g { background:#187c58; border-color:#187c58; color:#fff; }
+.btn.op.no,.asaka-hard { background:#b83050; border-color:#b83050; color:#fff; }
+.exo.ok,.btn.alt.exo.ok { background:#19805c25; border-color:#21855e; color:var(--ink); }
+.exo.bad,.btn.alt.exo.bad { background:#d1436325; border-color:var(--red); color:var(--ink); }
+.back { color:var(--tint); font-weight:650; padding:8px 0 16px; min-height:44px; }
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea,textarea.ta,.arena select,.arena input:not([type=checkbox]):not([type=radio]) { background:var(--glass-solid); color:var(--ink); border:1px solid var(--line); border-radius:13px; max-width:100%; }
+.progress,.bar { border-radius:20px; background:var(--glass-soft); }
+.bar i { background:linear-gradient(90deg,#7262e2,#a18cfb); }
+progress { accent-color:var(--ac); }
+.dot.on,.ck,.av,.lrav,.pod .avp,.asaka-speaker,.pe.ok { background:#6855cf; color:white; }
+.dot { border-radius:11px; }
+.dot.fz { background:#bfe9ff; color:#075985; }
+.ban { background:#28aa7a1c; border-color:#25936e; }
+.ban.red { background:#dc496b18; border-color:var(--red); color:var(--red); }
+.tp.done { background:#f4c75f; border-color:#d4a953; color:#302515; }
+.tp.lk { background:var(--glass-soft); border-color:var(--line); color:var(--tint); }
+.tb th { background:#51438b; color:#fff; }
+.nt { border-left-color:var(--tint); }
+#login .pad { margin:28px auto; width:min(100% - 32px,480px); border:1px solid var(--line); border-radius:28px; background:var(--card); box-shadow:var(--glass-shadow); }
+#login .pad:before { content:"Deutschbek"; display:block; color:var(--tint); font-weight:800; font-size:23px; letter-spacing:-1px; margin:0 0 18px; }
+#login .seg { margin-top:18px; }
+#adminChat,#updatesDialog,.icec,dialog { background:var(--glass-solid); border:1px solid var(--line); color:var(--ink); border-radius:23px; }
+#adminChat::backdrop,#updatesDialog::backdrop,dialog::backdrop { background:#080821a6; backdrop-filter:blur(5px); }
+.chatBubble.own { background:var(--glass-soft); border-color:var(--line); }
+.db-home-intro .db-kicker { color:var(--tint); font-size:12px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px; }
+.db-home-intro h2 { font-size:clamp(27px,6vw,36px); }
+.db-home-section { margin:23px 0 10px; font-size:17px; }
+.db-level-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.db-level-grid .lv { display:flex; flex-direction:column; align-items:flex-start; min-height:116px; margin:0; padding:15px; justify-content:space-between; gap:8px; }
+.db-level-grid .lv i { background:transparent; width:auto; min-width:0; height:auto; font-size:30px; font-weight:850; }
+.db-level-grid .lv:nth-child(1) i{color:#366dc5}.db-level-grid .lv:nth-child(2) i{color:#137d62}
+.db-level-grid .lv:nth-child(3) i{color:#8d630c}.db-level-grid .lv:nth-child(4) i{color:#b15a33}
+.db-level-grid .lv:nth-child(5) i{color:#7751bb}.db-level-grid .lv:nth-child(6) i{color:#167c83}
+:root[data-theme="dark"] .db-level-grid .lv:nth-child(1) i{color:#8bb3ff}
+:root[data-theme="dark"] .db-level-grid .lv:nth-child(2) i{color:#5ad4b0}
+:root[data-theme="dark"] .db-level-grid .lv:nth-child(3) i{color:#f4bd6a}
+:root[data-theme="dark"] .db-level-grid .lv:nth-child(4) i{color:#eca681}
+:root[data-theme="dark"] .db-level-grid .lv:nth-child(5) i{color:#be9bfb}
+:root[data-theme="dark"] .db-level-grid .lv:nth-child(6) i{color:#59cacc}
+.db-goal-hero { border-radius:22px; padding:15px; background:linear-gradient(120deg,#6550c5,#423d83 65%,#2d3164); color:white; box-shadow:0 10px 28px #533bb832; }
+.db-goal-hero .goal-card,.db-goal-hero .goal-open { color:white; background:transparent; border:0; box-shadow:none; padding:3px; margin:0; }
+.db-goal-hero .goal-open i,.db-goal-hero .goal-edit,.db-goal-hero .goal-open small,.db-goal-hero p.m { color:#e4dfff; }
+.db-goal-hero .goal-open i,.db-goal-hero .goal-edit { background:#ffffff18; border-color:#ffffff4d; }
+.db-goal-hero .btn { background:white; color:#5040a0; border:0; margin-top:10px; }
+.db-goal-hero progress { accent-color:#c7bfff; }
+.arena .ar-hero { background:linear-gradient(120deg,#5136ae,#713a91); border:1px solid #a391ef69; border-radius:23px; box-shadow:0 8px 28px #5339c733; }
+.arena .ar-hero h2 { color:white; }.arena .ar-kicker{color:#e5d8ff}
+.arena .ar-hero p { color:#eae3ff; }
+.arena .ar-hero .btn { background:white; color:#5143a2; border-color:white; }
+.arena .ar-tile { border-radius:18px; min-height:94px; padding:15px; }
+.arena .ar-tile i { display:grid; place-items:center; width:40px; height:40px; border-radius:13px; background:var(--glass-soft); font-size:22px; }
+.arena [data-ar-action="online"] { grid-column:1/-1; min-height:94px; flex-direction:row; align-items:center; background:linear-gradient(120deg,#6048cb,#843e91); color:white; border-color:#a391ef69; }
+.arena [data-ar-action="online"] i { background:#fff2; }
+.arena [data-ar-action="events"] { grid-column:1/-1; min-height:72px; flex-direction:row; align-items:center; }
+.arena .ar-tile:hover { border-color:var(--tint); }
+.arena .sel { background:var(--glass-soft)!important; color:var(--tint)!important; border-color:var(--tint)!important; }
+.arena progress,.ar-ex input { accent-color:var(--ac); }
+#dictResults article { border-radius:19px; }
+#dictResults [data-dict-save][aria-pressed=true] { border-color:var(--tint); color:var(--tint); }
+/* Preserve the distinct semantic colors for grammar, correct answers, progress, and paid plans. */
+:root[data-theme="dark"] .a-der {color:#8db4ff}:root[data-theme="dark"] .a-die{color:#ff9eaa}:root[data-theme="dark"] .a-das{color:#80dcad}
+@media(min-width:640px) { main{padding-inline:28px}.db-level-grid{grid-template-columns:repeat(3,minmax(0,1fr))} .db-level-grid .lv{min-height:130px} }
+@media(max-width:400px) { main{padding-inline:14px} header.top{padding:11px 8px;gap:5px}header.top .stripe{width:28px;height:28px;font-size:16px}header.top #updatesOpen,header.top #chatOpen,header.top #out,header.top #themeToggle{width:30px;flex-basis:30px;min-height:36px}.db-identity strong{font-size:13px}header.top .tk{font-size:11px;padding:5px}nav.tabs button{font-size:10px} }
+@media(max-width:340px){header.top .stripe{display:none} .db-identity strong{font-size:12px}main{padding-inline:11px}.db-level-grid .lv{padding:12px}}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
+
+</style>
 </head>
 <body>
 <section id="login">
@@ -340,9 +476,9 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 </section>
 
 <section id="app" class="hide">
-  <header class="top"><span class="stripe"></span><b id="who" translate="no">Deutschbek</b><span id="tk" class="tk"></span><button id="vz" aria-label="Ovoz" hidden>🔊</button><button id="updatesOpen" type="button" aria-label="Yangilanishlar" aria-haspopup="dialog" aria-controls="updatesDialog"><span aria-hidden="true">🔔</span><span id="updatesDot" aria-hidden="true" hidden></span></button><button id="chatOpen" type="button" aria-haspopup="dialog">💬 Chat</button><button id="out">Chiqish</button></header>
+  <header class="top"><span class="stripe" aria-hidden="true"></span><div class="db-identity"><strong translate="no">Deutschbek</strong><b id="who" translate="no">Deutschbek</b></div><span id="tk" class="tk"></span><button id="vz" aria-label="Ovoz" hidden>🔊</button><button id="themeToggle" type="button" aria-label="Rang rejimini almashtirish"><svg class="db-icon db-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" translate="no"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="db-icon db-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" translate="no"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg></button><button id="updatesOpen" type="button" aria-label="Yangilanishlar" aria-haspopup="dialog" aria-controls="updatesDialog"><svg class="db-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" translate="no"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="updatesDot" aria-hidden="true" hidden></span></button><button id="chatOpen" type="button" aria-label="Chat" aria-haspopup="dialog"><svg class="db-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" translate="no"><path d="M21 11a9 9 0 0 1-9 9c-1.5 0-3-.4-4.3-1l-4.7 2 1.5-4.5A9 9 0 1 1 21 11Z"/><path d="M8 11h8"/></svg></button><button id="out" type="button" aria-label="Chiqish"><svg class="db-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" translate="no"><path d="M10 3H4v18h6M15 7l5 5-5 5M8 12h12"/></svg></button></header>
   <main id="view"></main>
-  <nav class="tabs"><button id="t1" aria-current="true">Darajalar</button><button id="t5">⚔ Arena</button><button id="t3">Marra</button><button id="t4">Profil</button><button id="t2">Yangilanish</button></nav>
+  <nav class="tabs" aria-label="Asosiy navigatsiya"><button id="t1" type="button" aria-current="true"><span class="db-navicon"><svg class="db-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" translate="no"><path d="M2 9 12 4l10 5-10 5L2 9Z"/><path d="M6 11v6c3 3 9 3 12 0v-6M22 9v6"/></svg></span><span>Darajalar</span></button><button id="t5" type="button" ><span class="db-navicon"><svg class="db-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" translate="no"><path d="m14 17 3 3 3-3M17 20l4 2M3 3l9 9M3 3v5l7 7M3 21l4-2 14-14V2h-3L4 16l-1 5ZM7 14l3 3"/></svg></span><span>Arena</span></button><button id="t3" type="button" ><span class="db-navicon"><svg class="db-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" translate="no"><path d="M8 3h8v7a4 4 0 0 1-8 0V3ZM8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 14v5M8 21h8"/></svg></span><span>Marra</span></button><button id="t2" type="button" ><span class="db-navicon"><svg class="db-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" translate="no"><path d="M12 7c-3-3-6-3-10-2v14c4-1 7-1 10 2 3-3 6-3 10-2V5c-4-1-7-1-10 2v14"/></svg></span><span>Lug‘at</span></button><button id="t4" type="button" ><span class="db-navicon"><svg class="db-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" translate="no"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span><span>Profil</span></button></nav>
 </section>
 
 <dialog id="adminChat" aria-labelledby="chatTitle">
@@ -373,6 +509,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
     </div>
     <div class="chatScroll">
       <button class="btn" id="updatesReload" type="button" hidden>Yangi versiyani ochish</button>
+      <button class="btn alt" id="updatesManage" type="button" style="margin:0 0 14px">Yangilashni tekshirish · Ilovani o‘rnatish</button>
       <div id="updatesList"></div>
     </div>
   </div>
@@ -11756,7 +11893,7 @@ function show(){
     tokUpd();
     updateNotices.accountChanged();
     setTab(1);
-    doc("A1",0,getMergedLessons("A1")[0],true);
+    home();
     if(typeof arenaInvite==="function")arenaInvite();
   } else {
     if($("#adminChat").open) $("#adminChat").close();
@@ -11782,9 +11919,11 @@ $("#out").onclick=function(){ store.del("user"); store.del("sb"); user=null; sho
 function setTab(n){stopPronunciation();if(typeof arenaStop==="function")arenaStop();if(EX.variantCleanup)exStop();[1,2,3,4,5].forEach(function(k){$("#t"+k).setAttribute("aria-current",String(k==n))})}
 $("#t1").onclick=function(){setTab(1);home()};
 $("#t5").onclick=function(){setTab(5);arenaHome()};
-$("#t2").onclick=function(){setTab(2);updates()};
+$("#t2").onclick=function(){dictionaryHome();window.scrollTo(0,0)};
 $("#t3").onclick=function(){setTab(3);marra()};
 $("#t4").onclick=function(){setTab(4);profil()};
+document.querySelector('meta[name="theme-color"]').content=document.documentElement.getAttribute("data-theme")==="dark"?"#0c0d1c":"#f2f2fb";
+$("#themeToggle").onclick=function(){var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";try{localStorage.setItem("theme",n)}catch(e){}document.documentElement.setAttribute("data-theme",n);document.querySelector('meta[name="theme-color"]').content=n==="dark"?"#0c0d1c":"#f2f2fb";if($("#th"))settings()};
 
 // ===== OLMOS tizimi =====
 function gmK(k){return k+':'+((user&&(user.uid||user.email||user.name))||'guest')}
@@ -12388,9 +12527,10 @@ function mistakesCard(){
   return '<button class="lv" id="mistakesOpen"><i>↻</i><div><span>Xatolar daftari</span><small>'+num+' ta takrorlanadigan savol · Tokensiz mashq</small></div></button>';
 }
 function mistakesHome(){
+  setTab(2);
   VK='lesson';
   var list=mistakesLoad();
-  var h='<button class="back" id="mistakesBack">‹ Darajalar</button><h2>Xatolar daftari</h2><p class="m">Dars testlaridagi xato javoblar shu qurilmada, hisobingiz uchun alohida saqlanadi. So‘nggi 300 ta savol saqlanadi. Takrorlashda token berilmaydi va yechilmaydi.</p>';
+  var h='<button class="back" id="mistakesBack">‹ Lug‘at</button><h2>Xatolar daftari</h2><p class="m">Dars testlaridagi xato javoblar shu qurilmada, hisobingiz uchun alohida saqlanadi. So‘nggi 300 ta savol saqlanadi. Takrorlashda token berilmaydi va yechilmaydi.</p>';
   if(!list.length)h+='<div class="card"><b>Hozircha takrorlanadigan savol yo‘q.</b><p class="m">Dars testida xato qilsangiz, savol shu yerga qo‘shiladi.</p></div>';
   else{
     h+='<button class="btn" id="mistakesStart">Takrorlash · '+list.length+' ta savol</button>';
@@ -12399,7 +12539,7 @@ function mistakesHome(){
     });
   }
   $("#view").innerHTML=h;
-  $("#mistakesBack").onclick=home;
+  $("#mistakesBack").onclick=dictionaryHome;
   if($("#mistakesStart"))$("#mistakesStart").onclick=function(){mistakesPractice(list,0,0,0,mistakeKey())};
   document.querySelectorAll('[data-mistake-index]').forEach(function(b){b.onclick=function(){mistakesPractice([list[Number(b.dataset.mistakeIndex)]],0,0,0,mistakeKey())}});
   window.scrollTo(0,0);
@@ -12584,11 +12724,12 @@ function dictFilter(items,f,saved,now){
 }
 function dictCard(){return '<button class="lv" id="dictionaryOpen"><i>📖</i><div><span>Deutschbek lug‘ati</span><small>A1–C1 · Qidiruv · Shaxsiy takrorlash</small></div></button>'}
 function dictionaryHome(){
+  setTab(2);
   VK='lesson';stopPronunciation();
   var account=dictAccount(),view=$("#view"),all=dictIndex(),page=0,size=30,f={query:'',level:'all',article:'all',mode:'all'};
   var style='width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit';
-  view.innerHTML='<button class="back" id="dictBack">‹ Darajalar</button><h2>Deutschbek lug‘ati</h2><p class="m">Ochilgan darslardagi so‘zlar va bepul rasmli namunalar. Saqlangan so‘zlar shu qurilmada hisobingizga alohida yoziladi.</p>'+
-    '<button class="btn" id="dictPicturePack">🖼 Rasmli kartochkalar · 9 ta namuna</button><div class="card"><label for="dictQuery">So‘z qidirish</label><input type="search" id="dictQuery" placeholder="Nemischa yoki o‘zbekcha" autocomplete="off" style="'+style+';margin-top:6px">'+
+  view.innerHTML='<h2>Deutschbek lug‘ati</h2><p class="m">Ochilgan darslardagi so‘zlar va bepul rasmli namunalar. Saqlangan so‘zlar shu qurilmada hisobingizga alohida yoziladi.</p>'+
+    '<button class="btn" id="dictPicturePack">🖼 Rasmli kartochkalar · 9 ta namuna</button><div style="margin-top:12px">'+mistakesCard()+'</div><div class="card"><label for="dictQuery">So‘z qidirish</label><input type="search" id="dictQuery" placeholder="Nemischa yoki o‘zbekcha" autocomplete="off" style="'+style+';margin-top:6px">'+
     '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px"><label>Daraja<select id="dictLevel" style="'+style+'"><option value="all">Hammasi</option>'+['A1','A2','B1','B2','C1'].map(function(l){return '<option value="'+l+'">'+l+'</option>'}).join('')+'</select></label>'+
     '<label>Artikl<select id="dictArticle" style="'+style+'"><option value="all">Hammasi</option><option value="der" lang="de">der</option><option value="die" lang="de">die</option><option value="das" lang="de">das</option><option value="other">Boshqa</option></select></label></div>'+
     '<label style="display:block;margin-top:10px">Ro‘yxat<select id="dictMode" style="'+style+'"><option value="all">Barcha so‘zlar</option><option value="illustrated">Rasmli so‘zlar</option><option value="saved">Saqlangan so‘zlar</option><option value="due">Takrorlash vaqti kelgan</option></select></label>'+
@@ -12628,7 +12769,7 @@ function dictionaryHome(){
     deck.sort(function(a,b){return Number(b.de==='die Verantwortung')-Number(a.de==='die Verantwortung')||a.de.localeCompare(b.de,'de')});
     if(deck.length)dictReview(deck,0,false,0,account);else toast('Rasmli lug‘at fayli yuklanmadi. Qayta urinib ko‘ring.');
   };
-  $("#dictBack").onclick=function(){stopPronunciation();home()};
+  $("#mistakesOpen").onclick=mistakesHome;
   [['#dictQuery','query','input'],['#dictLevel','level','change'],['#dictArticle','article','change'],['#dictMode','mode','change']].forEach(function(r){$(r[0]).addEventListener(r[2],function(){f[r[1]]=this.value;page=0;update()})});
   $("#dictPrev").onclick=function(){page--;update();$("#dictResults").scrollIntoView({block:'start'})};
   $("#dictNext").onclick=function(){page++;update();$("#dictResults").scrollIntoView({block:'start'})};
@@ -12669,22 +12810,23 @@ function dictReview(deck,index,flipped,known,account){
 }
 
 function home(){
-  var h='<h2>Darajani tanlang</h2><p class="m">Mavzular soni: A1 – '+tpl('A1')+', A2 – '+tpl('A2')+', B1 – '+tpl('B1')+', B2 – '+tpl('B2')+', C1 – '+tpl('C1')+'.</p>';
+  var h='<div class="db-home-intro"><div class="db-kicker">O‘quv yo‘lingiz</div><h2 lang="de">Guten Tag!</h2><p class="m">Bugun ham nemis tilini birga o‘rganamiz.</p></div>'+
+    '<div class="db-goal-hero">'+goalCard()+'<button class="btn" id="dbStartLesson">A1 · 1-darsni ochish →</button></div>'+
+    '<h3 class="db-home-section">Til darajalari</h3><div class="db-level-grid">';
   LEVELS.forEach(function(l){
     h+='<button class="lv" data-l="'+l.id+'"><i>'+l.id+'</i><div><span>'+l.name+'</span><small>'+topicCount(l.id)+' mavzu</small></div></button>';
   });
-  h+='<button class="lv" id="exm"><i>🎓</i><div><span>Imtihonga tayyorgarlik</span><small>Milliy sertifikat · Goethe · ÖSD · telc · TestDaF</small></div></button>';
-  h+=goalCard()+placementCard()+bigPlanCard()+mistakesCard()+dictCard()+'<button class="lv" id="asakaOpen"><i>📚</i><div><span>Asaka kurs</span><small>So‘z yodlash · 1-mavzu</small></div></button>';
+  h+='<button class="lv" id="asakaOpen"><i>Asaka</i><div><span>Asaka kurs</span><small>Begegnungen A1 · So‘z yodlash</small></div></button></div>'+
+    '<h3 class="db-home-section">Qo‘shimcha ta’lim</h3><button class="lv" id="exm"><i>🎓</i><div><span>Imtihonga tayyorgarlik</span><small>Milliy sertifikat · Goethe · ÖSD · telc · TestDaF</small></div></button>'+placementCard()+bigPlanCard();
   $("#view").innerHTML=h;
   $("#goalOpen").onclick=goalEditor;refreshGoalToday();
+  $("#dbStartLesson").onclick=function(){doc("A1",0,getMergedLessons("A1")[0],true);window.scrollTo(0,0)};
   $("#placementOpen").onclick=placementIntro;
-  $("#mistakesOpen").onclick=mistakesHome;
-  $("#dictionaryOpen").onclick=dictionaryHome;
   $("#bigPlanOpen").onclick=bigPlanOpen;
   $("#asakaOpen").onclick=asakaHome;
   document.querySelectorAll(".lv[data-l]").forEach(function(b){b.onclick=function(){level(b.dataset.l)}});
   $("#exm").onclick=examHome;
-  syncLessons().then(function(c){ if(c&&document.querySelector("#view .lv[data-l]")) home(); });
+  syncLessons().then(function(c){ if(c&&document.querySelector("#view .db-level-grid")) home(); });
 }
 function level(id){
   if(id==="C1"){c1Home();return;}
@@ -13826,6 +13968,7 @@ function settings(){
     var n=light?'dark':'light';
     try{localStorage.setItem('theme',n)}catch(e){}
     document.documentElement.setAttribute('data-theme',n);
+    document.querySelector('meta[name="theme-color"]').content=n==="dark"?"#0c0d1c":"#f2f2fb";
     settings();
   };
   $("#lo").onclick=function(){store.del("user"); store.del("sb"); user=null; show()};
@@ -15008,6 +15151,7 @@ var updateNotices=(function(){
     check(true);
   };
   $("#updatesClose").onclick=function(){dialog.close()};
+  $("#updatesManage").onclick=function(){dialog.close();setTab(0);updates();window.scrollTo(0,0)};
   reload.onclick=function(){location.reload()};
   window.addEventListener('online',function(){if(user){render();check(true)}});
   window.addEventListener('offline',function(){if(user)render()});
@@ -15253,7 +15397,7 @@ migratePending();
 show();
 cloudInit(); startTimer();
 </script>
-<script src="./course/arena.js?v=274"></script>
+<script src="./course/arena.js?v=275"></script>
 <script>
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__ip=e;var b=document.getElementById("inst");if(b){b.hidden=false;b.onclick=function(){e.prompt();e.userChoice.then(function(){window.__ip=null;b.hidden=true})}}});
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
