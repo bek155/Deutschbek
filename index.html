@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 270;
+var APP_VERSION = 271;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":271,"notes":["Lug‘at: barcha kartochkalarda ochiq litsenziyali rasm nomzodlarini Wikimedia’dan qidirish, tanlash va mualliflik ma’lumotini ko‘rish."]},
   {"version":270,"notes":["Rasmli lug‘at: 9 ta original foto, artikl va ko‘plik, so‘z birikmasi, tarjimali misol va bog‘liq so‘zlar."]},
   {"version":269,"notes":["Deutschbek lug‘ati: A1–C1 dars so‘zlari, qidiruv, artikl filtri, audio, shaxsiy lug‘at va oraliqli takrorlash."]},
   {"version":268,"notes":["Xatolar daftari: dars testidagi xato javoblarni saqlash va tokensiz qayta mashq qilish."]},
@@ -12446,6 +12447,86 @@ function dictVisualDetails(w){
     a[8].map(function(pair){return '<p><b lang="de">'+esc(pair[0])+'</b> — '+esc(pair[1])+'</p>'}).join('')+'</section>';
 }
 
+
+var DICT_COMMONS_ENDPOINT='https://commons.wikimedia.org/w/api.php';
+var DICT_DEWIKI_ENDPOINT='https://de.wikipedia.org/w/api.php';
+function dictRemoteTerm(de){return String(de||'').trim().replace(/^(der|die|das|ein|eine)\s+/i,'').replace(/[!?.,;]+$/,'').trim()}
+function dictRemoteUrl(value,host){
+  try{var u=new URL(value);return u.protocol==='https:'&&u.hostname===host?u.href:''}catch(e){return ''}
+}
+function dictPlainMeta(value){
+  return new DOMParser().parseFromString(String(value||''),'text/html').body.textContent.trim().slice(0,240);
+}
+function dictRemoteCandidate(info,title){
+  if(!info||!/^image\/(jpeg|png|webp)$/.test(info.mime||''))return null;
+  var m=info.extmetadata||{},get=function(k){return m[k]&&m[k].value||''};
+  var license=dictPlainMeta(get('LicenseShortName')),author=dictPlainMeta(get('Artist')||get('Credit'));
+  var cc=/^CC BY(?:-SA)? \d(?:\.\d)?$/i.test(license),pd=/^(CC0|Public domain|PDM)(?: 1\.0)?$/i.test(license);
+  if(!cc&&!pd)return null;
+  var thumb=dictRemoteUrl(info.thumburl,'upload.wikimedia.org'),source=dictRemoteUrl(info.descriptionurl,'commons.wikimedia.org'),link=dictRemoteUrl(get('LicenseUrl'),'creativecommons.org');
+  if(!thumb||!source||cc&&(!author||!link))return null;
+  if(!link&&/^CC0/i.test(license))link='https://creativecommons.org/publicdomain/zero/1.0/';
+  if(!link&&pd)link='https://creativecommons.org/publicdomain/mark/1.0/';
+  return {thumb:thumb,source:source,license:license,licenseUrl:link,author:author||'Manbada muallif ko‘rsatilmagan',title:String(title||'').replace(/^File:/i,'').slice(0,180)};
+}
+async function dictRemoteQuery(endpoint,params){
+  var url=new URL(endpoint);Object.keys(params).forEach(function(k){url.searchParams.set(k,params[k])});url.searchParams.set('format','json');url.searchParams.set('formatversion','2');url.searchParams.set('origin','*');
+  var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},12000);
+  try{var r=await fetch(url.href,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('Rasm xizmati');var data=await r.json();if(data.error)throw Error('Rasm xizmati');return data}
+  finally{clearTimeout(timer)}
+}
+async function dictFindRemote(de){
+  var term=dictRemoteTerm(de);if(!term||term.length>100)return [];
+  var common={action:'query',prop:'imageinfo',iiprop:'url|mime|extmetadata',iiurlwidth:'480',iiextmetadatafilter:'Artist|Credit|LicenseShortName|LicenseUrl',iilimit:'1'};
+  var found=[];
+  // Prefer the freely licensed lead image of a German encyclopedia article.
+  try{
+    var wiki=await dictRemoteQuery(DICT_DEWIKI_ENDPOINT,{action:'query',prop:'pageimages|pageprops',titles:term,redirects:'1',piprop:'name',pilicense:'free'});
+    var page=wiki.query&&wiki.query.pages&&wiki.query.pages[0];
+    if(page&&!page.missing&&!(page.pageprops&&Object.prototype.hasOwnProperty.call(page.pageprops,'disambiguation'))&&page.pageimage){
+      var data=await dictRemoteQuery(DICT_COMMONS_ENDPOINT,Object.assign({},common,{titles:'File:'+page.pageimage}));
+      (data.query&&data.query.pages||[]).forEach(function(p){var c=dictRemoteCandidate(p.imageinfo&&p.imageinfo[0],p.title);if(c)found.push(c)});
+    }
+  }catch(e){/* Commons search still available */}
+  if(found.length)return found;
+  var data=await dictRemoteQuery(DICT_COMMONS_ENDPOINT,Object.assign({},common,{generator:'search',gsrsearch:term,gsrnamespace:'6',gsrlimit:'6'}));
+  (data.query&&data.query.pages||[]).sort(function(a,b){return (a.index||0)-(b.index||0)}).forEach(function(p){var c=dictRemoteCandidate(p.imageinfo&&p.imageinfo[0],p.title);if(c&&found.length<3&&!found.some(function(x){return x.source===c.source}))found.push(c)});
+  return found;
+}
+function dictRemoteStore(){var d=store.get(dictAccount()+':photos');return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}
+function dictRemoteSafe(c){return c&&dictRemoteUrl(c.thumb,'upload.wikimedia.org')&&dictRemoteUrl(c.source,'commons.wikimedia.org')&&dictRemoteUrl(c.licenseUrl,'creativecommons.org')&&typeof c.author==='string'&&(/^(CC BY(?:-SA)? \d(?:\.\d)?|CC0(?: 1\.0)?|Public domain|PDM(?: 1\.0)?)$/i.test(c.license||''))}
+function dictRemoteMount(w){
+  var host=$("#dictRemotePanel");if(!host)return;
+  var account=dictAccount(),key=w.key;
+  function active(){return host.isConnected&&account===dictAccount()}
+  function credit(c){return '<p class="m" style="overflow-wrap:anywhere">Muallif: '+esc(c.author)+' · <a href="'+esc(c.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(c.license)+'</a> · <a href="'+esc(c.source)+'" target="_blank" rel="noopener noreferrer">Wikimedia manbasi</a></p>'}
+  function picture(c){return '<img src="'+esc(c.thumb)+'" alt="'+esc(w.de)+' uchun rasm nomzodi" referrerpolicy="no-referrer" style="display:block;width:100%;max-height:280px;object-fit:contain;border-radius:12px;background:var(--line)">'+credit(c)}
+  function render(){
+    if(!active())return;
+    var selected=dictRemoteStore()[key];
+    if(dictRemoteSafe(selected)){
+      host.innerHTML='<div class="card"><p class="m">Siz tanlagan rasm</p>'+picture(selected)+'<button class="btn alt" id="dictRemoteRemove">Rasmni olib tashlash</button></div>';
+      $("#dictRemoteRemove").onclick=function(){var d=dictRemoteStore();delete d[key];store.set(dictAccount()+':photos',d);render()};return;
+    }
+    host.innerHTML='<div class="card"><p class="m">Bu so‘z uchun maxsus rasm hali tayyor emas. Wikimedia’dan ochiq litsenziyali tasvir qidiring. Natija avtomatik topiladi; ma’nosiga mosligini o‘zingiz tekshiring.</p><button class="btn alt" id="dictRemoteFind">🖼 Ochiq rasm izlash</button><div id="dictRemoteResults" aria-live="polite"></div></div>';
+    $("#dictRemoteFind").onclick=async function(){
+      var button=$("#dictRemoteFind"),out=$("#dictRemoteResults");button.disabled=true;out.textContent='Rasm izlanmoqda…';
+      try{
+        var results=await dictFindRemote(w.de);if(!active())return;
+        out.innerHTML=results.length?'<p class="m">Mos kelgan rasmni tanlang:</p>'+results.map(function(c,i){return '<div class="card" style="margin-top:10px">'+picture(c)+'<p class="m">'+esc(c.title)+'</p><button class="btn" data-dict-image="'+i+'">Shu rasmni tanlash</button></div>'}).join(''):'<p class="m">Ochiq litsenziyali mos rasm topilmadi. Bu so‘zga original rasm kerak.</p>';
+        out.querySelectorAll('[data-dict-image]').forEach(function(b){b.onclick=function(){
+          if(!active())return;var c=results[Number(b.dataset.dictImage)];if(!dictRemoteSafe(c))return;
+          var d=dictRemoteStore();delete d[key];d[key]=c;
+          var keys=Object.keys(d);while(keys.length>300)delete d[keys.shift()];
+          store.set(dictAccount()+':photos',d);render();
+        }});
+      }catch(e){if(active())out.textContent='Internet yoki rasm manbasi bilan bog‘lanib bo‘lmadi. Qayta urinib ko‘ring.'}
+      finally{if(active())button.disabled=false}
+    };
+  }
+  render();
+}
+
 function dictFold(v){return String(v||'').toLowerCase().replace(/[‘’ʻʼ'´]/g,'').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim()}
 function dictArticle(de){var m=/^(der|die|das)\s/i.exec(de);return m?m[1].toLowerCase():'other'}
 function dictAccount(){return 'dictionary:v1:'+JSON.stringify([user&&user.type||'guest',user&&(user.uid||user.email||user.name)||'guest'])}
@@ -12519,7 +12600,7 @@ function dictionaryHome(){
         '<details style="margin-top:8px"><summary>Batafsil</summary>'+(w.phon?'<p class="m">Taxminiy o‘qilishi: <span translate="no">'+esc(w.phon)+'</span></p>':'')+
         (w.example?'<p lang="de">'+esc(w.example)+'</p>':'<p class="m">Darsda namunaviy gap kiritilmagan.</p>')+
         '<p class="m">Dars: '+w.sources.map(function(s){return s.sample?esc(s.level)+' · Rasmli lug‘at':esc(s.level)+' · '+(s.topic+1)+'-mavzu: <span translate="no">'+esc(s.title)+'</span>'}).join('<br>')+'</p></details>'+
-        (dictVisual(w.de)?'<button class="btn alt" data-dict-picture="'+j+'">🖼 Rasmli kartochkani ochish</button>':'')+
+        ('<button class="btn alt" data-dict-picture="'+j+'">'+(dictVisual(w.de)?'🖼 Rasmli kartochkani ochish':'Kartochkani ochish · rasm izlash')+'</button>')+
         '<button class="btn alt" data-dict-save="'+j+'" aria-pressed="'+mark+'">'+(mark?'✓ Saqlangan · olib tashlash':'+ Shaxsiy lug‘atga saqlash')+'</button></article>';
     }).join(''):'<div class="card"><p>So‘z topilmadi.</p><p class="m">Filtrlarni o‘zgartiring yoki kerakli darsni oching.</p></div>';
     view.querySelectorAll('[data-dict-speak]').forEach(function(b){b.onclick=function(){speak(shown[Number(b.dataset.dictSpeak)].de,false,true)}});
@@ -12565,8 +12646,9 @@ function dictReview(deck,index,flipped,known,account){
   if(!w.sources.some(function(s){return s.sample||!isLocked(s.level,s.topic)}))return dictionaryHome();
   $("#view").innerHTML='<button class="back" id="dictReviewBack">‹ Lug‘at</button><h2>So‘z kartochkalari</h2><p class="m">'+(index+1)+' / '+deck.length+' · Tokensiz mashq</p>'+
     '<button class="card fc" id="dictFlip" aria-label="Tarjimani ko‘rsatish yoki yashirish" style="width:100%;min-height:200px;overflow-wrap:anywhere">'+dictVisualPhoto(w)+'<div lang="de" style="font-size:27px;font-weight:800">'+(w.article==="other"?esc(w.de):'<span style="color:'+({der:"#3973c6",die:"#cf4f59",das:"#21866b"}[w.article]||"inherit")+'">'+esc(w.de.slice(0,w.article.length))+'</span>'+esc(w.de.slice(w.article.length)))+'</div>'+(flipped?'<p style="font-size:20px">'+esc(w.uz)+'</p>'+(!dictVisual(w.de)&&w.example?'<p lang="de">'+esc(w.example)+'</p>':''):'<small>Tarjimani ko‘rish uchun bosing</small>')+'</button>'+
-    '<button class="btn alt" id="dictAudio">🔊 Talaffuz</button>'+(flipped?dictVisualDetails(w):'')+(flipped?'<button class="btn alt" id="dictHard">Qiyin ekan · 10 daqiqadan keyin</button><button class="btn" id="dictKnown">Bilaman ✓</button>':'');
+    '<button class="btn alt" id="dictAudio">🔊 Talaffuz</button>'+(!dictVisual(w.de)?'<div id="dictRemotePanel"></div>':'')+(flipped?dictVisualDetails(w):'')+(flipped?'<button class="btn alt" id="dictHard">Qiyin ekan · 10 daqiqadan keyin</button><button class="btn" id="dictKnown">Bilaman ✓</button>':'');
   $("#dictReviewBack").onclick=dictionaryHome;$("#dictFlip").onclick=function(){dictReview(deck,index,!flipped,known,account)};$("#dictAudio").onclick=function(){speak(w.de,false,true)};
+  if(!dictVisual(w.de))dictRemoteMount(w);
   if(flipped){
     var rated=false;
     function rate(good){if(rated||account!==dictAccount())return;rated=true;var d=dictSaved();d[w.key]=dictNext(d[w.key],good,Date.now());store.set(dictAccount(),d);dictReview(deck,index+1,false,known+Number(good),account)}
