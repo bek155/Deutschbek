@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 259;
+var APP_VERSION = 260;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":260,"notes":["Darajalar sahifasida Maqsad ostiga A1–C1 darajani aniqlash testi qo‘shildi. 8 savoldan iborat bosqichlar natijasiga qarab tavsiya beriladi."]},
   {"version":259,"notes":["Darajalar sahifasiga maqsad kalkulyatori qo‘shildi: daraja, haftalik kunlar va kunlik soatlar bo‘yicha taxminiy muddat hisoblanadi. Saqlangan maqsadda bugungi faol o‘qish vaqti ko‘rinadi."]},
   {"version":258,"notes":["2, 4 va 6-bo‘lim testlarida to‘g‘ri javob +1, yakuniy umumiy testda +3 token. Barcha testlarda xato javob −1 token, urinish va tarifdan qat’i nazar.","Marra bo‘limi barcha foydalanuvchilarga birinchi kundan ochiq."]},
   {"version":257,"notes":["A1–C1 darajalarida dars yoki butun daraja so‘z audiosini birato‘la oflayn uchun yuklash mumkin."]},
@@ -270,6 +271,12 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 </style>
 <style>
 .goal-card h3{margin:0 0 12px}.goal-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.goal-top h3{margin:0}.goal-edit{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 10px}.goal-card label{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-top:18px}.goal-card select{width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--card);font:inherit}.goal-card input[type=range]{width:100%;accent-color:var(--ac,#d4a000);margin:16px 0 4px}.goal-marks{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-bottom:16px}.goal-estimate{display:grid;gap:5px;margin:16px 0;padding:16px;border-radius:12px;background:var(--bg);color:var(--ink)}.goal-estimate strong{font-size:30px}.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.goal-grid div{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px}.goal-grid small{display:block;color:var(--mute)}.goal-grid b{display:block;margin-top:6px;font-size:20px}.goal-note{color:var(--mute);line-height:1.5;font-size:13px}.goal-card progress{display:block;width:100%;height:16px;accent-color:var(--ac,#1f8a3b)}#goalToday p{margin:8px 0}.goal-card .btn{margin-top:8px}
+</style>
+<style>
+.placement-progress{width:100%;height:12px;margin-bottom:16px;accent-color:var(--ac,#1f8a3b)}
+.placement-option[aria-pressed=true]{outline:3px solid var(--ac,#1f8a3b);outline-offset:1px}
+#placementNext:disabled{opacity:.45;cursor:not-allowed}
+.placement-result{font-size:40px;font-weight:800;margin:10px 0;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -11887,15 +11894,87 @@ function goalEditor(){
   update();window.scrollTo(0,0);
 }
 
+
+/* ===== Darajani aniqlash: qisqa, adaptiv yozma sinov ===== */
+var PLACEMENT_BANK={"A1":[["Ich ___ aus Usbekistan.","komme","kommst","kommen","kommt"],["Welcher Artikel passt? ___ Tisch.","der","die","das","den"],["Wie ___ du?","heißt","heiße","heißen","heißt es"],["Wir ___ heute Deutsch.","lernen","lerne","lernst","lernt"],["Ich habe ___ Bruder.","einen","ein","eine","einem"],["Was bedeutet „morgen“?","ertaga","kecha","bugun","hozir"],["Wann beginnt der Kurs? – Um neun Uhr. Was ist richtig?","Der Kurs beginnt um 9 Uhr.","Der Kurs endet um 9 Uhr.","Der Kurs beginnt morgen nicht.","Der Kurs dauert neun Stunden."],["Das Buch liegt ___ dem Tisch.","auf","zu","durch","ohne"]],"A2":[["Gestern ___ ich meine Freundin besucht.","habe","bin","werde","hat"],["Ich fahre mit ___ Bus zur Arbeit.","dem","den","der","das"],["Ich bleibe zu Hause, weil ich krank ___.","bin","sein","ist","war ich"],["Morgen ___ wir früher aufstehen.","müssen","musst","muss","gemusst"],["Kannst du mir bitte ___ Weg erklären?","den","der","dem","des"],["Mein Zimmer ist größer ___ deins.","als","wie","ob","wenn"],["„Die Apotheke bleibt am Sonntag geschlossen.“ Wann kann man dort nicht einkaufen?","Am Sonntag.","Am Montag.","Jeden Morgen.","Nur am Samstag."],["Wenn es regnet, ___ ich zu Hause.","bleibe","blieb ich","ich bleibe","bleiben"]],"B1":[["Ich würde gern reisen, wenn ich mehr Geld ___.","hätte","habe","hatte","haben"],["Der Mann, ___ dort steht, ist mein Nachbar.","der","den","dem","dessen"],["Er interessiert sich ___ Geschichte.","für","auf","mit","gegen"],["Der Zug ist ausgefallen. ___ mussten wir den Bus nehmen.","Deshalb","Obwohl","Damit","Während"],["Das Paket ___ gestern geliefert.","wurde","wird","hat","hatte"],["Ich habe vergessen, dich ___.","anzurufen","anrufen","zu anrufen","angerufen"],["„Obwohl Lena wenig Zeit hatte, half sie ihrer Kollegin.“ Was stimmt?","Lena half trotz Zeitmangels.","Lena hatte viel Zeit.","Lena bat ihre Kollegin um Hilfe.","Lena sagte die Hilfe ab."],["Seitdem er regelmäßig übt, ___ er sich verbessert.","hat","ist","wird","hätte"]],"B2":[["Die Ergebnisse müssen noch genauer ___ werden.","überprüft","überprüfen","überprüfte","überprüfend"],["Je mehr man liest, ___ größer wird der Wortschatz.","desto","damit","obwohl","sodass"],["___ der hohen Kosten hat sich das Unternehmen für das Projekt entschieden.","Trotz","Wegen von","Seit","Außerhalb von"],["Sie tut so, als ___ sie von nichts gewusst.","hätte","hat","wäre gewesen","würde gehabt"],["Welche Formulierung ist synonym zu „in Betracht ziehen“?","erwägen","ablehnen","übersehen","verhindern"],["Er hätte früher Bescheid sagen sollen. Was bedeutet das?","Er sagte nicht rechtzeitig Bescheid.","Er muss morgen Bescheid sagen.","Er sagte frühzeitig Bescheid.","Er durfte nichts sagen."],["„Die Maßnahme senkte kurzfristig die Kosten, gefährdete jedoch die Qualität.“ Wie bewertet der Satz die Maßnahme?","Er nennt einen Vorteil und einen Nachteil.","Er lobt sie uneingeschränkt.","Er hält sie für wirkungslos.","Er bestreitet sinkende Kosten."],["Die Kollegin, ___ Vorschlag angenommen wurde, leitet das Projekt.","deren","dessen","der","denen"]],"C1":[["„Die Studie legt nahe, dass ein Zusammenhang besteht.“ Was drückt „legt nahe“ aus?","Eine plausible, aber nicht endgültig bewiesene Schlussfolgerung.","Eine zweifelsfreie Tatsache.","Eine ausdrücklich widerlegte Annahme.","Eine gesetzliche Verpflichtung."],["Er beruft sich auf frühere Entscheidungen, ___ deren Übertragbarkeit zu prüfen.","ohne","anstatt dass","trotz","sofern"],["Welches Wort passt? „Der Bericht vermag die Zweifel nicht vollständig zu ___.“","zerstreuen","verstreichen","ausweichen","entfallen"],["„Mitnichten“ bedeutet in diesem Zusammenhang am ehesten …","keineswegs","gelegentlich","vermutlich","gleichermaßen"],["Welche Wiedergabe entspricht der indirekten Rede? „Ich habe die Unterlagen geprüft“, sagte sie.","Sie sagte, sie habe die Unterlagen geprüft.","Sie sagte, sie hätte die Unterlagen prüfen müssen.","Sie sagte, sie werde die Unterlagen prüfen.","Sie sagte, die Unterlagen seien ungeprüft."],["„Die Reform ist insofern begrüßenswert, als sie die Verfahren vereinfacht.“ Was bedeutet der Satz?","Die Zustimmung beruht auf einem bestimmten Vorteil.","Die Reform wird grundsätzlich abgelehnt.","Die Verfahren werden komplizierter.","Die Reform ist unter allen Umständen optimal."],["„Die Zahlen sind zwar beeindruckend, doch lassen sie keine Rückschlüsse auf die langfristige Wirkung zu.“ Was wird eingeschränkt?","Die Aussagekraft der Zahlen für langfristige Folgen.","Die Höhe der gemessenen Zahlen.","Die Zulässigkeit aller Statistiken.","Der Zeitraum der Datenerhebung."],["Selbst wenn sich die Prognose bewahrheiten ___, bliebe die Ursache ungeklärt.","sollte","wird","hat","muss"]]};
+var PLACEMENT_LEVELS=['A1','A2','B1','B2','C1'];
+var PLACEMENT_PASS=6;
+function placementKey(){return 'placement:'+goalKey().slice('study-goal:'.length)}
+function placementSaved(){
+  if(!user)return null;var r=store.get(placementKey());
+  return r&&PLACEMENT_LEVELS.indexOf(r.level)>=0&&Array.isArray(r.scores)?r:null;
+}
+function placementCard(){
+  var r=placementSaved();
+  return '<button class="lv" id="placementOpen"><i>📝</i><div><span>Darajani aniqlash testi</span><small>'+(r?'Oxirgi tavsiya: '+r.level+' · Qayta sinash':'Bilimingizga mos darajadan boshlang')+'</small></div></button>';
+}
+function placementIntro(){
+  $('#view').innerHTML='<button class="back" id="placementBack">‹ Darajalar</button><h2>📝 Darajani aniqlash testi</h2>'+
+    '<div class="card"><p class="m">A1 dan boshlang. Har bosqichda 8 ta savol bor. Kamida 6 ta to‘g‘ri javob keyingi bosqichga olib o‘tadi. Jami 40 tagacha savol.</p>'+
+    '<p>Grammatika, lug‘at va matnni tushunish tekshiriladi. Javoblar uchun token olinmaydi yoki sarflanmaydi.</p>'+
+    '<p class="m">Bu qisqa yozma sinov faqat taxminiy tavsiya beradi. Tinglash, gapirish va mustaqil yozish ko‘nikmalarini to‘liq baholamaydi; rasmiy CEFR imtihoni emas.</p>'+
+    '<button class="btn" id="placementStart">Testni boshlash</button></div>';
+  $('#placementBack').onclick=home;
+  $('#placementStart').onclick=function(){placementQuestion({stage:0,index:0,correct:0,scores:[]})};
+  window.scrollTo(0,0);
+}
+function placementShuffle(items){
+  var a=items.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=a[i];a[i]=a[j];a[j]=v}return a;
+}
+function placementNext(run,correct){
+  if(correct)run.correct++;run.index++;
+  var level=PLACEMENT_LEVELS[run.stage], length=PLACEMENT_BANK[level].length;
+  if(run.index<length)return false;
+  run.scores.push({level:level,correct:run.correct,total:length});
+  if(run.correct<PLACEMENT_PASS||run.stage===PLACEMENT_LEVELS.length-1)return true;
+  run.stage++;run.index=0;run.correct=0;return false;
+}
+function placementQuestion(run){
+  var level=PLACEMENT_LEVELS[run.stage], bank=PLACEMENT_BANK[level], q=bank[run.index], options=placementShuffle(q.slice(1)), selected=null;
+  $('#view').innerHTML='<button class="back" id="placementExit">‹ Chiqish</button><h2>'+level+' · Darajani aniqlash</h2>'+
+    '<p class="m">Savol '+(run.index+1)+' / '+bank.length+' · Bosqich '+(run.stage+1)+' / 5</p>'+
+    '<progress class="placement-progress" max="'+bank.length+'" value="'+run.index+'" aria-label="Bosqich holati"></progress>'+
+    '<div class="card"><h3 lang="de">'+esc(q[0])+'</h3>'+options.map(function(option,i){return '<button type="button" class="btn alt op placement-option" data-option="'+i+'" aria-pressed="false" lang="de">'+esc(option)+'</button>'}).join('')+'</div>'+
+    '<button class="btn" id="placementNext" disabled>'+(run.index===bank.length-1?'Bosqichni yakunlash':'Keyingi savol')+'</button>';
+  $('#placementExit').onclick=function(){if(confirm('Testni yakunlamasdan chiqasizmi?'))home()};
+  var buttons=Array.from(document.querySelectorAll('.placement-option'));
+  buttons.forEach(function(button){button.onclick=function(){
+    selected=options[+button.dataset.option];
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b===button))});
+    $('#placementNext').disabled=false;
+  }});
+  $('#placementNext').onclick=function(){
+    if(selected===null)return;this.disabled=true;
+    if(placementNext(run,selected===q[1]))placementResult(run);else placementQuestion(run);
+  };
+  window.scrollTo(0,0);
+}
+function placementResult(run){
+  var level=PLACEMENT_LEVELS[run.stage], allPassed=run.stage===4&&run.correct>=PLACEMENT_PASS;
+  var r={level:level,scores:run.scores,date:dstr(),allPassed:allPassed};
+  store.set(placementKey(),r);
+  var done=r.scores.reduce(function(s,x){return s+x.total},0), good=r.scores.reduce(function(s,x){return s+x.correct},0);
+  $('#view').innerHTML='<button class="back" id="placementBack">‹ Darajalar</button><h2>Test natijasi</h2>'+
+    '<div class="card"><p class="m">Tavsiya etilgan boshlang‘ich daraja</p><div class="placement-result"><b>'+level+'</b></div>'+
+    '<p>'+(allPassed?'C1 yozma savollarini ham yaxshi bajardingiz. C1 bilimlaringizni mustahkamlang.':level+' darajasidan o‘qishni boshlash tavsiya etiladi.')+'</p>'+
+    '<p class="m">To‘g‘ri javoblar: '+good+' / '+done+'</p><dl>'+r.scores.map(function(s){return '<dt>'+s.level+'</dt><dd>'+s.correct+' / '+s.total+' '+(s.correct>=PLACEMENT_PASS?'✓':'')+'</dd>'}).join('')+'</dl></div>'+
+    '<p class="m">Natija taxminiy. Haqiqiy darajani aniqlash uchun tinglash, gapirish, yozish va to‘liq imtihon ham kerak. Natija darslarni avtomatik ochmaydi.</p>'+
+    '<button class="btn" id="placementGo">'+level+' mavzulariga o‘tish</button><button class="btn alt" id="placementRetry">Qayta sinash</button>';
+  $('#placementBack').onclick=home;
+  $('#placementGo').onclick=function(){window.level(level)};
+  $('#placementRetry').onclick=placementIntro;window.scrollTo(0,0);
+}
+
 function home(){
   var h='<h2>Darajani tanlang</h2><p class="m">Mavzular soni: A1 – '+tpl('A1')+', A2 – '+tpl('A2')+', B1 – '+tpl('B1')+', B2 – '+tpl('B2')+', C1 – '+tpl('C1')+'.</p>';
   LEVELS.forEach(function(l){
     h+='<button class="lv" data-l="'+l.id+'"><i>'+l.id+'</i><div><span>'+l.name+'</span><small>'+topicCount(l.id)+' mavzu</small></div></button>';
   });
   h+='<button class="lv" id="exm"><i>🎓</i><div><span>Imtihonga tayyorgarlik</span><small>Milliy sertifikat · Goethe · ÖSD · telc · TestDaF</small></div></button>';
-  h+=goalCard();
+  h+=goalCard()+placementCard();
   $("#view").innerHTML=h;
   $("#goalOpen").onclick=goalEditor;refreshGoalToday();
+  $("#placementOpen").onclick=placementIntro;
   document.querySelectorAll(".lv[data-l]").forEach(function(b){b.onclick=function(){level(b.dataset.l)}});
   $("#exm").onclick=examHome;
   syncLessons().then(function(c){ if(c&&document.querySelector("#view .lv")) home(); });
