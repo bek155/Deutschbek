@@ -1,23 +1,39 @@
 // Deutschbek service worker.
 // Har yangi versiyada VERSION raqamini o'zgartiring (masalan "214").
-const VERSION = "275";
+const VERSION = "276";
 const CACHE = "deutschbek-" + VERSION;
 const OFFLINE_AUDIO = "deutschbek-offline-audio";
 const SHELL = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./course/b2.js", "./course/pronunciation-data.js?v=1", "./course/asaka-kapitel1.js?v=264", "./course/asaka-kapitel2.js?v=265", "./course/asaka-kapitel3.js?v=266", "./course/asaka-kapitel4-8.js?v=267", "./course/pronunciation-offline.js?v=257", "./course/c1-run.js?v=257", "./course/c1-lesen.json?v=253", "./course/c1-hoeren.css", "./course/c1-hoeren-data.js",
-  "./course/c1-hoeren.js", "./course/audio/c1-hoeren-01.mp3", "./exam/goethe-b1-1.js", "./exam/goethe-a2-1.js", "./exam/goethe-run.js", "./course/dictionary-pictures.js?v=270", "./course/dictionary-lexical.js?v=272", "./course/arena.js?v=275",
+  "./course/c1-hoeren.js", "./course/audio/c1-hoeren-01.mp3", "./exam/goethe-b1-1.js", "./exam/goethe-a2-1.js", "./exam/goethe-run.js", "./course/dictionary-pictures.js?v=270", "./course/dictionary-lexical.js?v=272", "./course/arena.js?v=276",
   ...Array.from({length:11}, (_, i) => "./exam/audio/goethe-b1-1/" + String(i+1).padStart(2,"0") + ".mp3"),
   ...Array.from({length:12}, (_, i) => "./exam/audio/goethe-a2-1/" + String(i+1).padStart(2,"0") + ".mp3"),
   ...Array.from({length:5}, (_, i) => "./exam/audio/goethe-a2-1/partner-" + (i+1) + ".mp3")];
 
+// A failed essential asset leaves the previous worker in place. Audio/icon
+// failures must not prevent the app shell from updating.
+const REQUIRED_SHELL = SHELL.filter(u => u === "./index.html" || /\.(js|css|json)(\?|$)/.test(u));
+const OPTIONAL_SHELL = SHELL.filter(u => !REQUIRED_SHELL.includes(u));
 self.addEventListener("install", e => {
-  e.waitUntil(
-    caches.open(CACHE)
-      .then(c => Promise.all(SHELL.map(u =>
-        fetch(new Request(u, { cache: "reload" })).then(r => { if (r.ok) return c.put(u, r); })
-      )))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.all(REQUIRED_SHELL.map(async u => {
+      const r = await fetch(new Request(u, { cache: "reload" }));
+      if (!r.ok) throw new Error("Essential shell asset unavailable: " + u);
+      await cache.put(u, r);
+    }));
+    await Promise.allSettled(OPTIONAL_SHELL.map(async u => {
+      try {
+        const r = await fetch(new Request(u, { cache: "reload" }));
+        if (!r.ok) throw new Error("Optional asset unavailable");
+        await cache.put(u, r);
+      } catch {
+        const previous = await caches.match(u);
+        if (previous) await cache.put(u, previous);
+      }
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", e => {
@@ -34,16 +50,24 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
 
   // Sahifa: avval tarmoqdan (yangisi), internet yo'q bo'lsa keshdan
-  if (req.mode === "navigate") {
-    const indexUrl = new URL("index.html", self.location).href;
-    e.respondWith(
-      fetch(req, { cache: "no-cache" })
-        .then(res => {
-          if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(indexUrl, cp)); }
+  const indexUrl = new URL("index.html", self.location).href;
+  const appRoot = new URL("./", self.location);
+  if (req.mode === "navigate" && url.origin === appRoot.origin &&
+      (url.pathname === appRoot.pathname || url.pathname === new URL(indexUrl).pathname)) {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const res = await fetch(req, { cache: "no-cache" });
+        if (res.ok) {
+          // Do not cache an unrelated HTTP error page as the app.
+          try { await cache.put(indexUrl, res.clone()); } catch {}
           return res;
-        })
-        .catch(() => caches.match(indexUrl))
-    );
+        }
+        return await cache.match(indexUrl) || await caches.match(indexUrl) || res;
+      } catch {
+        return await cache.match(indexUrl) || await caches.match(indexUrl) || Response.error();
+      }
+    })());
     return;
   }
 
