@@ -5,14 +5,31 @@ var C1_COLLECTION_URL="./course/c1-lesen.json?v=253";
 
 function c1Home(){
   exStop();
-  $("#view").innerHTML='<button class="back" id="bk">‹ Darajalar</button><h2>C1 darajasi</h2>'+
-    '<button class="lv" id="c1-kapitel1"><i>📚</i><div><span lang="de">Aspekte neu C1 · Kapitel 1</span><small>Alltägliches · To‘liq mustaqil kurs</small></div></button>'+
-    '<button class="lv" id="c1-artikel"><i>📖</i><div><span lang="de">Artikel lesen</span><small>70 ta mavzu</small></div></button>'+
-    '<button class="lv" id="c1-hoeren"><i>🎧</i><div><span lang="de">Hören</span><small>1 / 70 ta mavzu tayyor</small></div></button>';
+  const chapters=[
+    ['Alltägliches','Kundalik hayot'],
+    ['Hast du Worte?','Til va muloqot'],
+    ['An die Arbeit!','Mehnat va kasb'],
+    ['Wirtschaftsgipfel','Iqtisodiyot'],
+    ['Ziele','Maqsadlar'],
+    ['Gesund und munter','Salomatlik'],
+    ['Recht so!','Huquq va adolat'],
+    ['Du bist, was du bist','Shaxsiyat va qobiliyat'],
+    ['Die schöne Welt der Künste','San’at olami'],
+    ['Erinnerungen','Xotiralar']
+  ];
+  $("#view").innerHTML='<button class="back" id="bk">‹ Darajalar</button><h2>C1 darajasi</h2><p class="m">Aspekte neu C1 mavzulari asosidagi kurs</p>'+
+    '<section class="asaka-group"><h3>Kapitel 1–10</h3>'+chapters.map(function(ch,k){
+      return '<button type="button" class="lv" data-c1-chapter="'+(k+1)+'"'+(k?' aria-disabled="true"':'')+'><i>'+(k+1)+'</i><div><span lang="de" translate="no">Kapitel '+(k+1)+' · '+esc(ch[0])+'</span><small>'+esc(ch[1])+' · '+(k?'Hali tayyor emas':'12 dars · 216 so‘z · Ochish')+'</small></div></button>';
+    }).join('')+'</section><h3 class="db-home-section">Avvalgi C1 materiallari</h3>'+
+    '<button class="lv" id="c1-artikel"><i>📖</i><div><span lang="de" translate="no">Artikel lesen</span><small>70 ta mavzu</small></div></button>'+
+    '<button class="lv" id="c1-hoeren"><i>🎧</i><div><span lang="de" translate="no">Hören</span><small>1 / 70 ta mavzu tayyor</small></div></button>';
   $("#bk").onclick=home;
-  $("#c1-kapitel1").onclick=function(){if(typeof c1Kapitel1Home==="function")c1Kapitel1Home();else toast("Kurs yuklanmadi. Ilovani yangilang.");};
+  document.querySelectorAll('[data-c1-chapter]').forEach(function(b){
+    b.onclick=function(){const n=Number(b.dataset.c1Chapter);if(n!==1){toast('Kapitel '+n+' hali tayyorlanmoqda.');return;}if(typeof c1Kapitel1Home==="function")c1Kapitel1Home();else toast("Kurs yuklanmadi. Ilovani yangilang.");};
+  });
   $("#c1-artikel").onclick=c1Topics;
   $("#c1-hoeren").onclick=c1HoerenTopics;
+  window.scrollTo(0,0);
 }
 
 function c1Topics(){
@@ -211,3 +228,4 @@ function c1FinalTest(i){
     onBack:function(){c1Lesson(i);}
   });
 }
+

@@ -9,7 +9,7 @@ text:'Unser Alltag besteht aus Gewohnheiten, die uns Orientierung geben und Ents
 translation:'Kundalik hayotimiz yo‘nalish beradigan va qarorlarni osonlashtiradigan odatlardan iborat. Ammo aynan tanish narsalar o‘zgarishlarni deyarli sezmay qolishimizga sabab bo‘lishi mumkin. Kim har kuni ertalab bir xil yo‘ldan yursa, atrof qanday o‘zgarayotganini kech sezishi mumkin. Odatdan ongli ravishda chekinish ajoyib hodisa bo‘lishi shart emas: boshqa yo‘ldan ishga borish yoki notanish inson bilan suhbat ham dunyoqarashni kengaytirishi mumkin. Asosiysi odatlarni butunlay rad etish emas, ularning foydasini muntazam tekshirishdir. Shu tariqa barqarorlik va ochiqlikni birlashtirish mumkin.',
 analysis:'Muallif odatlarning ikki tomonini ko‘rsatadi: ular vaqtni tejaydi, biroq kuzatuvchanlikni kamaytirishi mumkin. „Wer …, der …“ tuzilmasida der tushirib qoldirilishi mumkin; „nicht …, sondern …“ qarama-qarshi tuzatishni ifodalaydi. „So lässt sich … verbinden“ Passiversatz bo‘lib, imkoniyatni bildiradi.',
 opinion:'Meines Erachtens ist Routine unverzichtbar, sofern sie bewusst gestaltet wird. Gerade kleine Abweichungen können verhindern, dass der Alltag zur bloßen Wiederholung wird.', opinionUz:'Menimcha, odat ongli shakllantirilsa, juda zarur. Aynan kichik o‘zgarishlar kundalik hayotning shunchaki takrorga aylanishini oldini oladi.',
-words:`die Gewohnheit|odat|dii gevorxayt
+words:`die Gewohnheit|odat|dii gevoonhayt
 die Orientierung|yo‘nalish topish|dii orientiirung
 vertraut|tanish, yaqin|fertraut
 wahrnehmen|sezmoq, idrok etmoq|vaarnemen
@@ -40,7 +40,7 @@ die Anforderung|talab|dii anforderung
 konkurrieren|raqobatlashmoq|konkurriiren
 lediglich|faqatgina|leediglih
 die Erwartung|kutuv|dii ervartung
-die Verpflichtung|majburiyat|dii ferpflikhtung
+die Verpflichtung|majburiyat|dii ferpflichtung
 voraussetzen|shart qilib qo‘ymoq|forauszetsen
 unterscheiden|farqlamoq|untershayden
 der Puffer|zaxira vaqt|der puffer
@@ -48,7 +48,7 @@ unvorhergesehen|kutilmagan|unforhergezeen
 durchgetaktet|tig‘iz rejalashtirilgan|durxgetaktet
 vermitteln|yetkazmoq, uyg‘otmoq|fermitteln
 spontan|oldindan rejasiz|shpontaan
-folglich|demak, natijada|fol glih
+folglich|demak, natijada|folglix
 erledigen|bajarib tugatmoq|erleedigen
 wesentlich|muhim, asosiy|veezentlih
 lückenlos|bo‘shliqsiz|lyukkenloos
@@ -71,10 +71,10 @@ verstreichen|o‘tib ketmoq (vaqt)|fershtrayxen
 hingegen|aksincha|hingeegen
 rückblickend|ortga nazar tashlab|ryukblikent
 abwechslungsreich|xilma-xil|apvekslungsrayx
-die Erinnerung|xotira|dii erin nerung
-scheinbar|shundaydek ko‘rinadigan|shaynbar
+die Erinnerung|xotira|dii erinnerung
+scheinbar|ko‘rinishidan shunday, aslida emas|shaynbar
 widersprüchlich|ziddiyatli|viidershpryuxlih
-verdeutlichen|yaqqol tushuntirmoq|ferdoyt lihhen
+verdeutlichen|yaqqol tushuntirmoq|ferdoytlixen
 der Kontext|kontekst, vaziyat|der kontekst
 der Zeitraum|vaqt oralig‘i|der tsaytraum
 intensiv|chuqur, jadal|intenziif
@@ -116,7 +116,7 @@ opinion:'Vereine sind aus meiner Sicht wichtige Orte demokratischer Teilhabe. Si
 words:`der Verein|uyushma, klub|der ferayn
 das Ehrenamt|ko‘ngilli jamoat faoliyati|das eerenamt
 der Zusammenhalt|birdamlik|der tsuzammenhalt
-die Herkunft|kelib chiqish|dii heer kunft
+die Herkunft|kelib chiqish|dii heerkunft
 zustande kommen|yuzaga kelmoq|tsushtande kommen
 engagiert|faol, fidoyi|angajiirt
 die Gegenleistung|evaziga xizmat yoki haq|dii geegenlaystung
@@ -155,7 +155,7 @@ das Scheitern|muvaffaqiyatsizlik|das shaytern
 konstruktiv|konstruktiv|konstruktif
 austragen|hal etmoq (nizoni)|austraagen
 anstoßen|boshlab bermoq, turtki bermoq|anshtoossen
-nachvollziehbar|tushunarli, asosli|naaxfoltsii bar
+nachvollziehbar|tushunarli, asosli|naaxfoltsiibar
 mitwirken|hamkorlikda ishtirok etmoq|mitvirken`,
 ex:[['Wodurch unterscheidet sich Mitgliedschaft von Mitbestimmung?','A’zolik va qarorda ishtirok farqi nima?','Mitgliedschaft bedeutet Zugehörigkeit, Mitbestimmung dagegen die tatsächliche Möglichkeit, Entscheidungen zu beeinflussen.'],['Welche Gefahr bergen reine Online-Abstimmungen?','Faqat onlayn ovoz berishning xatari nima?','Menschen ohne Zugang oder ausreichende digitale Kenntnisse könnten ausgeschlossen werden.'],['Formulieren Sie die Partizipkonstruktion „konstruktiv ausgetragen“ als Nebensatz.','Partizipni ergash gapga aylantiring.','Wenn Konflikte konstruktiv ausgetragen werden, können sie Verbesserungen anstoßen.'],['Nennen Sie zwei Merkmale transparenter Entscheidungen.','Shaffof qarorning ikki belgisini ayting.','Die Entscheidungsgrundlagen sind zugänglich, und die Ergebnisse werden nachvollziehbar begründet.'],['Diskutieren Sie: Sollte jedes Mitglied gleich viel Einfluss haben?','Har a’zo bir xil ta’sirga ega bo‘lishi kerakmi?','Grundsätzlich sollte jedes Mitglied eine Stimme haben. Bei fachlichen Fragen ist es sinnvoll, Fachwissen zusätzlich zu berücksichtigen, ohne andere auszuschließen.']]
 }
@@ -210,7 +210,7 @@ die Angabe|ma’lumot, ko‘rsatma|dii angaabe
 offenlegen|oshkor qilmoq|offenleegen
 behalten|saqlab qolmoq|behalten
 das Hindernis|to‘siq|das hindernis
-der Datenschutz|ma’lumotlarni himoya qilish|der daatenshuts`,
+der Datenschutz|shaxsiy ma’lumotlarni himoya qilish|der daatenshuts`,
 ex:[['Warum können private Nachrichten unerwartete Folgen haben?','Maxfiy xabarlar nega kutilmagan oqibatga olib kelishi mumkin?','Sie können weitergeleitet und damit einem größeren Publikum zugänglich gemacht werden.'],['Wann ist eine Einwilligung möglicherweise nicht freiwillig?','Rozilik qachon ixtiyoriy bo‘lmasligi mumkin?','Wenn Menschen ohne Zustimmung keinen Zugang zu einem wichtigen Dienst hätten.'],['Vervollständigen Sie: Vertrauen lässt sich nur aufbauen, wenn …','Shart gapni tugating.','Vertrauen lässt sich nur aufbauen, wenn Anbieter transparent mit Daten umgehen.'],['Erklären Sie den Ausdruck „an Bedeutung gewinnen“.','Iborani izohlang.','Etwas wird zunehmend wichtiger und erhält mehr Aufmerksamkeit.'],['Nehmen Sie Stellung zur Weitergabe von Fotos in Gruppen.','Guruhda suratlar uzatilishi haqida fikr bildiring.','Fotos sollten nur mit Einverständnis der abgebildeten Personen weitergegeben werden, da sich ihre Verbreitung später kaum kontrollieren lässt.']]
 },
 {
@@ -220,8 +220,8 @@ translation:'Uy boshpanadan ancha ortiq. U yolg‘iz qolish imkonini beradi, man
 analysis:'„Wert auf etwas legen“ biror narsaga ahamiyat berish. „während“ bu yerda vaqt emas, zidlik. „nicht zuletzt“ qo‘shimcha muhim sabab. „gemeinschaftlich genutzte“ Partizip II aniqlovchi.',
 opinion:'Ein gelungenes Wohnkonzept sollte Begegnungen ermöglichen, ohne Rückzugsmöglichkeiten einzuschränken. Gemeinsame Flächen funktionieren nur bei gegenseitigem Respekt.',opinionUz:'Yaxshi uy konsepsiyasi shaxsiy makonni cheklamasdan uchrashuvlarga imkon berishi kerak. Umumiy maydonlar faqat o‘zaro hurmat bilan ishlaydi.',
 words:`die Unterkunft|boshpana, turar joy|dii unterkunft
-die Rückzugsmöglichkeit|yolg‘iz qolish imkoniyati|dii ryuktsuugsmeeglikayt
-die Zugehörigkeit|mansublik|dii tsugeerikayt
+die Rückzugsmöglichkeit|yolg‘iz qolish, shaxsiy makon imkoniyati|dii ryuktsuugsmeeglikayt
+die Zugehörigkeit|mansublik|dii tsugehoerikayt
 widerspiegeln|aks ettirmoq|viidershpiigeln
 großzügig|keng, saxiy|groostsyugig
 der Wohnraum|yashash joyi|der voonraum
@@ -231,7 +231,7 @@ die Lebensphase|hayot bosqichi|dii leebensfaaze
 besiedelt|aholi yashaydigan|beziidelt
 bezahlbar|hamyonbop|betsaalbar
 die Wohnfläche|uy maydoni|dii voonflehe
-das Spannungsverhältnis|ziddiyatli munosabat|das shpan nungsferheltnis
+das Spannungsverhältnis|ziddiyatli munosabat|das shpanungsferheltnis
 gemeinschaftlich|jamoaviy|gemaynshaftlih
 ergänzen|to‘ldirmoq|ergentsen
 überzeugen|ishontirmoq|yubertsoygen
@@ -251,10 +251,10 @@ das Wohnviertel|turar joy mahallasi|das voonfirtel
 räumlich|makon jihatdan|roymlih
 die Nähe|yaqinlik|dii neehe
 das Tauschregal|almashuv javoni|das taushregaal
-niedrigschwellig|kirish oson, to‘siqsiz|niidr ishvellig
+niedrigschwellig|kirish oson, to‘siqsiz|niidrigshvellig
 die Gelegenheit|imkoniyat|dii gelee genhayt
 die Sauberkeit|tozalik|dii zauberkayt
-die Spannung|taranglik|dii shpan nung
+die Spannung|taranglik|dii shpanung
 die Beschwerde|shikoyat|dii beshveerde
 frühzeitig|o‘z vaqtida, erta|fryutsaytig
 sachlich|xolis, dalillarga asoslangan|zaxlih
@@ -278,10 +278,10 @@ die Entwicklung|rivojlanish, ishlanma|dii entviklung
 die Zusammenarbeit|hamkorlik|dii tsuzammenarbayt
 der Versuch|urinish, tajriba|der ferzuux
 die Verbesserung|takomillashtirish|dii ferbesserung
-alltagstauglich|kundalik foydalanishga mos|altagstau glih
+alltagstauglich|kundalik foydalanishga mos|altagstauglix
 zuverlässig|ishonchli|tsuferlessig
 erschwinglich|hamyonbop|ershvinglih
-eindrucksvoll|ta’sirchan|ayndruk sfol
+eindrucksvoll|ta’sirchan|ayndruksfol
 die Belastung|yuk, zo‘riqish|dii belastung
 verringern|kamaytirmoq|ferringern
 die Nebenwirkung|qo‘shimcha salbiy ta’sir|dii neebenvirkung
@@ -310,7 +310,7 @@ die Anschaffung|xarid, sotib olish|dii anshaffung
 warten|texnik parvarishlamoq|varten
 die Investition|sarmoya|dii investitsioon
 verteilen|taqsimlamoq|fertaylen
-die Verlässlichkeit|ishonchlilik|dii ferlesslikayt
+die Verlässlichkeit|ishonchlilik|dii ferleslikayt
 die Absprache|kelishuv|dii apshpraaxe
 übertragen|tatbiq etmoq|yubertraagen
 die Anregung|turtki, g‘oya|dii anreegung
@@ -466,6 +466,156 @@ const phrases=[
 lessons.forEach(l=>{l.words=l.words.split('\n').map(row=>row.split('|'));});
 grammar.forEach(g=>{g.examples=g.examples.split('\n').map(row=>row.split('|'));});
 const allWords=lessons.flatMap(l=>l.words);
+const audioIds=new Map(), pad=n=>String(n+1).padStart(2,'0');
+function audioId(text,id){audioIds.set(String(text).trim(),id);}
+lessons.forEach((l,i)=>{
+  const n=pad(i);audioId(l.text,'text-'+n);audioId(l.opinion,'opinion-'+n);
+  l.words.forEach((w,k)=>audioId(w[0],'word-'+n+'-'+pad(k)));
+  l.ex.forEach((x,k)=>audioId(x[2],'answer-'+n+'-'+pad(k)));
+});
+grammar.forEach((g,i)=>g.examples.forEach((r,k)=>audioId(r[0],'grammar-'+pad(i)+'-'+pad(k))));
+essays.forEach((a,i)=>audioId(a[3],'essay-'+pad(i)));
+
+// Independent, transparent offline rubric. These checks are evidence of form and
+// relevant concepts, not a semantic AI grader; alternative responses may be valid.
+const rubric = [
+[
+[['Odat xavfsizlik yoki yengillik beradi',/gewohnheit|routine|sicher|orientier|stabil|entlast/],['Odatni tanqidiy baholash / o‘zgarishga ochiqlik',/hinterfrag|verander|abweich|offen|bewusst|flexib/]],
+[['Foyda: vaqt, xavfsizlik yoki qaror qabul qilish',/entlast|erleichter|spar|sicher|struktur|orientier|effizien|gewohnheit.*hilf/],['Kamchilik: e’tibor, moslashish yoki yangilik cheklanishi',/einschrank|beschrank|langweil|uber(seh|geh)|unflexib|verander|wenig.*aufmerksam|monoton/]],
+[['„man“ ishlatilmasligi',/^(?!.*\bman\b)/],['Stabilität va Offenheit saqlanishi',/stabilitat.*offenheit|offenheit.*stabilitat/],['„lässt sich … verbinden“ yoki passiv',/lass[t]?\s+sich.*verbind|kann.*verbunden\s+werden|lasst.*verbinden/]],
+[['Odat: takroriy yoki ixtiyoriy xatti-harakat',/wiederkehr|wiederhol|regelmass|freiwill|gewohnheit.*verhalten|routine/],['Majburiyat: erkinlik cheklanishi yoki ichki bosim',/zwang.*(einschrank|druck|muss|unfrei|zwanghaft)|handlungs.*einschrank|kontrollverlust|nicht.*frei/]],
+[['Shaxsiy odat yoki reja',/\bich\b|\bmein\w*\b|\bmir\b/],['Sabab / kutilgan foyda',/weil|dadurch|damit|denn|deshalb|um .* zu|so kann|so bekomme|ruhe|konzentration/]]
+],
+[
+[['Tig‘iz jadvalning kamchiligi',/kaum|kein.*(raum|zeit)|wenig|unflexib|stress|druck|uberlast|starr|fehl/],['Kutilmagan voqealar / spontanlik / dam',/unerwart|unvorher|spontan|puffer|pause|ereignis|begegnung|erhol/]],
+[['Shoshilinch vazifa yoki misol',/dring|sofort|frist|nachricht|notfall|anruf/],['Muhim vazifa yoki uzoq muddatli maqsad',/wichtig|langfrist|ziel|prufung|vorbereit|gesundheit/],['Taqqoslash yoki farqlash',/wahrend|dagegen|hingegen|aber|jedoch|nicht.*sondern|im gegensatz/]],
+[['„zwar … jedoch/aber“ bog‘lovchilari',/\bzwar\b.*\b(jedoch|aber)\b/],['Taqvim to‘la va tanaffus rejalangan',/kalender.*voll.*pause|pause.*kalender.*voll/],['„jedoch plane ich“ / „aber ich plane“ tartibi',/jedoch\s+plan\w*\s+ich|aber\s+ich\s+plan/]],
+[['Endi e’tibor bermaslik yoki unutish',/nicht mehr|vergess|aus den augen|nicht.*beacht|nicht.*orientier|verlust|vernachlass/]],
+[['Ustuvor maqsadlar',/priorit|ziel|wichtig|aufgab/],['Tanaffus yoki zaxira vaqt',/pause|puffer|erhol|freie zeit|flexib/],['Qayta ko‘rib chiqish yoki boshqa rejalash qoidasi',/uberpruf|kontroll|reflekt|plan|verteil|termin|abends|realist/]]
+],
+[
+[['Kutishda vaqt sekin tuyulishi / diqqat vaqtga qaratilishi',/wart.*(lang|minute|zeit|langsam)|zeit.*wart|ungeduld/],['Qiziqarli ishda vaqt tez o‘tishi / vaqtni unutish',/fessel|interessant|vertief|hintergrund|verges|flieg|flug|schnell/]],
+[['Ko‘proq turli taassurotlar yoki xotiralar',/eindruck|eindruc|erinner|erleb|erfahr|abwechsl/],['Ortga nazar tashlash / ko‘proq tafsilot',/ruckblick|mehr|zahlreich|unterschied|vielfal|langer/]],
+[['„sodass“ natija bog‘lovchisi',/\bsodass\b|\bso dass\b/],['Mazmun saqlangan: diqqat va vaqt unutish',/konzentrier.*aufgab.*zeit.*vergess/],['Ergash gapda „vergesse“ oxirida',/(sodass|so dass).*zeit.*vergesse[.!?]?$/]],
+[['„statt … zu“ shakli',/\bstatt\b.*\bzu\b/],['Muqobil harakat yoki taklif',/soll|kann|besser|statt.*zu.*[,;]/]],
+[['Shaxsiy tajriba',/\bich\b|\bmir\b|\bmein\w*\b/],['Vaqtni qanday his qilganini ta’riflash',/zeit|minute|stunde|lang|schnell|flug|kurz|verging/],['Vaziyat yoki sabab',/wahrend|als|weil|beim|bei|gesprach|wart|arbeit|urlaub/]]
+],
+[
+[['Texnologiya vaqtni tejaydi',/zeit.*spar|spar.*zeit|gewonn|schnell|technik/],['Bo‘sh vaqt ko‘paymaydi / qo‘shimcha majburiyat',/weitere|zusatz|verpflicht|aufgab|nicht.*freizeit|mehr.*arbeit|gefullt|fullen/]],
+[['Shaxsning mas’uliyati',/einzel|mensch|individu|person|mitarbeit|arbeitnehm/],['Tashkilot / ish beruvchining mas’uliyati',/arbeitgeber|organis|unternehm|firma|betrieb/]],
+[['„dennoch“ bog‘lovchisi',/\bdennoch\b/],['Vaqt tejalishi va bo‘sh vaqt oshmasligi',/zeit.*spar|spar.*zeit/],['„dennoch haben wir … nicht mehr Freizeit“ tartibi va mazmuni',/dennoch\s+haben\s+wir.*(nicht.*mehr|keine zusatzliche|weniger).*freizeit/]],
+[['Doim / har vaqt aloqada bo‘lish',/jederzeit|immer|standig|permanent|rund um die uhr|ununterbroch/],['Xabar yoki qo‘ng‘iroqqa javob',/anruf|nachricht|reagier|antwort|erreich/]],
+[['Ish va dam vaqtini ajratish',/arbeitszeit|feierabend|ausserhalb|ruhe|pause|nach.*arbeit|wochenende/],['Qoidalar: shoshilinchlik yoki belgilangan vaqt',/notfall|dring|zeitfenster|fest|benachrichtig|stumm|nur|regel/]]
+],
+[
+[['Aloqalar va jamoada ishtirok',/begegn|kontakt|teilhab|gemeinsam|integration|austausch/],['Jamiyat birdamligi yoki hamkorlik',/zusammenhalt|solidar|gemeinschaft|vertrauen|unterstutz/]],
+[['Qattiq struktura ishtirokni cheklaydi',/erschwer|hinder|abschreck|ausschliess|unflexib|wenig|verhinder/],['Turli hayot sharoitlari / vaqt / yangi a’zolar',/lebenssitu|zeit|mitarbeit|mitglied|nachwuchs|beruf|familie|interess/]],
+[['„ohne“ va infinitivli „zu“',/\bohne\b.*\bzu\b/],['Pul yoki mukofot kutmaslik',/gegenleistung|geld|lohn|bezah|vergut|finanz|entgelt|belohn/]],
+[['Vazifalarni adolatli taqsimlash',/aufteil|verteil|gerecht|gleich|fair/],['Ortiqcha yuk bitta shaxsda qolmasligi',/belast|einzel|niemand|wenige|uberforder|alle|jeder/]],
+[['Yoshlar uchun aniq jalb qilish usuli',/flexib|projekt|digital|sozial|online|event|veranstalt|workshop|sport|kostenlos|schule/],['Yoshlar g‘oyalari / ishtirok imkoniyati',/idee|mitbestimm|teilhab|beteilig|mitwirk|mitarbeit|interess|jugend|mitglied/]]
+],
+[
+[['A’zolik — mansublik',/zugehor|mitglied|beitritt|angehor|verein/],['Mitbestimmung — qarorga ta’sir',/entscheidung|einfluss|beeinfluss|stimme|abstimm|mitentscheid/]],
+[['Texnik vosita / bilim yetishmasligi',/zugang|kenntnis|internet|technik|digital|computer|gerat|smartphone/],['Ayrim a’zolarning chetda qolishi',/ausschliess|ausgeschloss|benachteilig|nicht.*teilnehm|fehl.*teilhab/]],
+[['wenn / falls ergash gap',/\b(wenn|falls)\b/],['konstruktiv ausgetragen werden shakli',/konstruktiv.*ausgetragen\s+werden/]],
+[['Axborot / asoslar ochiq',/zugang|offen|information|grundlag|protokoll|veroffentlich/],['Natija yoki sabablar tushunarli',/nachvollzieh|begrund|ergebnis|erklar|transparenz/]],
+[['Shaxsiy pozitsiya yoki teng ovoz / ta’sir',/ich|meines|grundsatz|gleich|stimme|mitglied|einfluss/],['Dalil yoki qarshi fikr',/weil|denn|aber|jedoch|allerdings|fach|sinnvoll|fair|gerecht/]]
+],
+[
+[['Faollik — bandlik / bajarilgan harakat',/beschaftig|aktivitat|tatig|viel.*tun|bewegung/],['Samaradorlik — natija / sifat / muhim vazifa',/produktiv|relevan|qualitat|ergebnis|ziel|effizien|erfolg|wirklich.*erledig/]],
+[['Keraksiz bildirishnomalarni o‘chirish',/deaktiv|ausschalt|abschalt|stumm|benachrichtig.*(aus|vermeid|reduzier)/],['Xabarlar uchun belgilangan vaqt',/fest.*zeit|zeitfenster|bestimm.*zeit|nachricht.*zeit|einricht/]],
+[['„obwohl“ bog‘lovchisi',/\bobwohl\b/],['Media / raqamli xizmat mavzusi',/digit|medien|handy|online|internet|nachricht|benachrichtig|app|smartphone/],['Zidlikni ifodalovchi ikki gap bo‘lagi',/obwohl[^,]+,\s*\w+|,\s*obwohl\s+\w+/]],
+[['Foydalanuvchining roli',/nutzer|nutzende|nutzerin|individu|mensch|verbrauch/],['Xizmat beruvchilar / dizayn',/anbieter|unternehm|gestalt|anwendung|entwickl|plattform/]],
+[['Shaxsiy reja',/\bich\b|mein|mir/],['Belgilangan vaqt / chegaralar',/zweimal|einmal|tag|zeit|wahrend|pause|stunde|nur|deaktiv|ausschalt/],['Media yoki telefon bilan bog‘liq faoliyat',/nachricht|anruf|handy|medien|online|internet|app/]]
+],
+[
+[['Xabar qayta yuborilishi',/weiterleit|weitergeb|verbreit|teil|veroffentlich|kopier/],['Boshqa/keng auditoriyaga chiqishi',/publikum|gruppe|andere|gross|offentlich|fremd|unbekannt|mehr.*mensch/]],
+[['Rozilik bermaslikning oqibati',/ohne.*zustimm|ohne.*einwillig|wenn.*nicht|zwang|keine.*wahl|alternative/],['Muhim xizmatga kira olmaslik',/zugang|dienst|ausgeschloss|nicht.*nutz|ausschliess/]],
+[['„wenn“ shartli gap',/\bwenn\b/],['Ishonchni ta’minlaydigan shart (shaffoflik/ma’lumot nazorati)',/transparen|daten|kontroll|offen|vertrau|sicher|ehrlich/]],
+[['Ahamiyat ortishi',/wichtiger|zunehm|mehr.*bedeut|bedeut.*zun|mehr.*aufmerksam|relevan|an.*wichtigkeit/]],
+[['Surat ulashish haqidagi pozitsiya yoki rozilik',/foto|bild|zustimm|einverstand|erlaub|recht|privat/],['Dalil: nazorat / maxfiylik / oqibat',/weil|denn|da\b|kontroll|datenschutz|privat|verbreit|risik|folge/]]
+],
+[
+[['Shaxsiy makon / dam / xavfsizlik',/ruckzug|privat|ruhe|sicher|schutz|erhol/],['Mansublik / ehtiyoj / aloqalar',/zugehor|bedurf|gemeinschaft|kontakt|identitat|personlich|familie/]],
+[['Arzon joyda uy maydoni kichik yoki uy yetishmaydi',/bezahlbar|gunstig|preiswert|miete|wohnraum/],['Keng uy narxi yuqori / ziddiyat',/teuer|gross|preis|wenig.*platz|klein|knapp|wohnflach/]],
+[['„während“ bog‘lovchisi',/\bwahrend\b/],['Ruhe va markazda yashash taqqoslangan',/ruhe.*zentral|zentral.*ruhe/],['„während ich Ruhe bevorzuge“ ergash gap tartibi',/wahrend\s+ich\s+ruhe\s+bevorzuge/]],
+[['Partizip-II aniqlovchi: „gemeinschaftlich genutzte Räume“',/gemeinschaftlich\s+genutzte\s+raume/]],
+[['Shaxsiy uy turi yoki sharoit',/wohnung|haus|wohnen|raum|zimmer|wohnmodell/],['Joylashuv, qulaylik, shaxsiy yoki umumiy makon',/garten|gemeinschaft|privat|ruhig|zentral|verkehr|gross|klein|licht|platz/]]
+],
+[
+[['Yaqinlikning o‘zi yetmasligi / anonimlik',/nahe|anonym|raumlich|allein|isolier|unbekannt/],['Birga faoliyat yoki uchrashuv yetishmasligi',/begegn|kontakt|aktivit|gelegen|gemeinsam|kennen|fehl/]],
+[['Shovqin / tinchlik',/larm|laut|ruhe|musik|nacht/],['Boshqa nizo: tozalik / umumiy joy / maxfiylik',/sauber|mull|raum|nutz|privat|park|hund|haustier/]],
+[['„wenn“ bog‘lovchisi',/\bwenn\b/],['Shikoyatni xolis yoki erta bildirish',/beschwerd.*angesprochen|beschwerd.*sachlich|beschwerd.*fruh/],['Ergash gapda „werden“ oxirida',/wenn[^,]*werden\s*,/]],
+[['Yashash binosi uchun muayyan faoliyat',/cafe|treffen|garten|projekt|fest|tausch|spiel|essen|reinig|gemeinschaft|abend|kochen/],['Oson qatnashish / ixtiyoriylik / muntazamlik',/ohne anmeldung|alle|freiwill|kostenlos|monat|woche|regelmass|offen|niedrigschwellig/]],
+[['Xushmuomala murojaat',/konnten sie|bitte|wurden sie|ich ware|dankbar|entschuldig|wurde mich freuen/],['Tungi shovqin / tovushni pasaytirish',/larm|laut|lautstarke|abend|nacht|ruhe|schlaf/]]
+],
+[
+[['Hamkorlikdagi rivojlanish',/gemeinsam|gemeinschaft|zusammenarbeit|team|mehrere|kollektiv|forsch/],['Avvalgi g‘oyalar / yillar davomidagi rivoj',/fruher|idee|aufbau|entwicklung|versuch|jahr|verbesser/]],
+[['Ishonchlilik / mustahkamlik',/zuverlass|sicher|robust|funktionier/],['Tushunarlilik / foydalanish qulayligi',/verstand|einfach|benutzer|leicht|praktisch|bedien/],['Hamyonboplik / foydalanish imkoniyati',/erschwinglich|bezahlbar|gunstig|preiswert|zugang/]],
+[['Aktiv ega va fe’l: „Man schreibt … zu“',/\bman\s+schreibt\b.*\bzu\b|\b\w+\s+schreib\w*\b.*\bzu\b/],['Neuerungen va Erfinder mazmuni',/neuerung.*erfinder|erfinder.*neuerung/],['Passiv yordamchi fe’li ishlatilmagan',/^(?!.*\bwerden\b)/]],
+[['Birovga foyda/afzallik keltirish',/profitier|vorteil|nutzen|hilf|gut.*fur|zugute|forder/]],
+[['Texnik yechim / mahsulot misoli',/flasche|technik|gerat|maschine|smartphone|computer|app|fahrrad|lampe|energie|auto|losung|werkzeug/],['Baholash: foyda, xarajat, cheklov yoki shart',/spar|nutzen|vorteil|nachteil|kost|jedoch|weil|ressourc|sicher|halt|abhang/]]
+],
+[
+[['Ekologik maqsad',/okolog|umwelt|ressourc|nachhalt/],['Ijtimoiy birdamlik',/sozial|zusammenhalt|gemeinschaft/],['Iqtisodiy hayotiylik',/wirtschaft|tragfahig|finanz|okonom/]],
+[['Asbob-uskunani saqlash yoki ta’mirlash',/wart|repar|pfleg|gerat.*kontroll/],['Xarajatlar va mas’uliyat',/kost|zustandig|verantwort|regel|verteil/]],
+[['„dadurch“ bog‘lovchisi',/\bdadurch\b/],['Asbob bo‘lishish, kam xarid',/teil.*werkzeug.*weniger.*gerat|werkzeug.*teil.*weniger.*gerat/],['„dadurch kaufen sie“ V2 tartibi',/dadurch\s+kaufen\s+(sie|die bewohner)/]],
+[['Hududlar sharoitlari har xil',/region|unterschied|lokal|ort|gegend|verschieden/],['Resurs, ijtimoiy yoki iqtisodiy shartlar',/ressourc|sozial|wirtschaft|struktur|beding|klima|bedarf|kultur/]],
+[['Aniq jamoaviy tashabbus',/leih|tausch|garten|projekt|station|recycling|gemeinschaft|werkzeug|initiative|solar/],['Amalga oshirish yoki mas’uliyat sharti',/zustandig|wart|kosten|regel|plan|organis|klar|teilnehm|mussen|finanz/]]
+]
+];
+function normalizeDe(v){return String(v||'').toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/[^a-z0-9,.;!?\-\s]/g,' ').replace(/\s+/g,' ').trim();}
+const comparable=v=>normalizeDe(v).replace(/[^a-z0-9]+/g,' ').trim();
+const tokens=v=>normalizeDe(v).match(/[a-z]+/g)||[];
+const functionWords=new Set('ich du er sie es wir ihr man mein meine mir mich ein eine einer einen einem einem der die das den dem des und oder aber weil denn wenn obwohl wahrend jedoch daher dass so zu im in am an aus auf mit ohne fur von bei nach vor ist sind war waren sein hat haben kann konnen muss mussen soll sollten wird werden wurde wurden nicht kein keine auch mehr weniger als durch zum zur um sich sehr noch nur immer damit dadurch deshalb'.split(' '));
+const isTransform=(i,k)=>k===2||((i===2||i===8)&&k===3);
+function languageNotes(value,phrase){
+  const notes=[], norm=normalizeDe(value), words=tokens(value);
+  if(!phrase&&value.trim()&&!/^[A-ZÄÖÜ]/.test(value.trim()))notes.push('Gapni bosh harf bilan boshlang.');
+  if(!phrase&&words.length>5&&!/[.!?]$/.test(value.trim()))notes.push('Gap oxirida tinish belgisi kerak.');
+  if(/\b(deshalb|dadurch|dennoch|folglich|somit|daher|trotzdem|andernfalls)\s+(ich|du|er|sie|wir|ihr|man)\s+(habe[n]?|hat|bin|sind|ist|kann|konnen|muss|mussen|gehe[n]?|mache[n]?|plane[n]?|kaufen|arbeitet)\b/.test(norm))notes.push('Bog‘lovchi ravish gap boshida kelsa, tuslangan fe’l undan keyin: „Deshalb gehe ich …“.');
+  if(/\b(weil|obwohl|dass|wenn|falls|sodass)\s+(ich|du|er|sie|wir|ihr|man|es)\s+(bin|bist|ist|sind|habe|hat|haben|kann|konnen|muss|mussen|werde|werden)\s+\w+/.test(norm))notes.push('Ergash gapda tuslangan fe’l odatda oxirida bo‘ladi: „weil ich Zeit habe“.');
+  if(/\b(geverstanden|geerklart|gebezahlt|gestudiert|geanrufen)\b/.test(norm))notes.push('Partizip II shaklini tekshiring: verstanden, erklärt, bezahlt, studiert, angerufen.');
+  return notes;
+}
+function evaluateAnswer(i,k,value){
+  const l=lessons[i], model=l.ex[k][2], norm=normalizeDe(value), ws=tokens(value), exact=comparable(value)===comparable(model);
+  const criteria=(rubric[i][k]).map(([label,re])=>({label,met:exact||re.test(norm)}));
+  const realWords=ws.filter(w=>functionWords.has(w)).length;
+  const seen=criteria.filter(c=>c.met).length;
+  const short=ws.length<2||(!exact&&ws.length<4&&seen===0);
+  const substantive=criteria.filter((c,j)=>c.met&&!String(rubric[i][k][j][1]).startsWith('/^(?!')).length;
+  const gibberish=short||(!exact&&substantive===0&&realWords===0)||/(.)\1{6,}/.test(norm);
+  return {exact,criteria,seen,gibberish,notes:languageNotes(value,i===8&&k===3),model,transform:isTransform(i,k)};
+}
+function exerciseFeedback(i,k,value){
+  if(!value.trim())return '<p class="m">Avval nemis tilida javob yozing.</p>';
+  const r=evaluateAnswer(i,k,value);
+  const title=r.exact?'✓ Namunaviy javobga mos':r.gibberish?'Javobni qayta yozing':r.seen===r.criteria.length?'✓ Barcha mezonlar aniqlandi':r.seen?'Qisman mos — fikrni to‘ldiring':'Mezonlar hozircha aniqlanmadi';
+  let html='<h4>'+e(title)+'</h4>'+ (r.gibberish?'<p>Tushunarli nemischa javob yetarli emas. Savolga mos so‘zlar va to‘liq gap yozing.</p>':'<p>Topilgan mezonlar: <b>'+r.seen+'/'+r.criteria.length+'</b></p>')+
+    '<ul>'+r.criteria.map(c=>'<li class="'+(c.met?'c1k-met':'c1k-unmet')+'">'+(c.met?'✓ ':'○ ')+e(c.label)+'</li>').join('')+'</ul>';
+  if(r.notes.length)html+='<h4>Grammatika va imlo bo‘yicha eslatmalar</h4><ul>'+r.notes.map(n=>'<li>'+e(n)+'</li>').join('')+'</ul>';
+  html+='<h4>Namunaviy javob bilan taqqoslang</h4>'+dp(r.model)+'<p class="m">'+(r.transform?'Gap tuzilishidagi belgilarga e’tibor bering.':'Boshqacha, asosli javob ham to‘g‘ri bo‘lishi mumkin.')+' Bu avtomatik, mahalliy mezon tekshiruvi — to‘liq AI grammatik yoki mazmuniy baholash emas.</p>';
+  return html;
+}
+function bindExerciseCheck(btnId,inputId,outId,i,k){
+  bind(btnId,()=>{const out=document.getElementById(outId),val=document.getElementById(inputId).value;out.innerHTML=exerciseFeedback(i,k,val);out.hidden=false;});
+}
+function essayFeedback(i,value){
+  if(!value.trim())return '<p>Avval insho yozing.</p>';
+  const ws=tokens(value),n=ws.length,norm=normalizeDe(value);
+  const connectors=['weil','obwohl','dennoch','deshalb','daher','folglich','zudem','ausserdem','einerseits','andererseits','allerdings','jedoch','wahrend','indem','damit','folglich','somit','zusammenfassend','abschliessend','infolgedessen','daruber hinaus','meines erachtens','meiner ansicht nach'];
+  const used=[...new Set(connectors)].filter(s=>new RegExp('\\b'+s+'\\b').test(norm));
+  const sentenceCount=(value.match(/[.!?](?:\s|$)/g)||[]).length;
+  const checks=[['100–150 so‘zli hajm',n>=100&&n<=150],['Kamida 3 xil bog‘lovchi / matn iborasi',used.length>=3],['Kirish / o‘z pozitsiyangiz',/meines erachtens|meiner ansicht|aus meiner sicht|ich (denke|finde|halte|bin|wurde)|meiner meinung|grundsatzlich/.test(norm)],['Sabab yoki dalil',/weil|denn|beispiel|daher|grund|deshalb|infolgedessen/.test(norm)],['Qarshi fikr / nuans',/aber|jedoch|allerdings|dennoch|andererseits|obwohl/.test(norm)],['Xulosa',/zusammenfassend|abschliessend|letztendlich|insgesamt|fazit|schluss|daraus folgt/.test(norm)],['Bir nechta tugallangan gap',sentenceCount>=4]];
+  const notes=languageNotes(value,false);
+  const german=ws.filter(w=>functionWords.has(w)).length;
+  let html='<h4>'+((n<5||german===0)?'Nemischa insho yetarli emas':'Insho tahlili')+'</h4><p>'+n+' so‘z · '+used.length+' xil bog‘lovchi · '+sentenceCount+' tugallangan gap</p><ul>'+checks.map(([l,m])=>'<li class="'+(m?'c1k-met':'c1k-unmet')+'">'+(m?'✓ ':'○ ')+e(l)+'</li>').join('')+'</ul>';
+  if(used.length)html+='<p><b>Bog‘lovchilar:</b> '+e(used.join(', '))+'</p>';
+  if(notes.length)html+='<h4>Til bo‘yicha eslatma</h4><ul>'+notes.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>';
+  return html+'<p class="m">Tuzilish, hajm va ayrim til belgilarini mahalliy tekshirish. To‘liq C1 daraja bahosi yoki AI tahlili emas. Mazmunni namunaviy insho bilan solishtiring.</p>';
+}
+
 const $q=s=>document.querySelector(s);
 const e=s=>esc(s);
 const de=s=>'<span lang="de" translate="no">'+e(s)+'</span>';
@@ -482,21 +632,55 @@ function save(mut){const s=progress();mut(s);store.set(statsKey(),s);return s;}
 function bind(id,fn){const x=document.getElementById(id);if(x)x.onclick=fn;}
 function setup(back,title,html){
   exStop();if(typeof VK!=='undefined')VK='lesson';
-  const view=$q('#view');view.innerHTML='<button type="button" class="back" id="c1k-back">‹ Orqaga</button><div class="c1k"><h2>'+title+'</h2>'+html+'</div>';
+  const view=$q('#view');view.innerHTML='<button type="button" class="back" id="c1k-back">‹ Orqaga</button><div class="c1k"><h2>'+title+'</h2><p class="m c1k-audio-status" id="c1k-audio-status" role="status" aria-live="polite" hidden></p>'+html+'</div>';
   bind('c1k-back',back);
   if(!document.getElementById('c1k-style')){
-    const style=document.createElement('style');style.id='c1k-style';style.textContent='.c1k [hidden]{display:none!important}.c1k .c1k-details{margin:12px 0}.c1k summary{cursor:pointer;font-weight:700;padding:5px 0}.c1k details[open] summary{margin-bottom:12px}.c1k p{line-height:1.65;overflow-wrap:anywhere}.c1k textarea{box-sizing:border-box;width:100%;min-height:90px;resize:vertical;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:12px;padding:12px}.c1k .c1k-ex{margin:14px 0}.c1k .c1k-ex h3{margin-top:0}.c1k .c1k-word{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0}.c1k .c1k-word div{min-width:0;overflow-wrap:anywhere}.c1k .c1k-word span{display:block}.c1k progress{width:100%;height:12px}.c1k .c1k-actions{display:flex;gap:8px;flex-wrap:wrap}.c1k .c1k-actions button{flex:1;min-width:110px}.c1k .c1k-correct{outline:2px solid #20a66b}.c1k .c1k-wrong{outline:2px solid #dc5050}.c1k .c1k-flash{width:100%;color:inherit;text-align:center;min-height:144px;display:grid;place-items:center;font-size:1.3rem}.c1k .c1k-draft-status{font-size:.85rem;opacity:.8}.c1k .c1k-speaker{flex-shrink:0}';
+    const style=document.createElement('style');style.id='c1k-style';style.textContent='.c1k [hidden]{display:none!important}\n.c1k .c1k-details{margin:10px 0}.c1k summary{cursor:pointer;font-weight:700;padding:5px 0}.c1k details[open] summary{margin-bottom:12px}\n.c1k p{line-height:1.65;overflow-wrap:anywhere}.c1k textarea{box-sizing:border-box;width:100%;min-height:104px;resize:vertical;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:12px;padding:12px}\n.c1k .c1k-ex{margin:14px 0}.c1k .c1k-ex h3{margin-top:0}.c1k progress{width:100%;height:10px}.c1k .c1k-actions{display:flex;gap:8px;flex-wrap:wrap}.c1k .c1k-actions button{flex:1;min-width:110px}\n.c1k .c1k-correct{outline:2px solid #20a66b}.c1k .c1k-wrong{outline:2px solid #dc5050}\n.c1k .c1k-flash{width:100%;color:inherit;text-align:center;min-height:144px;display:grid;place-items:center;font-size:1.3rem}.c1k .c1k-draft-status{font-size:.85rem;opacity:.8}\n.c1k .c1k-word{display:grid!important;grid-template-columns:minmax(0,1fr) 46px;gap:12px;align-items:center;margin:9px 0;padding:13px 15px}\n.c1k .c1k-word>div{min-width:0;max-width:100%;overflow-wrap:break-word;word-break:normal}\n.c1k .c1k-word .c1k-term{display:block;font-size:1.1rem;line-height:1.45;font-weight:750;overflow-wrap:break-word;word-break:normal}\n.c1k .c1k-word .c1k-meaning{display:block;font-size:1rem;line-height:1.45;margin-top:4px}\n.c1k .c1k-word .c1k-pron{display:block;font-size:.83rem;line-height:1.4;margin-top:5px;opacity:.8}\n.c1k .c1k-word .c1k-speaker{box-sizing:border-box!important;display:inline-grid!important;place-items:center;width:46px!important;min-width:46px!important;max-width:46px!important;height:46px!important;min-height:46px!important;flex:none!important;margin:0!important;padding:0!important;border-radius:13px;font-size:20px;line-height:1;justify-self:end;align-self:center}\n.c1k button[aria-pressed="true"]{outline:2px solid var(--ac,#9a8eff);outline-offset:2px}.c1k input[type=search]{box-sizing:border-box;width:100%;min-height:48px;font-size:1rem;padding:10px 13px;margin:8px 0 12px;border-radius:12px}\n.c1k .c1k-feedback{border:1px solid var(--ac,#8d7ee8);margin:12px 0;padding:14px;border-radius:14px;overflow-wrap:break-word}\n.c1k .c1k-feedback h4{margin:8px 0}.c1k .c1k-feedback ul{padding-inline-start:20px}.c1k .c1k-feedback li{margin:6px 0;line-height:1.5}.c1k .c1k-met{font-weight:650}.c1k .c1k-unmet{opacity:.85}\n.c1k .c1k-audio-status{font-size:.86rem;margin:6px 0;line-height:1.4}.c1k .c1k-known-mark{font-size:.78rem;opacity:.75;display:block;margin-top:4px}\n@media(max-width:340px){.c1k .c1k-word{grid-template-columns:minmax(0,1fr) 42px;gap:8px;padding:11px}.c1k .c1k-word .c1k-speaker{width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important}}\n';
     document.head.appendChild(style);
   }
   window.scrollTo(0,0);
 }
-function listen(text){speak(text,false,true);}
+let currentAudio=null, audioGeneration=0, userAudioButton=null;
+function audioStatus(message){
+  const el=$q('#c1k-audio-status');
+  if(el){el.textContent=message||'';el.hidden=!message;}
+}
+function stopClip(){
+  audioGeneration++;
+  const old=currentAudio;currentAudio=null;
+  if(old){old.onended=old.onerror=old.onplaying=null;old.pause();old.removeAttribute('src');try{old.load();}catch(e){}}
+  if(userAudioButton){userAudioButton.removeAttribute('aria-pressed');userAudioButton.removeAttribute('title');userAudioButton=null;}
+  audioStatus('');
+}
+window.c1KapitelStopAudio=stopClip;
+function listen(text,button){
+  if(button&&button===userAudioButton&&currentAudio){stopClip();return;}
+  stopPronunciation();stopClip();
+  const id=audioIds.get(String(text).trim());
+  if(!id||typeof Audio!=='function'){speak(text,false,true);audioStatus('Qurilma ovozi ishlatilmoqda.');return;}
+  const generation=audioGeneration;
+  const a=new Audio();currentAudio=a;userAudioButton=button||null;
+  if(button)button.setAttribute('aria-pressed','true');
+  a.preload='auto';
+  audioStatus('🔊 Nemischa audio yuklanmoqda…');
+  if(button){button.title='Tinglanmoqda yoki yuklanmoqda — to‘xtatish uchun yana bosing';}
+  const fail=()=>{
+    if(currentAudio!==a||generation!==audioGeneration)return;
+    stopClip();speak(text,false,true);audioStatus('Audio ochilmadi. Internetni tekshiring va yana bosing. Qurilma ovozi bilan urinilmoqda.');
+  };
+  a.onplaying=()=>{if(currentAudio===a)audioStatus('🔊 Nemischa audio ijro etilmoqda.');};
+  a.onended=()=>{if(currentAudio===a)stopClip();};
+  a.onerror=fail;
+  a.src=new URL('./course/audio/c1-kapitel1/'+id+'.mp3',document.baseURI).href;
+  try{const playback=a.play();if(playback&&playback.catch)playback.catch(fail);}catch(err){fail();}
+}
+
 function draft(id,key){
   const el=document.getElementById(id);if(!el)return;
   el.value=progress().drafts[key]||'';
   el.addEventListener('input',()=>save(s=>{s.drafts[key]=el.value;}));
 }
-function audioButton(id,target){bind(id,()=>listen(target));}
+function audioButton(id,target){bind(id,()=>listen(target,document.getElementById(id)));}
 function knownCount(i){const k=progress().known;return i===undefined?allWords.filter(w=>k[w[0]]).length:lessons[i].words.filter(w=>k[w[0]]).length;}
 function courseHome(){
   const s=progress(),done=lessons.filter((_,i)=>s.lessons[i]).length,gr=grammar.filter((_,i)=>s.grammar[i]).length,es=essays.filter((_,i)=>s.essays[i]).length;
@@ -536,25 +720,37 @@ function read(i){
 }
 function listening(i){
   const l=lessons[i];
-  setup(()=>lessonMenu(i),'Hören · '+de(l.title),'<p class="m">Matnni ovoz orqali tinglang. Keyin savollarga javob bering. Audio qurilmadagi nemischa ovoz (TTS) orqali o‘qiladi.</p>'+
+  setup(()=>lessonMenu(i),'Hören · '+de(l.title),'<p class="m">Matnni ovoz orqali tinglang. Keyin savollarga javob bering. Matn tayyor nemischa MP3 orqali tinglanadi. Birinchi tinglashda internet kerak; yuklangan audio keshdan qayta ochiladi.</p>'+
     btn('c1k-play','🔊 Tinglash',false)+btn('c1k-stop','■ To‘xtatish')+
-    l.ex.slice(0,2).map((x,k)=>'<section class="card"><h3>Hörfrage '+(k+1)+'</h3>'+dp(x[0])+p(x[1])+'<textarea id="c1k-h-'+k+'" aria-label="Javob '+(k+1)+'" placeholder="Nemischa javob…"></textarea>'+details('Namunaviy javob',dp(x[2]))+'</section>').join('')+
+    l.ex.slice(0,2).map((x,k)=>'<section class="card"><h3>Hörfrage '+(k+1)+'</h3>'+dp(x[0])+p(x[1])+'<textarea id="c1k-h-'+k+'" aria-label="Javob '+(k+1)+'" placeholder="Nemischa javob…"></textarea>'+btn('c1k-h-check-'+k,'Javobni tekshirish',false)+'<div id="c1k-h-feedback-'+k+'" class="c1k-feedback" aria-live="polite" hidden></div>'+details('Namunaviy javob',dp(x[2]))+'</section>').join('')+
     details('Tinglash matnini ko‘rish',dp(l.text))+details('Tarjima',p(l.translation)));
   audioButton('c1k-play',l.text);bind('c1k-stop',stopPronunciation);
-  l.ex.slice(0,2).forEach((x,k)=>draft('c1k-h-'+k,'h'+i+'-'+k));
+  l.ex.slice(0,2).forEach((x,k)=>{draft('c1k-h-'+k,'h'+i+'-'+k);bindExerciseCheck('c1k-h-check-'+k,'c1k-h-'+k,'c1k-h-feedback-'+k,i,k);});
+}
+function exerciseWords(i,k){
+  const l=lessons[i],text=normalizeDe(l.ex[k][0]+' '+l.ex[k][2]);
+  const ranked=l.words.map((word,index)=>{
+    const key=normalizeDe(word[0]).replace(/^(der|die|das|sich) /,'');
+    const parts=key.split(/\s+/).filter(x=>x.length>3);
+    const score=parts.reduce((sum,t)=>sum+(text.includes(t)?5:text.includes(t.slice(0,Math.max(4,t.length-2)))?2:0),0);
+    return {word,index,score};
+  }).sort((a,b)=>b.score-a.score||a.index-b.index);
+  const relevant=ranked.filter(x=>x.score>0);
+  return relevant.length?relevant.slice(0,5).map(x=>x.word):l.words.slice(0,4);
 }
 function exercises(i){
   const l=lessons[i];
-  const html='<p class="m">Avval o‘zingiz javob yozing. So‘ng namunaviy javobni ochib, solishtiring. Ochiq javoblar avtomatik baholanmaydi.</p>'+
+  const html='<p class="m">Avval nemischa javob yozing va tekshiring. Har savolning o‘z mezonlari, grammatik eslatmalar va namunaviy javobi mavjud. Mahalliy tekshiruv to‘liq AI baholash emas.</p>'+
     l.ex.map((x,k)=>{
-      const words=l.words.slice(Math.floor(k*18/5),Math.floor((k+1)*18/5));
+      const words=exerciseWords(i,k);
       return '<section class="card c1k-ex"><h3>Übung '+(k+1)+'</h3>'+dp(x[0])+p(x[1])+
         '<textarea id="c1k-x-'+k+'" aria-label="Mashq '+(k+1)+' javobi" placeholder="Javobingizni nemischa yozing…"></textarea><p class="m c1k-draft-status">Javob yozilishi bilan shu qurilmada saqlanadi.</p>'+
-        details('Mashq uchun foydali lug‘at',words.map(w=>'<p>'+de(w[0])+' — '+e(w[1])+'</p>').join(''))+
+        btn('c1k-x-check-'+k,'Javobni tekshirish',false)+'<div id="c1k-x-feedback-'+k+'" class="c1k-feedback" aria-live="polite" hidden></div>'+
+        details('Mashq uchun foydali lug‘at',words.map((w,j)=>'<div class="card c1k-word"><div><b class="c1k-term">'+de(w[0])+'</b><span class="c1k-meaning">'+e(w[1])+'</span><span class="m c1k-pron">['+e(w[2])+']</span></div><button type="button" class="btn alt c1k-speaker" id="c1k-x-w-'+k+'-'+j+'" aria-label="Talaffuz">🔊</button></div>').join(''))+
         details('Namunaviy javobni ko‘rish',dp(x[2])+btn('c1k-x-a-'+k,'🔊 Javobni tinglash'))+'</section>';
     }).join('')+btn('c1k-more','Lug‘atga o‘tish',false);
   setup(()=>lessonMenu(i),de(l.title)+' · Mashqlar',html);
-  l.ex.forEach((x,k)=>{draft('c1k-x-'+k,'x'+i+'-'+k);audioButton('c1k-x-a-'+k,x[2]);});
+  l.ex.forEach((x,k)=>{draft('c1k-x-'+k,'x'+i+'-'+k);audioButton('c1k-x-a-'+k,x[2]);bindExerciseCheck('c1k-x-check-'+k,'c1k-x-'+k,'c1k-x-feedback-'+k,i,k);exerciseWords(i,k).forEach((w,j)=>audioButton('c1k-x-w-'+k+'-'+j,w[0]));});
   bind('c1k-more',()=>wordMenu(i));
 }
 function listFor(i){return i===null?allWords:lessons[i].words;}
@@ -565,9 +761,9 @@ function wordMenu(i){
   bind('c1k-list',()=>wordList(i));bind('c1k-flash',()=>flash(i,0,false));bind('c1k-test',()=>quiz(vocabQuestions(shuffle(words).slice(0,30)),()=>wordMenu(i),'Lug‘at testi'));
 }
 function wordList(i){
-  const words=listFor(i);
-  setup(()=>wordMenu(i),'So‘zlar ro‘yxati','<p class="m">O‘zbekcha talaffuz taxminiy; to‘g‘ri nemischa talaffuz uchun ovozdan foydalaning. Tayyor audio bo‘lmasa qurilma ovozi ishlatiladi.</p><input id="c1k-search" type="search" placeholder="Nemischa / o‘zbekcha qidirish" aria-label="So‘z qidirish">'+
-    words.map((w,k)=>'<div class="card c1k-word" data-w="'+k+'"><div><b>'+de(w[0])+'</b><span class="m">['+e(w[2])+']</span><span>'+e(w[1])+'</span></div><button type="button" class="btn alt c1k-speaker" id="c1k-w-'+k+'" aria-label="Nemischa talaffuz">🔊</button></div>').join(''));
+  const words=listFor(i),known=progress().known;
+  setup(()=>wordMenu(i),'So‘zlar ro‘yxati','<p class="m">Nemischa so‘z, o‘zbekcha ma’no va taxminiy o‘qilishi. Ovoz tugmasi tayyor nemischa audioni ijro etadi.</p><input id="c1k-search" type="search" placeholder="Nemischa / o‘zbekcha qidirish" aria-label="So‘z qidirish">'+
+    words.map((w,k)=>'<div class="card c1k-word" data-w="'+k+'"><div><b class="c1k-term">'+de(w[0])+'</b><span class="c1k-meaning">'+e(w[1])+'</span><span class="m c1k-pron">['+e(w[2])+']</span>'+(known[w[0]]?'<span class="c1k-known-mark">✓ Yodlangan</span>':'')+'</div><button type="button" class="btn alt c1k-speaker" id="c1k-w-'+k+'" aria-label="'+e(w[0])+' talaffuzi">🔊</button></div>').join(''));
   words.forEach((w,k)=>audioButton('c1k-w-'+k,w[0]));
   $q('#c1k-search').oninput=function(){const term=this.value.toLowerCase().trim();document.querySelectorAll('.c1k-word').forEach(el=>el.hidden=!words[+el.dataset.w].join(' ').toLowerCase().includes(term));};
 }
@@ -606,13 +802,13 @@ function essayHome(){
 }
 function essayPage(i){
   const a=essays[i],s=progress();
-  setup(essayHome,de(a[1]),'<div class="card">'+dp(a[2])+'<p>Reja: mavzuga kirish → tezis → dalil va misol → qarshi fikr → xulosa. Kamida 3 xil bog‘lovchidan foydalaning.</p><textarea id="c1k-essay" style="min-height:200px" placeholder="Inshongizni yozing…" aria-label="Insho"></textarea><p class="m" id="c1k-count"></p></div>'+
+  setup(essayHome,de(a[1]),'<div class="card">'+dp(a[2])+'<p>Reja: mavzuga kirish → tezis → dalil va misol → qarshi fikr → xulosa. Kamida 3 xil bog‘lovchidan foydalaning.</p><textarea id="c1k-essay" style="min-height:200px" placeholder="Inshongizni yozing…" aria-label="Insho"></textarea><p class="m" id="c1k-count"></p></div>'+btn('c1k-essay-check','Inshoni tahlil qilish',false)+'<section id="c1k-essay-feedback" class="c1k-feedback" role="status" aria-live="polite" hidden></section>'+
     details('Namunaviy insho',dp(a[3])+btn('c1k-essay-a','🔊 Namunani tinglash'))+
     details('Baholash mezonlari','<p>Mavzu to‘liq yoritilganmi? Dalillar aniqmi? Bog‘lovchilar va gap tartibi to‘g‘rimi? So‘zlar xilma-xilmi? Xulosa tezisga mosmi?</p>')+
     '<section class="card"><h3>Sprechen · Og‘zaki mashq</h3><p>2–3 daqiqa nemis tilida gapiring. Inshoni o‘qib bermang: tezis, ikki dalil, qarshi fikr va xulosani og‘zaki ayting.</p>'+details('Nutq uchun iboralar',phrases.map(r=>dp(r[0])+p(r[1])).join(''))+'</section>'+
     btn('c1k-essay-d',s.essays[i]?'✓ Bajarilgan':'Bajarilgan deb belgilash',false));
   draft('c1k-essay','essay'+i);const el=$q('#c1k-essay'),count=()=>{$q('#c1k-count').textContent=(el.value.trim()?el.value.trim().split(/\s+/).length:0)+' so‘z · Avtomatik saqlanadi.';};el.addEventListener('input',count);count();
-  audioButton('c1k-essay-a',a[3]);bind('c1k-essay-d',()=>{save(x=>{x.essays[i]=!x.essays[i]});essayPage(i);});
+  audioButton('c1k-essay-a',a[3]);bind('c1k-essay-check',()=>{const o=$q('#c1k-essay-feedback');o.innerHTML=essayFeedback(i,el.value);o.hidden=false;});bind('c1k-essay-d',()=>{save(x=>{x.essays[i]=!x.essays[i]});essayPage(i);});
 }
 function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function grammarQ(r){return{q:r[0],a:r[1],opts:r.slice(1,5),hint:r[5],lang:'de'};}
@@ -655,4 +851,5 @@ function quiz(qs,back,title,complete,note){
 // Only the C1 home receives this entry. Existing C1 reading/listening and all other levels remain unchanged.
 window.c1Kapitel1Home=courseHome;
 window.C1Kapitel1Content=Object.freeze({lessons,grammar,essays});
+window.C1Kapitel1Review=Object.freeze({evaluateAnswer,essayFeedback,languageNotes});
 })();
