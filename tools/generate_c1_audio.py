@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Generate German MP3 clips from the app's own original texts, no user data."""
-import hashlib, json, os, pathlib, subprocess, tempfile, wave
+import hashlib, json, os, pathlib, subprocess, sys, tempfile, wave
 from piper import PiperVoice
 
 root = pathlib.Path(__file__).resolve().parent.parent
-items = json.loads(subprocess.check_output(['node', str(root/'tools/c1_audio_manifest.cjs')], text=True))
-out = root/'course/audio/c1-kapitel1'
+chapter = int(sys.argv[1]) if len(sys.argv)>1 else 1
+if chapter not in (1,2): raise ValueError('Invalid C1 chapter')
+items = json.loads(subprocess.check_output(['node', str(root/'tools/c1_audio_manifest.cjs'), str(chapter)], text=True))
+out = root/f'course/audio/c1-kapitel{chapter}'
 out.mkdir(parents=True, exist_ok=True)
 manifest_path = out/'manifest.json'
 previous = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}

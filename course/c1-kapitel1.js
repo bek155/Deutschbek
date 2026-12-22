@@ -1,8 +1,11 @@
 /* Deutschbek — independent, original C1 course; topic alignment only. */
 (function(){
 'use strict';
+const stoppers=[];
+function createChapter(config){
+const chapter=config?config.number:1,chapterTitle=config?config.title:'Alltägliches',chapterLabel='Kapitel '+chapter;
 // Vocabulary: German | Uzbek | approximate Uzbek pronunciation. No textbook text is reproduced.
-const lessons = [
+let lessons = [
 {
 group:'Auftakt', title:'Alltag zwischen Routine und Veränderung', uz:'Odat va o‘zgarish orasidagi kundalik hayot',
 text:'Unser Alltag besteht aus Gewohnheiten, die uns Orientierung geben und Entscheidungen erleichtern. Doch gerade das Vertraute kann dazu führen, dass wir Veränderungen kaum noch wahrnehmen. Wer jeden Morgen denselben Weg nimmt, bemerkt möglicherweise erst spät, wie sich die Umgebung wandelt. Ein bewusster Bruch mit der Routine muss nicht spektakulär sein: Schon ein anderer Arbeitsweg oder ein Gespräch mit einem unbekannten Menschen kann den Blickwinkel erweitern. Entscheidend ist, Gewohnheiten nicht grundsätzlich abzulehnen, sondern ihren Nutzen regelmäßig zu hinterfragen. So lässt sich Stabilität mit Offenheit verbinden.',
@@ -319,7 +322,7 @@ ex:[['Welche drei Ziele verbindet das Dorfmodell?','Model qaysi uch maqsadni bir
 }
 );
 
-const grammar = [
+let grammar = [
 {title:'Konnektoren · Bog‘lovchilar', intro:'C1 darajasida bog‘lovchilar fikrlar orasidagi mantiqiy aloqani aniqlashtiradi. Sabab, oqibat, zidlik, shart, maqsad va vaqt munosabatlarini bir-biridan farqlang. Bir xil mazmundagi bog‘lovchilar ham sintaksis va uslub jihatidan farq qilishi mumkin.',
 rules:[
 ['1. Teng bog‘lovchilar (Position 0)','und, aber, oder, denn, sondern: bog‘lovchi gap bo‘lagi hisoblanmaydi. Keyingi bosh gapning tuslangan fe’li ikkinchi bo‘lakda: S + V + … . denn sabab, sondern esa inkor qilingan fikrni tuzatish uchun ishlatiladi.'],
@@ -448,7 +451,7 @@ questions:[
 ]}
 ];
 
-const essays=[
+let essays=[
 ['Auftakt','Sollte man jeden Tag fest planen?','Erörtern Sie Vor- und Nachteile eines festen Tagesplans (ca. 100–150 Wörter).','Ein fester Tagesplan kann Orientierung bieten, insbesondere wenn mehrere Verpflichtungen gleichzeitig zu bewältigen sind. Wer Prioritäten setzt, vermeidet unnötigen Zeitdruck und erkennt frühzeitig, welche Aufgaben verschoben werden können. Allerdings wäre es problematisch, jede Minute im Voraus festzulegen. Unvorhergesehene Ereignisse gehören zum Alltag und lassen sich nicht vollständig kontrollieren. Darüber hinaus kann eine zu strikte Planung die Freude an spontanen Begegnungen beeinträchtigen. Meines Erachtens ist deshalb eine flexible Struktur vorzuziehen: Ich würde die wichtigsten Aufgaben notieren, ausreichend Puffer einplanen und die übrige Zeit bewusst offenlassen. Entscheidend ist nicht, möglichst viele Punkte abzuhaken, sondern die eigenen Ziele zu erreichen, ohne die persönliche Erholung zu vernachlässigen.'],
 ['Zeitgefühl','Beschleunigung und Lebensqualität','Nehmen Sie begründet Stellung zur Aussage: Zeitersparnis macht das Leben besser.','Technischer Fortschritt ermöglicht es, zahlreiche Aufgaben in kürzerer Zeit zu erledigen. Daraus folgt jedoch nicht zwangsläufig eine höhere Lebensqualität. Häufig werden eingesparte Minuten unmittelbar mit weiteren Verpflichtungen gefüllt. Infolgedessen steigt der Druck, ständig erreichbar und produktiv zu sein. Andererseits wäre es unangemessen, technische Möglichkeiten grundsätzlich abzulehnen: Sie können körperliche Belastung verringern und den Zugang zu Informationen erleichtern. Entscheidend ist vielmehr, wie die gewonnene Zeit genutzt wird. Wer bewusst Grenzen setzt und Erholungsphasen schützt, kann von Beschleunigung profitieren. Auch Arbeitgeber sollten dazu beitragen, indem sie klare Regeln für die Erreichbarkeit vereinbaren. Zusammenfassend lässt sich sagen, dass nicht die Geschwindigkeit an sich, sondern der selbstbestimmte Umgang mit Zeit unsere Lebensqualität prägt.'],
 ['Vereine heute','Ehrenamt im Wandel','Schlagen Sie Maßnahmen vor, um jüngere Mitglieder für Vereine zu gewinnen.','Viele Vereine stehen vor der Herausforderung, jüngere Menschen langfristig einzubinden. Ein wesentlicher Grund dafür könnte sein, dass traditionelle Mitgliedschaftsmodelle nicht immer mit Ausbildung, Beruf und Familie vereinbar sind. Statt eine dauerhafte Mitarbeit vorauszusetzen, könnten Vereine zeitlich begrenzte Projekte anbieten. Darüber hinaus wäre es sinnvoll, jüngeren Mitgliedern echte Mitbestimmung zu ermöglichen. Digitale Kommunikationskanäle können zwar die Organisation erleichtern, ersetzen jedoch nicht den persönlichen Austausch. Damit auch weniger technikaffine Menschen beteiligt bleiben, sollten analoge Angebote erhalten werden. Aus meiner Sicht ist es besonders wichtig, dass ehrenamtliche Arbeit Anerkennung findet, ohne zusätzlichen Leistungsdruck zu erzeugen. Ein Verein gewinnt dauerhaft an Attraktivität, wenn seine Mitglieder eigene Ideen verwirklichen und Verantwortung in angemessenem Umfang übernehmen können.'],
@@ -463,8 +466,10 @@ const phrases=[
 ['Meines Erachtens …','Menimcha …'],['Aus meiner Sicht …','Mening nuqtayi nazarimdan …'],['Es lässt sich feststellen, dass …','Shuni aniqlash mumkinki …'],['Daraus ergibt sich, dass …','Bundan kelib chiqadiki …'],['Ein wesentlicher Einwand besteht darin, dass …','Muhim e’tiroz shundan iboratki …'],['Dem ist entgegenzuhalten, dass …','Bunga qarshi shuni aytish mumkinki …'],['Nicht zu unterschätzen ist …','Kam baholab bo‘lmaydigan jihat …'],['Unter der Voraussetzung, dass …','… sharti bilan'],['Abschließend lässt sich sagen, dass …','Xulosa qilib aytganda …'],['Es wäre meines Erachtens sinnvoll, …','Menimcha … oqilona bo‘lar edi.']
 ];
 
-lessons.forEach(l=>{l.words=l.words.split('\n').map(row=>row.split('|'));});
-grammar.forEach(g=>{g.examples=g.examples.split('\n').map(row=>row.split('|'));});
+const chapter1Examples=[["Aus der Gewohnheit ist ein fester Teil meines Alltags geworden.","Die Wegweiser erleichtern die Orientierung in der Stadt.","Mit diesem Verfahren bin ich bereits vertraut.","Viele Menschen nehmen kleine Veränderungen kaum wahr.","Ein Perspektivwechsel erweitert den eigenen Blickwinkel.","Der Umzug bedeutete einen Bruch mit der bisherigen Routine.","Die Entdeckung war keineswegs spektakulär.","Wir sollten unsere Entscheidungen regelmäßig hinterfragen.","Ein geregelter Alltag vermittelt Stabilität.","Offenheit gegenüber Kritik erleichtert das Lernen.","Ich verzichte bewusst auf unnötige Termine.","Der gesellschaftliche Wandel betrifft auch unseren Alltag.","Eine Abweichung vom Zeitplan ist durchaus möglich.","Verlässliche Informationen sind für die Planung unverzichtbar.","Ich nehme teil, sofern ich rechtzeitig Feierabend habe.","Es handelt sich nicht bloß um eine Frage der Zeit.","Wir überprüfen die Ergebnisse regelmäßig.","Neue Erfahrungen können unseren Horizont erweitern."],["Die Entscheidung ist dringend, aber nicht besonders wichtig.","Die Anforderungen an das Team sind gestiegen.","Mehrere Aufgaben konkurrieren um unsere Aufmerksamkeit.","Ich habe lediglich zwei Termine verschoben.","Die Erwartungen der Kundschaft sind hoch.","Berufliche Verpflichtungen lassen sich nicht immer verschieben.","Die Teilnahme setzt eine Anmeldung voraus.","Man muss zwischen Dringlichkeit und Bedeutung unterscheiden.","Wir planen einen zeitlichen Puffer ein.","Unvorhergesehene Ereignisse können den Zeitplan verändern.","Mein Vormittag ist vollständig durchgetaktet.","Ein klarer Plan vermittelt Sicherheit.","Wir haben uns spontan zu einem Spaziergang entschlossen.","Die Frist ist abgelaufen; folglich müssen wir umplanen.","Ich erledige wichtige Aufgaben zuerst.","Die wesentlichen Argumente stehen am Anfang.","Eine lückenlose Dokumentation ist hier erforderlich.","Trotz der Verzögerung bleibt das Team handlungsfähig."],["Das Zeitempfinden hängt von unserer Aufmerksamkeit ab.","Die Ergebnisse lassen sich objektiv überprüfen.","Die Bewertung fällt zwangsläufig subjektiv aus.","Im Laufe der Zeit verändert sich unsere Erinnerung, weshalb der Zeitverlauf eine Rolle spielt.","Das Projekt erwies sich als äußerst anspruchsvoll.","Sie war so vertieft in ihre Arbeit, dass sie die Zeit vergaß.","Bis zur Entscheidung verstrichen mehrere Wochen.","Der Hinweg war lang, der Rückweg hingegen kurz.","Rückblickend würde ich anders entscheiden.","Ein abwechslungsreicher Alltag bleibt oft besser in Erinnerung.","Diese Begegnung ist mir in guter Erinnerung geblieben.","Die Lösung ist scheinbar einfach, birgt jedoch Risiken.","Die beiden Aussagen wirken zunächst widersprüchlich.","Ein Beispiel soll den Unterschied verdeutlichen.","Die Bedeutung eines Ausdrucks erschließt sich aus dem Kontext.","Die Untersuchung umfasst einen Zeitraum von drei Jahren.","Wir haben uns intensiv mit der Frage beschäftigt.","Man sollte nicht jede freie Minute verplanen."],["Unter Zeitdruck passieren häufiger Flüchtigkeitsfehler.","Die Beschleunigung vieler Arbeitsabläufe hat auch Nachteile.","Ein Spaziergang ermöglicht eine bewusste Entschleunigung.","Technischer Fortschritt verändert unsere Arbeitsweise.","Bitte melden Sie die Störung unverzüglich.","Die Beteiligten müssen ihre Aufgaben koordinieren.","Für das Gespräch steht ein kurzes Zeitfenster zur Verfügung.","Diese Errungenschaft erleichtert vielen Menschen den Alltag.","Hohe Geschwindigkeit bedeutet keineswegs hohe Qualität.","Es geht nicht um Eile, sondern vielmehr um Effizienz.","Jeder Mensch hat seinen eigenen Rhythmus.","Die Verfügbarkeit des Dienstes ist eingeschränkt.","Für die Teilnahme ist eine Anmeldung erforderlich.","Permanente Unterbrechungen erschweren konzentriertes Arbeiten.","Ständige Erreichbarkeit kann belastend sein.","Die Verantwortung für diese Entscheidung trägt die Leitung.","Nach der Arbeit brauche ich Zeit zur Erholung.","Langfristig lohnt sich eine sorgfältige Planung."],["Der Verein bietet regelmäßig Veranstaltungen an.","Viele Menschen übernehmen ein Ehrenamt.","Gemeinsame Projekte stärken den sozialen Zusammenhalt.","Die Herkunft eines Menschen sagt wenig über seine Fähigkeiten aus.","Das Treffen kam erst nach mehreren Anläufen zustande.","Engagierte Mitglieder übernehmen zusätzliche Aufgaben.","Sie halfen, ohne eine Gegenleistung zu erwarten.","Jedes Mitglied darf Vorschläge einreichen.","Die Finanzierung stellt eine erhebliche Herausforderung dar.","Der Verein möchte mehr Nachwuchs gewinnen.","Die Aufgaben sollten gerecht verteilt werden.","Zu starre Regeln können die Mitarbeit erschweren.","Hohe Gebühren wirken auf Interessierte abschreckend.","Wir bedanken uns für Ihre aktive Mitarbeit.","Die Verwendung der Beiträge muss transparent sein.","Viele Jugendliche beteiligen sich an dem Projekt.","Barrierefreie Räume ermöglichen gesellschaftliche Teilhabe.","Das Angebot soll dauerhaft bestehen bleiben."],["Die Mitgliedschaft kann online beantragt werden.","Mitbestimmung stärkt das Vertrauen in gemeinsame Entscheidungen.","Die Regelung gilt ausschließlich für neue Mitglieder.","Der Vorstand legt den Jahresbericht vor.","Bei der Abstimmung darf niemand übergangen werden.","Die Informationen müssen allen zugänglich sein.","Der Vorschlag wurde ausführlich diskutiert.","Nach der Debatte fand eine Abstimmung statt.","Technikaffine Mitglieder unterstützen andere bei der Bedienung.","Hohe Hürden können Menschen von der Teilnahme ausschließen.","Eine lebendige Debatte erfordert unterschiedliche Perspektiven.","Veränderungen führen nicht zwangsläufig zu Konflikten.","Aus dem Scheitern eines Vorhabens können wir lernen.","Der Einwand war kritisch, aber konstruktiv.","Konflikte sollten respektvoll ausgetragen werden.","Die Initiative hat eine wichtige Debatte angestoßen.","Die Entscheidung muss für alle nachvollziehbar sein.","Auch neue Mitglieder können an der Planung mitwirken."],["Der fachliche Austausch erweitert unsere Perspektiven.","Ich habe die Benachrichtigungen während der Sitzung ausgeschaltet.","Ständige Anrufe unterbrechen den Arbeitsfluss.","Beim Medienkonsum kommt es auf das richtige Maß an.","Konzentriertes Lesen erfordert ungestörte Zeit.","Womöglich unterschätzen wir die Wirkung solcher Gewohnheiten.","Eine oberflächliche Recherche reicht hierfür nicht aus.","Der tägliche Medienkonsum lässt sich bewusst begrenzen.","Sämtliche Geräte wurden vor Beginn ausgeschaltet.","Wir müssen digitale Medien nicht aus dem Alltag verbannen.","Die Kritik an der Maßnahme ist teilweise gerechtfertigt.","Ich deaktiviere unnötige Hinweise auf meinem Telefon.","Sie hat einen störungsfreien Arbeitsplatz eingerichtet.","Flexible Regeln erweitern unseren Handlungsspielraum.","Jedes Individuum hat unterschiedliche Bedürfnisse.","Die Gestaltung des Arbeitsplatzes beeinflusst unsere Konzentration.","Soziale Medien können unsere Wahrnehmung beeinflussen.","Selbstbestimmung setzt bewusste Entscheidungen voraus."],["Die Privatsphäre anderer muss respektiert werden.","Bitte geben Sie persönliche Informationen nicht ungefragt weiter.","Die Folgen einer Veröffentlichung sind schwer abzuschätzen.","Wir sollten mögliche Risiken im Voraus bedenken.","Die Nachricht schien zunächst harmlos.","Die Weiterleitung dieser Datei ist nicht gestattet.","Die Beiträge richten sich an ein breites Publikum.","Mit sensiblen Daten muss man verantwortungsvoll umgehen.","Vor der Veröffentlichung ist eine Einwilligung erforderlich.","Die Teilnahme an der Befragung ist freiwillig.","Eine sichere Alternative wäre ein verschlüsselter Dienst.","Die Einstellungen lassen sich jederzeit ändern.","Medienkompetenz umfasst auch den kritischen Umgang mit Quellen.","Die Angaben im Formular sind unvollständig.","Das Unternehmen muss seine Datennutzung offenlegen.","Du kannst die Unterlagen vorerst behalten.","Fehlendes Vertrauen stellt ein erhebliches Hindernis dar.","Datenschutz ist eine technische und organisatorische Aufgabe."],["Wir suchen eine Unterkunft in der Nähe des Bahnhofs.","Auch in einer Wohngemeinschaft braucht man eine Rückzugsmöglichkeit.","Gemeinsame Erfahrungen stärken das Gefühl der Zugehörigkeit.","Die Einrichtung spiegelt ihre Persönlichkeit wider.","Der Wohnbereich ist großzügig gestaltet.","In Ballungsräumen ist bezahlbarer Wohnraum knapp.","Die Wohnung ist kompakt und funktional eingerichtet.","Das Viertel ist gut an den öffentlichen Nahverkehr angebunden.","In jeder Lebensphase ändern sich die Wohnbedürfnisse.","Das Gebiet ist relativ dicht besiedelt.","Die Wohnungen sollen auch für Familien bezahlbar sein.","Die Wohnfläche beträgt siebzig Quadratmeter.","Zwischen Nähe und Unabhängigkeit besteht ein Spannungsverhältnis.","Die Bewohner nutzen den Garten gemeinschaftlich.","Die gemeinsamen Räume ergänzen die privaten Bereiche.","Das Konzept überzeugt durch seine Flexibilität.","Jeder Mensch braucht einen gewissen persönlichen Freiraum.","Die Nachbarn unterstützen sich gegenseitig."],["Eine gute Nachbarschaft entsteht nicht von selbst.","In großen Wohnanlagen bleibt das Zusammenleben oft anonym.","Das Wohnviertel wurde in den vergangenen Jahren erneuert.","Die Arbeitsplätze sind räumlich voneinander getrennt.","Die räumliche Nähe erleichtert spontane Begegnungen.","Im Tauschregal können gebrauchte Bücher abgelegt werden.","Das Angebot soll möglichst niedrigschwellig sein.","Die Veranstaltung bietet Gelegenheit zum Kennenlernen.","Für die Sauberkeit des Treppenhauses sind alle verantwortlich.","Unklare Regeln können zu Spannungen führen.","Die Hausverwaltung hat eine Beschwerde erhalten.","Probleme sollten frühzeitig angesprochen werden.","Bitte bleiben Sie auch bei Kritik sachlich.","Ein persönliches Gespräch kann den Konflikt entschärfen.","Die Zusammenarbeit beruht auf gegenseitigem Vertrauen.","Zwischen beiden Vorschlägen besteht weitgehende Übereinstimmung.","Wir sollten die unterschiedlichen Bedürfnisse anerkennen.","Die Bewohner müssen gemeinsame Regeln aushandeln."],["Nicht jede technische Neuerung verbessert den Alltag.","Die Erfindung erleichtert die tägliche Arbeit.","Man schreibt den Erfolg häufig einer einzelnen Person zu.","Die Entwicklung des Geräts dauerte mehrere Jahre.","Das Ergebnis war nur durch intensive Zusammenarbeit möglich.","Der erste Versuch verlief nicht wie geplant.","Eine kleine Veränderung brachte eine deutliche Verbesserung.","Das Gerät muss sich als alltagstauglich erweisen.","Die Anlage arbeitet auch bei hoher Belastung zuverlässig.","Die Technik soll für private Haushalte erschwinglich sein.","Die Ergebnisse der Untersuchung sind eindrucksvoll.","Lärm kann eine erhebliche Belastung darstellen.","Die neue Methode soll den Energieverbrauch verringern.","Auch positive Veränderungen können unerwünschte Nebenwirkungen haben.","Der Einsatz der Software spart Zeit.","Die Auswirkungen lassen sich erst später bewerten.","Die Verbesserung kommt vor allem älteren Menschen zugute.","Wir sollten vorhandene Ressourcen sinnvoll nutzen."],["Die Stadt möchte ihre Infrastruktur nachhaltig gestalten.","Ökologische Folgen müssen bei der Planung berücksichtigt werden.","Das Vorhaben muss auch wirtschaftlich sinnvoll sein.","Die langfristige Tragfähigkeit des Konzepts wird noch untersucht.","Der Text beschreibt ein fiktives Beispiel.","Digitale Werkzeuge erleichtern die Zusammenarbeit.","Viele Bewohner bauen gemeinsam Gemüse an.","Die Gemeinde setzt verstärkt auf erneuerbare Energie.","Der Bedarf an Strom schwankt im Tagesverlauf.","Vor der Anschaffung sollten die Gesamtkosten berechnet werden.","Die Geräte müssen regelmäßig gewartet werden.","Eine solche Investition lohnt sich erst langfristig.","Die Aufgaben werden auf mehrere Personen verteilt.","Die Verlässlichkeit der Informationen wurde geprüft.","Änderungen bedürfen einer vorherigen Absprache.","Das Prinzip lässt sich auf andere Projekte übertragen.","Vielen Dank für die hilfreiche Anregung.","Man sollte nicht pauschal über alle Projekte urteilen."]];
+if(config){lessons=config.lessons;grammar=config.grammar;essays=config.essays;}
+lessons.forEach((l,i)=>{l.words=Array.isArray(l.words)?l.words:l.words.split('\n').map(row=>row.split('|'));if(chapter===1)l.words.forEach((w,k)=>{w[3]=chapter1Examples[i][k];});});
+grammar.forEach(g=>{g.examples=Array.isArray(g.examples)?g.examples:g.examples.split('\n').map(row=>row.split('|'));});
 const allWords=lessons.flatMap(l=>l.words);
 const audioIds=new Map(), pad=n=>String(n+1).padStart(2,'0');
 function audioId(text,id){audioIds.set(String(text).trim(),id);}
@@ -478,7 +483,7 @@ essays.forEach((a,i)=>audioId(a[3],'essay-'+pad(i)));
 
 // Independent, transparent offline rubric. These checks are evidence of form and
 // relevant concepts, not a semantic AI grader; alternative responses may be valid.
-const rubric = [
+let rubric = [
 [
 [['Odat xavfsizlik yoki yengillik beradi',/gewohnheit|routine|sicher|orientier|stabil|entlast/],['Odatni tanqidiy baholash / o‘zgarishga ochiqlik',/hinterfrag|verander|abweich|offen|bewusst|flexib/]],
 [['Foyda: vaqt, xavfsizlik yoki qaror qabul qilish',/entlast|erleichter|spar|sicher|struktur|orientier|effizien|gewohnheit.*hilf/],['Kamchilik: e’tibor, moslashish yoki yangilik cheklanishi',/einschrank|beschrank|langweil|uber(seh|geh)|unflexib|verander|wenig.*aufmerksam|monoton/]],
@@ -564,11 +569,12 @@ const rubric = [
 [['Aniq jamoaviy tashabbus',/leih|tausch|garten|projekt|station|recycling|gemeinschaft|werkzeug|initiative|solar/],['Amalga oshirish yoki mas’uliyat sharti',/zustandig|wart|kosten|regel|plan|organis|klar|teilnehm|mussen|finanz/]]
 ]
 ];
+if(config)rubric=config.rubric.map(rows=>rows.map(criteria=>criteria.map(([label,pattern])=>[label,new RegExp(pattern)])));
 function normalizeDe(v){return String(v||'').toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/[^a-z0-9,.;!?\-\s]/g,' ').replace(/\s+/g,' ').trim();}
-const comparable=v=>normalizeDe(v).replace(/[^a-z0-9]+/g,' ').trim();
+const comparable=v=>String(v||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const tokens=v=>normalizeDe(v).match(/[a-z]+/g)||[];
 const functionWords=new Set('ich du er sie es wir ihr man mein meine mir mich ein eine einer einen einem einem der die das den dem des und oder aber weil denn wenn obwohl wahrend jedoch daher dass so zu im in am an aus auf mit ohne fur von bei nach vor ist sind war waren sein hat haben kann konnen muss mussen soll sollten wird werden wurde wurden nicht kein keine auch mehr weniger als durch zum zur um sich sehr noch nur immer damit dadurch deshalb'.split(' '));
-const isTransform=(i,k)=>k===2||((i===2||i===8)&&k===3);
+const isTransform=(i,k)=>k===2||(chapter===1&&((i===2||i===8)&&k===3));
 function languageNotes(value,phrase){
   const notes=[], norm=normalizeDe(value), words=tokens(value);
   if(!phrase&&value.trim()&&!/^[A-ZÄÖÜ]/.test(value.trim()))notes.push('Gapni bosh harf bilan boshlang.');
@@ -585,17 +591,18 @@ function evaluateAnswer(i,k,value){
   const seen=criteria.filter(c=>c.met).length;
   const short=ws.length<2||(!exact&&ws.length<4&&seen===0);
   const substantive=criteria.filter((c,j)=>c.met&&!String(rubric[i][k][j][1]).startsWith('/^(?!')).length;
-  const gibberish=short||(!exact&&substantive===0&&realWords===0)||/(.)\1{6,}/.test(norm);
+  const repetitive=ws.length>=5&&new Set(ws).size/ws.length<.35;
+  const gibberish=!exact&&(short||repetitive||(substantive===0&&realWords===0)||/(.)\1{6,}/.test(norm));
   return {exact,criteria,seen,gibberish,notes:languageNotes(value,i===8&&k===3),model,transform:isTransform(i,k)};
 }
 function exerciseFeedback(i,k,value){
   if(!value.trim())return '<p class="m">Avval nemis tilida javob yozing.</p>';
   const r=evaluateAnswer(i,k,value);
   const title=r.exact?'✓ Namunaviy javobga mos':r.gibberish?'Javobni qayta yozing':r.seen===r.criteria.length?'✓ Barcha mezonlar aniqlandi':r.seen?'Qisman mos — fikrni to‘ldiring':'Mezonlar hozircha aniqlanmadi';
-  let html='<h4>'+e(title)+'</h4>'+ (r.gibberish?'<p>Tushunarli nemischa javob yetarli emas. Savolga mos so‘zlar va to‘liq gap yozing.</p>':'<p>Topilgan mezonlar: <b>'+r.seen+'/'+r.criteria.length+'</b></p>')+
+  let html='<h4>'+e(title)+'</h4><p class="m">Sizning javobingiz</p>'+dp(value)+(r.gibberish?'<p>Tushunarli nemischa javob yetarli emas. Savolga mos so‘zlar va to‘liq gap yozing.</p>':'<p>Topilgan mezonlar: <b>'+r.seen+'/'+r.criteria.length+'</b></p>')+
     '<ul>'+r.criteria.map(c=>'<li class="'+(c.met?'c1k-met':'c1k-unmet')+'">'+(c.met?'✓ ':'○ ')+e(c.label)+'</li>').join('')+'</ul>';
   if(r.notes.length)html+='<h4>Grammatika va imlo bo‘yicha eslatmalar</h4><ul>'+r.notes.map(n=>'<li>'+e(n)+'</li>').join('')+'</ul>';
-  html+='<h4>Namunaviy javob bilan taqqoslang</h4>'+dp(r.model)+'<p class="m">'+(r.transform?'Gap tuzilishidagi belgilarga e’tibor bering.':'Boshqacha, asosli javob ham to‘g‘ri bo‘lishi mumkin.')+' Bu avtomatik, mahalliy mezon tekshiruvi — to‘liq AI grammatik yoki mazmuniy baholash emas.</p>';
+  html+='<h4>Namunaviy javob bilan taqqoslang</h4>'+details('Namunaviy javobni ochish',dp(r.model))+'<p class="m">'+(r.transform?'Gap tuzilishidagi belgilarga e’tibor bering.':'Boshqacha, asosli javob ham to‘g‘ri bo‘lishi mumkin.')+' Bu avtomatik, mahalliy mezon tekshiruvi — to‘liq AI grammatik yoki mazmuniy baholash emas.</p>';
   return html;
 }
 function bindExerciseCheck(btnId,inputId,outId,i,k){
@@ -625,7 +632,7 @@ const details=(name,body)=>'<details class="card c1k-details"><summary>'+e(name)
 const btn=(id,label,alt=true)=>'<button type="button" class="btn'+(alt?' alt':'')+'" id="'+id+'">'+e(label)+'</button>';
 const tile=(id,icon,title,sub,german=true)=>'<button type="button" class="lv" id="'+id+'"><i>'+e(icon)+'</i><div><span'+(german?' lang="de" translate="no"':'')+'>'+e(title)+'</span><small>'+e(sub)+'</small></div></button>';
 const source='<p class="m">Aspekte neu C1 darsligi mavzulari asosida tayyorlangan mustaqil Deutschbek kursi. Matnlar, misollar va topshiriqlar original; rasmiy darslikning nusxasi emas. <a href="https://www.klett-sprachen.de/aspekte-neu-c1/t-1/9783126050340" target="_blank" rel="noopener noreferrer">Klett — rasmiy darslik</a>.</p>';
-const statsKey=()=> 'c1-kapitel1-v1:'+goalKey();
+const statsKey=()=> 'c1-kapitel'+chapter+'-v1:'+goalKey();
 const empty=()=>({lessons:{},known:{},drafts:{},grammar:{},essays:{},final:null});
 function progress(){const v=store.get(statsKey());return v&&v.lessons&&v.known&&v.drafts&&v.grammar&&v.essays?v:empty();}
 function save(mut){const s=progress();mut(s);store.set(statsKey(),s);return s;}
@@ -635,43 +642,62 @@ function setup(back,title,html){
   const view=$q('#view');view.innerHTML='<button type="button" class="back" id="c1k-back">‹ Orqaga</button><div class="c1k"><h2>'+title+'</h2><p class="m c1k-audio-status" id="c1k-audio-status" role="status" aria-live="polite" hidden></p>'+html+'</div>';
   bind('c1k-back',back);
   if(!document.getElementById('c1k-style')){
-    const style=document.createElement('style');style.id='c1k-style';style.textContent='.c1k [hidden]{display:none!important}\n.c1k .c1k-details{margin:10px 0}.c1k summary{cursor:pointer;font-weight:700;padding:5px 0}.c1k details[open] summary{margin-bottom:12px}\n.c1k p{line-height:1.65;overflow-wrap:anywhere}.c1k textarea{box-sizing:border-box;width:100%;min-height:104px;resize:vertical;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:12px;padding:12px}\n.c1k .c1k-ex{margin:14px 0}.c1k .c1k-ex h3{margin-top:0}.c1k progress{width:100%;height:10px}.c1k .c1k-actions{display:flex;gap:8px;flex-wrap:wrap}.c1k .c1k-actions button{flex:1;min-width:110px}\n.c1k .c1k-correct{outline:2px solid #20a66b}.c1k .c1k-wrong{outline:2px solid #dc5050}\n.c1k .c1k-flash{width:100%;color:inherit;text-align:center;min-height:144px;display:grid;place-items:center;font-size:1.3rem}.c1k .c1k-draft-status{font-size:.85rem;opacity:.8}\n.c1k .c1k-word{display:grid!important;grid-template-columns:minmax(0,1fr) 46px;gap:12px;align-items:center;margin:9px 0;padding:13px 15px}\n.c1k .c1k-word>div{min-width:0;max-width:100%;overflow-wrap:break-word;word-break:normal}\n.c1k .c1k-word .c1k-term{display:block;font-size:1.1rem;line-height:1.45;font-weight:750;overflow-wrap:break-word;word-break:normal}\n.c1k .c1k-word .c1k-meaning{display:block;font-size:1rem;line-height:1.45;margin-top:4px}\n.c1k .c1k-word .c1k-pron{display:block;font-size:.83rem;line-height:1.4;margin-top:5px;opacity:.8}\n.c1k .c1k-word .c1k-speaker{box-sizing:border-box!important;display:inline-grid!important;place-items:center;width:46px!important;min-width:46px!important;max-width:46px!important;height:46px!important;min-height:46px!important;flex:none!important;margin:0!important;padding:0!important;border-radius:13px;font-size:20px;line-height:1;justify-self:end;align-self:center}\n.c1k button[aria-pressed="true"]{outline:2px solid var(--ac,#9a8eff);outline-offset:2px}.c1k input[type=search]{box-sizing:border-box;width:100%;min-height:48px;font-size:1rem;padding:10px 13px;margin:8px 0 12px;border-radius:12px}\n.c1k .c1k-feedback{border:1px solid var(--ac,#8d7ee8);margin:12px 0;padding:14px;border-radius:14px;overflow-wrap:break-word}\n.c1k .c1k-feedback h4{margin:8px 0}.c1k .c1k-feedback ul{padding-inline-start:20px}.c1k .c1k-feedback li{margin:6px 0;line-height:1.5}.c1k .c1k-met{font-weight:650}.c1k .c1k-unmet{opacity:.85}\n.c1k .c1k-audio-status{font-size:.86rem;margin:6px 0;line-height:1.4}.c1k .c1k-known-mark{font-size:.78rem;opacity:.75;display:block;margin-top:4px}\n@media(max-width:340px){.c1k .c1k-word{grid-template-columns:minmax(0,1fr) 42px;gap:8px;padding:11px}.c1k .c1k-word .c1k-speaker{width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important}}\n';
+    const style=document.createElement('style');style.id='c1k-style';style.textContent='.c1k [hidden]{display:none!important}\n.c1k .c1k-details{margin:10px 0}.c1k summary{cursor:pointer;font-weight:700;padding:5px 0}.c1k details[open] summary{margin-bottom:12px}\n.c1k p{line-height:1.65;overflow-wrap:anywhere}.c1k textarea{box-sizing:border-box;width:100%;min-height:104px;resize:vertical;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:12px;padding:12px}\n.c1k .c1k-ex{margin:14px 0}.c1k .c1k-ex h3{margin-top:0}.c1k progress{width:100%;height:10px}.c1k .c1k-actions{display:flex;gap:8px;flex-wrap:wrap}.c1k .c1k-actions button{flex:1;min-width:110px}\n.c1k .c1k-correct{outline:2px solid #20a66b}.c1k .c1k-wrong{outline:2px solid #dc5050}\n.c1k .c1k-flash{width:100%;color:inherit;text-align:center;min-height:144px;display:grid;place-items:center;font-size:1.3rem}.c1k .c1k-draft-status{font-size:.85rem;opacity:.8}\n.c1k .c1k-word{display:grid!important;grid-template-columns:minmax(0,1fr) 46px;gap:12px;align-items:center;margin:9px 0;padding:13px 15px}\n.c1k .c1k-word>div{min-width:0;max-width:100%;overflow-wrap:break-word;word-break:normal}\n.c1k .c1k-word .c1k-term{display:block;font-size:1.1rem;line-height:1.45;font-weight:750;overflow-wrap:break-word;word-break:normal}\n.c1k .c1k-word .c1k-meaning{display:block;font-size:1rem;line-height:1.45;margin-top:4px}\n.c1k .c1k-word .c1k-pron{display:block;font-size:.83rem;line-height:1.4;margin-top:5px;opacity:.8}\n.c1k .c1k-word .c1k-speaker{box-sizing:border-box!important;display:inline-grid!important;place-items:center;width:46px!important;min-width:46px!important;max-width:46px!important;height:46px!important;min-height:46px!important;flex:none!important;margin:0!important;padding:0!important;border-radius:13px;font-size:20px;line-height:1;justify-self:end;align-self:center}\n.c1k button[aria-pressed="true"]{outline:2px solid var(--ac,#9a8eff);outline-offset:2px}.c1k input[type=search]{box-sizing:border-box;width:100%;min-height:48px;font-size:1rem;padding:10px 13px;margin:8px 0 12px;border-radius:12px}\n.c1k .c1k-feedback{border:1px solid var(--ac,#8d7ee8);margin:12px 0;padding:14px;border-radius:14px;overflow-wrap:break-word}\n.c1k .c1k-feedback h4{margin:8px 0}.c1k .c1k-feedback ul{padding-inline-start:20px}.c1k .c1k-feedback li{margin:6px 0;line-height:1.5}.c1k .c1k-met{font-weight:650}.c1k .c1k-unmet{opacity:.85}\n.c1k .c1k-audio-status{font-size:.86rem;margin:6px 0;line-height:1.4}.c1k .c1k-example{margin:7px 0 2px;font-size:.95rem;line-height:1.5}.c1k .c1k-known-mark{font-size:.78rem;opacity:.75;display:block;margin-top:4px}\n@media(max-width:340px){.c1k .c1k-word{grid-template-columns:minmax(0,1fr) 42px;gap:8px;padding:11px}.c1k .c1k-word .c1k-speaker{width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important}}\n';
     document.head.appendChild(style);
   }
   window.scrollTo(0,0);
 }
-let currentAudio=null, audioGeneration=0, userAudioButton=null;
+let currentAudio=null, audioGeneration=0, userAudioButton=null, speaking=false;
 function audioStatus(message){
   const el=$q('#c1k-audio-status');
   if(el){el.textContent=message||'';el.hidden=!message;}
 }
 function stopClip(){
   audioGeneration++;
+  if(speaking){speaking=false;try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){} try{if(window.AndroidBridge&&typeof window.AndroidBridge.stopSpeaking==='function')window.AndroidBridge.stopSpeaking();}catch(e){}}
   const old=currentAudio;currentAudio=null;
   if(old){old.onended=old.onerror=old.onplaying=null;old.pause();old.removeAttribute('src');try{old.load();}catch(e){}}
   if(userAudioButton){userAudioButton.removeAttribute('aria-pressed');userAudioButton.removeAttribute('title');userAudioButton=null;}
   audioStatus('');
 }
-window.c1KapitelStopAudio=stopClip;
+stoppers.push(stopClip);
+function deviceSpeak(text,button){
+  if(button&&button===userAudioButton&&speaking){stopClip();return;}
+  stopPronunciation();stopClip();
+  userAudioButton=button||null;if(button)button.setAttribute('aria-pressed','true');
+  const generation=audioGeneration;
+  if(window.AndroidBridge&&typeof window.AndroidBridge.speakDe==='function'){
+    try{window.AndroidBridge.speakDe(text);speaking=true;audioStatus('Qurilmaning nemischa ovozi tanlandi.');return;}catch(e){}
+  }
+  if(!window.speechSynthesis||typeof window.SpeechSynthesisUtterance!=='function'){stopClip();audioStatus('Qurilmada nemischa ovoz mavjud emas. MP3 tugmasini sinab ko‘ring.');return;}
+  const speech=window.speechSynthesis,voices=speech.getVoices()||[],choices=voices.filter(v=>/^de(?:-|_|$)/i.test(v.lang));
+  if(voices.length&&!choices.length){stopClip();audioStatus('Nemischa ovoz topilmadi. Telefon sozlamalarida nemischa matnni ovozli o‘qish tilini o‘rnating yoki MP3ni tanlang.');return;}
+  const u=new window.SpeechSynthesisUtterance(text);
+  u.lang='de-DE';u.rate=.9;if(choices.length)u.voice=choices.find(v=>/^de-DE$/i.test(v.lang))||choices[0];
+  speaking=true;audioStatus('Qurilma ovozi ishga tushirilmoqda…');
+  u.onstart=()=>{if(generation===audioGeneration)audioStatus('🔊 Qurilmaning nemischa ovozi ijro etilmoqda.');};
+  u.onend=()=>{if(generation===audioGeneration)stopClip();};
+  u.onerror=()=>{if(generation===audioGeneration){stopClip();audioStatus('Qurilma ovozi ishlamadi. Nemischa ovoz sozlamasini tekshiring yoki MP3 tugmasini bosing.');}};
+  try{speech.speak(u);if(speech.paused)speech.resume();}catch(e){stopClip();audioStatus('Ovoz ishga tushmadi. MP3 tugmasini sinab ko‘ring.');}
+}
 function listen(text,button){
   if(button&&button===userAudioButton&&currentAudio){stopClip();return;}
-  stopPronunciation();stopClip();
+  stopPronunciation();stopClip();try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
   const id=audioIds.get(String(text).trim());
-  if(!id||typeof Audio!=='function'){speak(text,false,true);audioStatus('Qurilma ovozi ishlatilmoqda.');return;}
-  const generation=audioGeneration;
-  const a=new Audio();currentAudio=a;userAudioButton=button||null;
+  if(!id||typeof Audio!=='function'){deviceSpeak(text,button);return;}
+  const generation=audioGeneration,a=new Audio();currentAudio=a;userAudioButton=button||null;
   if(button)button.setAttribute('aria-pressed','true');
-  a.preload='auto';
-  audioStatus('🔊 Nemischa audio yuklanmoqda…');
-  if(button){button.title='Tinglanmoqda yoki yuklanmoqda — to‘xtatish uchun yana bosing';}
+  a.preload='auto';audioStatus('🔊 Nemischa MP3 yuklanmoqda…');
+  if(button)button.title='Tinglanmoqda — to‘xtatish uchun yana bosing';
   const fail=()=>{
     if(currentAudio!==a||generation!==audioGeneration)return;
-    stopClip();speak(text,false,true);audioStatus('Audio ochilmadi. Internetni tekshiring va yana bosing. Qurilma ovozi bilan urinilmoqda.');
+    stopClip();
+    if(text.length<140)deviceSpeak(text,button);
+    else audioStatus('MP3 ochilmadi. Internetni tekshiring yoki “Qurilma ovozi” tugmasini bosing.');
   };
-  a.onplaying=()=>{if(currentAudio===a)audioStatus('🔊 Nemischa audio ijro etilmoqda.');};
-  a.onended=()=>{if(currentAudio===a)stopClip();};
-  a.onerror=fail;
-  a.src=new URL('./course/audio/c1-kapitel1/'+id+'.mp3',document.baseURI).href;
+  a.onplaying=()=>{if(currentAudio===a)audioStatus('🔊 Nemischa MP3 ijro etilmoqda.');};
+  a.onended=()=>{if(currentAudio===a)stopClip();};a.onerror=fail;
+  a.src=new URL('./course/audio/c1-kapitel'+chapter+'/'+id+'.mp3',document.baseURI).href;
   try{const playback=a.play();if(playback&&playback.catch)playback.catch(fail);}catch(err){fail();}
 }
 
@@ -680,21 +706,21 @@ function draft(id,key){
   el.value=progress().drafts[key]||'';
   el.addEventListener('input',()=>save(s=>{s.drafts[key]=el.value;}));
 }
-function audioButton(id,target){bind(id,()=>listen(target,document.getElementById(id)));}
+function audioButton(id,target,device=false){bind(id,()=>{const button=document.getElementById(id);if(device)deviceSpeak(target,button);else listen(target,button);});}
 function knownCount(i){const k=progress().known;return i===undefined?allWords.filter(w=>k[w[0]]).length:lessons[i].words.filter(w=>k[w[0]]).length;}
 function courseHome(){
   const s=progress(),done=lessons.filter((_,i)=>s.lessons[i]).length,gr=grammar.filter((_,i)=>s.grammar[i]).length,es=essays.filter((_,i)=>s.essays[i]).length;
-  const pct=Math.round((done+gr+es+(s.final&&s.final.correct>=35?1:0))/23*100);
-  let html=source+'<section class="card"><h3>Kapitel 1 · O‘zlashtirish</h3><progress max="100" value="'+pct+'" aria-label="Kurs o‘zlashtirish foizi"></progress><p class="m">'+pct+'% · '+done+'/12 dars · '+knownCount()+'/216 yodlangan so‘z · '+gr+'/2 grammatika · '+es+'/8 yozma ish</p><p class="m">Natijalar shu qurilmadagi akkauntingizga alohida saqlanadi. Kurs uchun tanga, token yoki olmos sarflanmaydi.</p></section>';
+  const pct=Math.round((done+gr+es+(s.final&&s.final.correct>=35?1:0))/(lessons.length+grammar.length+essays.length+1)*100);
+  let html=source+'<section class="card"><h3>'+chapterLabel+' · O‘zlashtirish</h3><progress max="100" value="'+pct+'" aria-label="Kurs o‘zlashtirish foizi"></progress><p class="m">'+pct+'% · '+done+'/'+lessons.length+' dars · '+knownCount()+'/'+allWords.length+' yodlangan so‘z · '+gr+'/'+grammar.length+' grammatika · '+es+'/'+essays.length+' yozma ish</p><p class="m">Natijalar shu qurilmadagi akkauntingizga alohida saqlanadi. Kurs uchun tanga, token yoki olmos sarflanmaydi.</p></section>';
   let group='';
   lessons.forEach((l,i)=>{
     if(group!==l.group){group=l.group;html+='<h3 lang="de" translate="no">'+e(group)+'</h3>';}
     html+=tile('c1k-l-'+i,String(i+1),l.title,l.uz+' · '+l.words.length+' so‘z · 5 mashq'+(s.lessons[i]?' ✓':''));
-    if(i===3)html+=tile('c1k-quick-g0','G','Konnektoren','Modul 1 grammatikasi · 40 misol');
-    if(i===7)html+=tile('c1k-quick-g1','G','Trennbare und untrennbare Verben','Modul 3 grammatikasi · 40 misol');
+    if(i===3)html+=tile('c1k-quick-g0','G',grammar[0].title,grammar[0].examples.length+' ta tarjimali misol');
+    if(i===7)html+=tile('c1k-quick-g1','G',grammar[1].title,grammar[1].examples.length+' ta tarjimali misol');
   });
-  html+='<h3>Mustahkamlash</h3>'+tile('c1k-g','G','Grammatik','2 mavzu · 80 misol · 24 test')+tile('c1k-v','W','Wortschatz','216 so‘z · qidiruv, kartochka, test')+tile('c1k-e','S','Schreiben & Sprechen','8 ta namunaviy insho va og‘zaki mashq')+tile('c1k-final','✓','Abschlusstest','50 savol'+(s.final?' · Oxirgi natija: '+s.final.correct+'/50':''));
-  setup(c1Home,'Kapitel 1 · '+de('Alltägliches'),html);
+  html+='<h3>Mustahkamlash</h3>'+tile('c1k-g','G','Grammatik',grammar.length+' mavzu · '+grammar.reduce((n,g)=>n+g.examples.length,0)+' misol · 24 test')+tile('c1k-v','W','Wortschatz',allWords.length+' so‘z · misol, qidiruv, kartochka, test')+tile('c1k-e','S','Schreiben & Sprechen',essays.length+' ta namunaviy insho va og‘zaki mashq')+tile('c1k-final','✓','Abschlusstest','50 savol'+(s.final?' · Oxirgi natija: '+s.final.correct+'/50':''));
+  setup(c1Home,chapterLabel+' · '+de(chapterTitle),html);
   lessons.forEach((l,i)=>bind('c1k-l-'+i,()=>lessonMenu(i)));
   bind('c1k-quick-g0',()=>grammarPage(0,courseHome));bind('c1k-quick-g1',()=>grammarPage(1,courseHome));
   bind('c1k-g',grammarHome);bind('c1k-v',()=>wordMenu(null));bind('c1k-e',essayHome);bind('c1k-final',finalIntro);
@@ -712,19 +738,19 @@ function lessonMenu(i){
 }
 function read(i){
   const l=lessons[i];
-  setup(()=>lessonMenu(i),de(l.title),'<p class="m">'+e(l.uz)+'</p>'+btn('c1k-audio','🔊 Matnni tinglash')+'<article class="card">'+dp(l.text)+'</article>'+
+  setup(()=>lessonMenu(i),de(l.title),'<p class="m">'+e(l.uz)+'</p>'+btn('c1k-audio','🔊 MP3 orqali tinglash',false)+btn('c1k-device','📱 Qurilma ovozi')+'<article class="card">'+dp(l.text)+'</article>'+
     details('O‘zbekcha tarjima',p(l.translation))+details('Matnning batafsil tahlili',p(l.analysis))+
-    '<h3>Redemittel · Namunaviy fikr</h3><div class="card">'+dp(l.opinion)+p(l.opinionUz)+btn('c1k-opinion','🔊 Fikrni tinglash')+'</div>'+
+    '<h3>Redemittel · Namunaviy fikr</h3><div class="card">'+dp(l.opinion)+p(l.opinionUz)+btn('c1k-opinion','🔊 Fikrni tinglash')+btn('c1k-opinion-device','📱 Qurilma ovozi')+'</div>'+
     details('Fikr bildirish uchun iboralar',phrases.map(r=>dp(r[0])+p(r[1])).join(''))+btn('c1k-go-ex','Mashqlarga o‘tish',false));
-  audioButton('c1k-audio',l.text);audioButton('c1k-opinion',l.opinion);bind('c1k-go-ex',()=>exercises(i));
+  audioButton('c1k-audio',l.text);audioButton('c1k-device',l.text,true);audioButton('c1k-opinion',l.opinion);audioButton('c1k-opinion-device',l.opinion,true);bind('c1k-go-ex',()=>exercises(i));
 }
 function listening(i){
   const l=lessons[i];
-  setup(()=>lessonMenu(i),'Hören · '+de(l.title),'<p class="m">Matnni ovoz orqali tinglang. Keyin savollarga javob bering. Matn tayyor nemischa MP3 orqali tinglanadi. Birinchi tinglashda internet kerak; yuklangan audio keshdan qayta ochiladi.</p>'+
-    btn('c1k-play','🔊 Tinglash',false)+btn('c1k-stop','■ To‘xtatish')+
+  setup(()=>lessonMenu(i),'Hören · '+de(l.title),'<p class="m">Matnni ovoz orqali tinglang. Keyin savollarga javob bering. MP3 mavjud bo‘lsa internet orqali tinglanadi; qurilmaning nemischa ovozini ham tanlashingiz mumkin.</p>'+
+    btn('c1k-play','🔊 MP3 orqali tinglash',false)+btn('c1k-device-h','📱 Qurilma ovozi')+btn('c1k-stop','■ To‘xtatish')+
     l.ex.slice(0,2).map((x,k)=>'<section class="card"><h3>Hörfrage '+(k+1)+'</h3>'+dp(x[0])+p(x[1])+'<textarea id="c1k-h-'+k+'" aria-label="Javob '+(k+1)+'" placeholder="Nemischa javob…"></textarea>'+btn('c1k-h-check-'+k,'Javobni tekshirish',false)+'<div id="c1k-h-feedback-'+k+'" class="c1k-feedback" aria-live="polite" hidden></div>'+details('Namunaviy javob',dp(x[2]))+'</section>').join('')+
     details('Tinglash matnini ko‘rish',dp(l.text))+details('Tarjima',p(l.translation)));
-  audioButton('c1k-play',l.text);bind('c1k-stop',stopPronunciation);
+  audioButton('c1k-play',l.text);audioButton('c1k-device-h',l.text,true);bind('c1k-stop',stopPronunciation);
   l.ex.slice(0,2).forEach((x,k)=>{draft('c1k-h-'+k,'h'+i+'-'+k);bindExerciseCheck('c1k-h-check-'+k,'c1k-h-'+k,'c1k-h-feedback-'+k,i,k);});
 }
 function exerciseWords(i,k){
@@ -746,7 +772,7 @@ function exercises(i){
       return '<section class="card c1k-ex"><h3>Übung '+(k+1)+'</h3>'+dp(x[0])+p(x[1])+
         '<textarea id="c1k-x-'+k+'" aria-label="Mashq '+(k+1)+' javobi" placeholder="Javobingizni nemischa yozing…"></textarea><p class="m c1k-draft-status">Javob yozilishi bilan shu qurilmada saqlanadi.</p>'+
         btn('c1k-x-check-'+k,'Javobni tekshirish',false)+'<div id="c1k-x-feedback-'+k+'" class="c1k-feedback" aria-live="polite" hidden></div>'+
-        details('Mashq uchun foydali lug‘at',words.map((w,j)=>'<div class="card c1k-word"><div><b class="c1k-term">'+de(w[0])+'</b><span class="c1k-meaning">'+e(w[1])+'</span><span class="m c1k-pron">['+e(w[2])+']</span></div><button type="button" class="btn alt c1k-speaker" id="c1k-x-w-'+k+'-'+j+'" aria-label="Talaffuz">🔊</button></div>').join(''))+
+        details('Mashq uchun foydali lug‘at',words.map((w,j)=>'<div class="card c1k-word"><div><b class="c1k-term">'+de(w[0])+'</b><span class="c1k-meaning">'+e(w[1])+'</span><span class="m c1k-pron">['+e(w[2])+']</span>'+(w[3]?'<p class="c1k-example" lang="de" translate="no">'+e(w[3])+'</p>':'')+'</div><button type="button" class="btn alt c1k-speaker" id="c1k-x-w-'+k+'-'+j+'" aria-label="Talaffuz">🔊</button></div>').join(''))+
         details('Namunaviy javobni ko‘rish',dp(x[2])+btn('c1k-x-a-'+k,'🔊 Javobni tinglash'))+'</section>';
     }).join('')+btn('c1k-more','Lug‘atga o‘tish',false);
   setup(()=>lessonMenu(i),de(l.title)+' · Mashqlar',html);
@@ -756,14 +782,14 @@ function exercises(i){
 function listFor(i){return i===null?allWords:lessons[i].words;}
 function wordMenu(i){
   const words=listFor(i),back=i===null?courseHome:()=>lessonMenu(i);
-  setup(back,'Wortschatz · '+(i===null?'Kapitel 1':de(lessons[i].title)),'<div class="card"><progress max="'+words.length+'" value="'+knownCount(i===null?undefined:i)+'"></progress><p>'+knownCount(i===null?undefined:i)+' / '+words.length+' ta yodlangan</p></div>'+
+  setup(back,'Wortschatz · '+(i===null?chapterLabel:de(lessons[i].title)),'<div class="card"><progress max="'+words.length+'" value="'+knownCount(i===null?undefined:i)+'"></progress><p>'+knownCount(i===null?undefined:i)+' / '+words.length+' ta yodlangan</p></div>'+
     btn('c1k-list','📖 So‘zlar ro‘yxati va talaffuz',false)+btn('c1k-flash','🃏 Kartochkalar')+btn('c1k-test','📝 Lug‘at testi · '+Math.min(30,words.length)+' savol'));
   bind('c1k-list',()=>wordList(i));bind('c1k-flash',()=>flash(i,0,false));bind('c1k-test',()=>quiz(vocabQuestions(shuffle(words).slice(0,30)),()=>wordMenu(i),'Lug‘at testi'));
 }
 function wordList(i){
   const words=listFor(i),known=progress().known;
-  setup(()=>wordMenu(i),'So‘zlar ro‘yxati','<p class="m">Nemischa so‘z, o‘zbekcha ma’no va taxminiy o‘qilishi. Ovoz tugmasi tayyor nemischa audioni ijro etadi.</p><input id="c1k-search" type="search" placeholder="Nemischa / o‘zbekcha qidirish" aria-label="So‘z qidirish">'+
-    words.map((w,k)=>'<div class="card c1k-word" data-w="'+k+'"><div><b class="c1k-term">'+de(w[0])+'</b><span class="c1k-meaning">'+e(w[1])+'</span><span class="m c1k-pron">['+e(w[2])+']</span>'+(known[w[0]]?'<span class="c1k-known-mark">✓ Yodlangan</span>':'')+'</div><button type="button" class="btn alt c1k-speaker" id="c1k-w-'+k+'" aria-label="'+e(w[0])+' talaffuzi">🔊</button></div>').join(''));
+  setup(()=>wordMenu(i),'So‘zlar ro‘yxati','<p class="m">Nemischa so‘z, o‘zbekcha ma’no, taxminiy o‘qilishi va kontekstli misol. 🔊 tugmasi talaffuzni ijro etadi.</p><input id="c1k-search" type="search" placeholder="Nemischa / o‘zbekcha qidirish" aria-label="So‘z qidirish">'+
+    words.map((w,k)=>'<div class="card c1k-word" data-w="'+k+'"><div><b class="c1k-term">'+de(w[0])+'</b><span class="c1k-meaning">'+e(w[1])+'</span><span class="m c1k-pron">['+e(w[2])+']</span>'+(w[3]?'<p class="c1k-example" lang="de" translate="no">'+e(w[3])+'</p>':'')+(known[w[0]]?'<span class="c1k-known-mark">✓ Yodlangan</span>':'')+'</div><button type="button" class="btn alt c1k-speaker" id="c1k-w-'+k+'" aria-label="'+e(w[0])+' talaffuzi">🔊</button></div>').join(''));
   words.forEach((w,k)=>audioButton('c1k-w-'+k,w[0]));
   $q('#c1k-search').oninput=function(){const term=this.value.toLowerCase().trim();document.querySelectorAll('.c1k-word').forEach(el=>el.hidden=!words[+el.dataset.w].join(' ').toLowerCase().includes(term));};
 }
@@ -775,7 +801,7 @@ function flash(i,pos,flipped){
   }
   pos=(pos+remaining.length)%remaining.length;const w=remaining[pos];
   setup(()=>wordMenu(i),'Kartochkalar','<p class="m">'+(words.length-remaining.length)+' / '+words.length+' yodlangan · Navbat '+(pos+1)+'/'+remaining.length+'</p>'+
-    '<button class="card c1k-flash" type="button" id="c1k-flip">'+(flipped?e(w[1])+'<small>['+e(w[2])+']</small>':de(w[0])+'<small>Tarjimani ochish uchun bosing</small>')+'</button>'+
+    '<button class="card c1k-flash" type="button" id="c1k-flip">'+(flipped?e(w[1])+'<small>['+e(w[2])+']</small>'+(w[3]?'<small lang="de">'+e(w[3])+'</small>':''):de(w[0])+'<small>Tarjimani ochish uchun bosing</small>')+'</button>'+
     btn('c1k-sound','🔊 Tinglash')+'<div class="c1k-actions">'+btn('c1k-previous','‹ Oldingi')+btn('c1k-next','Keyingi ›')+'</div>'+
     (flipped?'<div class="c1k-actions">'+btn('c1k-hard','Yana takrorlayman')+btn('c1k-known','✓ Yodladim',false)+'</div>':''));
   bind('c1k-flip',()=>flash(i,pos,!flipped));audioButton('c1k-sound',w[0]);
@@ -789,7 +815,7 @@ function grammarHome(){
 function grammarPage(i,back){
   const g=grammar[i];
   setup(back,e(g.title),'<div class="card">'+p(g.intro)+'</div>'+g.rules.map(r=>'<section class="card"><h3>'+e(r[0])+'</h3>'+p(r[1])+'</section>').join('')+
-    '<h3>40 ta tarjimali misol</h3>'+g.examples.map((r,k)=>'<div class="card c1k-word"><div><b>'+de(r[0])+'</b><p>'+e(r[1])+'</p></div><button type="button" id="c1k-g-a-'+k+'" class="btn alt c1k-speaker" aria-label="Misolni tinglash">🔊</button></div>').join('')+
+    '<h3>'+g.examples.length+' ta tarjimali misol</h3>'+g.examples.map((r,k)=>'<div class="card c1k-word"><div><b>'+de(r[0])+'</b><p>'+e(r[1])+'</p></div><button type="button" id="c1k-g-a-'+k+'" class="btn alt c1k-speaker" aria-label="Misolni tinglash">🔊</button></div>').join('')+
     btn('c1k-gtest','📝 Grammatika testi · 12 savol',false));
   g.examples.forEach((r,k)=>audioButton('c1k-g-a-'+k,r[0]));
   bind('c1k-gtest',()=>quiz(shuffle(g.questions.map(grammarQ)),()=>grammarPage(i,back),g.title,(score,n)=>{if(score>=9)save(s=>{s.grammar[i]=true});},'Grammatika bajarilgan deb hisoblanishi uchun kamida 9 / 12 to‘g‘ri javob.'));
@@ -803,12 +829,12 @@ function essayHome(){
 function essayPage(i){
   const a=essays[i],s=progress();
   setup(essayHome,de(a[1]),'<div class="card">'+dp(a[2])+'<p>Reja: mavzuga kirish → tezis → dalil va misol → qarshi fikr → xulosa. Kamida 3 xil bog‘lovchidan foydalaning.</p><textarea id="c1k-essay" style="min-height:200px" placeholder="Inshongizni yozing…" aria-label="Insho"></textarea><p class="m" id="c1k-count"></p></div>'+btn('c1k-essay-check','Inshoni tahlil qilish',false)+'<section id="c1k-essay-feedback" class="c1k-feedback" role="status" aria-live="polite" hidden></section>'+
-    details('Namunaviy insho',dp(a[3])+btn('c1k-essay-a','🔊 Namunani tinglash'))+
+    details('Namunaviy insho',dp(a[3])+btn('c1k-essay-a','🔊 Namunani tinglash')+btn('c1k-essay-device','📱 Qurilma ovozi'))+
     details('Baholash mezonlari','<p>Mavzu to‘liq yoritilganmi? Dalillar aniqmi? Bog‘lovchilar va gap tartibi to‘g‘rimi? So‘zlar xilma-xilmi? Xulosa tezisga mosmi?</p>')+
     '<section class="card"><h3>Sprechen · Og‘zaki mashq</h3><p>2–3 daqiqa nemis tilida gapiring. Inshoni o‘qib bermang: tezis, ikki dalil, qarshi fikr va xulosani og‘zaki ayting.</p>'+details('Nutq uchun iboralar',phrases.map(r=>dp(r[0])+p(r[1])).join(''))+'</section>'+
     btn('c1k-essay-d',s.essays[i]?'✓ Bajarilgan':'Bajarilgan deb belgilash',false));
   draft('c1k-essay','essay'+i);const el=$q('#c1k-essay'),count=()=>{$q('#c1k-count').textContent=(el.value.trim()?el.value.trim().split(/\s+/).length:0)+' so‘z · Avtomatik saqlanadi.';};el.addEventListener('input',count);count();
-  audioButton('c1k-essay-a',a[3]);bind('c1k-essay-check',()=>{const o=$q('#c1k-essay-feedback');o.innerHTML=essayFeedback(i,el.value);o.hidden=false;});bind('c1k-essay-d',()=>{save(x=>{x.essays[i]=!x.essays[i]});essayPage(i);});
+  audioButton('c1k-essay-a',a[3]);audioButton('c1k-essay-device',a[3],true);bind('c1k-essay-check',()=>{const o=$q('#c1k-essay-feedback');o.innerHTML=essayFeedback(i,el.value);o.hidden=false;});bind('c1k-essay-d',()=>{save(x=>{x.essays[i]=!x.essays[i]});essayPage(i);});
 }
 function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function grammarQ(r){return{q:r[0],a:r[1],opts:r.slice(1,5),hint:r[5],lang:'de'};}
@@ -816,7 +842,7 @@ function vocabQuestions(words){
   return words.map(w=>({q:w[0]+' — tarjimasini tanlang',a:w[1],opts:[w[1],...shuffle([...new Set(allWords.map(x=>x[1]).filter(x=>x!==w[1]))]).slice(0,3)],hint:'['+w[2]+']',lang:'uz',word:w[0]}));
 }
 function finalIntro(){
-  setup(courseHome,'Kapitel 1 · Abschlusstest','<div class="card"><h3>50 savol</h3><p>26 lug‘at va 24 grammatika savoli. Har bir javobdan so‘ng izoh ko‘rinadi. Kamida 35 to‘g‘ri javob bilan Kapitel testi bajarilgan hisoblanadi.</p><p class="m">Bu mustaqil mashq testi, rasmiy C1 imtihoni emas.</p></div>'+btn('c1k-start','Testni boshlash',false));
+  setup(courseHome,chapterLabel+' · Abschlusstest','<div class="card"><h3>50 savol</h3><p>26 lug‘at va 24 grammatika savoli. Har bir javobdan so‘ng izoh ko‘rinadi. Kamida 35 to‘g‘ri javob bilan Kapitel testi bajarilgan hisoblanadi.</p><p class="m">Bu mustaqil mashq testi, rasmiy C1 imtihoni emas.</p></div>'+btn('c1k-start','Testni boshlash',false));
   bind('c1k-start',()=>{
     // At least two vocabulary questions per lesson; two additional words are drawn independently.
     const base=lessons.flatMap(l=>shuffle(l.words).slice(0,2));const used=new Set(base.map(w=>w[0]));const extra=shuffle(allWords.filter(w=>!used.has(w[0]))).slice(0,2);
@@ -849,7 +875,11 @@ function quiz(qs,back,title,complete,note){
   render();
 }
 // Only the C1 home receives this entry. Existing C1 reading/listening and all other levels remain unchanged.
-window.c1Kapitel1Home=courseHome;
-window.C1Kapitel1Content=Object.freeze({lessons,grammar,essays});
-window.C1Kapitel1Review=Object.freeze({evaluateAnswer,essayFeedback,languageNotes});
+window['c1Kapitel'+chapter+'Home']=courseHome;
+window['C1Kapitel'+chapter+'Content']=Object.freeze({lessons,grammar,essays});
+window['C1Kapitel'+chapter+'Review']=Object.freeze({evaluateAnswer,essayFeedback,languageNotes});
+}
+window.c1KapitelStopAudio=()=>stoppers.forEach(stop=>stop());
+createChapter(null);
+if(window.C1Kapitel2Data)createChapter(window.C1Kapitel2Data);
 })();

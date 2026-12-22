@@ -1,7 +1,10 @@
 // Export every original Kapitel 1 item that has a listening button.
 global.window = {};
+require('../course/c1-kapitel2.js');
 require('../course/c1-kapitel1.js');
-const { lessons, grammar, essays } = window.C1Kapitel1Content;
+const chapter=Number(process.argv[2]||1);
+if(![1,2].includes(chapter))throw Error('Invalid chapter');
+const { lessons, grammar, essays } = window['C1Kapitel'+chapter+'Content'];
 const items = {};
 const pad=n=>String(n+1).padStart(2,'0');
 function add(id,text){if(typeof text!=='string'||!text.trim())throw Error('Missing text: '+id);items[id]=text.trim();}
@@ -14,5 +17,5 @@ lessons.forEach((l,i)=>{
 });
 grammar.forEach((g,i)=>g.examples.forEach((r,j)=>add('grammar-'+pad(i)+'-'+pad(j),r[0])));
 essays.forEach((a,i)=>add('essay-'+pad(i),a[3]));
-if(Object.keys(items).length!==388)throw Error('Unexpected audio count: '+Object.keys(items).length);
+if(Object.keys(items).length!==(chapter===1?388:274))throw Error('Unexpected audio count: '+Object.keys(items).length);
 console.log(JSON.stringify(items));

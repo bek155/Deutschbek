@@ -1,4 +1,4 @@
-name: Generate C1 Kapitel 1 German audio
+name: Generate C1 Kapitel 1 and 2 German audio
 on:
   push:
     branches: [main]
@@ -6,16 +6,18 @@ on:
       - .github/workflows/c1-audio.yml
       - tools/generate_c1_audio.py
       - tools/c1_audio_manifest.cjs
+      - course/c1-kapitel1.js
+      - course/c1-kapitel2.js
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: deutschbek-c1-kapitel1-audio
+  group: deutschbek-c1-audio
   cancel-in-progress: false
 jobs:
   synthesize:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,12 +34,14 @@ jobs:
       - name: Generate German speech
         env:
           PIPER_MODEL: /tmp/piper-model/de_DE-thorsten-medium.onnx
-        run: python tools/generate_c1_audio.py
+        run: |
+          python tools/generate_c1_audio.py 1
+          python tools/generate_c1_audio.py 2
       - name: Commit generated audio
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add course/audio/c1-kapitel1
+          git add course/audio/c1-kapitel1 course/audio/c1-kapitel2
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Build original Kapitel 1 German MP3 audio'
+          git commit -m 'Build original C1 Kapitel 1 and 2 German MP3 audio'
           git push origin HEAD:main
