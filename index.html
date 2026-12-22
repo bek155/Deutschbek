@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-var APP_VERSION = 283;
+var APP_VERSION = 284;
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":284,"notes":["72 soat faol bo‘lmagan bulutli hisobning token, foydalanilmagan olmos va muz balanslari serverda nollanadi. Ochilgan darslar, o‘quv natijalari va profil darajasi saqlanadi."]},
   {"version":283,"notes":["C1 tuzatishlari: Kapitel 1–10 menyusi; 388 ta nemischa MP3; mobil lug‘at va audio tugmasi; 60 mashq, tinglash va insho uchun mahalliy javob tahlili. Oldingi darslar va natijalar saqlandi."]},
   {"version":282,"notes":["C1 · Kapitel 1 Alltägliches: 12 ta original dars, 216 lug‘at birligi, 60 mashq, 80 grammatik misol, 8 insho va 50 savolli yakuniy test. Tarjima, tahlil, ovoz, kartochkalar va mahalliy natijalar."]},
   {"version":281,"notes":["Aqlli takrorlash: bugungi navbat, 10 ta yangi so‘z, 1–3–7–14–30 kunlik bosqichlar, qiyin so‘zlar 10 daqiqadan keyin va shaxsiy lug‘at statistikasi. Darajalar sahifasidan tezkor kirish."]},
@@ -11957,11 +11958,8 @@ function gmSync(){ return;
 }
 function gmMerge(pr){
   if(!pr) return;
-  if(typeof pr.gems==='number'&&pr.gems>gmGot()) store.set(gmK('gb'),pr.gems);
-  if(typeof pr.unlocked==='string'&&pr.unlocked){
-    var u=gmUnl(); pr.unlocked.split(',').forEach(function(k){ if(k&&u.indexOf(k)<0) u.push(k); });
-    store.set(gmK('ul'),u);
-  }
+  if(typeof pr.gems==='number') store.set(gmK('gb'),pr.gems);
+  if(typeof pr.unlocked==='string') store.set(gmK('ul'),pr.unlocked.split(',').filter(Boolean));
   gmUpd();
 }
 function gmLoad(){
@@ -13355,6 +13353,8 @@ function doSync(account){
     }).then(function(result){
       return pendingFor(account,function(pending){
         if(batch&&pending.batch&&pending.batch.id===batch.id)delete pending.batch;
+        // Do not replay old offline tokens after the server reset.
+        if(result&&result.wealth_stale_batch){pending.p=0;pending.m=0;}
         if(connected())return applySrv(result,(pending.p||0)-(pending.m||0));
       });
     });
@@ -13383,12 +13383,44 @@ function srvCall(fn,args){
     });
   }).then(function(result){if(sameCloudAccount(account))return applySrv(result);return result});
 }
+// Server-owned 72-hour expiry; device time cannot change this countdown.
+function wealthStatusText(){
+  if(!isCloud())return 'Server qoidasi ro‘yxatdan o‘tgan hisoblar uchun. Mehmon natijalari qurilmada qoladi.';
+  var state=store.get('srv')||{}, left=state.wealth_remaining_seconds;
+  if(typeof left!=='number')return 'Muddatni serverdan olish uchun internetga ulaning.';
+  if(left<=0)return '72 soatlik muddat tugadi. Yangidan faol bo‘ling!';
+  return 'Qolgan vaqt: '+Math.floor(left/3600)+' soat '+Math.floor((left%3600)/60)+' daqiqa.';
+}
+function wealthCard(){
+  return '<div class="mc" style="margin-bottom:12px"><div class="mh"><b>⏳ 72 soatlik qoida</b></div><p class="m" style="margin:4px 0">Bulutli hisob 72 soat faol bo‘lmasa, tokenlar, sarflanmagan olmoslar va muzlar 0 bo‘ladi. Ochilgan darslar va o‘quv natijalari saqlanadi.</p><small id="wealthStatus" role="status">'+esc(wealthStatusText())+'</small></div>';
+}
+function wealthRefresh(r){
+  var el=$("#wealthStatus");if(el)el.textContent=wealthStatusText();
+  if(!isCloud()||!r||typeof r.wealth_remaining_seconds!=='number'||document.visibilityState!=='visible')return;
+  var key=gmK('wealthNotice'), seen=store.get(key)||{}, stage=r.wealth_remaining_seconds<=86400?2:r.wealth_remaining_seconds<=172800?1:0;
+  if(r.wealth_reset_at&&seen.reset!==r.wealth_reset_at){
+    toast('⚠️ 72 soatlik faolsizlik sabab boyligingiz nollandi. O‘quv natijalaringiz saqlandi.');
+    seen.reset=r.wealth_reset_at;
+  }else if(stage>(seen.stage||0)&&r.wealth_remaining_seconds>0){
+    toast(stage===2?'⚠️ Boylikni saqlash uchun 24 soat yoki undan kam vaqt qoldi.':'⏳ Boylikni saqlash uchun 48 soat yoki undan kam vaqt qoldi.');
+  }
+  seen.stage=stage;store.set(key,seen);
+}
+function retainedXp(){
+  var state=isCloud()&&store.get('srv');
+  return state?Math.max(0,Number(state.wealth_retained_xp)||0):0;
+}
 function applySrv(r,pendingTokens){
   if(!r||typeof r.tokens!=='number') return r;
   var a=actLoad(); a.xp=Math.max(0,r.tokens+(pendingTokens||0));
   store.set('act',a); store.set(gmK('gb'),r.gems||0);
   if(typeof r.unlocked==='string')store.set(gmK('ul'),r.unlocked.split(',').filter(Boolean));
-  store.set('srv',Object.assign({},store.get('srv'),r)); tokUpd(); gmUpd(); iceUpd(); refreshMarra(); refreshGoalToday();
+  store.set('srv',Object.assign({},store.get('srv'),r)); tokUpd(); gmUpd(); iceUpd(); refreshMarra(); refreshGoalToday(); wealthRefresh(r);
+  var xpLevel=$('#xpLevel'),xpProgress=$('#xpProgress'),xpHint=$('#xpHint'),xp=actLoad().xp+retainedXp();
+  if(xpLevel)xpLevel.textContent='Daraja '+(Math.floor(xp/100)+1);
+  if(xpProgress)xpProgress.style.width=(xp%100)+'%';
+  if(xpHint)xpHint.textContent='Keyingi darajagacha '+(100-xp%100)+' token · Oddiy test +1 · Umumiy test +3 · Xato −1';
+  var profileTokens=$('#profileTokens');if(profileTokens)profileTokens.textContent=actLoad().xp+' 🪙';
   if(r.welcome)toast('🎁 Xush kelibsiz! +300 🪙 token, +2 💎 olmos, +1 ❄️ muz!');
   return r;
 }
@@ -13454,9 +13486,10 @@ function syncLessons(force){
 function refreshPlan(){
   if(!isCloud()||!navigator.onLine) return Promise.resolve();
   var account=user.uid;
-  return Promise.all([sbProfile().catch(function(){return null}),sbAdmin()]).then(function(result){
+  return Promise.all([sbProfile().catch(function(){return undefined}),sbAdmin()]).then(function(result){
     if(!sameCloudAccount(account)) return;
     var pr=result[0], admin=result[1];
+    if(pr===null){store.del('user');store.del('sb');user=null;show();toast('Bu hisob mavjud emas.');return;}
     var changed=(admin!==null&&isAdmin()!==admin)||(pr&&(user.plan!==pr.plan||user.plan_until!==(pr.plan_until||null)));
     if(admin!==null) user.admin=admin;
     if(pr){
@@ -13494,14 +13527,14 @@ function startTimer(){
   setInterval(sync,60000);
   setInterval(function(){if(document.visibilityState==='visible'){applyOrders(); refreshPlan()}},30000);
   document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState==='visible'){refreshMarra();refreshGoalToday();applyOrders();refreshPlan()}
+    if(document.visibilityState==='visible'){refreshMarra();refreshGoalToday();sync();applyOrders();refreshPlan()}
     else sync();
   });
   window.addEventListener('storage',function(e){
     if(e.key===scopedKey('act')||e.key===scopedKey('srv')){refreshMarra();refreshGoalToday()}
   });
   window.addEventListener('online',function(){
-    refreshPlan();
+    sync();refreshPlan();
     applyOrders().then(function(){var select=$("#lbSort"); if(select)loadLb(select.value)});
   });
 }
@@ -13521,6 +13554,7 @@ function startTimer(){
     $("#cgo").disabled=true; er.textContent='Kuting…';
     (mode=='up'?sbSignup(u,e,pw):sbLogin(e,pw)).then(function(){return Promise.all([sbProfile(),sbAdmin()])}).then(function(result){
       var pr=result[0];
+      if(!pr){store.del('sb');throw new Error('Bu hisob mavjud emas.');}
       mergeFrom(pr); er.textContent='';
       enter({name:(pr&&pr.username)||u||e.split('@')[0],email:e,type:'cloud',uid:store.get('sb').uid,admin:result[1]===true,plan:(pr&&pr.plan)||'free',plan_until:(pr&&pr.plan_until)||null}); syncAvatarFromProfile(pr); applyOrders();
     }).catch(function(x){var m=(x&&x.message)||'Xato'; if(/failed to fetch|networkerror|load failed/i.test(m))m='Serverga ulanib bo‘lmadi. Ilovani fayl sifatida emas, GitHub Pages havolasi orqali brauzerda oching va internetni tekshiring.'; er.textContent=m}).then(function(){$("#cgo").disabled=false});
@@ -13640,7 +13674,7 @@ function marra(){
   window.scrollTo(0,0);
 }
 function renderMarra(){
-  $("#view").innerHTML='<div class="mt"><h2>Marra</h2><button class="icechip" id="ice" aria-label="Muz sotib olish">❄️ <b id="icen">'+streakInfo(actLoad()).ice+'</b></button></div><div id="marraProgress"></div>'+
+  $("#view").innerHTML='<div class="mt"><h2>Marra</h2><button class="icechip" id="ice" aria-label="Muz sotib olish">❄️ <b id="icen">'+streakInfo(actLoad()).ice+'</b></button></div>'+wealthCard()+'<div id="marraProgress"></div>'+
   '<div class="mc"><div class="mh"><b>Reyting 🏆</b><span id="lbme"></span></div>'+
   '<div class="lb-filter"><select id="lbSort"><option value="streak">Marra bo‘yicha</option><option value="tokens">Jami token</option><option value="minutes">Vaqt bo‘yicha</option></select></div>'+
   '<div id="podium" class="podium"></div>'+
@@ -13933,7 +13967,7 @@ function proBadge(plan){
 }
 function profil(){
   piEdit=null; VK='ui';
-  var a=sharedActivity(), si=streakInfo(a), lv=Math.floor(a.xp/100)+1, pr=a.xp%100,
+  var a=sharedActivity(), si=streakInfo(a), totalXp=a.xp+retainedXp(), lv=Math.floor(totalXp/100)+1, pr=totalXp%100,
       nq=Object.keys(a.d).reduce(function(s,k){return s+(a.d[k].q||0)},0),
       mins=Math.round(totalSecs(a)/60),
       plan=currentPlan(), adm=isAdmin(), bd=proBadge(plan),
@@ -13951,9 +13985,9 @@ function profil(){
       '<p class="err" id="ne" role="alert" style="min-height:0;margin:4px 0 0"></p>'+
     '</div>'+
     '<div class="mc" style="margin-bottom:12px">'+
-      '<div class="mh"><b>Daraja '+lv+'</b><span style="font-weight:700">'+a.xp+' 🪙</span></div>'+
-      '<div class="bar"><i style="width:'+pr+'%"></i></div>'+
-      '<small style="color:var(--mute)">Keyingi darajagacha '+(100-pr)+' token · Oddiy test +1 · Umumiy test +3 · Xato −1</small>'+
+      '<div class="mh"><b id="xpLevel">Daraja '+lv+'</b><span id="profileTokens" style="font-weight:700">'+a.xp+' 🪙</span></div>'+
+      '<div class="bar"><i id="xpProgress" style="width:'+pr+'%"></i></div>'+
+      '<small id="xpHint" style="color:var(--mute)">Keyingi darajagacha '+(100-pr)+' token · Oddiy test +1 · Umumiy test +3 · Xato −1</small>'+
     '</div>'+
     '<div class="sg" style="margin-bottom:14px">'+
       '<div class="sc"><b>'+si.cur+'</b><small>Joriy marra 🔥</small></div>'+
@@ -13961,7 +13995,7 @@ function profil(){
       '<div class="sc"><b>'+nq+'</b><small>Tugatilgan testlar</small></div>'+
       '<div class="sc"><b>'+mins+'</b><small>Jami daqiqa</small></div>'+
     '</div>'+
-    '<div class="mc"><div class="mh"><b>Shaxsiy ma’lumotlar</b><small style="color:var(--mute)">✏️ — tahrirlash</small></div><div id="pic"></div></div>'+
+    wealthCard()+'<div class="mc"><div class="mh"><b>Shaxsiy ma’lumotlar</b><small style="color:var(--mute)">✏️ — tahrirlash</small></div><div id="pic"></div></div>'+
     (adm?'<button type="button" class="navbtn" id="adm"><i>🛠️</i><span>Admin panel<small>Foydalanuvchilar, buyurtmalar, darslar</small></span><b>›</b></button>':'')+
     '<button type="button" class="navbtn" id="mkt"><i>🛒</i><span>Bozor<small>Tariflar, olmos va tokenlar</small></span><b>›</b></button>'+
     '<button type="button" class="navbtn" id="stg"><i>⚙️</i><span>Sozlamalar<small>Til, mavzu, hisob</small></span><b>›</b></button>';
@@ -14078,7 +14112,7 @@ var ST_TXT={pending:'⏳ Kutilmoqda',approved:'✅ Tasdiqlandi',done:'✅ Tasdiq
 function market(){
   VK='ui';
   var adm=isAdmin();
-  var h='<button class="back" id="bk">‹ Profil</button><h2>Bozor 🛒</h2><p class="m">Olmos, muz, token va tariflar</p>'+
+  var h='<button class="back" id="bk">‹ Profil</button><h2>Bozor 🛒</h2><p class="m">Olmos, muz, token va tariflar</p>'+wealthCard()+
     '<div class="mk gem"><span class="pro" style="background:linear-gradient(90deg,#8fe3ff,#a58bff)">💎 Olmos</span><h3 style="margin-top:8px">Sizda: <span id="gbal">'+gmBal()+'</span> 💎</h3>'+
       '<p class="m" style="margin:0 0 6px">Oddiy tarifda A1’ning 1 dan 19 gacha bo‘lgan 10 ta toq mavzusi bepul. Qolgan mavzular 2 💎.</p>'+
       GEM_PACKS.map(function(p){ return '<button class="btn alt gp"'+(adm?' disabled':'')+' data-n="'+p.n+'"><span>💎 '+p.n+' olmos</span><b>'+fm(p.p)+' so‘m</b></button>'; }).join('')+
