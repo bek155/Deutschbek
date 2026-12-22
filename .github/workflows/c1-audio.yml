@@ -1,4 +1,4 @@
-name: Generate C1 Kapitel 1 and 2 German audio
+name: Generate C1 Kapitel 1–10 German audio
 on:
   push:
     branches: [main]
@@ -6,8 +6,7 @@ on:
       - .github/workflows/c1-audio.yml
       - tools/generate_c1_audio.py
       - tools/c1_audio_manifest.cjs
-      - course/c1-kapitel1.js
-      - course/c1-kapitel2.js
+      - 'course/c1-kapitel*.js'
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,13 +16,18 @@ concurrency:
 jobs:
   synthesize:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        chapter: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install voice synthesizer
+      - name: Install German speech synthesizer
         run: |
           python -m pip install 'piper-tts==1.3.0'
           sudo apt-get update -qq
@@ -31,17 +35,68 @@ jobs:
           mkdir -p /tmp/piper-model
           cd /tmp/piper-model
           python -m piper.download_voices de_DE-thorsten-medium
-      - name: Generate German speech
+      - name: Generate German speech for chapter
         env:
           PIPER_MODEL: /tmp/piper-model/de_DE-thorsten-medium.onnx
+        run: python tools/generate_c1_audio.py ${{ matrix.chapter }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c1-audio-${{ matrix.chapter }}
+          path: course/audio/c1-kapitel${{ matrix.chapter }}/
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: synthesize
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c1-audio-*
+          path: /tmp/c1-generated
+      - name: Check generated files and publish in one commit
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        shell: bash
         run: |
-          python tools/generate_c1_audio.py 1
-          python tools/generate_c1_audio.py 2
-      - name: Commit generated audio
-        run: |
+          set -euo pipefail
+          # Do not publish audio for older content if a newer course update exists.
+          if ! git diff --quiet "$SOURCE_SHA" HEAD -- 'course/c1-kapitel*.js' tools/c1_audio_manifest.cjs tools/generate_c1_audio.py; then
+            echo "C1 course changed after synthesis; the new workflow will publish its own audio."
+            exit 0
+          fi
+          python - <<'PY'
+          import json, pathlib, shutil
+          for chapter in range(1, 11):
+              source = pathlib.Path(f'/tmp/c1-generated/c1-audio-{chapter}')
+              manifest = json.loads((source / 'manifest.json').read_text())
+              expected = {1: 388, 2: 274}.get(chapter, 116)
+              files = list(source.glob('*.mp3'))
+              if manifest['count'] != expected or len(files) != expected or any(p.stat().st_size < 500 for p in files):
+                  raise SystemExit(f'Incomplete audio chapter {chapter}')
+          for chapter in range(1, 11):
+              source = pathlib.Path(f'/tmp/c1-generated/c1-audio-{chapter}')
+              target = pathlib.Path(f'course/audio/c1-kapitel{chapter}')
+              if target.exists(): shutil.rmtree(target)
+              shutil.copytree(source, target)
+          PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add course/audio/c1-kapitel1 course/audio/c1-kapitel2
+          git add course/audio/c1-kapitel{1..10}
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Build original C1 Kapitel 1 and 2 German MP3 audio'
-          git push origin HEAD:main
+          git commit -m 'Build original German audio for C1 Kapitel 1–10'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git diff --quiet "$SOURCE_SHA" origin/main -- 'course/c1-kapitel*.js' tools/c1_audio_manifest.cjs tools/generate_c1_audio.py; then
+              echo "C1 course changed; skip older generated assets."
+              exit 0
+            fi
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

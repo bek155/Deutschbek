@@ -692,8 +692,7 @@ function listen(text,button){
   const fail=()=>{
     if(currentAudio!==a||generation!==audioGeneration)return;
     stopClip();
-    if(text.length<140)deviceSpeak(text,button);
-    else audioStatus('MP3 ochilmadi. Internetni tekshiring yoki “Qurilma ovozi” tugmasini bosing.');
+    deviceSpeak(text,button);
   };
   a.onplaying=()=>{if(currentAudio===a)audioStatus('🔊 Nemischa MP3 ijro etilmoqda.');};
   a.onended=()=>{if(currentAudio===a)stopClip();};a.onerror=fail;
@@ -716,8 +715,8 @@ function courseHome(){
   lessons.forEach((l,i)=>{
     if(group!==l.group){group=l.group;html+='<h3 lang="de" translate="no">'+e(group)+'</h3>';}
     html+=tile('c1k-l-'+i,String(i+1),l.title,l.uz+' · '+l.words.length+' so‘z · 5 mashq'+(s.lessons[i]?' ✓':''));
-    if(i===3)html+=tile('c1k-quick-g0','G',grammar[0].title,grammar[0].examples.length+' ta tarjimali misol');
-    if(i===7)html+=tile('c1k-quick-g1','G',grammar[1].title,grammar[1].examples.length+' ta tarjimali misol');
+    if(i===Math.ceil(lessons.length/3)-1)html+=tile('c1k-quick-g0','G',grammar[0].title,grammar[0].examples.length+' ta tarjimali misol');
+    if(i===Math.ceil(lessons.length*2/3)-1)html+=tile('c1k-quick-g1','G',grammar[1].title,grammar[1].examples.length+' ta tarjimali misol');
   });
   html+='<h3>Mustahkamlash</h3>'+tile('c1k-g','G','Grammatik',grammar.length+' mavzu · '+grammar.reduce((n,g)=>n+g.examples.length,0)+' misol · 24 test')+tile('c1k-v','W','Wortschatz',allWords.length+' so‘z · misol, qidiruv, kartochka, test')+tile('c1k-e','S','Schreiben & Sprechen',essays.length+' ta namunaviy insho va og‘zaki mashq')+tile('c1k-final','✓','Abschlusstest','50 savol'+(s.final?' · Oxirgi natija: '+s.final.correct+'/50':''));
   setup(c1Home,chapterLabel+' · '+de(chapterTitle),html);
@@ -844,8 +843,8 @@ function vocabQuestions(words){
 function finalIntro(){
   setup(courseHome,chapterLabel+' · Abschlusstest','<div class="card"><h3>50 savol</h3><p>26 lug‘at va 24 grammatika savoli. Har bir javobdan so‘ng izoh ko‘rinadi. Kamida 35 to‘g‘ri javob bilan Kapitel testi bajarilgan hisoblanadi.</p><p class="m">Bu mustaqil mashq testi, rasmiy C1 imtihoni emas.</p></div>'+btn('c1k-start','Testni boshlash',false));
   bind('c1k-start',()=>{
-    // At least two vocabulary questions per lesson; two additional words are drawn independently.
-    const base=lessons.flatMap(l=>shuffle(l.words).slice(0,2));const used=new Set(base.map(w=>w[0]));const extra=shuffle(allWords.filter(w=>!used.has(w[0]))).slice(0,2);
+    // Cover every lesson, then fill remaining vocabulary slots until there are 26.
+    const base=lessons.flatMap(l=>shuffle(l.words).slice(0,2));const used=new Set(base.map(w=>w[0]));const extra=shuffle(allWords.filter(w=>!used.has(w[0]))).slice(0,Math.max(0,26-base.length));
     const qs=shuffle(vocabQuestions(base.concat(extra)).concat(grammar.flatMap(g=>g.questions.map(grammarQ))));
     quiz(qs,courseHome,'Abschlusstest',(score,n)=>save(s=>{s.final={correct:score,total:n};}),'70% (35/50) — bajarilgan.');
   });
@@ -881,5 +880,5 @@ window['C1Kapitel'+chapter+'Review']=Object.freeze({evaluateAnswer,essayFeedback
 }
 window.c1KapitelStopAudio=()=>stoppers.forEach(stop=>stop());
 createChapter(null);
-if(window.C1Kapitel2Data)createChapter(window.C1Kapitel2Data);
+for(let n=2;n<=10;n++){const data=window['C1Kapitel'+n+'Data'];if(data)createChapter(data);}
 })();
