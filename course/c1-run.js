@@ -6,9 +6,11 @@ var C1_COLLECTION_URL="./course/c1-lesen.json?v=253";
 function c1Home(){
   exStop();
   $("#view").innerHTML='<button class="back" id="bk">‹ Darajalar</button><h2>C1 darajasi</h2>'+
+    '<button class="lv" id="c1-kapitel1"><i>📚</i><div><span lang="de">Aspekte neu C1 · Kapitel 1</span><small>Alltägliches · To‘liq mustaqil kurs</small></div></button>'+
     '<button class="lv" id="c1-artikel"><i>📖</i><div><span lang="de">Artikel lesen</span><small>70 ta mavzu</small></div></button>'+
     '<button class="lv" id="c1-hoeren"><i>🎧</i><div><span lang="de">Hören</span><small>1 / 70 ta mavzu tayyor</small></div></button>';
   $("#bk").onclick=home;
+  $("#c1-kapitel1").onclick=function(){if(typeof c1Kapitel1Home==="function")c1Kapitel1Home();else toast("Kurs yuklanmadi. Ilovani yangilang.");};
   $("#c1-artikel").onclick=c1Topics;
   $("#c1-hoeren").onclick=c1HoerenTopics;
 }
