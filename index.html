@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 287;
+var APP_VERSION = 288;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -26,6 +26,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":288,"notes":["Internetga ulanishi bilan avtomatik yangilanish tekshiriladi. Yangi versiya tayyor bo‘lsa, dars yoki testni to‘xtatmasdan, bosh sahifaga qaytilgach o‘rnatiladi. Oflayn rejim, hisob va o‘quv natijalari saqlanadi."]},
   {"version":287,"notes":["C1 Kapitel 3–10: 48 yangi original dars, 384 kontekstli lug‘at birligi, 240 yozma mashq, 16 grammatika mavzusi (192 tarjimali misol, 192 savol), 16 insho. Har Kapitel uchun 50 savolli yakuniy test, alohida progress, nemischa MP3 va qurilma ovozi. 286-versiyadagi kirish va parol tiklash saqlandi."]},
   {"version":286,"notes":["Kirish sahifasida Parolni unutdingizmi? Email orqali bir martalik tiklash havolasi, yangi parolni ikki marta kiritish va xavfsiz qayta kirish. O‘quv natijalari va boylik saqlanadi."]},
   {"version":285,"notes":["C1 Kapitel 2 · Hast du Worte? — 12 ta original dars, 144 ta lug‘at birligi, 60 mashq, 2 grammatika bo‘limi (40 misol, 24 savol), 6 insho va 50 savolli yakuniy test. Kapitel 1 va 2 uchun kontekstli lug‘at, qurilmaning nemischa ovozi va takomillashtirilgan mahalliy javob tahlili."]},
@@ -11589,6 +11590,7 @@ progress { accent-color:var(--ac); }
 <script src="./course/dictionary-pictures.js?v=270"></script>
 <script src="./course/dictionary-lexical.js?v=272"></script>
 <script src="./course/password-recovery.js?v=286"></script>
+<script src="./course/auto-update.js?v=288"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
 // Yangilanish manzili: GitHub Pages’dagi content.json. Hozircha bo‘sh.
@@ -12984,7 +12986,7 @@ function level(id){
   }});
 }
 function updates(){
-  $("#view").innerHTML='<h2>Yangilanish</h2><p class="m">Yangi darslar chiqqanda shu tugma bilan yuklab oling. Oflayn rejimda ilova va yuklangan darslar ochiladi. C1 maqola audiosini darsdan yuklab oling. Yangi imtihon materiallarini birinchi marta internet orqali oching.</p><div class="card"><dl><dt>Ilova versiyasi</dt><dd>'+APP_VERSION+'</dd></dl></div><button class="btn" id="up">Yangilashni tekshirish</button><p class="msg" id="um" aria-live="polite"></p><button class="btn alt" id="inst" hidden>📲 Ilovani o‘rnatish</button><p class="m" id="ih"></p>';
+  $("#view").innerHTML='<h2>Yangilanish</h2><p class="m">Internetga ulanganda yangi versiya avtomatik tekshiriladi. Yangilanish tayyor bo‘lsa, bosh sahifaga qaytganingizda o‘rnatiladi. Oflayn rejimda ilova va yuklangan darslar ochiladi. C1 maqola audiosini darsdan yuklab oling. Yangi imtihon materiallarini birinchi marta internet orqali oching.</p><div class="card"><dl><dt>Ilova versiyasi</dt><dd>'+APP_VERSION+'</dd></dl></div><button class="btn" id="up">Yangilashni tekshirish</button><p class="msg" id="um" aria-live="polite"></p><button class="btn alt" id="inst" hidden>📲 Ilovani o‘rnatish</button><p class="m" id="ih"></p>';
   $("#up").onclick=checkUpdate;
   var ib=$("#inst"), ih=$("#ih");
   if(window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone){ ih.textContent="Ilova o‘rnatilgan ✔"; }
@@ -12994,24 +12996,19 @@ function updates(){
 }
 function checkUpdate(){
   var m=$("#um");
-  if(!navigator.onLine){ m.textContent="Internet yo‘q. Ulanib, qayta urinib ko‘ring."; return; }
-  m.textContent="Tekshirilmoqda…";
-  fetch(UPDATE_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(h){
-    var x=/var APP_VERSION = (\d+);/.exec(h);
-    if(!x||h.indexOf("</html>")<0){ m.textContent="Yangilanish fayli noto‘g‘ri."; return; }
-    var nv=+x[1];
-    fetch(CONTENT_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(cr){return cr.ok?cr.json():null}).then(function(cj){
-      if(cj&&cj.levels){ content=cj; store.set("content",cj); }
-    }).catch(function(){}).then(function(){
-      if(nv>APP_VERSION){
-        if(!window.caches){ m.textContent="Bu brauzerda yangilash qo‘llab-quvvatlanmaydi."; return; }
-        caches.open("deutschbek-app").then(function(c){ return c.put(new URL("index.html",location.href).href,new Response(h,{headers:{"Content-Type":"text/html; charset=utf-8"}})); }).then(function(){
-          m.textContent=nv+"-versiya yuklandi. Qayta ochilmoqda…";
-          setTimeout(function(){ location.reload(); },900);
-        }).catch(function(){ m.textContent="Telefonda joy yetarli emas."; });
-      } else m.textContent="Sizda eng so‘nggi versiya bor ("+APP_VERSION+"-versiya). Yangi darslar tekshirildi.";
-    });
-  }).catch(function(){ m.textContent="Yangilanishni yuklab bo‘lmadi. Keyinroq urinib ko‘ring."; });
+  if(m)m.textContent="Tekshirilmoqda…";
+  if(!window.dbAutoUpdate){if(m)m.textContent="Yangilanish tizimi yuklanmadi. Ilovani qayta oching.";return;}
+  syncRemoteContent();
+  window.dbAutoUpdate.check(true,true).then(function(result){
+    if(!m||!m.isConnected)return;
+    m.textContent=({
+      offline:"Internet yo‘q. Ulanishingiz bilan avtomatik tekshiriladi.",
+      ready:"Yangi versiya tayyor. Yangilanish boshlanadi.",
+      waiting:"Yangilanish tekshirilmoqda. Tayyor bo‘lgach avtomatik o‘rnatiladi.",
+      current:"Sizda eng so‘nggi versiya bor ("+APP_VERSION+"-versiya).",
+      failed:"Yangilanishni hozir tekshirib bo‘lmadi. Keyinroq avtomatik uriniladi."
+    })[result]||"Tekshirilmoqda…";
+  });
 }
 function lesson(id,i,t,skip){ if(t.text){menu(id,i,t);return;} if((t.sets||t.doc)&&!skip){menuV(id,i,t);return;}
   var h='<button class="back" id="bk">‹ '+id+' mavzulari</button><h2>'+(i+1)+'-mavzu: '+esc(t.title)+'</h2><p class="m">1-dars: '+esc(t.lesson)+'. So‘zlarni o‘qib chiqing (🔊 bosib nemischa eshiting), keyin testni yeching.</p>';
@@ -15356,7 +15353,7 @@ var updateNotices=(function(){
   };
   $("#updatesClose").onclick=function(){dialog.close()};
   $("#updatesManage").onclick=function(){dialog.close();setTab(0);updates();window.scrollTo(0,0)};
-  reload.onclick=function(){location.reload()};
+  reload.onclick=function(){if(window.dbAutoUpdate)window.dbAutoUpdate.check(true,true);else location.reload()};
   window.addEventListener('online',function(){if(user){render();check(true)}});
   window.addEventListener('offline',function(){if(user)render()});
   window.addEventListener('storage',function(event){
@@ -15619,7 +15616,24 @@ cloudInit(); startTimer();
 <script src="./course/arena.js?v=276"></script>
 <script>
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__ip=e;var b=document.getElementById("inst");if(b){b.hidden=false;b.onclick=function(){e.prompt();e.userChoice.then(function(){window.__ip=null;b.hidden=true})}}});
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+function dbUpdateSafe(manual){
+  if(window.dbPasswordRecovery&&window.dbPasswordRecovery.isOpen())return false;
+  var openDialogs=Array.from(document.querySelectorAll('dialog[open]'));
+  if(openDialogs.some(function(d){return !manual||d.id!=='updatesDialog';}))return false;
+  if(manual&&($("#um")||($("#updatesDialog")&&$("#updatesDialog").open)))return true;
+  if(Date.now()-IDLE<2500)return false;
+  if(user)return !!document.querySelector('#view .db-home-intro');
+  var fields=document.querySelectorAll('#loginNormal input');
+  return !Array.from(fields).some(function(el){return el.value||el===document.activeElement;})&&!$("#cgo").disabled;
+}
+if(window.DeutschbekAutoUpdate){
+  window.dbAutoUpdate=DeutschbekAutoUpdate.mount({
+    version:APP_VERSION,native:window.DEUTSCHBEK_NATIVE_WEB_BUNDLE===true,updateUrl:UPDATE_URL,
+    safe:dbUpdateSafe,flush:sync,notify:toast,
+    apply:function(native){if(native)location.assign("/Deutschbek/__android_update");else location.reload();}
+  });
+  window.dbAutoUpdate.start();
+}else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
 </html>

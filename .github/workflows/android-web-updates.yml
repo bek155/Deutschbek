@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Test automatic updates
+        run: node --test tests/auto-update.test.js
       - name: Build offline web bundle
         run: python3 tools/prepare_android_web.py --web /tmp/deutschbek-web --output /tmp/deutschbek-update
       - name: Publish versioned bundle and metadata

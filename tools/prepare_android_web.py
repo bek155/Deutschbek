@@ -47,11 +47,9 @@ def prepare(web):
     index = web / 'index.html'
     s = index.read_text(encoding='utf-8')
     s = replace_once(s, 'if(window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone){ ih.textContent="Ilova o‘rnatilgan ✔"; }',
-        'if(true){ ih.textContent="Android APK · yangilash orqali yangi darslarni yuklab oling ✔"; }')
-    s = replace_once(s, 'function checkUpdate(){\n  var m=$("#um");',
-        'function checkUpdate(){\n  location.assign("/Deutschbek/__android_update"); return;\n  var m=$("#um");')
-    s = replace_once(s, 'reload.onclick=function(){location.reload()};',
-        'reload.onclick=function(){location.assign("/Deutschbek/__android_update")};')
+        'if(true){ ih.textContent="Android APK · avtomatik yangilanish yoqilgan ✔"; }')
+    s = replace_once(s, '// Capture recovery-only credentials',
+        'window.DEUTSCHBEK_NATIVE_WEB_BUNDLE = true;\n// Capture recovery-only credentials')
     index.write_text(s, encoding='utf-8')
     version = int(re.search(r'var APP_VERSION = (\d+);', s).group(1))
     if f'const VERSION = "{version}";' not in sw.read_text(encoding='utf-8'):
