@@ -2,14 +2,31 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 285;
+var APP_VERSION = 286;
+// Capture recovery-only credentials before external resources or normal app initialization.
+function dbReadRecoveryIntent(){
+  var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
+  var recovery=hash.get('type')==='recovery'||query.get('type')==='recovery';
+  var failed=!hash.has('access_token')&&(hash.has('error_code')||query.has('error_code'));
+  if(!recovery&&!failed)return null;
+  var intent={accessToken:recovery?hash.get('access_token'):null,
+    tokenHash:recovery?(query.get('token_hash')||hash.get('token_hash')):null,
+    error:failed||hash.has('error')||query.has('error')};
+  url.hash='';
+  ['type','token_hash','access_token','refresh_token','error','error_code','error_description','expires_in','expires_at','token_type'].forEach(function(k){query.delete(k)});
+  try{history.replaceState(history.state,'',url.pathname+url.search)}catch(e){}
+  return intent;
+}
+var dbInitialRecovery=dbReadRecoveryIntent();
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}
 
 </script>
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":286,"notes":["Kirish sahifasida Parolni unutdingizmi? Email orqali bir martalik tiklash havolasi, yangi parolni ikki marta kiritish va xavfsiz qayta kirish. O‘quv natijalari va boylik saqlanadi."]},
   {"version":285,"notes":["C1 Kapitel 2 · Hast du Worte? — 12 ta original dars, 144 ta lug‘at birligi, 60 mashq, 2 grammatika bo‘limi (40 misol, 24 savol), 6 insho va 50 savolli yakuniy test. Kapitel 1 va 2 uchun kontekstli lug‘at, qurilmaning nemischa ovozi va takomillashtirilgan mahalliy javob tahlili."]},
   {"version":284,"notes":["72 soat faol bo‘lmagan bulutli hisobning token, foydalanilmagan olmos va muz balanslari serverda nollanadi. Ochilgan darslar, o‘quv natijalari va profil darajasi saqlanadi."]},
   {"version":283,"notes":["C1 tuzatishlari: Kapitel 1–10 menyusi; 388 ta nemischa MP3; mobil lug‘at va audio tugmasi; 60 mashq, tinglash va insho uchun mahalliy javob tahlili. Oldingi darslar va natijalar saqlandi."]},
@@ -418,6 +435,16 @@ progress { accent-color:var(--ac); }
 #login .pad { margin:28px auto; width:min(100% - 32px,480px); border:1px solid var(--line); border-radius:28px; background:var(--card); box-shadow:var(--glass-shadow); }
 #login .pad:before { content:"Deutschbek"; display:block; color:var(--tint); font-weight:800; font-size:23px; letter-spacing:-1px; margin:0 0 18px; }
 #login .seg { margin-top:18px; }
+#forgotPassword { display:block; margin:2px 0 4px auto; min-height:42px; border:0; background:transparent; color:var(--tint); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+#recoveryPanel h2 { margin:0 0 8px; }
+#recoveryPanel label { display:block; color:var(--ink); font-weight:650; font-size:14px; margin:14px 0 4px; }
+#recoveryPanel input { margin-top:0; }
+#recoveryPanel .btn { margin:12px 0 0; }
+#recoveryStatus { color:var(--ink); line-height:1.5; margin:14px 0 0; overflow-wrap:anywhere; }
+#recoveryStatus.recovery-error { color:var(--red); }
+#recoveryAccount { font-size:13px; overflow-wrap:anywhere; }
+#recoveryBack { margin-top:20px; width:100%; }
+#recoveryPanel .btn:disabled,#forgotPassword:disabled {opacity:.6;cursor:not-allowed;}
 #adminChat,#updatesDialog,.icec,dialog { background:var(--glass-solid); border:1px solid var(--line); color:var(--ink); border-radius:23px; }
 #adminChat::backdrop,#updatesDialog::backdrop,dialog::backdrop { background:#080821a6; backdrop-filter:blur(5px); }
 .chatBubble.own { background:var(--glass-soft); border-color:var(--line); }
@@ -468,12 +495,14 @@ progress { accent-color:var(--ac); }
 <body>
 <section id="login">
   <div class="pad" style="padding-top:32px">
+    <div id="loginNormal">
     <h2>Nemis tilini o‘rganing</h2>
     <div id="cloudbox">
       <div class="seg"><button id="sgIn" aria-pressed="true">Kirish</button><button id="sgUp" aria-pressed="false">Ro‘yxatdan o‘tish</button></div>
       <input id="cu" type="text" placeholder="Ism (username)" class="hide" maxlength="24" autocomplete="username">
       <input id="ce" type="email" inputmode="email" placeholder="E-mail: ism@gmail.com" autocomplete="email">
       <input id="cp" type="password" placeholder="Parol (kamida 6 belgi)" autocomplete="current-password">
+      <button id="forgotPassword" type="button">Parolni unutdingizmi?</button>
       <p class="err" id="cerr" role="alert"></p>
       <button class="btn" id="cgo">Kirish</button>
       <div class="or">yoki</div>
@@ -482,6 +511,27 @@ progress { accent-color:var(--ac); }
     <input id="un" type="text" placeholder="Username" autocomplete="username" maxlength="24">
     <p class="err" id="err" role="alert"></p>
     <button class="btn alt" id="goUser" style="margin-top:0">Mehmon sifatida kirish</button>
+    </div>
+    <section id="recoveryPanel" class="hide" aria-labelledby="recoveryTitle">
+      <h2 id="recoveryTitle">Parolni tiklash</h2>
+      <p id="recoveryHint" class="m">Email manzilingizga tiklash havolasini yuboring.</p>
+      <form id="recoveryRequestForm" method="post" novalidate>
+        <label for="recoveryEmail">Email manzilingiz</label>
+        <input id="recoveryEmail" type="email" autocomplete="email" inputmode="email" placeholder="ism@gmail.com" required>
+        <button id="recoverySend" class="btn" type="submit">Tiklash havolasini yuborish</button>
+      </form>
+      <form id="recoveryUpdateForm" class="hide" method="post" novalidate>
+        <p id="recoveryAccount" class="m"></p>
+        <label for="recoveryPassword">Yangi parol</label>
+        <input id="recoveryPassword" type="password" autocomplete="new-password" minlength="8" required>
+        <label for="recoveryConfirm">Yangi parolni takrorlang</label>
+        <input id="recoveryConfirm" type="password" autocomplete="new-password" minlength="8" required>
+        <button id="recoveryUpdate" class="btn" type="submit">Parolni yangilash</button>
+      </form>
+      <p id="recoveryStatus" role="status" aria-live="polite"></p>
+      <button id="recoveryRetry" class="btn alt hide" type="button">Qayta tekshirish</button>
+      <button id="recoveryBack" class="btn alt" type="button">‹ Kirishga qaytish</button>
+    </section>
   </div>
 </section>
 
@@ -11529,6 +11579,7 @@ progress { accent-color:var(--ac); }
 <script src="./exam/goethe-run.js"></script>
 <script src="./course/dictionary-pictures.js?v=270"></script>
 <script src="./course/dictionary-lexical.js?v=272"></script>
+<script src="./course/password-recovery.js?v=286"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
 // Yangilanish manzili: GitHub Pages’dagi content.json. Hozircha bo‘sh.
@@ -13544,22 +13595,23 @@ function startTimer(){
 (function(){
   $("#gm2").textContent="Yoki mehmon sifatida kiring. Natijalar faqat shu telefonda saqlanadi, reytingda ko‘rinmaysiz.";
   var mode='in';
-  function setMode(m){mode=m; $("#cp").setAttribute('autocomplete',m=='in'?'current-password':'new-password'); $("#cu").classList.toggle('hide',m=='in'); $("#cgo").textContent=m=='in'?'Kirish':'Ro‘yxatdan o‘tish'; $("#sgIn").setAttribute('aria-pressed',String(m=='in')); $("#sgUp").setAttribute('aria-pressed',String(m=='up')); $("#cerr").textContent=''}
+  function setMode(m){mode=m; $("#forgotPassword").classList.toggle('hide',m!=='in'); $("#cp").setAttribute('autocomplete',m=='in'?'current-password':'new-password'); $("#cu").classList.toggle('hide',m=='in'); $("#cgo").textContent=m=='in'?'Kirish':'Ro‘yxatdan o‘tish'; $("#sgIn").setAttribute('aria-pressed',String(m=='in')); $("#sgUp").setAttribute('aria-pressed',String(m=='up')); $("#cerr").textContent=''; $("#cerr").style.color=''}
   $("#sgIn").onclick=function(){setMode('in')}; $("#sgUp").onclick=function(){setMode('up')};
   $("#cgo").onclick=function(){
-    var e=$("#ce").value.trim().toLowerCase(), pw=$("#cp").value, u=$("#cu").value.trim(), er=$("#cerr"); er.textContent='';
+    var e=$("#ce").value.trim().toLowerCase(), pw=$("#cp").value, u=$("#cu").value.trim(), er=$("#cerr"); er.textContent=''; er.style.color='';
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){er.textContent='Email manzilni to‘g‘ri kiriting.';return}
     if(pw.length<6){er.textContent='Parol kamida 6 belgidan iborat bo‘lsin.';return}
     if(mode=='up'&&!/^[A-Za-z0-9_.]{3,24}$/.test(u)){er.textContent='Username 3–24 ta belgi: harf, raqam, _ yoki nuqta.';return}
     if(!sbOn()){er.textContent='Server hali ulanmagan (SB_URL / SB_KEY). Hozircha “Mehmon” rejimidan foydalaning.';return}
     if(!navigator.onLine){er.textContent='Kirish uchun internet kerak.';return}
-    $("#cgo").disabled=true; er.textContent='Kuting…';
+    $("#cgo").disabled=true; $("#forgotPassword").disabled=true; er.textContent='Kuting…';
     (mode=='up'?sbSignup(u,e,pw):sbLogin(e,pw)).then(function(){return Promise.all([sbProfile(),sbAdmin()])}).then(function(result){
       var pr=result[0];
+      if(window.dbPasswordRecovery&&window.dbPasswordRecovery.isOpen()){store.del('sb');throw new Error('Parolni tiklash jarayoni ochiq.');}
       if(!pr){store.del('sb');throw new Error('Bu hisob mavjud emas.');}
       mergeFrom(pr); er.textContent='';
       enter({name:(pr&&pr.username)||u||e.split('@')[0],email:e,type:'cloud',uid:store.get('sb').uid,admin:result[1]===true,plan:(pr&&pr.plan)||'free',plan_until:(pr&&pr.plan_until)||null}); syncAvatarFromProfile(pr); applyOrders();
-    }).catch(function(x){var m=(x&&x.message)||'Xato'; if(/failed to fetch|networkerror|load failed/i.test(m))m='Serverga ulanib bo‘lmadi. Ilovani fayl sifatida emas, GitHub Pages havolasi orqali brauzerda oching va internetni tekshiring.'; er.textContent=m}).then(function(){$("#cgo").disabled=false});
+    }).catch(function(x){var m=(x&&x.message)||'Xato'; if(/failed to fetch|networkerror|load failed/i.test(m))m='Serverga ulanib bo‘lmadi. Ilovani fayl sifatida emas, GitHub Pages havolasi orqali brauzerda oching va internetni tekshiring.'; er.textContent=m}).then(function(){$("#cgo").disabled=false; $("#forgotPassword").disabled=!window.DeutschbekPasswordRecovery});
   };
 })();
 function dt(s){var d=new Date(s); if(isNaN(d))return '—'; return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
@@ -15534,10 +15586,25 @@ var openAdminChat=(function(){
 ['home','level','marra','profil','updates','market','settings','adminPanel','buy'].forEach(function(nm){ var f=window[nm]; window[nm]=function(){ VK='ui'; return f.apply(this,arguments); }; });
 ['lesson','quiz','menu','read','cards','matchGame','menuV','doc','menu7','wview','wtest','finalIntro','examHome','examLevels','examSkills','examTopics','examStart','examRun'].forEach(function(nm){ var f=window[nm]; window[nm]=function(){ VK='lesson'; return f.apply(this,arguments); }; });
 cyrStatic();
-migrateAccountData();
-migratePending();
-
-show();
+// Recover on this device without mixing the one-time bearer with stored login state.
+if(window.DeutschbekPasswordRecovery){window.dbPasswordRecovery=DeutschbekPasswordRecovery.mount({
+  url:SB_URL,key:SB_KEY,redirect:'https://bek155.github.io/Deutschbek/',
+  fetch:function(url,opts){return fetch(url,opts)},online:function(){return navigator.onLine;},
+  onRecoveryStart:function(){store.del('user');store.del('sb');user=null;show();},
+  onBack:function(message,address){
+    $("#sgIn").click(); $("#ce").value=address||''; $("#cp").value='';
+    $("#cerr").textContent=message;
+    if(message)$("#cerr").style.color='var(--ac)';
+    else $("#cerr").style.color='';
+    $("#cp").focus();
+  }
+});
+}
+var didRecover=window.dbPasswordRecovery&&window.dbPasswordRecovery.openIntent(dbInitialRecovery);
+if(!window.dbPasswordRecovery){$('#forgotPassword').disabled=true; if(dbInitialRecovery)$('#cerr').textContent='Parolni tiklash oynasi yuklanmadi. Internetga ulanib sahifani qayta oching.';}
+dbInitialRecovery=null;
+if(!didRecover){migrateAccountData();migratePending();show();}
+window.addEventListener('hashchange',function(){var intent=dbReadRecoveryIntent();if(intent&&window.dbPasswordRecovery)window.dbPasswordRecovery.openIntent(intent);});
 cloudInit(); startTimer();
 </script>
 <script src="./course/arena.js?v=276"></script>
