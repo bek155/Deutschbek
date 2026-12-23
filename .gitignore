@@ -1,0 +1,11 @@
+node_modules/
+www/
+*.jks
+*.keystore
+*.p12
+*.aab
+*.apk
+.env
+.env.*
+android/keystore.properties
+android/app/keystore.properties
