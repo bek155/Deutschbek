@@ -1,0 +1,46 @@
+diff --git a/index.html b/index.html
+--- a/index.html
++++ b/index.html
+@@ -6,3 +6,3 @@
+ <script>
+-var APP_VERSION = 288;
++var APP_VERSION = 290;
+ // Capture recovery-only credentials before external resources or normal app initialization.
+@@ -28,2 +28,3 @@
+ [
++  {"version":290,"notes":["C1: Historische Geschichten — 70 ta tarixiy o‘qish matni (700–900 so‘z), 30 tadan lug‘at, tushunish savollari, grammatika va yozish/gapirish mashqlari. Matn va so‘zlar qurilmaning nemischa ovozida tinglanadi; o‘qish holati mahalliy saqlanadi."]},
+   {"version":288,"notes":["Internetga ulanishi bilan avtomatik yangilanish tekshiriladi. Yangi versiya tayyor bo‘lsa, dars yoki testni to‘xtatmasdan, bosh sahifaga qaytilgach o‘rnatiladi. Oflayn rejim, hisob va o‘quv natijalari saqlanadi."]},
+@@ -11587,3 +11588,5 @@
+ <script src="./course/c1-kapitel1.js?v=287"></script>
+-<script src="./course/c1-run.js?v=287"></script>
++<link rel="stylesheet" href="./course/c1-history.css?v=1">
++<script src="./course/c1-history.js?v=1"></script>
++<script src="./course/c1-run.js?v=290"></script>
+ <script src="./exam/goethe-run.js"></script>
+diff --git a/sw.js b/sw.js
+--- a/sw.js
++++ b/sw.js
+@@ -2,3 +2,3 @@
+ // Har yangi versiyada VERSION raqamini o'zgartiring (masalan "214").
+-const VERSION = "288";
++const VERSION = "290";
+ const CACHE = "deutschbek-" + VERSION;
+@@ -6,3 +6,3 @@
+ const SHELL = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
+-  "./course/b2.js", "./course/pronunciation-data.js?v=1", "./course/asaka-kapitel1.js?v=264", "./course/asaka-kapitel2.js?v=265", "./course/asaka-kapitel3.js?v=266", "./course/asaka-kapitel4-8.js?v=267", "./course/pronunciation-offline.js?v=257", "./course/c1-kapitel2.js?v=285", "./course/c1-kapitel3.js?v=287", "./course/c1-kapitel4.js?v=287", "./course/c1-kapitel5.js?v=287", "./course/c1-kapitel6.js?v=287", "./course/c1-kapitel7.js?v=287", "./course/c1-kapitel8.js?v=287", "./course/c1-kapitel9.js?v=287", "./course/c1-kapitel10.js?v=287", "./course/c1-kapitel1.js?v=287", "./course/c1-run.js?v=287", "./course/c1-lesen.json?v=253", "./course/c1-hoeren.css", "./course/c1-hoeren-data.js",
++  "./course/b2.js", "./course/pronunciation-data.js?v=1", "./course/asaka-kapitel1.js?v=264", "./course/asaka-kapitel2.js?v=265", "./course/asaka-kapitel3.js?v=266", "./course/asaka-kapitel4-8.js?v=267", "./course/pronunciation-offline.js?v=257", "./course/c1-kapitel2.js?v=285", "./course/c1-kapitel3.js?v=287", "./course/c1-kapitel4.js?v=287", "./course/c1-kapitel5.js?v=287", "./course/c1-kapitel6.js?v=287", "./course/c1-kapitel7.js?v=287", "./course/c1-kapitel8.js?v=287", "./course/c1-kapitel9.js?v=287", "./course/c1-kapitel10.js?v=287", "./course/c1-kapitel1.js?v=287", "./course/c1-run.js?v=290", "./course/c1-history.css?v=1", "./course/c1-history.js?v=1", "./course/c1-history/index.json?v=1", "./course/c1-lesen.json?v=253", "./course/c1-hoeren.css", "./course/c1-hoeren-data.js",
+   "./course/c1-hoeren.js", "./course/audio/c1-hoeren-01.mp3", "./exam/goethe-b1-1.js", "./exam/goethe-a2-1.js", "./exam/goethe-run.js", "./course/dictionary-pictures.js?v=270", "./course/dictionary-lexical.js?v=272", "./course/password-recovery.js?v=286", "./course/auto-update.js?v=288", "./course/arena.js?v=276",
+diff --git a/course/c1-run.js b/course/c1-run.js
+--- a/course/c1-run.js
++++ b/course/c1-run.js
+@@ -23,3 +23,5 @@
+       return '<button type="button" class="lv" data-c1-chapter="'+(k+1)+'"'+(available?'':' aria-disabled="true"')+'><i>'+(k+1)+'</i><div><span lang="de" translate="no">Kapitel '+(k+1)+' · '+esc(ch[0])+'</span><small>'+esc(ch[1])+' · '+info+'</small></div></button>';
+-    }).join('')+'</section><h3 class="db-home-section">Avvalgi C1 materiallari</h3>'+
++    }).join('')+'</section><h3 class="db-home-section">Tarixiy o‘qish</h3>'+
++    '<button class="lv" id="c1-history"><i>🏛️</i><div><span lang="de" translate="no">Historische Geschichten</span><small>70 ta mavzu · 700–900 so‘z · C1</small></div></button>'+
++    '<h3 class="db-home-section">Avvalgi C1 materiallari</h3>'+
+     '<button class="lv" id="c1-artikel"><i>📖</i><div><span lang="de" translate="no">Artikel lesen</span><small>70 ta mavzu</small></div></button>'+
+@@ -30,2 +32,3 @@
+   });
++  $("#c1-history").onclick=function(){if(typeof window.c1HistoryHome==="function")window.c1HistoryHome();else toast("Tarixiy darslar yuklanmadi. Ilovani yangilang.");};
+   $("#c1-artikel").onclick=c1Topics;
