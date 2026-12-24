@@ -1,0 +1,49 @@
+{
+  "A1": {
+    "curated": 555,
+    "course": 17,
+    "pattern": 707,
+    "study": 112,
+    "entries": 1391,
+    "forms": 984
+  },
+  "A2": {
+    "curated": 217,
+    "pattern": 525,
+    "study": 76,
+    "course": 10,
+    "entries": 828,
+    "forms": 664
+  },
+  "B1": {
+    "pattern": 438,
+    "study": 52,
+    "curated": 24,
+    "course": 30,
+    "entries": 544,
+    "forms": 461
+  },
+  "B2": {
+    "pattern": 386,
+    "curated": 17,
+    "study": 47,
+    "course": 6,
+    "entries": 456,
+    "forms": 401
+  },
+  "C1": {
+    "curated": 35,
+    "pattern": 3073,
+    "study": 535,
+    "entries": 3643,
+    "forms": 3123
+  },
+  "Asaka": {
+    "curated": 516,
+    "pattern": 1149,
+    "course": 46,
+    "study": 389,
+    "entries": 2100,
+    "forms": 1406
+  }
+}

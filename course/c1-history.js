@@ -110,7 +110,7 @@
     body.innerHTML='<div class="history-player card"><button type="button" class="btn alt" id="historyListen">🔊 Matnni tinglash</button><button type="button" class="btn alt" id="historyStop" disabled>■ To‘xtatish</button><p class="m" role="status" id="historyAudioStatus">Nemischa qurilma ovozi ishlatiladi.</p></div>'+
       '<article class="history-reading" lang="de">'+t.paras.map((p,i)=>'<p class="art" id="historyP'+i+'">'+escH(p)+'</p>').join('')+'</article>'+
       '<button class="btn" id="historyMark" aria-pressed="'+done+'">'+(done?'✓ O‘qildi (bekor qilish)':'✓ O‘qib bo‘ldim')+'</button>'+
-      '<section class="card history-details"><details><summary>Wortschatz · 30 ta so‘z</summary><div class="history-words">'+t.words.map(([de,uz],i)=>'<div class="history-word"><div><b lang="de">'+escH(de)+'</b><small>'+escH(uz)+'</small></div><button class="btn alt" type="button" data-word="'+i+'" aria-label="Tinglash: '+escH(de)+'">🔊</button></div>').join('')+'</div></details></section>'+
+      '<button class="btn alt" id="historyCards">🃏 So‘z kartochkalari · 30 ta</button><section class="card history-details"><details><summary>Wortschatz · 30 ta so‘z</summary><div class="history-words">'+t.words.map(([de,uz],i)=>'<div class="history-word"><div><b lang="de">'+escH(de)+'</b><small>'+escH(uz)+'</small></div><button class="btn alt" type="button" data-word="'+i+'" aria-label="Tinglash: '+escH(de)+'">🔊</button></div>').join('')+'</div></details></section>'+
       '<section class="card history-details"><details><summary>Leseverstehen · 10 ta savol</summary><p class="m">Javobni o‘ylab ko‘ring, so‘ng namunaviy javobni oching.</p>'+t.questions.map((q,i)=>'<details class="history-question"><summary lang="de">'+(i+1)+'. '+escH(q.q)+'</summary><p lang="de">'+escH(q.a)+'</p></details>').join('')+'</details></section>'+
       '<section class="card history-details"><details><summary>Grammatik · 2 ta tahlil</summary>'+t.grammar.map(g=>'<h4 lang="de">'+escH(g.title)+'</h4><p>'+escH(g.note)+'</p><p lang="de" class="art">'+escH(g.example)+'</p>').join('')+'</details></section>'+
       '<section class="card history-details"><details><summary>Schreiben</summary><p lang="de">'+escH(t.schreiben)+'</p></details></section>'+
@@ -119,10 +119,28 @@
       '<div class="history-nav">'+(t.id>1?'<button class="btn alt" id="historyPrev">‹ Oldingi</button>':'')+(t.id<70?'<button class="btn alt" id="historyNext">Keyingi ›</button>':'')+'</div>';
     el('historyMark').onclick=()=>{const value=toggleDone(t.id);el('historyMark').setAttribute('aria-pressed',String(value));el('historyMark').textContent=value?'✓ O‘qildi (bekor qilish)':'✓ O‘qib bo‘ldim';};
     el('historyListen').onclick=()=>speak(t.paras,true);
+    el('historyCards').onclick=()=>flashHistory(t,{queue:t.words.map((_,i)=>i),known:0},false);
     el('historyStop').onclick=()=>{stop();setAudio(false,'Tinglash to‘xtatildi.');};
     body.querySelectorAll('[data-word]').forEach(b=>b.onclick=()=>speak([t.words[Number(b.dataset.word)][0]],false));
     if(el('historyPrev'))el('historyPrev').onclick=()=>open(t.id-1);
     if(el('historyNext'))el('historyNext').onclick=()=>open(t.id+1);
+  }
+  function flashHistory(t,deck,flipped){
+    stop();
+    page(t.title,'C1 · Wortschatz · '+deck.known+' / '+t.words.length+' yodlangan');
+    back('Matn',()=>open(t.id));const body=el('historyBody');
+    if(!deck.queue.length){
+      body.innerHTML='<section class="card"><h3>🎉 Barcha so‘zlar takrorlandi</h3><p>Yodlangan: '+deck.known+'</p></section><button class="btn alt" id="historyRestart">Qayta boshlash</button>';
+      el('historyRestart').onclick=()=>flashHistory(t,{queue:t.words.map((_,i)=>i),known:0},false);return;
+    }
+    const row=t.words[deck.queue[0]];
+    body.innerHTML='<p class="m">Qoldi: '+deck.queue.length+' · Tokensiz mashq</p><button class="card fc" id="historyFlip" style="width:100%;min-height:250px"><span class="db-card-face" id="historyCardFace"></span></button>'+
+      DBCards.buttons('historyWordAudio','historySentenceAudio')+
+      '<div class="db-card-audio"><button class="btn alt" id="historyHard">✗ Qiyin ekan</button><button class="btn" id="historyKnown">✓ Bilaman</button></div>';
+    DBCards.attach({host:'historyCardFace',wordButton:'historyWordAudio',sentenceButton:'historySentenceAudio',level:'C1',row:row,flipped:flipped,play:window.speak});
+    el('historyFlip').onclick=()=>flashHistory(t,deck,!flipped);
+    el('historyKnown').onclick=()=>{deck.queue.shift();deck.known++;flashHistory(t,deck,false)};
+    el('historyHard').onclick=()=>{const n=deck.queue.shift();deck.queue.splice(Math.min(5,deck.queue.length),0,n);flashHistory(t,deck,false)};
   }
   function setAudio(playing,message){
     const s=el('historyAudioStatus'),start=el('historyListen'),end=el('historyStop');

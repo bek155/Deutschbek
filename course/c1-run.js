@@ -188,7 +188,7 @@ function c1Words(i){
   var article=c1Collection[i];
   wview("C1",i,{
     title:article.title,
-    words:article.words.map(function(row){return row.slice(0,2);}),
+    words:article.words,
     onBack:function(){c1Lesson(i);}
   },"words","Mavzudagi so‘zlar","w");
 }

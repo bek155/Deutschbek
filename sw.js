@@ -1,11 +1,12 @@
 // Deutschbek service worker.
 // Har yangi versiyada VERSION raqamini o'zgartiring (masalan "214").
-const VERSION = "291";
+const VERSION = "292";
 const CACHE = "deutschbek-" + VERSION;
 const OFFLINE_AUDIO = "deutschbek-offline-audio";
 const SHELL = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
-  "./course/b2.js", "./course/pronunciation-data.js?v=1", "./course/asaka-kapitel1.js?v=264", "./course/asaka-kapitel2.js?v=265", "./course/asaka-kapitel3.js?v=266", "./course/asaka-kapitel4-8.js?v=267", "./course/pronunciation-offline.js?v=257", "./course/c1-kapitel2.js?v=285", "./course/c1-kapitel3.js?v=287", "./course/c1-kapitel4.js?v=287", "./course/c1-kapitel5.js?v=287", "./course/c1-kapitel6.js?v=287", "./course/c1-kapitel7.js?v=287", "./course/c1-kapitel8.js?v=287", "./course/c1-kapitel9.js?v=287", "./course/c1-kapitel10.js?v=287", "./course/c1-kapitel1.js?v=287", "./course/c1-run.js?v=290", "./course/c1-history.css?v=1", "./course/c1-history.js?v=1", "./course/c1-history/index.json?v=1", "./course/c1-lesen.json?v=253", "./course/c1-hoeren.css", "./course/c1-hoeren-data.js",
-  "./course/c1-hoeren.js", "./course/audio/c1-hoeren-01.mp3", "./exam/goethe-b1-1.js", "./exam/goethe-a2-1.js", "./exam/goethe-run.js", "./course/dictionary-pictures.js?v=270", "./course/dictionary-lexical.js?v=272", "./course/password-recovery.js?v=286", "./course/auto-update.js?v=288", "./course/arena.js?v=276",
+  "./course/b2.js", "./course/pronunciation-data.js?v=1", "./course/asaka-kapitel1.js?v=264", "./course/asaka-kapitel2.js?v=265", "./course/asaka-kapitel3.js?v=266", "./course/asaka-kapitel4-8.js?v=267", "./course/pronunciation-offline.js?v=257", "./course/c1-kapitel2.js?v=285", "./course/c1-kapitel3.js?v=287", "./course/c1-kapitel4.js?v=287", "./course/c1-kapitel5.js?v=287", "./course/c1-kapitel6.js?v=287", "./course/c1-kapitel7.js?v=287", "./course/c1-kapitel8.js?v=287", "./course/c1-kapitel9.js?v=287", "./course/c1-kapitel10.js?v=287", "./course/c1-kapitel1.js?v=292", "./course/c1-run.js?v=292", "./course/c1-history.css?v=1", "./course/c1-history.js?v=292", "./course/c1-history/index.json?v=1", "./course/c1-lesen.json?v=253", "./course/c1-hoeren.css", "./course/c1-hoeren-data.js",
+  "./course/c1-hoeren.js", "./course/audio/c1-hoeren-01.mp3", "./exam/goethe-b1-1.js", "./exam/goethe-a2-1.js", "./exam/goethe-run.js", "./course/dictionary-pictures.js?v=270", "./course/dictionary-lexical.js?v=272", "./course/card-metadata.js?v=292",
+  ...["A1","A2","B1","B2","C1","Asaka"].map(l => "./course/cards-v292/" + l + ".json?v=292"), "./course/password-recovery.js?v=286", "./course/auto-update.js?v=288", "./course/arena.js?v=276",
   ...Array.from({length:11}, (_, i) => "./exam/audio/goethe-b1-1/" + String(i+1).padStart(2,"0") + ".mp3"),
   ...Array.from({length:12}, (_, i) => "./exam/audio/goethe-a2-1/" + String(i+1).padStart(2,"0") + ".mp3"),
   ...Array.from({length:5}, (_, i) => "./exam/audio/goethe-a2-1/partner-" + (i+1) + ".mp3")];

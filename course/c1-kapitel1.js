@@ -800,10 +800,11 @@ function flash(i,pos,flipped){
   }
   pos=(pos+remaining.length)%remaining.length;const w=remaining[pos];
   setup(()=>wordMenu(i),'Kartochkalar','<p class="m">'+(words.length-remaining.length)+' / '+words.length+' yodlangan · Navbat '+(pos+1)+'/'+remaining.length+'</p>'+
-    '<button class="card c1k-flash" type="button" id="c1k-flip">'+(flipped?e(w[1])+'<small>['+e(w[2])+']</small>'+(w[3]?'<small lang="de">'+e(w[3])+'</small>':''):de(w[0])+'<small>Tarjimani ochish uchun bosing</small>')+'</button>'+
-    btn('c1k-sound','🔊 Tinglash')+'<div class="c1k-actions">'+btn('c1k-previous','‹ Oldingi')+btn('c1k-next','Keyingi ›')+'</div>'+
+    '<button class="card c1k-flash" type="button" id="c1k-flip"><span class="db-card-face" id="c1k-card-face"></span></button>'+
+    DBCards.buttons('c1k-sound','c1k-sentence')+'<div class="c1k-actions">'+btn('c1k-previous','‹ Oldingi')+btn('c1k-next','Keyingi ›')+'</div>'+
     (flipped?'<div class="c1k-actions">'+btn('c1k-hard','Yana takrorlayman')+btn('c1k-known','✓ Yodladim',false)+'</div>':''));
-  bind('c1k-flip',()=>flash(i,pos,!flipped));audioButton('c1k-sound',w[0]);
+  bind('c1k-flip',()=>flash(i,pos,!flipped));
+  DBCards.attach({host:'c1k-card-face',wordButton:'c1k-sound',sentenceButton:'c1k-sentence',level:'C1',row:w,flipped:flipped,playWord:word=>listen(word,document.getElementById('c1k-sound')),play:(text)=>deviceSpeak(text,document.getElementById('c1k-sentence'))});
   bind('c1k-previous',()=>flash(i,pos-1,false));bind('c1k-next',()=>flash(i,pos+1,false));
   bind('c1k-hard',()=>flash(i,pos+1,false));bind('c1k-known',()=>{save(s=>{s.known[w[0]]=true});flash(i,pos,false);});
 }

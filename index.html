@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 291;
+var APP_VERSION = 292;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -26,6 +26,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":292,"notes":["A1–C1 va Asaka: kartochkalarning old tomonida nemischa so‘z, ko‘plik yoki fe’l shakllari, nemischa gap; orqa tomonida so‘z va gap tarjimasi. Gapni alohida tinglash."]},
   {"version":291,"notes":["Har bir to‘liq faol bo‘lmagan soat uchun 1 token ayriladi. Balans −100 dan pastga tushmaydi. Olmos, muz, ochilgan darslar va o‘quv natijalari saqlanadi."]},
   {"version":290,"notes":["C1: Historische Geschichten — 70 ta tarixiy o‘qish matni (700–900 so‘z), 30 tadan lug‘at, tushunish savollari, grammatika va yozish/gapirish mashqlari. Matn va so‘zlar qurilmaning nemischa ovozida tinglanadi; o‘qish holati mahalliy saqlanadi."]},
   {"version":288,"notes":["Internetga ulanishi bilan avtomatik yangilanish tekshiriladi. Yangi versiya tayyor bo‘lsa, dars yoki testni to‘xtatmasdan, bosh sahifaga qaytilgach o‘rnatiladi. Oflayn rejim, hisob va o‘quv natijalari saqlanadi."]},
@@ -11586,13 +11587,14 @@ progress { accent-color:var(--ac); }
 <script src="./course/c1-kapitel8.js?v=287"></script>
 <script src="./course/c1-kapitel9.js?v=287"></script>
 <script src="./course/c1-kapitel10.js?v=287"></script>
-<script src="./course/c1-kapitel1.js?v=287"></script>
+<script src="./course/c1-kapitel1.js?v=292"></script>
 <link rel="stylesheet" href="./course/c1-history.css?v=1">
-<script src="./course/c1-history.js?v=1"></script>
-<script src="./course/c1-run.js?v=290"></script>
+<script src="./course/c1-history.js?v=292"></script>
+<script src="./course/c1-run.js?v=292"></script>
 <script src="./exam/goethe-run.js"></script>
 <script src="./course/dictionary-pictures.js?v=270"></script>
 <script src="./course/dictionary-lexical.js?v=272"></script>
+<script src="./course/card-metadata.js?v=292"></script>
 <script src="./course/password-recovery.js?v=286"></script>
 <script src="./course/auto-update.js?v=288"></script>
 <script>
@@ -12504,11 +12506,13 @@ function asakaCards(d,flip){
   }
   var id=d.queue[d.index],row=ASAKA_WORDS[id];
   h+='<p class="m" style="text-align:center">Kartochka '+(d.index+1)+' / '+d.queue.length+'</p>'+
-    '<div class="card asaka-flash"><button type="button" class="asaka-flip" id="asakaFlip"><b '+(!flip?'lang="de"':'')+'>'+esc(flip?row[1]:row[0])+'</b><em class="asaka-pron">'+(flip?esc(row[0]):'['+esc(row[2])+']')+'</em><small>'+(flip?'Nemischa so‘zni ko‘rish uchun bosing':'Tarjimasini ko‘rish uchun bosing')+'</small></button>'+asakaSpeaker(id)+'</div>'+
+    '<div class="card asaka-flash"><button type="button" class="asaka-flip" id="asakaFlip"><span class="db-card-face" id="asakaCardFace"></span></button></div>'+
+    DBCards.buttons('asakaCardWord','asakaCardSentence')+
     '<div class="asaka-controls"><button type="button" class="btn alt" id="asakaPrev">Oldingi</button><button type="button" class="btn" id="asakaNext">Keyingi</button></div>'+
     '<div class="asaka-controls"><button type="button" class="btn asaka-known" id="asakaKnow">✓ Bilaman</button><button type="button" class="btn asaka-hard" id="asakaHard">✗ Qiyin ekan</button></div>'+
     '<p class="m">Bilaman — qayta chiqmaydi. Qiyin ekan — 5 ta boshqa kartochkadan keyin (kam qolganida, mavjud kartochkalardan keyin) qaytariladi. Bu tugmalar uchun tanga berilmaydi.</p><button class="back" id="asakaRestart">Kartochkalarni qayta boshlash</button>';
-  $('#view').innerHTML=h;asakaBack(asakaTopic);asakaSpeakButtons();
+  $('#view').innerHTML=h;asakaBack(asakaTopic);
+  DBCards.attach({host:'asakaCardFace',wordButton:'asakaCardWord',sentenceButton:'asakaCardSentence',level:'Asaka',row:row,flipped:flip,playWord:asakaSpeak,play:speak});
   $('#asakaFlip').onclick=function(){asakaCards(d,!flip)};
   function shift(n){d.index=(d.index+n+d.queue.length)%d.queue.length;asakaSaveDeck(d);asakaCards(d,false)}
   $('#asakaPrev').onclick=function(){shift(-1)};$('#asakaNext').onclick=function(){shift(1)};
@@ -12876,13 +12880,13 @@ function dictionaryHome(){
         '<button class="btn alt" data-dict-save="'+j+'" aria-pressed="'+mark+'">'+(mark?'✓ Saqlangan · olib tashlash':'+ Shaxsiy lug‘atga saqlash')+'</button></article>';
     }).join(''):'<div class="card"><p>So‘z topilmadi.</p><p class="m">Filtrlarni o‘zgartiring yoki kerakli darsni oching.</p></div>';
     view.querySelectorAll('[data-dict-speak]').forEach(function(b){b.onclick=function(){speak(shown[Number(b.dataset.dictSpeak)].de,false,true)}});
-    view.querySelectorAll('[data-dict-picture]').forEach(function(b){b.onclick=function(){if(active())dictReview([shown[Number(b.dataset.dictPicture)]],0,false,0,account)}});
+    view.querySelectorAll('[data-dict-picture]').forEach(function(b){b.onclick=function(){if(active())dictReview([Object.assign({},shown[Number(b.dataset.dictPicture)],{cardLevel:f.level==='all'?shown[Number(b.dataset.dictPicture)].sources[0].level:f.level})],0,false,0,account)}});
     view.querySelectorAll('[data-dict-save]').forEach(function(b){b.onclick=function(){
       if(!active())return;var key=shown[Number(b.dataset.dictSave)].key,data=dictSaved();
       if(Object.prototype.hasOwnProperty.call(data,key))delete data[key];else data[key]={stage:0,due:Date.now()};
       store.set(dictAccount(),data);update();
     }});
-    $("#dictPractice").onclick=function(){if(active())dictReview(placementShuffle(results).slice(0,50),0,false,0,account)};
+    $("#dictPractice").onclick=function(){if(active())dictReview(placementShuffle(results).slice(0,50).map(function(w){return Object.assign({},w,{cardLevel:f.level==='all'?w.sources[0].level:f.level})}),0,false,0,account)};
   }
   function updateSmart(saved,now){
     var stats=dictStats(all,saved,now),due=stats.due;
@@ -12940,9 +12944,9 @@ function dictReview(deck,index,flipped,known,account){
   var current=dictSaved()[w.key], ratingTime=Date.now(), nextGood=dictNext(current,true,ratingTime);
   var goodLabel=current&&dictMark(current).due>ratingTime?'Bilaman ✓ · muddat saqlanadi':'Bilaman ✓ · '+DICT_STEPS[nextGood.stage-1]+' kundan keyin';
   $("#view").innerHTML='<button class="back" id="dictReviewBack">‹ Lug‘at</button><h2>So‘z kartochkalari</h2><p class="m">'+(index+1)+' / '+deck.length+' · Tokensiz mashq</p>'+
-    '<button class="card fc" id="dictFlip" aria-label="Tarjimani ko‘rsatish yoki yashirish" style="width:100%;min-height:200px;overflow-wrap:anywhere">'+dictVisualPhoto(w)+'<div lang="de" style="font-size:27px;font-weight:800">'+(w.article==="other"?esc(w.de):'<span style="color:'+({der:"#3973c6",die:"#cf4f59",das:"#21866b"}[w.article]||"inherit")+'">'+esc(w.de.slice(0,w.article.length))+'</span>'+esc(w.de.slice(w.article.length)))+'</div>'+(flipped?'<p style="font-size:20px">'+esc(w.uz)+'</p>':'<small>Tarjimani ko‘rish uchun bosing</small>')+'</button>'+
-    '<button class="btn alt" id="dictAudio">🔊 Talaffuz</button>'+(!dictVisual(w.de)?'<div id="dictRemotePanel"></div>':'')+(flipped?(typeof dictLexicalDetails==='function'?dictLexicalDetails(w):dictVisualDetails(w)):'')+(flipped?'<button class="btn alt" id="dictHard">Qiyin ekan · 10 daqiqadan keyin</button><button class="btn" id="dictKnown">'+esc(goodLabel)+'</button>':'');
-  $("#dictReviewBack").onclick=dictionaryHome;$("#dictFlip").onclick=function(){dictReview(deck,index,!flipped,known,account)};$("#dictAudio").onclick=function(){speak(w.de,false,true)};
+    '<button class="card fc" id="dictFlip" aria-label="Tarjimani ko‘rsatish yoki yashirish" style="width:100%;min-height:250px;overflow-wrap:anywhere">'+dictVisualPhoto(w)+'<span class="db-card-face" id="dictCardFace"></span></button>'+
+    DBCards.buttons('dictAudio','dictSentenceAudio')+(!dictVisual(w.de)?'<div id="dictRemotePanel"></div>':'')+(flipped?'<button class="btn alt" id="dictHard">Qiyin ekan · 10 daqiqadan keyin</button><button class="btn" id="dictKnown">'+esc(goodLabel)+'</button>':'');
+  $("#dictReviewBack").onclick=dictionaryHome;$("#dictFlip").onclick=function(){dictReview(deck,index,!flipped,known,account)};DBCards.attach({host:"dictCardFace",wordButton:"dictAudio",sentenceButton:"dictSentenceAudio",level:w.cardLevel||w.sources[0].level,row:[w.de,w.uz,w.phon,w.example],flipped:flipped,play:speak});
   if(!dictVisual(w.de))dictRemoteMount(w);
   if(flipped){
     var rated=false;
@@ -13128,22 +13132,10 @@ function read(id,i,t){
 }
 function cards(id,i,t,k,flip){
   var w=t.words[k], n=t.words.length; if(!flip)actAdd(0,1,0);
-  var de = w[0], uz = w[1], ph = w[2]||'', ex = w[3]||'';
-  var front = !flip;
-  var h = '<button class="back" id="bk">‹ Menyu</button>'+
-    '<p class="m">Karta '+(k+1)+' / '+n+' · 🔊 ovoz</p>'+
-    '<button class="card fc" id="fc" style="min-height:240px;position:relative">'+
-      (front
-        ? (ph && ph.length<=4 ? '<span style="font-size:42px;display:block;margin-bottom:8px">'+esc(ph)+'</span>' : '') +
-          '<div lang="de" style="font-size:28px;font-weight:800;line-height:1.25">'+esc(de)+'</div>'+
-          '<small style="margin-top:10px">Nemischa · bosib aylantiring</small>'+
-          '<div style="margin-top:16px"><span class="sp-btn" id="spw" style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;font-size:24px;box-shadow:0 4px 12px rgba(88,204,2,.4)">🔊</span></div>'
-        : '<div style="font-size:24px;font-weight:700;color:var(--ac);line-height:1.3">'+esc(uz)+'</div>'+
-          '<small style="margin-top:8px">O‘zbekcha</small>'+
-          '<div style="margin-top:16px"><span class="sp-btn" id="spw" style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--line);font-size:22px">🔊</span></div>'
-      )+
-    '</button>'+
-    (flip&&typeof dictLexicalDetails==='function'?dictLexicalDetails({de:de,uz:uz,example:ex}):'')+
+  var h='<button class="back" id="bk">‹ Menyu</button>'+
+    '<p class="m">Karta '+(k+1)+' / '+n+' · '+id+'</p>'+
+    '<button class="card fc" id="fc" style="width:100%;min-height:250px;position:relative" aria-label="Kartochkani aylantirish"><span class="db-card-face" id="dbCardFace"></span></button>'+
+    DBCards.buttons('spw','spSentence')+
     '<div style="display:flex;gap:8px;margin-top:6px">'+
       '<button class="btn alt" id="pv" style="flex:1">‹ Oldingi</button>'+
       '<button class="btn alt" id="nx2" style="flex:1">Keyingi ›</button>'+
@@ -13152,21 +13144,15 @@ function cards(id,i,t,k,flip){
       '<button class="btn alt" id="still" style="flex:1;font-size:14px">Hali o‘rganaman</button>'+
       '<button class="btn" id="know" style="flex:1;font-size:14px;background:var(--ac);border-color:var(--ac);color:#fff">Bilaman ✓</button>'+
     '</div>';
-  $("#view").innerHTML = h;
-  $("#bk").onclick=function(){t.parent?back2(id,i,t.parent):menu(id,i,t)};
+  $("#view").innerHTML=h;
+  $("#bk").onclick=function(){if(t.onBack)t.onBack();else if(t.parent)back2(id,i,t.parent);else menu(id,i,t)};
   $("#fc").onclick=function(){cards(id,i,t,k,!flip)};
   $("#pv").onclick=function(){cards(id,i,t,(k+n-1)%n,false)};
   $("#nx2").onclick=function(){cards(id,i,t,(k+1)%n,false)};
   $("#still").onclick=function(){cards(id,i,t,(k+1)%n,false)};
-  $("#know").onclick=function(){actAdd(0,0,1); cards(id,i,t,(k+1)%n,false)};
-  var sp = $("#spw");
-  if(sp){
-    sp.onclick=function(e){
-      e.stopPropagation();
-      speak(de,false,true);
-    };
-  }
-  if(front) speak(de);
+  $("#know").onclick=function(){actAdd(0,0,1);cards(id,i,t,(k+1)%n,false)};
+  DBCards.attach({host:'dbCardFace',wordButton:'spw',sentenceButton:'spSentence',level:id,row:w,flipped:flip,play:speak});
+  if(!flip)speak(w[0]);
 }
 function matchGame(id,i,t,mode){
   // mode: 'meaning' (DE ↔ UZ) or keep simple pairs
@@ -15010,7 +14996,7 @@ function menu7(id,i,t){
 }
 // 3 va 5-bo‘lim: so‘zlar ro‘yxati + kartochkalar + moslashtirish
 function wview(id,i,t,f,label,key){
-  var w=t[f]||[], p={words:w,parent:t,key:key,title:t.title};
+  var w=t[f]||[], p={words:w,parent:t,key:key,title:t.title,onBack:function(){wview(id,i,t,f,label,key)}};
   store.set(lessonProgressKey('done',id,i,key),1);
   var h='<button class="back" id="bk">‹ '+(i+1)+'-mavzu</button><h2>'+esc(label)+'</h2>'+
     '<p class="m">'+w.length+' ta so‘z. 🔊 ni bossangiz, nemischa eshitiladi.</p>'+
