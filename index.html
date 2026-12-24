@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 290;
+var APP_VERSION = 291;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -26,6 +26,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":291,"notes":["Har bir to‘liq faol bo‘lmagan soat uchun 1 token ayriladi. Balans −100 dan pastga tushmaydi. Olmos, muz, ochilgan darslar va o‘quv natijalari saqlanadi."]},
   {"version":290,"notes":["C1: Historische Geschichten — 70 ta tarixiy o‘qish matni (700–900 so‘z), 30 tadan lug‘at, tushunish savollari, grammatika va yozish/gapirish mashqlari. Matn va so‘zlar qurilmaning nemischa ovozida tinglanadi; o‘qish holati mahalliy saqlanadi."]},
   {"version":288,"notes":["Internetga ulanishi bilan avtomatik yangilanish tekshiriladi. Yangi versiya tayyor bo‘lsa, dars yoki testni to‘xtatmasdan, bosh sahifaga qaytilgach o‘rnatiladi. Oflayn rejim, hisob va o‘quv natijalari saqlanadi."]},
   {"version":287,"notes":["C1 Kapitel 3–10: 48 yangi original dars, 384 kontekstli lug‘at birligi, 240 yozma mashq, 16 grammatika mavzusi (192 tarjimali misol, 192 savol), 16 insho. Har Kapitel uchun 50 savolli yakuniy test, alohida progress, nemischa MP3 va qurilma ovozi. 286-versiyadagi kirish va parol tiklash saqlandi."]},
@@ -13272,7 +13273,7 @@ function sharedActivity(){
   (state.frozen||[]).forEach(function(day){(a.d[day]||(a.d[day]={q:0,c:0,t:0})).fz=1});
   return a;
 }
-function actAdd(q,c,x){var a=actLoad(),t=dstr(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0}); r.q+=q; r.c+=c; a.xp=Math.max(0,a.xp+x); store.set('act',a); tokUpd(); if(x>0)pendAdd('p',x); else if(x<0)pendAdd('m',-x)}
+function actAdd(q,c,x){var a=actLoad(),t=dstr(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0}); r.q+=q; r.c+=c; var before=a.xp; a.xp=Math.max(isCloud()?-100:0,a.xp+x); store.set('act',a); tokUpd(); var change=a.xp-before; if(change>0)pendAdd('p',change); else if(change<0)pendAdd('m',-change)}
 function tokUpd(){
   var tokens=actLoad().xp, header=$("#tk"), marketBalance=$("#marketTokens"), iceBalance=$("#marketIceTokens");
   if(header)header.textContent='🪙 '+tokens;
@@ -13445,28 +13446,19 @@ function srvCall(fn,args){
     });
   }).then(function(result){if(sameCloudAccount(account))return applySrv(result);return result});
 }
-// Server-owned 72-hour expiry; device time cannot change this countdown.
+// Server-owned hourly inactivity deduction; the device clock cannot change it.
 function wealthStatusText(){
   if(!isCloud())return 'Server qoidasi ro‘yxatdan o‘tgan hisoblar uchun. Mehmon natijalari qurilmada qoladi.';
   var state=store.get('srv')||{}, left=state.wealth_remaining_seconds;
-  if(typeof left!=='number')return 'Muddatni serverdan olish uchun internetga ulaning.';
-  if(left<=0)return '72 soatlik muddat tugadi. Yangidan faol bo‘ling!';
-  return 'Qolgan vaqt: '+Math.floor(left/3600)+' soat '+Math.floor((left%3600)/60)+' daqiqa.';
+  if(state.wealth_policy!=='hourly_v289'||typeof left!=='number')return 'Yangi hisobni serverdan olish uchun internetga ulaning.';
+  if(Number(state.tokens)<=-100)return '−100 tanga chegarasiga yetdingiz. Faollikni davom ettirib, tangalar ishlab toping.';
+  return 'Serverdagi keyingi kamayishgacha: '+Math.ceil(left/60)+' daqiqa.';
 }
 function wealthCard(){
-  return '<div class="mc" style="margin-bottom:12px"><div class="mh"><b>⏳ 72 soatlik qoida</b></div><p class="m" style="margin:4px 0">Bulutli hisob 72 soat faol bo‘lmasa, tokenlar, sarflanmagan olmoslar va muzlar 0 bo‘ladi. Ochilgan darslar va o‘quv natijalari saqlanadi.</p><small id="wealthStatus" role="status">'+esc(wealthStatusText())+'</small></div>';
+  return '<div class="mc" style="margin-bottom:12px"><div class="mh"><b>⏳ Har soat −1 tanga</b></div><p class="m" style="margin:4px 0">Har to‘liq faol bo‘lmagan soat uchun 1 tanga ayriladi. Balans −100 dan pastga tushmaydi. Olmoslar, muzlar, ochilgan darslar va natijalar saqlanadi.</p><small id="wealthStatus" role="status">'+esc(wealthStatusText())+'</small></div>';
 }
 function wealthRefresh(r){
   var el=$("#wealthStatus");if(el)el.textContent=wealthStatusText();
-  if(!isCloud()||!r||typeof r.wealth_remaining_seconds!=='number'||document.visibilityState!=='visible')return;
-  var key=gmK('wealthNotice'), seen=store.get(key)||{}, stage=r.wealth_remaining_seconds<=86400?2:r.wealth_remaining_seconds<=172800?1:0;
-  if(r.wealth_reset_at&&seen.reset!==r.wealth_reset_at){
-    toast('⚠️ 72 soatlik faolsizlik sabab boyligingiz nollandi. O‘quv natijalaringiz saqlandi.');
-    seen.reset=r.wealth_reset_at;
-  }else if(stage>(seen.stage||0)&&r.wealth_remaining_seconds>0){
-    toast(stage===2?'⚠️ Boylikni saqlash uchun 24 soat yoki undan kam vaqt qoldi.':'⏳ Boylikni saqlash uchun 48 soat yoki undan kam vaqt qoldi.');
-  }
-  seen.stage=stage;store.set(key,seen);
 }
 function retainedXp(){
   var state=isCloud()&&store.get('srv');
@@ -13474,11 +13466,11 @@ function retainedXp(){
 }
 function applySrv(r,pendingTokens){
   if(!r||typeof r.tokens!=='number') return r;
-  var a=actLoad(); a.xp=Math.max(0,r.tokens+(pendingTokens||0));
+  var a=actLoad(); a.xp=Math.max(-100,r.tokens+(pendingTokens||0));
   store.set('act',a); store.set(gmK('gb'),r.gems||0);
   if(typeof r.unlocked==='string')store.set(gmK('ul'),r.unlocked.split(',').filter(Boolean));
   store.set('srv',Object.assign({},store.get('srv'),r)); tokUpd(); gmUpd(); iceUpd(); refreshMarra(); refreshGoalToday(); wealthRefresh(r);
-  var xpLevel=$('#xpLevel'),xpProgress=$('#xpProgress'),xpHint=$('#xpHint'),xp=actLoad().xp+retainedXp();
+  var xpLevel=$('#xpLevel'),xpProgress=$('#xpProgress'),xpHint=$('#xpHint'),xp=Math.max(0,actLoad().xp+retainedXp());
   if(xpLevel)xpLevel.textContent='Daraja '+(Math.floor(xp/100)+1);
   if(xpProgress)xpProgress.style.width=(xp%100)+'%';
   if(xpHint)xpHint.textContent='Keyingi darajagacha '+(100-xp%100)+' token · Oddiy test +1 · Umumiy test +3 · Xato −1';
@@ -14030,7 +14022,7 @@ function proBadge(plan){
 }
 function profil(){
   piEdit=null; VK='ui';
-  var a=sharedActivity(), si=streakInfo(a), totalXp=a.xp+retainedXp(), lv=Math.floor(totalXp/100)+1, pr=totalXp%100,
+  var a=sharedActivity(), si=streakInfo(a), totalXp=Math.max(0,a.xp+retainedXp()), lv=Math.floor(totalXp/100)+1, pr=totalXp%100,
       nq=Object.keys(a.d).reduce(function(s,k){return s+(a.d[k].q||0)},0),
       mins=Math.round(totalSecs(a)/60),
       plan=currentPlan(), adm=isAdmin(), bd=proBadge(plan),
@@ -14260,7 +14252,7 @@ function refreshRewardBalances(account){
         if(!sameCloudAccount(account))return;
         var batch=pending.batch||{};
         var a=actLoad();
-        if(typeof profile.tokens==='number')a.xp=Math.max(0,profile.tokens+(pending.p||0)-(pending.m||0)+(batch.p||0)-(batch.m||0));
+        if(typeof profile.tokens==='number')a.xp=Math.max(-100,profile.tokens+(pending.p||0)-(pending.m||0)+(batch.p||0)-(batch.m||0));
         store.set('act',a);
         gmMerge(profile);
         tokUpd();
