@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 288;
+var APP_VERSION = 290;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -26,6 +26,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":290,"notes":["C1: Historische Geschichten — 70 ta tarixiy o‘qish matni (700–900 so‘z), 30 tadan lug‘at, tushunish savollari, grammatika va yozish/gapirish mashqlari. Matn va so‘zlar qurilmaning nemischa ovozida tinglanadi; o‘qish holati mahalliy saqlanadi."]},
   {"version":288,"notes":["Internetga ulanishi bilan avtomatik yangilanish tekshiriladi. Yangi versiya tayyor bo‘lsa, dars yoki testni to‘xtatmasdan, bosh sahifaga qaytilgach o‘rnatiladi. Oflayn rejim, hisob va o‘quv natijalari saqlanadi."]},
   {"version":287,"notes":["C1 Kapitel 3–10: 48 yangi original dars, 384 kontekstli lug‘at birligi, 240 yozma mashq, 16 grammatika mavzusi (192 tarjimali misol, 192 savol), 16 insho. Har Kapitel uchun 50 savolli yakuniy test, alohida progress, nemischa MP3 va qurilma ovozi. 286-versiyadagi kirish va parol tiklash saqlandi."]},
   {"version":286,"notes":["Kirish sahifasida Parolni unutdingizmi? Email orqali bir martalik tiklash havolasi, yangi parolni ikki marta kiritish va xavfsiz qayta kirish. O‘quv natijalari va boylik saqlanadi."]},
@@ -11585,7 +11586,9 @@ progress { accent-color:var(--ac); }
 <script src="./course/c1-kapitel9.js?v=287"></script>
 <script src="./course/c1-kapitel10.js?v=287"></script>
 <script src="./course/c1-kapitel1.js?v=287"></script>
-<script src="./course/c1-run.js?v=287"></script>
+<link rel="stylesheet" href="./course/c1-history.css?v=1">
+<script src="./course/c1-history.js?v=1"></script>
+<script src="./course/c1-run.js?v=290"></script>
 <script src="./exam/goethe-run.js"></script>
 <script src="./course/dictionary-pictures.js?v=270"></script>
 <script src="./course/dictionary-lexical.js?v=272"></script>
