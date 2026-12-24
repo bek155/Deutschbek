@@ -1,0 +1,7 @@
+{
+  "appId": "uz.deutschbek.app",
+  "appName": "Deutschbek",
+  "webDir": "www",
+  "server": { "androidScheme": "https", "cleartext": false },
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false }
+}
