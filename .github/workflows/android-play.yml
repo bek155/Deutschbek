@@ -36,8 +36,18 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Verify or install Android SDK 36
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [[ ! -f "$SDK_ROOT/platforms/android-36/android.jar" || ! -d "$SDK_ROOT/build-tools/36.0.0" ]]; then
+            SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+            test -x "$SDKMANAGER"
+            "$SDKMANAGER" --sdk_root="$SDK_ROOT" 'platforms;android-36' 'build-tools;36.0.0'
+          fi
+          test -f "$SDK_ROOT/platforms/android-36/android.jar"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
       - run: npm ci
       - run: npm test
       - run: npm run android:sync
@@ -45,7 +55,7 @@ jobs:
       - name: Build unsigned verification bundle
         if: ${{ !inputs.signed }}
         working-directory: android
-        run: ./gradlew bundleRelease --no-daemon
+        run: ./gradlew assembleDebug bundleRelease --no-daemon
       - name: Build signed upload bundle
         if: ${{ inputs.signed && github.event_name == 'workflow_dispatch' }}
         working-directory: android
@@ -74,5 +84,12 @@ jobs:
         with:
           name: deutschbek-${{ inputs.signed && 'signed' || 'unsigned' }}-aab
           path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.signed }}
+        with:
+          name: deutschbek-test-apk
+          path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 7
