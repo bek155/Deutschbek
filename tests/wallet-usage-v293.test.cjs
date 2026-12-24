@@ -1,0 +1,31 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const html=read('index.html');
+const sql=read('supabase_wallet_usage_v293.sql');
+test('Independent usage cursor defaults to current time, is swept, never reset on activity',()=>{
+  assert(sql.includes('usage_cursor_at timestamptz not null default clock_timestamp()'));
+  assert(sql.includes("usage_cursor_at<=clock_timestamp()-interval '1 hour'"));
+  assert(sql.includes("usage_cursor_at=state.usage_cursor_at+usage_hours*interval '1 hour'"));
+  assert(sql.includes('usage_hours := wealth_private.full_hours_due(state.usage_cursor_at,stamp)'));
+  assert(sql.includes('last_active_at=server_now, penalty_cursor_at=server_now where user_id=account'));
+  assert(sql.includes('after_usage := wealth_private.hourly_balance(old_balance,usage_hours)'));
+  assert(sql.includes('new_balance := wealth_private.hourly_balance(after_usage,idle_hours)'));
+});
+test('UI identifies both timers, floor, offline fee and guests',()=>{
+  let state={wealth_policy:'hourly_v289',wealth_remaining_seconds:600,wealth_usage_remaining_seconds:120,tokens:10};
+  let cloud=true;
+  const ctx={store:{get:()=>state},isCloud:()=>cloud,esc:s=>s};
+  vm.createContext(ctx);
+  vm.runInContext(html.slice(html.indexOf('function wealthStatusText()'),html.indexOf('function wealthRefresh')),ctx);
+  assert.match(ctx.wealthStatusText(),/2 daqiqa.*10 daqiqa/);
+  state.tokens=-100;assert.match(ctx.wealthStatusText(),/−100/);
+  state={};assert.match(ctx.wealthStatusText(),/internetga ulaning/);
+  cloud=false;assert.match(ctx.wealthStatusText(),/Mehmon/);
+  assert.match(ctx.wealthCard(),/24 soatda 24 tanga/);
+  assert.match(ctx.wealthCard(),/qo‘shimcha 1 tanga/);
+});
