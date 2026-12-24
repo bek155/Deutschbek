@@ -42,7 +42,7 @@ test('Data is escaped, no HTML injection; study prompts explicitly labeled',()=>
 });
 test('Versioned assets and existing four card entry points remain wired',()=>{
   const html=read('index.html'),sw=read('sw.js');
-  assert(html.includes('var APP_VERSION = 293;'));assert(sw.includes('const VERSION = "293";'));
+  const version=/var APP_VERSION = (\d+);/.exec(html)[1];assert(Number(version)>=293);assert(sw.includes('const VERSION = "'+version+'";'));
   assert(html.includes('card-metadata.js?v=292'));assert(sw.includes('card-metadata.js?v=292'));
   for(const id of ['dbCardFace','dictCardFace','asakaCardFace']) assert(html.includes(id));
   assert(read('course/c1-kapitel1.js').includes('c1k-card-face'));

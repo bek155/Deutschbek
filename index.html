@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 293;
+var APP_VERSION = 294;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -26,6 +26,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":294,"notes":["Maqsad: Goethe-Institut A1–C2 ma’lumotlari, o‘zlashtirilgan lug‘at, jami faol vaqt va tanlangan maqsadgacha qolgan ko‘rsatkichlar."]},
   {"version":293,"notes":["Hisobdan foydalanish uchun alohida har soatda 1 tanga (24 soatda 24 tanga) serverda yechiladi, ilova yopiq bo‘lsa ham. Faolsizlik uchun qo‘shimcha har soatda 1 tanga. Balans −100 dan pastga tushmaydi; oldingi darslar va natijalar saqlanadi."]},
   {"version":292,"notes":["A1–C1 va Asaka: kartochkalarning old tomonida nemischa so‘z, ko‘plik yoki fe’l shakllari, nemischa gap; orqa tomonida so‘z va gap tarjimasi. Gapni alohida tinglash."]},
   {"version":291,"notes":["Har bir to‘liq faol bo‘lmagan soat uchun 1 token ayriladi. Balans −100 dan pastga tushmaydi. Olmos, muz, ochilgan darslar va o‘quv natijalari saqlanadi."]},
@@ -322,7 +323,7 @@ header.top #updatesOpen{position:relative;flex:0 0 36px;min-height:36px;padding:
 
 </style>
 <style>
-.goal-card h3{margin:0 0 12px}.goal-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.goal-top h3{margin:0}.goal-edit{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 10px}.goal-card label{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-top:18px}.goal-card select{width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--card);font:inherit}.goal-card input[type=range]{width:100%;accent-color:var(--ac,#d4a000);margin:16px 0 4px}.goal-marks{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-bottom:16px}.goal-estimate{display:grid;gap:5px;margin:16px 0;padding:16px;border-radius:12px;background:var(--bg);color:var(--ink)}.goal-estimate strong{font-size:30px}.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.goal-grid div{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px}.goal-grid small{display:block;color:var(--mute)}.goal-grid b{display:block;margin-top:6px;font-size:20px}.goal-note{color:var(--mute);line-height:1.5;font-size:13px}.goal-card progress{display:block;width:100%;height:16px;accent-color:var(--ac,#1f8a3b)}#goalToday p{margin:8px 0}.goal-card .btn{margin-top:8px}
+.goal-personal{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.goal-personal h3{margin-bottom:12px}.goal-track{margin:0 0 14px}.goal-track p{margin:6px 0;font-size:13px}.goal-personal .goal-note{margin-bottom:0}.db-goal-hero .goal-personal{border-color:#ffffff4d}.db-goal-hero .goal-personal .goal-note{color:#e4dfff}.goal-table-wrap{overflow-x:auto;max-width:100%}.goal-table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}.goal-table th,.goal-table td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.goal-table .goal-selected{background:var(--bg);outline:1px solid var(--ac,#6550c5);outline-offset:-1px}.goal-sources{font-size:13px;line-height:1.8}.goal-sources a{color:inherit;text-decoration:underline}.goal-card h3{margin:0 0 12px}.goal-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.goal-top h3{margin:0}.goal-edit{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 10px}.goal-card label{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-top:18px}.goal-card select{width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--card);font:inherit}.goal-card input[type=range]{width:100%;accent-color:var(--ac,#d4a000);margin:16px 0 4px}.goal-marks{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-bottom:16px}.goal-estimate{display:grid;gap:5px;margin:16px 0;padding:16px;border-radius:12px;background:var(--bg);color:var(--ink)}.goal-estimate strong{font-size:30px}.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.goal-grid div{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px}.goal-grid small{display:block;color:var(--mute)}.goal-grid b{display:block;margin-top:6px;font-size:20px}.goal-note{color:var(--mute);line-height:1.5;font-size:13px}.goal-card progress{display:block;width:100%;height:16px;accent-color:var(--ac,#1f8a3b)}#goalToday p{margin:8px 0}.goal-card .btn{margin-top:8px}
 </style>
 <style>
 .placement-progress{width:100%;height:12px;margin-bottom:16px;accent-color:var(--ac,#1f8a3b)}
@@ -12092,7 +12093,62 @@ function topicCount(id){
 /* ===== Maqsad kalkulyatori (Goethe-Institut taxminiy o‘quv soatlari) ===== */
 var GOAL_HOURS={A1:[60,150],A2:[150,260],B1:[260,490],B2:[450,600],C1:[600,750]};
 // Tschirner (2017): nemis tilidagi retseptiv lug‘at hajmi, yaxlitlangan.
-var GOAL_VOCABULARY={A1:800,A2:1600,B1:3200,B2:4000,C1:5700};
+var GOAL_VOCABULARY={A1:650,A2:1300,B1:2400,B2:4000,C1:5700};
+// A1–B1: Goethe imtihon lug‘at ro‘yxatlarining taxminiy hajmi; B2–C1: ilova reja ko‘rsatkichlari.
+var GOAL_REFERENCE_LEVELS=['A1','A2','B1','B2','C1','C2'];
+function goalLearned(saved){
+  var learned=0, learning=0;
+  Object.keys(saved||{}).forEach(function(key){
+    var pair;try{pair=JSON.parse(key)}catch(e){return}
+    if(!Array.isArray(pair)||pair.length!==2||!pair.every(function(v){return typeof v==='string'&&v.trim()}))return;
+    var stage=dictMark(saved[key]).stage;
+    if(stage===5)learned++;else if(stage>0)learning++;
+  });
+  return {learned:learned,learning:learning};
+}
+function goalMetrics(g,seconds,words){
+  seconds=Number.isFinite(seconds)?Math.max(0,seconds):0;
+  var n=goalNumbers(g.level,g.days,g.hours), target=n.total*3600;
+  var timeLeft=Math.max(0,target-seconds), wordLeft=Math.max(0,n.vocabulary-words.learned);
+  return {seconds:seconds,learned:words.learned,learning:words.learning,target:target,vocabulary:n.vocabulary,
+    timeLeft:timeLeft,wordLeft:wordLeft,timePct:Math.min(100,Math.floor(seconds/target*100)),
+    wordPct:Math.min(100,Math.floor(words.learned/n.vocabulary*100)),
+    remainingWeeks:Math.ceil(timeLeft/3600/n.weekly),
+    lowLeft:Math.max(0,n.range[0]*3600-seconds),highLeft:Math.max(0,n.range[1]*3600-seconds)};
+}
+function goalActivitySeconds(){
+  return Object.values(sharedActivity().d||{}).reduce(function(sum,day){
+    return sum+(day&&Number.isFinite(day.t)?Math.max(0,day.t):0);
+  },0);
+}
+function goalProgressMarkup(g){
+  return '<div class="goal-personal" data-goal-personal><h3>Shaxsiy natijalar</h3>'+
+    '<div class="goal-track"><div class="goal-top"><b>O‘rganilgan so‘zlar</b><b data-goal-word-pct></b></div><p data-goal-words></p><progress data-goal-word-bar max="100" value="0" aria-label="Lug‘at maqsadi"></progress><p class="m" data-goal-word-left></p></div>'+
+    '<div class="goal-track"><div class="goal-top"><b>Jami faol vaqt</b><b data-goal-hours-pct></b></div><p data-goal-hours></p><progress data-goal-hours-bar max="100" value="0" aria-label="Vaqt maqsadi"></progress><p class="m" data-goal-hours-left></p></div>'+
+    '<p class="m" data-goal-duration></p><p class="goal-note">So‘zlar: lug‘atdagi 30 kunlik takrorlash bosqichiga yetgan birliklar (shu qurilmada). Vaqt: ilovadagi jami faol vaqt, Marra bilan bir xil. Bu sertifikat darajasini tasdiqlamaydi.</p></div>';
+}
+function goalReferenceMarkup(level){
+  return '<section class="card goal-card goal-reference"><h3>Goethe-Institut: A1–C2</h3><p class="m">Noldan boshlab taxminiy umumiy o‘quv vaqti va lug‘at ko‘rsatkichlari.</p>'+
+    '<div class="goal-table-wrap" tabindex="0" role="region" aria-label="Darajalar jadvali"><table class="goal-table"><thead><tr><th scope="col">Daraja</th><th scope="col">Soat</th><th scope="col">Lug‘at</th></tr></thead><tbody>'+
+    GOAL_REFERENCE_LEVELS.map(function(l){
+      return '<tr data-goal-level="'+l+'"'+(l===level?' class="goal-selected"':'')+'><th scope="row">'+l+'</th><td>'+(l==='C2'?'750+':GOAL_HOURS[l].join('–'))+'</td><td>'+(l==='C2'?'Rasmiy son yo‘q':goalVocabLabel(GOAL_VOCABULARY[l])+(['B2','C1'].includes(l)?' *':''))+'</td></tr>';
+    }).join('')+'</tbody></table></div>'+
+    '<p class="goal-note">* B2 va C1 lug‘at soni Deutschbek rejalash taxmini, Goethe talabi emas. C2 — ma’lumot uchun; hozirgi kurs A1–C1. Goethe soatlari 60 daqiqalik dars vaqtiga teng; haqiqiy o‘rganish muddati individual. Ilovadagi lug‘at birliklari Goethe ro‘yxati bilan aynan bir xil emas.</p>'+
+    '<p class="goal-sources"><a href="https://www.goethe.de/ins/gb/en/sta/lon/kur/faq.html" target="_blank" rel="noopener noreferrer">Goethe: o‘quv soatlari</a> · <a href="https://www.goethe.de/pro/relaunch/prf/sl/A1_SD1_Wortliste_02.pdf" target="_blank" rel="noopener noreferrer">A1</a> · <a href="https://www.goethe.de/pro/relaunch/prf/uz/Goethe-Zertifikat_A2_Wortliste.pdf" target="_blank" rel="noopener noreferrer">A2</a> · <a href="https://www.goethe.de/pro/relaunch/prf/id/Goethe-Zertifikat_B1_Wortliste.pdf" target="_blank" rel="noopener noreferrer">B1</a></p></section>';
+}
+function refreshGoalPersonal(g){
+  var panel=$('[data-goal-personal]');if(!panel||!g)return;
+  var m=goalMetrics(g,goalActivitySeconds(),goalLearned(dictSaved()));
+  function put(k,v){panel.querySelector('[data-goal-'+k+']').textContent=v}
+  put('word-pct',m.wordPct+'%');put('hours-pct',m.timePct+'%');
+  put('words',goalVocabLabel(m.learned)+' / '+goalVocabLabel(m.vocabulary));
+  put('word-left','Qoldi: '+goalVocabLabel(m.wordLeft)+' · O‘rganilmoqda: '+goalVocabLabel(m.learning));
+  put('hours',goalTime(m.seconds)+' / '+goalTime(m.target));
+  put('hours-left','Qoldi: '+goalTime(m.timeLeft));
+  put('duration','Qolgan vaqt: '+m.remainingWeeks+' hafta (reja bo‘yicha) · Oraliq: '+goalTime(m.lowLeft)+' – '+goalTime(m.highLeft));
+  panel.querySelector('[data-goal-word-bar]').value=m.wordPct;
+  panel.querySelector('[data-goal-hours-bar]').value=m.timePct;
+}
 function goalVocabLabel(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" ta so‘z";}
 function goalKey(){
   return 'study-goal:'+encodeURIComponent(user.type==='cloud'&&user.uid?'cloud:'+user.uid:'guest:'+user.name);
@@ -12113,6 +12169,8 @@ function goalTime(seconds){
 }
 function refreshGoalToday(){
   var panel=$('#goalToday'), g=savedGoal();
+  if($('#goalLevel'))g={level:$('#goalLevel').value,days:+$('#goalDays').value,hours:+$('#goalHours').value};
+  refreshGoalPersonal(g);
   if(!panel||!g)return;
   var day=sharedActivity().d[dstr()]||{}, seconds=Math.max(0,day.t||0), target=g.hours*3600;
   var pct=Math.min(100,Math.floor(seconds/target*100));
@@ -12123,12 +12181,12 @@ function refreshGoalToday(){
 }
 function goalCard(){
   var g=savedGoal();
-  if(!g)return '<button class="lv goal-open" id="goalOpen"><i>🎯</i><div><span>Maqsadni belgilash</span><small>O‘qish rejangizni hisoblang</small></div></button>';
+  if(!g)return '<button class="lv goal-open" id="goalOpen"><i>🎯</i><div><span>Maqsadni belgilash</span><small>A1–C2 jadvali · O‘qish rejangiz va natijalar</small></div></button>';
   var n=goalNumbers(g.level,g.days,g.hours);
   return '<section class="card goal-card"><div class="goal-top"><h3>🎯 Maqsad: '+g.level+'</h3><button class="goal-edit" id="goalOpen" type="button">Tahrirlash</button></div>'+
     '<p class="m">'+g.days+' kun/hafta · '+g.hours+' soat/kun · Taxminan '+n.months+' oy</p>'+
     '<p class="m">📚 Taxminiy so‘z boyligi: <b>'+goalVocabLabel(n.vocabulary)+'</b></p>'+
-    '<div id="goalToday"><div class="goal-top"><b>Bugungi faol o‘qish</b><b data-goal-percent></b></div><p data-goal-time></p><progress data-goal-progress max="100" value="0" aria-label="Bugungi maqsad bajarilishi"></progress><p class="m" data-goal-remaining></p></div></section>';
+    '<div id="goalToday"><div class="goal-top"><b>Bugungi faol o‘qish</b><b data-goal-percent></b></div><p data-goal-time></p><progress data-goal-progress max="100" value="0" aria-label="Bugungi maqsad bajarilishi"></progress><p class="m" data-goal-remaining></p></div>'+goalProgressMarkup(g)+'</section>';
 }
 function goalEditor(){
   var g=savedGoal()||{level:'B2',days:6,hours:2};
@@ -12140,8 +12198,8 @@ function goalEditor(){
     '<label for="goalHours">Kuniga necha soat? <b id="goalHoursLabel"></b></label><input type="range" id="goalHours" min="0.5" max="6" step="0.5" value="'+g.hours+'"><div class="goal-marks"><span>0,5</span><span>6</span></div>'+
     '<h3>Natijangiz</h3><div class="goal-grid"><div><small>Haftalik mashg‘ulot</small><b id="goalWeekly"></b></div><div><small>Oylik mashg‘ulot</small><b id="goalMonthly"></b></div><div><small>Kerakli haftalar</small><b id="goalWeeks"></b></div><div><small>Taxminiy muddat</small><b id="goalMonths"></b></div></div>'+
     '<p class="goal-estimate" id="goalSummary" aria-live="polite"></p>'+
-    '<p class="goal-note">Eslatma: bu qat’iy me’yor yoki kafolatlangan natija emas. Muddat o‘quvchining qobiliyati, avvalgi bilimlari, mashg‘ulot sifati, muntazamligi va tavsiyalarga amal qilishiga bog‘liq. Soatlar Goethe-Institutning taxminiy ko‘rsatkichlariga asoslangan. So‘z boyligi Tschirner (2017) tadqiqotidagi tushunib bilish uchun taxminiy lug‘at hajmidan yaxlitlangan. Bu raqamlar qat’iy CEFR talabi emas.</p>'+
-    '<button class="btn" id="goalSave">Maqsadni saqlash</button></section>';
+    '<p class="goal-note">Bu taxminiy reja, sertifikat yoki qat’iy CEFR talabi emas. Pastdagi jadvalda rasmiy manbalar ko‘rsatilgan.</p>'+
+    '<button class="btn" id="goalSave">Maqsadni saqlash</button>'+goalProgressMarkup(g)+'</section>'+goalReferenceMarkup(g.level);
   function values(){return {level:$('#goalLevel').value,days:+$('#goalDays').value,hours:+$('#goalHours').value}}
   function update(){
     var v=values(), n=goalNumbers(v.level,v.days,v.hours);
@@ -12154,7 +12212,9 @@ function goalEditor(){
     $('#goalMonthly').textContent=n.monthly+' soat';
     $('#goalWeeks').textContent=n.weeks+' hafta';
     $('#goalMonths').textContent=n.months+' oy';
-    $('#goalSummary').textContent=v.level+' darajasi: taxminan '+n.low+'–'+n.high+' oy.';
+    $('#goalSummary').textContent=v.level+' darajasi: noldan taxminan '+n.low+'–'+n.high+' oy.';
+    document.querySelectorAll('[data-goal-level]').forEach(function(row){row.classList.toggle('goal-selected',row.dataset.goalLevel===v.level)});
+    refreshGoalPersonal(v);
   }
   $('#goalBack').onclick=home;
   ['#goalLevel','#goalDays','#goalHours'].forEach(function(id){$(id).addEventListener('input',update);$(id).addEventListener('change',update)});
@@ -13572,7 +13632,7 @@ function startTimer(){
     else sync();
   });
   window.addEventListener('storage',function(e){
-    if(e.key===scopedKey('act')||e.key===scopedKey('srv')){refreshMarra();refreshGoalToday()}
+    if(e.key===scopedKey('act')||e.key===scopedKey('srv')||e.key===dictAccount()){refreshMarra();refreshGoalToday()}
   });
   window.addEventListener('online',function(){
     sync();refreshPlan();
