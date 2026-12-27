@@ -9,5 +9,6 @@
 - Further reading links are orientation for learning, not line-by-line citations or a completed factual review.
 - Device German TTS, not prerecorded MP3 files. Availability depends on device/browser voice support.
 - Reading progress is local and separated by current account; no token rewards, cloud sync, or automatic open-answer scoring added.
-- Seven data packs are fetched when first opened and are cached by the existing service worker. The catalog is included in the shell; the seven texts packs are not eagerly downloaded.
+- Since v296, the catalog and all seven text packs are required offline assets and are included in the PWA shell and the Android web bundle. After the one-time update, all 70 readings and learning activities are available without a network. External further-reading links still require internet.
+- German TTS follows the user’s device voice; compatible browser voices can be selected and saved. Offline playback requires an installed German voice and a supported speech engine.
 - Run `node tests/c1-history-data.test.cjs` for data validation.

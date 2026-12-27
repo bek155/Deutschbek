@@ -4,7 +4,7 @@
   const BASE='./course/c1-history/';
   const VERSION='1';
   let catalog=null,catalogPending=null,cache=new Map(),pending=new Map();
-  let filter='',query='',readingId=null,generation=0,ttsId=0,observer=null;
+  let filter='',query='',readingId=null,generation=0,ttsId=0,observer=null,nativeActive=false;
   const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const el=id=>document.getElementById(id);
   const view=()=>el('view');
@@ -21,6 +21,7 @@
     ttsId++;
     if(observer){observer.disconnect();observer=null;}
     if(window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}
+    if(nativeActive){nativeActive=false;try{Promise.resolve(nativeSpeech()?.stop()).catch(()=>{});}catch(e){}}
   }
   function reset(){
     generation++;
@@ -64,7 +65,7 @@
   }
   async function home(){
     const token=reset();readingId=null;
-    page('Historische Geschichten','Tarixiy o‘qish · C1 · 70 ta mavzu');
+    page('Historische Geschichten','Tarixiy o‘qish · C1 · 70 ta mavzu · oflayn');
     back('C1',window.c1Home||c1Home);
     const body=el('historyBody');body.innerHTML='<p role="status">Mavzular yuklanmoqda…</p>';
     try{
@@ -77,7 +78,7 @@
       el('historySearch').oninput=e=>{query=e.target.value;drawList();};
       el('historyFilter').onchange=e=>{filter=e.target.value;drawList();};
       drawList();
-    }catch(e){if(generation===token&&body.isConnected)errorBox('Tarixiy mavzular yuklanmadi. Birinchi marta internet kerak bo‘lishi mumkin.',home);}
+    }catch(e){if(generation===token&&body.isConnected)errorBox('Tarixiy maqolalar paketi topilmadi. Internetga ulanib 296-versiyani to‘liq yangilang.',home);}
     if(token===generation&&body.isConnected)window.scrollTo(0,0);
   }
   function drawList(){
@@ -103,11 +104,11 @@
       if(token!==generation||!body.isConnected||readingId!==id)return;
       if(!t)throw Error('Not found');
       render(t,body);
-    }catch(e){if(token===generation&&body.isConnected)errorBox('Matn yuklanmadi. Internet orqali qayta urinib ko‘ring.',()=>open(id));}
+    }catch(e){if(token===generation&&body.isConnected)errorBox('Oflayn matn paketi topilmadi. Internetga ulanib ilovani yangilang.',()=>open(id));}
   }
   function render(t,body){
     const done=progress().has(t.id);
-    body.innerHTML='<div class="history-player card"><button type="button" class="btn alt" id="historyListen">🔊 Matnni tinglash</button><button type="button" class="btn alt" id="historyStop" disabled>■ To‘xtatish</button><p class="m" role="status" id="historyAudioStatus">Nemischa qurilma ovozi ishlatiladi.</p></div>'+
+    body.innerHTML='<div class="history-player card"><label for="historyVoice">Nemischa ovoz</label><select id="historyVoice"><option value="">Telefon / qurilma ovozi</option></select><button type="button" class="btn alt" id="historyListen">🔊 Matnni tinglash</button><button type="button" class="btn alt" id="historyStop" disabled>■ To‘xtatish</button><p class="m" role="status" id="historyAudioStatus">Oflayn tinglash uchun qurilmada nemischa ovoz o‘rnatilgan bo‘lishi kerak.</p></div>'+
       '<article class="history-reading" lang="de">'+t.paras.map((p,i)=>'<p class="art" id="historyP'+i+'">'+escH(p)+'</p>').join('')+'</article>'+
       '<button class="btn" id="historyMark" aria-pressed="'+done+'">'+(done?'✓ O‘qildi (bekor qilish)':'✓ O‘qib bo‘ldim')+'</button>'+
       '<button class="btn alt" id="historyCards">🃏 So‘z kartochkalari · 30 ta</button><section class="card history-details"><details><summary>Wortschatz · 30 ta so‘z</summary><div class="history-words">'+t.words.map(([de,uz],i)=>'<div class="history-word"><div><b lang="de">'+escH(de)+'</b><small>'+escH(uz)+'</small></div><button class="btn alt" type="button" data-word="'+i+'" aria-label="Tinglash: '+escH(de)+'">🔊</button></div>').join('')+'</div></details></section>'+
@@ -118,6 +119,8 @@
       '<section class="card history-details"><details><summary>Quellen · Qo‘shimcha o‘qish</summary><p class="m">Mavzuni chuqurlashtirish uchun manbalar. Har bir fakt uchun alohida havola emas.</p><ul>'+t.sources.filter(s=>/^https:\/\//.test(s.url)).map(s=>'<li><a href="'+escH(s.url)+'" target="_blank" rel="noopener noreferrer">'+escH(s.label)+'</a></li>').join('')+'</ul></details></section>'+
       '<div class="history-nav">'+(t.id>1?'<button class="btn alt" id="historyPrev">‹ Oldingi</button>':'')+(t.id<70?'<button class="btn alt" id="historyNext">Keyingi ›</button>':'')+'</div>';
     el('historyMark').onclick=()=>{const value=toggleDone(t.id);el('historyMark').setAttribute('aria-pressed',String(value));el('historyMark').textContent=value?'✓ O‘qildi (bekor qilish)':'✓ O‘qib bo‘ldim';};
+    refreshVoiceOptions();
+    el('historyVoice').onchange=e=>{saveVoice(e.target.value);stop();setAudio(false,'Ovoz tanlandi. Tinglashni bosing.');};
     el('historyListen').onclick=()=>speak(t.paras,true);
     el('historyCards').onclick=()=>flashHistory(t,{queue:t.words.map((_,i)=>i),known:0},false);
     el('historyStop').onclick=()=>{stop();setAudio(false,'Tinglash to‘xtatildi.');};
@@ -135,9 +138,9 @@
     }
     const row=t.words[deck.queue[0]];
     body.innerHTML='<p class="m">Qoldi: '+deck.queue.length+' · Tokensiz mashq</p><button class="card fc" id="historyFlip" style="width:100%;min-height:250px"><span class="db-card-face" id="historyCardFace"></span></button>'+
-      DBCards.buttons('historyWordAudio','historySentenceAudio')+
+      DBCards.buttons('historyWordAudio','historySentenceAudio')+'<p class="m" role="status" id="historyAudioStatus"></p>'+
       '<div class="db-card-audio"><button class="btn alt" id="historyHard">✗ Qiyin ekan</button><button class="btn" id="historyKnown">✓ Bilaman</button></div>';
-    DBCards.attach({host:'historyCardFace',wordButton:'historyWordAudio',sentenceButton:'historySentenceAudio',level:'C1',row:row,flipped:flipped,play:window.speak});
+    DBCards.attach({host:'historyCardFace',wordButton:'historyWordAudio',sentenceButton:'historySentenceAudio',level:'C1',row:row,flipped:flipped,play:text=>speak([text],false)});
     el('historyFlip').onclick=()=>flashHistory(t,deck,!flipped);
     el('historyKnown').onclick=()=>{deck.queue.shift();deck.known++;flashHistory(t,deck,false)};
     el('historyHard').onclick=()=>{const n=deck.queue.shift();deck.queue.splice(Math.min(5,deck.queue.length),0,n);flashHistory(t,deck,false)};
@@ -148,24 +151,62 @@
     if(start){start.textContent=playing?'🔊 Qaytadan tinglash':'🔊 Matnni tinglash';}
     if(end)end.disabled=!playing;
   }
+  const VOICE_KEY='c1-history:device-voice';
+  const voiceId=v=>v.voiceURI||v.name;
+  function germanVoices(){
+    try{return Array.from(window.speechSynthesis?.getVoices()||[]).filter(v=>/^de([-_]|$)/i.test(v.lang));}
+    catch(e){return [];}
+  }
+  function savedVoice(){try{return localStorage.getItem(VOICE_KEY)||'';}catch(e){return '';}}
+  function saveVoice(id){try{localStorage.setItem(VOICE_KEY,id);}catch(e){}}
+  function chooseVoice(voices,preferred,offline){
+    const available=offline?voices.filter(v=>v.localService):voices;
+    if(preferred){const chosen=available.find(v=>voiceId(v)===preferred);if(chosen)return chosen;}
+    // Device default first. Do not choose a voice by brand or assume gender.
+    return available.find(v=>v.default)|| (offline?available.find(v=>/^de[-_]DE$/i.test(v.lang))||available[0]:undefined);
+  }
+  function refreshVoiceOptions(){
+    const select=el('historyVoice');if(!select)return;
+    const voices=germanVoices(),saved=savedVoice();
+    select.innerHTML='<option value="">Telefon / qurilma ovozi</option>'+voices.map(v=>'<option value="'+escH(voiceId(v))+'">'+escH(v.name)+(v.localService?' · Oflayn':'')+'</option>').join('');
+    select.value=voices.some(v=>voiceId(v)===saved)?saved:'';
+  }
+  if(window.speechSynthesis?.addEventListener)window.speechSynthesis.addEventListener('voiceschanged',refreshVoiceOptions);
+  function nativeSpeech(){
+    try{const plugin=window.Capacitor?.Plugins?.DeutschbekSpeech;return plugin&&typeof plugin.speak==='function'&&typeof plugin.stop==='function'?plugin:null;}catch(e){return null;}
+  }
+  async function speakNative(plugin,chunks,whole,run,status){
+    nativeActive=true;
+    setAudio(true,(whole?'Matn':'So‘z')+' qurilma ovozida o‘qilmoqda…');
+    try{
+      for(let i=0;i<chunks.length;i++){
+        if(run!==ttsId||!status.isConnected)return;
+        await plugin.speak({text:chunks[i],queue:i>0});
+      }
+      // This bridge acknowledges queueing, not playback completion; stop remains available.
+      if(run===ttsId&&status.isConnected)setAudio(true,'Ovoz qurilma navbatiga qo‘yildi.');
+    }catch(e){if(run===ttsId){stop();setAudio(false,'Nemischa qurilma ovozi ijro etilmadi. TTS sozlamalarini tekshiring.');}}
+  }
   function speak(parts,whole){
     stop();
     const status=el('historyAudioStatus');if(!status)return;
-    if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){setAudio(false,'Qurilma ovozli o‘qishni qo‘llamaydi.');return;}
-    const voices=speechSynthesis.getVoices().filter(v=>/^de([_-]|$)/i.test(v.lang));
-    voices.sort((a,b)=>Number(b.lang==='de-DE')-Number(a.lang==='de-DE'));
-    if(!voices.length){setAudio(false,'Nemischa ovoz topilmadi. Telefon yoki brauzer sozlamalarida nemischa matnni ovozga aylantirish (TTS) tilini yoqing va qayta urining.');return;}
-    // Keep utterances short to avoid common long-utterance failures on mobile Chrome.
+    const offline=navigator.onLine===false,voices=germanVoices(),chosen=chooseVoice(voices,savedVoice(),offline);
+    const plugin=nativeSpeech(),web=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
     const chunks=parts.flatMap(p=>p.match(/[^.!?]+[.!?]+(?:["“”’])?|[^.!?]+$/g)||[p]).map(x=>x.trim()).filter(Boolean);
     const run=++ttsId;let index=0;
-    setAudio(true,whole?'Matn o‘qilmoqda…':'So‘z o‘qilmoqda…');
     if(typeof MutationObserver==='function'){observer=new MutationObserver(()=>{if(!status.isConnected)stop();});observer.observe(view(),{childList:true,subtree:true});}
+    if(plugin&&(!web||!voices.length||(offline&&!chosen))){void speakNative(plugin,chunks,whole,run,status);return;}
+    if(!web){stop();setAudio(false,'Bu qurilma ovozli o‘qishni qo‘llamaydi.');return;}
+    if(offline&&voices.length&&!chosen){stop();setAudio(false,'Oflayn nemischa ovoz topilmadi. Telefon TTS sozlamalaridan nemischa ovozni yuklab oling.');return;}
+    setAudio(true,(whole?'Matn':'So‘z')+' o‘qilmoqda…'+(chosen?' '+chosen.name:' Qurilma ovozi'));
     const next=()=>{
       if(run!==ttsId||!status.isConnected)return;
       if(index>=chunks.length){stop();setAudio(false,'Tinglash yakunlandi.');return;}
-      const u=new SpeechSynthesisUtterance(chunks[index++]);u.voice=voices[0];u.lang=voices[0].lang;u.rate=.92;
+      const u=new SpeechSynthesisUtterance(chunks[index++]);
+      if(chosen)u.voice=chosen;
+      u.lang=chosen?.lang||'de-DE';u.rate=.94;
       u.onend=()=>{if(run===ttsId)next();};
-      u.onerror=()=>{if(run!==ttsId)return;stop();setAudio(false,'Ovoz ijro etilmadi. Qurilmadagi nemischa ovozni tekshiring.');};
+      u.onerror=()=>{if(run!==ttsId)return;stop();setAudio(false,'Ovoz ijro etilmadi. Telefoningizdagi nemischa ovoz (TTS) sozlamalarini tekshiring.');};
       try{speechSynthesis.speak(u);}catch(e){stop();setAudio(false,'Ovoz ijro etilmadi.');}
     };
     next();

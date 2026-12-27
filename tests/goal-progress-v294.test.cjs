@@ -26,6 +26,6 @@ test('remaining progress uses midpoint and clamps overflow',()=>{
   assert.equal(m.timeLeft,0);assert.equal(m.wordLeft,0);assert.equal(m.timePct,100);assert.equal(m.wordPct,100);
 });
 test('app and service worker versions match',()=>{
-  assert.match(html,/var APP_VERSION = 295;/);
-  assert.match(fs.readFileSync('sw.js','utf8'),/const VERSION = "295";/);
+  assert.match(html,/var APP_VERSION = 296;/);
+  assert.match(fs.readFileSync('sw.js','utf8'),/const VERSION = "296";/);
 });

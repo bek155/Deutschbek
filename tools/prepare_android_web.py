@@ -10,6 +10,20 @@ def replace_once(source, old, new):
         raise RuntimeError("Unexpected web source: " + old)
     return source.replace(old, new, 1)
 
+def verify_history(web):
+    """Reject incomplete C1 history installations before publishing."""
+    directory = web / 'course/c1-history'
+    catalog = json.loads((directory / 'index.json').read_text(encoding='utf-8'))
+    assert sorted(x['id'] for x in catalog) == list(range(1, 71)), 'C1 history catalog is incomplete'
+    for i in range(1, 8):
+        expected = sorted(x['id'] for x in catalog if x['pack'] == i)
+        pack = json.loads((directory / f'group-{i}.json').read_text(encoding='utf-8'))
+        assert sorted(x['id'] for x in pack) == expected, f'C1 history pack {i} is incomplete'
+        assert all(x['paras'] and len(x['words']) == 30 and len(x['questions']) == 10
+                   and len(x['grammar']) == 2 and x['schreiben'] and x['sprechen'] for x in pack)
+    for level in ('A1', 'A2', 'B1', 'B2', 'C1', 'Asaka'):
+        assert (web / 'course/cards-v292' / f'{level}.json').is_file(), f'Missing {level} card pack'
+
 def prepare(web):
     if web.exists():
         shutil.rmtree(web)
@@ -24,9 +38,13 @@ def prepare(web):
         for p in (ROOT / folder).glob('*'):
             if p.is_file() and p.suffix.lower() != '.mp3':
                 copy(p.relative_to(ROOT))
-    for p in (ROOT / 'exam/sets').rglob('*'):
-        if p.is_file() and p.suffix.lower() in ('.json', '.js', '.css'):
-            copy(p.relative_to(ROOT))
+    # Nested lesson packs are part of the atomic offline bundle, not audio downloads.
+    for folder in ('exam/sets', 'course/c1-history', 'course/cards-v292'):
+        for p in (ROOT / folder).rglob('*'):
+            if p.is_file() and p.suffix.lower() in ('.json', '.js', '.css', '.txt', '.md'):
+                copy(p.relative_to(ROOT))
+
+    verify_history(web)
 
     # Native storage is the atomic source of truth for the entire offline shell.
     # Only the audio worker keeps using Cache Storage; no old cached JS or HTML.

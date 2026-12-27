@@ -79,7 +79,7 @@ test('a connection loss during progress sync cancels the navigation',async()=>{
 });
 
 function workerFixture(htmlVersion, missing=''){
-  const handlers={}, writes=new Map();let skipped=0, network=0;
+  const handlers={}, writes=new Map();let skipped=0, network=0, offline=false;
   const source=fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8');
   const current=Number(/const VERSION = "(\d+)";/.exec(source)[1]);
   const location=new URL('https://bek155.github.io/Deutschbek/sw.js');
@@ -87,13 +87,14 @@ function workerFixture(htmlVersion, missing=''){
   const cache={put:async(u,r)=>writes.set(key(u),r),match:async(u)=>writes.get(key(u))};
   const self={location,addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:async()=>{skipped++;}};
   const context={self,URL,Response,Promise,Request:class{constructor(u){this.url=key(u);}},
-    fetch:async(req)=>{network++;const u=key(req);
+    fetch:async(req)=>{network++;if(offline)throw Error('offline');const u=key(req);
       if(missing&&u.includes(missing))return new Response('missing',{status:404});
       return new Response(u.endsWith('/index.html')?'<html>var APP_VERSION = '+htmlVersion+';</html>':'asset');},
     caches:{open:async()=>cache,match:async()=>undefined}};
   vm.runInNewContext(source,context);
   return {handlers,cache,current,get skipped(){return skipped},get network(){return network},
     install:()=>{let result;handlers.install({waitUntil:p=>result=p});return result;},
+    setOffline:()=>{offline=true}, fetchAsset:(url)=>{let result;handlers.fetch({request:{method:'GET',mode:'cors',url},respondWith:p=>result=p});return result;},
     navigate:(url)=>{let result;handlers.fetch({request:{method:'GET',mode:'navigate',url},respondWith:p=>result=p});return result;}};
 }
 test('worker refuses mismatched HTML and missing required files before activation',async()=>{
@@ -109,5 +110,18 @@ test('worker activates only after complete shell and serves cached matching HTML
   const network=f.network;
   const response=await f.navigate('https://bek155.github.io/Deutschbek/');
   assert.match(await response.text(),new RegExp('APP_VERSION = '+current));
+  assert.equal(f.network,network);
+});
+
+test('all 70 C1 history texts are required offline assets, even before first visit',async()=>{
+  const current=Number(/const VERSION = "(\d+)";/.exec(fs.readFileSync(path.join(__dirname,'../sw.js'),'utf8'))[1]);
+  const missing=workerFixture(current,'group-7.json');
+  await assert.rejects(missing.install(),/Essential shell/);assert.equal(missing.skipped,0);
+  const f=workerFixture(current);await f.install();f.setOffline();
+  const network=f.network;
+  for(const file of ['index',...Array.from({length:7},(_,i)=>'group-'+(i+1))]){
+    const res=await f.fetchAsset('https://bek155.github.io/Deutschbek/course/c1-history/'+file+'.json?v=1');
+    assert.equal(await res.text(),'asset');
+  }
   assert.equal(f.network,network);
 });
