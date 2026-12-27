@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test automatic updates
-        run: node --test tests/auto-update.test.js tests/wallet-usage-v293.test.cjs tests/wallet-expiry-v295.test.cjs tests/goal-progress-v294.test.cjs tests/c1-history-data.test.cjs tests/c1-history-voice-v296.test.cjs
+        run: node --test tests/auto-update.test.js tests/wallet-usage-v293.test.cjs tests/wallet-expiry-v295.test.cjs tests/goal-progress-v294.test.cjs tests/c1-history-data.test.cjs tests/c1-history-voice-v296.test.cjs tests/a1-v297.test.cjs
       - name: Build offline web bundle
         run: python3 tools/prepare_android_web.py --web /tmp/deutschbek-web --output /tmp/deutschbek-update
       - name: Publish versioned bundle and metadata

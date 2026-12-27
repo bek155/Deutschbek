@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 296;
+var APP_VERSION = 297;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -26,6 +26,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":297,"notes":["A1: 50 ta darsda 7 bo‘limli yangi amaliy tizim, lug‘at, zarur gaplar, Hören, Sprechen, Lesen, Schreiben va uy vazifalari.","Har darsda 30 savolli yakuniy test. Oflayn dars mazmuni va eski natijalar saqlandi."]},
   {"version":296,"notes":["C1 tarixiy maqolalar: barcha 70 ta matn, lug‘at, savollar va mashqlar o‘rnatilganda oflayn saqlanadi. Qurilmadagi nemischa ovoz tanlovi va oflayn ovozlarni ustun qo‘yish."]},
   {"version":295,"notes":["72 soat davomida o‘qish faolligi bo‘lmasa, token balansi bir marta nollanadi. Soatbay foydalanish to‘lovi va faolsizlik jarimasi davom etadi. Olmos, muz, ochilgan darslar va natijalar saqlanadi."]},
   {"version":294,"notes":["Maqsad: Goethe-Institut A1–C2 ma’lumotlari, o‘zlashtirilgan lug‘at, jami faol vaqt va tanlangan maqsadgacha qolgan ko‘rsatkichlar."]},
@@ -11601,6 +11602,8 @@ progress { accent-color:var(--ac); }
 <script src="./course/card-metadata.js?v=292"></script>
 <script src="./course/password-recovery.js?v=286"></script>
 <script src="./course/auto-update.js?v=288"></script>
+<script src="./course/a1-v297-data.js?v=297"></script>
+<script src="./course/a1-v297.js?v=297"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
 // Yangilanish manzili: GitHub Pages’dagi content.json. Hozircha bo‘sh.
@@ -11761,7 +11764,7 @@ function courseLesson(lesson){
     audioWords:lesson.pronunciation?.flatMap(section=>section[2])
   };
 }
-BUILTIN.A1 = JSON.parse(document.getElementById("a1Course").textContent).map(courseLesson);
+BUILTIN.A1 = JSON.parse(document.getElementById("a1Course").textContent).map(function(raw,i){var t=courseLesson(raw);return window.A1V297?A1V297.attach(raw,t,i):t;});
 BUILTIN.A2 = JSON.parse(document.getElementById("a2Course").textContent).map(courseLesson);
 BUILTIN.B1 = JSON.parse(document.getElementById("b1Course").textContent).map(courseLesson);
 BUILTIN.B2 = typeof B2_COURSE==="undefined"?[]:B2_COURSE.map(courseLesson);
@@ -15028,6 +15031,7 @@ function nz(a){ return a&&a.length?a.length:0 }
 function shuf(a){ return a.slice().sort(function(){return Math.random()-.5}) }
 // Umumiy test: 30 savol. Admin "final" bergan bo‘lsa shundan, aks holda mavzu testi + so‘zlar + majburiy so‘zlardan aralash tuziladi.
 function finalPool(t,id){
+  if(id==="A1"&&t.a1v297&&window.A1V297)return shuf(A1V297.finalPool(t));
   if(COURSE_PROGRESS_VERSIONS[id]){
     var questions=t.ex.concat(VQ(t.words));
     return shuf(questions.concat(VQ(t.must).slice(0,30-questions.length)));
@@ -15038,6 +15042,7 @@ function finalPool(t,id){
   return shuf(out);
 }
 function menu7(id,i,t){
+  if(id==="A1"&&t.a1v297&&window.A1V297){A1V297.menu(id,i,t);return;}
   function dn(k){ return store.get(lessonProgressKey('done',id,i,k))!=null?' ✓':'' }
   var W=nz(t.words), M=nz(t.must), E=nz(t.ex);
   var T=nz(t.final)?Math.min(30,nz(t.final)):Math.min(30,E+Math.min(W,30)+Math.min(M,30));
@@ -15100,7 +15105,7 @@ function finalIntro(id,i,t){
   $("#view").innerHTML=h;
   $("#bk").onclick=t.onBack||function(){menu7(id,i,t)};
   $("#go").onclick=function(){
-    quiz(id,i,{quiz:qs,parent:t,key:'f',title:t.title,final:true,onBack:t.onBack,
+    quiz(id,i,{quiz:qs,parent:t,key:'f',title:t.title,final:true,onBack:t.onBack,reading:t.a1v297?[t.a1v297.reading]:undefined,
       onFirst:function(){store.set(attemptKey,att)},
       again:function(){finalIntro(id,i,t)}});
   };

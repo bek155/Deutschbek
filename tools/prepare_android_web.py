@@ -45,6 +45,8 @@ def prepare(web):
                 copy(p.relative_to(ROOT))
 
     verify_history(web)
+    for file in ("a1-v297-data.js", "a1-v297.js"):
+        assert (web / "course" / file).is_file(), f"Missing offline A1 file: {file}"
 
     # Native storage is the atomic source of truth for the entire offline shell.
     # Only the audio worker keeps using Cache Storage; no old cached JS or HTML.
