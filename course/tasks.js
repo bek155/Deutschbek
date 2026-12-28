@@ -1,4 +1,4 @@
-/* Deutschbek v300 — administrator assignments and student workspace. */
+/* Deutschbek v301 — administrator assignments and student workspace. */
 (function(w){
  'use strict';
  const C=w.DBTaskCore, I=w.DBTaskImport;
@@ -108,7 +108,7 @@
    if(navigator.onLine)syncContext(ctx).then(()=>{if(!ctx.syncError&&(Object.keys(ctx.pending).length||ctx.attempts.length))syncContext(ctx);});
  }
  function page(heading,content){
-   const el=document.createElement('section');el.className='db-task-page';el.innerHTML='<h2>'+heading+'</h2>'+content;
+   const el=document.createElement('section');el.className='db-task-page notranslate';el.setAttribute('translate','no');el.innerHTML='<h2>'+heading+'</h2>'+content;
    $id('view').replaceChildren(el);w.scrollTo(0,0);return el;
  }
  function live(el,id){return el.isConnected&&uid()===id;}
@@ -193,9 +193,9 @@
        const q=d.writing[i],key=writingKey(i),r=ctx.writings[key],draft=ctx.drafts[key],editable=!r||r.status==='revise';
        const val=draft?.body??(r?.status==='revise'?r.body:'');
        const label=(!r?'Yuborilmagan':r.status==='pending'?'Tekshirilmoqda':r.status==='approved'?'✓ Tasdiqlandi':'Qayta ishlash kerak');
-       body.innerHTML='<h3>Schreiben</h3><p class="db-task-meta">'+position+' / '+list.length+' · '+label+'</p><p class="db-task-question"><b>'+e(q.q)+'</b></p>'+(q.criteria?'<p class="db-task-meta">Mezon: '+e(q.criteria)+'</p>':'')+
+       body.innerHTML='<h3>Schreiben</h3><p class="db-task-meta">'+position+' / '+list.length+' · '+label+'</p><p class="db-task-question notranslate" translate="no"><b>'+e(q.q)+'</b></p>'+(q.criteria?'<p class="db-task-meta">Mezon: '+e(q.criteria)+'</p>':'')+
          (r?'<div class="db-practice-feedback"><b>Yuborilgan matn</b><p class="db-writing-text">'+e(r.body)+'</p>'+(r.scores?.length===4?'<b>Baholash: '+r.scores.reduce((a,b)=>a+b,0)+'/20</b><p class="db-task-meta">Grammatika '+r.scores[0]+'/5 · Imlo '+r.scores[1]+'/5 · Lug‘at '+r.scores[2]+'/5 · Mazmun '+r.scores[3]+'/5</p>':'')+(r.corrected?'<b>Tuzatilgan matn</b><p class="db-writing-text">'+e(r.corrected)+'</p>':'')+(r.feedback?'<b>O‘qituvchi izohi</b><p class="db-writing-text">'+e(r.feedback)+'</p>':'')+'</div>':'')+
-         (editable?'<label for="dbWritingBody">Nemischa matningiz</label><textarea id="dbWritingBody" maxlength="5000" rows="7" placeholder="Matn yozing…">'+e(val)+'</textarea><small id="dbWritingCount" class="db-task-meta"></small><div class="db-task-actions">'+button('dbWritingSave','Qoralamani saqlash')+button('dbWritingSend','Adminga yuborish','btn')+'</div>':'')+'<p id="dbWritingStatus" class="db-task-meta" role="status"></p>'+button('dbWritingRefresh','↻ Bahoni yangilash')+practiceButtons();
+         (editable?'<label for="dbWritingBody">Nemischa matningiz</label><textarea id="dbWritingBody" lang="de" translate="no" maxlength="5000" rows="7" placeholder="Matn yozing…">'+e(val)+'</textarea><small id="dbWritingCount" class="db-task-meta"></small><div class="db-task-actions">'+button('dbWritingSave','Qoralamani saqlash')+button('dbWritingSend','Adminga yuborish','btn')+'</div>':'')+'<p id="dbWritingStatus" class="db-task-meta" role="status"></p>'+button('dbWritingRefresh','↻ Bahoni yangilash')+practiceButtons();
        body.querySelector('#dbWritingRefresh').onclick=refreshWriting;
        if(editable){const input=$id('dbWritingBody'),status=$id('dbWritingStatus');let timer;
          function track(){let old=ctx.drafts[key];if(!old||old.body!==input.value)ctx.drafts[key]={body:input.value,request:crypto.randomUUID()};$id('dbWritingCount').textContent=input.value.trim().split(/\s+/).filter(Boolean).length+' so‘z · '+input.value.length+'/5000';return ctx.drafts[key];}
@@ -213,8 +213,8 @@
      const q=d.exercises[i],old=practice.review&&!practice.attempted?undefined:p.exercises?.[i],opts=C.options(q,i),ok=old!==undefined&&C.correct(q,old),wrong=old!==undefined&&!ok;
      const tokens=q.kind==='build'&&q.q.includes(' / ')?q.q.split(' / ').map(v=>v.trim()):null;
      body.innerHTML='<h3>'+e(C.practiceTitles[group])+'</h3><p class="db-task-meta">'+position+' / '+list.length+(practice.review?' · Takrorlash':'')+(q.topic?' · '+e(q.topic):'')+'</p>'+
-       (tokens?'<p>Berilgan so‘zlardan to‘g‘ri gap tuzing. Kerakli grammatik shakllarni o‘zgartiring.</p><div class="db-practice-tokens">'+tokens.map(v=>'<span>'+e(v)+'</span>').join('')+'</div>':'<p class="db-task-question"><b>'+e(q.q)+'</b></p>')+
-       (opts.length?opts.map((o,n)=>'<button type="button" class="db-task-choice" data-choice="'+n+'">'+e(o)+'</button>').join(''):'<label for="dbTaskAnswer">Javob</label><textarea id="dbTaskAnswer" maxlength="2000" rows="3" autocomplete="off" placeholder="Nemischa yozing…">'+e(old||'')+'</textarea>'+button('dbTaskCheck','Tekshirish','btn'))+
+       (tokens?'<p>Berilgan so‘zlardan to‘g‘ri gap tuzing. Kerakli grammatik shakllarni o‘zgartiring.</p><div class="db-practice-tokens">'+tokens.map(v=>'<span>'+e(v)+'</span>').join('')+'</div>':'<p class="db-task-question notranslate" translate="no"><b>'+e(q.q)+'</b></p>')+
+       (opts.length?opts.map((o,n)=>'<button type="button" class="db-task-choice notranslate" translate="no" data-choice="'+n+'">'+e(o)+'</button>').join(''):'<label for="dbTaskAnswer">Javob</label><textarea id="dbTaskAnswer" lang="de" translate="no" maxlength="2000" rows="3" autocomplete="off" placeholder="Nemischa yozing…">'+e(old||'')+'</textarea>'+button('dbTaskCheck','Tekshirish','btn'))+
        (ok?'<p class="db-task-good">✓ To‘g‘ri.</p>':wrong?'<p class="db-task-wrong">Javob mos kelmadi. Qayta urinib ko‘ring.</p>':'')+
        (q.hint?button('dbPracticeHint',practice.hint?'Yordamni yashirish':'Yordam'):'')+(practice.hint&&q.hint?'<p class="db-task-meta">'+e(q.hint)+'</p>':'')+
        (wrong?button('dbPracticeReveal',practice.revealed?'Javobni yashirish':'Namunaviy javob'):'')+(practice.revealed&&wrong?'<div class="db-practice-feedback"><b>'+e(q.answer)+'</b>'+(q.alternatives?.length?'<p>'+e(q.alternatives.join(' / '))+'</p>':'')+'</div>':'')+
@@ -260,7 +260,7 @@
      }
      if(tab==='match'){
        const group=groups[mgroup],right=group.length>1?group.slice(1).concat(group[0]):group.slice(),solved=p.match||[];
-       const options=(list,side)=>list.map(i=>'<button type="button" class="db-task-choice" data-match-'+side+'="'+i+'" '+(solved.includes(i)?'disabled':'')+' aria-pressed="'+(side==='left'&&mselected===i)+'">'+e(side==='left'?d.words[i].de:d.words[i].uz)+(solved.includes(i)?' ✓':'')+'</button>').join('');
+       const options=(list,side)=>list.map(i=>'<button type="button" class="db-task-choice notranslate" translate="no" data-match-'+side+'="'+i+'" '+(solved.includes(i)?'disabled':'')+' aria-pressed="'+(side==='left'&&mselected===i)+'">'+e(side==='left'?d.words[i].de:d.words[i].uz)+(solved.includes(i)?' ✓':'')+'</button>').join('');
        body.innerHTML='<h3>Sherigini top</h3><p class="db-task-meta">Guruh '+(mgroup+1)+' / '+groups.length+' · '+solved.length+' / '+d.words.length+' · +3 / −1 🪙</p><div class="db-task-match"><div>'+options(group,'left')+'</div><div>'+options(right,'right')+'</div></div>'+
          (mwrong?'<p class="db-task-wrong">Mos kelmadi. Yana urinib ko‘ring.</p>':'')+'<div class="db-task-actions">'+button('dbTaskMatchPrev','‹ Oldingi')+button('dbTaskMatchNext','Keyingi ›')+'</div>';
        body.querySelectorAll('[data-match-left]').forEach(b=>b.onclick=()=>{mselected=+b.dataset.matchLeft;mwrong=false;markPosition();draw();});
@@ -272,8 +272,8 @@
        return;
      }
      const q=d[tab][qi[tab]],i=qi[tab],old=p[tab]?.[i],opts=C.options(q,i);
-     body.innerHTML='<h3>'+C.titles[tab]+'</h3><p class="db-task-meta">'+(i+1)+' / '+d[tab].length+(tab==='exercises'?'':' · +5 / −1 🪙')+'</p><p class="db-task-question"><b>'+e(q.q)+'</b></p>'+
-       (opts.length?opts.map((o,n)=>'<button type="button" class="db-task-choice" data-choice="'+n+'" aria-pressed="'+(old===o)+'">'+e(o)+'</button>').join(''):'<label for="dbTaskAnswer">Javob</label><input id="dbTaskAnswer" maxlength="2000" autocomplete="off" value="'+e(old||'')+'">'+button('dbTaskCheck','Tekshirish','btn'))+
+     body.innerHTML='<h3>'+C.titles[tab]+'</h3><p class="db-task-meta">'+(i+1)+' / '+d[tab].length+(tab==='exercises'?'':' · +5 / −1 🪙')+'</p><p class="db-task-question notranslate" translate="no"><b>'+e(q.q)+'</b></p>'+
+       (opts.length?opts.map((o,n)=>'<button type="button" class="db-task-choice notranslate" translate="no" data-choice="'+n+'" aria-pressed="'+(old===o)+'">'+e(o)+'</button>').join(''):'<label for="dbTaskAnswer">Javob</label><input id="dbTaskAnswer" translate="no" maxlength="2000" autocomplete="off" value="'+e(old||'')+'">'+button('dbTaskCheck','Tekshirish','btn'))+
        (old!==undefined?'<p class="'+(C.correct(q,old)?'db-task-good':'db-task-wrong')+'">'+(C.correct(q,old)?'✓ To‘g‘ri':'Xato. To‘g‘ri javob: '+e(q.answer))+'</p>':'')+(old!==undefined&&q.explanation?'<p class="db-task-meta">'+e(q.explanation)+'</p>':'')+
        '<div class="db-task-actions">'+button('dbTaskPrevQ','‹ Oldingi')+button('dbTaskNextQ','Keyingi ›')+'</div>';
      function answer(value){if(!String(value).trim())return;const ok=C.correct(q,value);save(ctx,row,{[tab]:{[i]:value},current:{section:tab,index:i}},tab==='exercises'?null:{section:tab,index:i,answer:value,correct:ok});draw();}
