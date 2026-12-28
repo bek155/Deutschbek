@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 301;
+var APP_VERSION = 303;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -28,6 +28,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":303,"notes":["USTOZ: bitta tarif, o‘quv markazi, logotip, ustozlar va guruhlar, taklif orqali o‘quvchilar, davomat va guruh reytingi.","Guruh va individual vazifalar: DOCX, XLSX, matnli PDF, barcha mashqlar, Schreiben, natijalar; faqat ruxsat berilgan guruhlar."]},
   {"version":301,"notes":["Ilovaning barcha bo‘limlari, nemischa matnlar, testlar va yozma javoblar brauzer avtomatik tarjimasidan himoyalandi.","Oflayn yangilanish va 300-versiyadagi mashqlar, Schreiben hamda natijalar saqlandi."]},
   {"version":300,"notes":["Vazifalar: 7 bosqich saqlandi. Samarali mashqlar: gap tuzish, xatolarni tuzatish, gapni o‘zgartirish va Schreiben.","Muqobil javoblar, yordam, xatolarni takrorlash, o‘qituvchi bahosi va qayta ishlash bildirishnomalari."]},
   {"version":299,"notes":["Vazifalar: grammatik test, sherigini top, kartochka +3/−1, test +5/−1 server mukofotlari.","Admin bosqich va savol nazorati, foydalanuvchi bildirishnomalari, PWA Web Push va Akkusativ Word namunasi."]},
@@ -270,6 +271,10 @@ nav.tabs button{font-size:13px;padding:12px 2px}
 .ad-row:last-child{border-bottom:0}
 .ad-row .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
 .ad-row .s{color:var(--mute);font-size:13px;margin:2px 0 6px}
+.pb.plan-ustoz{background:#7457c9;color:#fff;border-color:#9a82e3}
+.ustoz-logo{width:48px;height:48px;object-fit:contain;border-radius:10px}
+.db-task-page label>select,.db-task-page label>input{display:block;width:100%;margin:6px 0;box-sizing:border-box}
+
 .mini{display:inline-block;padding:7px 11px;margin:2px 4px 2px 0;border-radius:9px;border:2px solid var(--line);background:var(--card);font-size:13px;font-weight:600}
 .mini.g{background:var(--ac);border-color:var(--ac);color:#fff}
 .mini.r{color:var(--red)}
@@ -11964,6 +11969,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function enter(u){user=u; store.set("user",u); show()}
 function show(){
   if(window.DBTasks)window.DBTasks.accountChanged();
+  if(window.DBUstoz)window.DBUstoz.accountChanged();
   if(typeof arenaStop==="function")arenaStop();
   if(EX.variantCleanup)exStop();
   var loginEl = $("#login"), appEl = $("#app");
@@ -14113,11 +14119,13 @@ function profil(){
     '</div>'+
     wealthCard()+'<div class="mc"><div class="mh"><b>Shaxsiy ma’lumotlar</b><small style="color:var(--mute)">✏️ — tahrirlash</small></div><div id="pic"></div></div>'+
     (adm?'<button type="button" class="navbtn" id="adm"><i>🛠️</i><span>Admin panel<small>Foydalanuvchilar, buyurtmalar, darslar</small></span><b>›</b></button>':'')+
+    '<button type="button" class="navbtn" id="ustozOpen"><i>🎓</i><span>USTOZ · Guruhlarim<small>Markaz, o‘qituvchilar, guruhlar va takliflar</small></span><b>›</b></button>'+
     '<button type="button" class="navbtn" id="mkt"><i>🛒</i><span>Bozor<small>Tariflar, olmos va tokenlar</small></span><b>›</b></button>'+
     '<button type="button" class="navbtn" id="stg"><i>⚙️</i><span>Sozlamalar<small>Til, mavzu, hisob</small></span><b>›</b></button>';
   $("#view").innerHTML = h;
   renderPi();
   $("#mkt").onclick=market;
+  $("#ustozOpen").onclick=function(){window.DBUstoz.open();};
   $("#stg").onclick=settings;
   if($("#adm")) $("#adm").onclick=adminPanel;
   var pickImg=function(){ var er=$("#ne"); if(er) er.textContent=""; var pf=$("#pf"); if(pf) pf.click(); };
@@ -14242,7 +14250,9 @@ function market(){
     '<div class="mk"><h3>Tariflar</h3>'+
       '<p class="m"><span class="pb plan-pro">Pro</span> A1: 1 dan 19 gacha 10 ta toq mavzu bepul. 2, 4 va 6-mavzular 1 💎. Qolgan mavzular 2 💎.</p>'+
       '<p class="m"><span class="pb plan-plus">Plus</span> A1 ochiq. A2 dan C1 70-mavzugacha 1 💎.</p>'+
-      '<small>Pro va Plus tariflarini admin paneldan faollashtiradi.</small></div>'+
+      '<p class="m"><span class="pb plan-ustoz">USTOZ</span> O‘quv markazi va mustaqil o‘qituvchilar: guruhlar, davomat, vazifalar, Schreiben va natijalar.</p>'+
+      '<button type="button" class="btn alt" id="ustozMarket">USTOZ · Guruhlarim</button>'+
+      '<small>Pro, Plus va USTOZ tariflarini bosh admin faollashtiradi. USTOZ mavjud o‘quv tarifingizni almashtirmaydi.</small></div>'+
     '<div class="mk"><h3>🪙 '+TOKENS_PACK+' token</h3>'+
       '<div class="pr">'+fm(PRICE_TOKENS)+' <small>so‘m</small></div>'+
       '<button class="btn" id="b2"'+(adm?' disabled style="opacity:.5"':'')+'>Sotib olish</button></div>'+
@@ -14252,6 +14262,7 @@ function market(){
   document.querySelectorAll('.gp').forEach(function(b){ b.onclick=function(){ var n=+b.dataset.n; buy('gems',GEM_PACKS.filter(function(p){return p.n===n})[0]); }; });
   $("#gx").onclick=function(){ if(gmExchange()){ toast('1 💎 olmos olindi'); market(); } else toast(GEM_TOKENS+' token kerak. Sizda '+actLoad().xp+' 🪙'); };
   $("#marketBuyIce").onclick=marketBuyIce;
+  $("#ustozMarket").onclick=function(){window.DBUstoz.open();};
   $("#b2").onclick=function(){ buy('tokens'); };
   window.scrollTo(0,0);
   if(user&&user.type=='cloud'&&sbOn()&&navigator.onLine){
@@ -14940,6 +14951,7 @@ function admOrders(){
     }; });
   }).catch(function(){ if($("#ords")) $("#ords").innerHTML='<p class="m" style="margin:0">Buyurtmalarni yuklab bo‘lmadi. supabase_setup.sql ishga tushirilganmi?</p>'; });
 }
+var ADM_USTOZ={};
 function admUsers(){
   if(!navigator.onLine){ if($("#usrs")) $("#usrs").innerHTML='<p class="m">Internet kerak.</p>'; return; }
   var q='/rest/v1/profiles?select=id,username,plan,tokens&order=tokens.desc&limit=300';
@@ -14947,7 +14959,7 @@ function admUsers(){
     ADM_USERS=rows||[];
     if($("#stU")) $("#stU").textContent=ADM_USERS.length;
     if($("#stP")) $("#stP").textContent=ADM_USERS.filter(function(u){return u.id!==user.uid&&activePlan(u,false)!=='free'}).length;
-    admUsersDraw();
+    return api('/rest/v1/rpc/ustoz_admin_list','POST',{}).then(function(data){ADM_USTOZ=data||{};}).catch(function(){ADM_USTOZ={};}).then(admUsersDraw);
   }).catch(function(){ if($("#usrs")) $("#usrs").innerHTML='<p class="m" style="margin:0">Foydalanuvchilarni yuklab bo‘lmadi.</p>'; });
 }
 function admUsersDraw(){
@@ -14963,13 +14975,20 @@ function admUsersDraw(){
       (admin?'':['pro','plus'].map(function(tier){
         return '<button class="mini g" data-a="grant" data-plan="'+tier+'" data-i="'+i+'">+1 oy '+PLAN_NAMES[tier]+'</button>';
       }).join('')+(plan==='free'?'':'<button class="mini r" data-a="revoke" data-plan="'+plan+'" data-i="'+i+'">'+PLAN_NAMES[plan]+'ni olish</button>'))+
+      '<button class="mini g" data-a="ustoz_grant" data-i="'+i+'">+1 oy Ustoz</button>'+
+      (ADM_USTOZ[u.id]&&Date.parse(ADM_USTOZ[u.id])>Date.now()?'<button class="mini r" data-a="ustoz_revoke" data-i="'+i+'">Ustozni olish</button><small class="m">USTOZ · '+esc(dt(ADM_USTOZ[u.id]).split(' ')[0])+' gacha</small>':'')+
       '<button class="mini" data-a="tk" data-i="'+i+'">+'+TOKENS_PACK+' 🪙</button>'+
       GEM_PACKS.map(function(g){ return '<button class="mini" data-a="gm" data-n="'+g.n+'" data-i="'+i+'">+'+g.n+' 💎</button>'; }).join('')+'</div>';
   }).join('');
   el.querySelectorAll('button[data-a]').forEach(function(b){ b.onclick=function(){
     var u=list[+b.dataset.i], a=b.dataset.a; b.disabled=true;
     var p;
-    if(a==='grant'||a==='revoke') p=changePlan(u.id,b.dataset.plan,a==='grant');
+    if(a==='ustoz_grant'||a==='ustoz_revoke'){
+      var grant=a==='ustoz_grant';
+      if(!confirm((u.username||'Foydalanuvchi')+' uchun USTOZ '+(grant?'1 oyga faollashtirilsinmi?':'huquqi bekor qilinsinmi?'))){b.disabled=false;return;}
+      p=api('/rest/v1/rpc/ustoz_admin_set','POST',{p_user:u.id,p_grant:grant}).then(function(){toast(grant?'USTOZ faollashtirildi ✓':'USTOZ bekor qilindi ✓');});
+    }
+    else if(a==='grant'||a==='revoke') p=changePlan(u.id,b.dataset.plan,a==='grant');
     else {
       var kind=a==='gm'?'gems':'tokens', amount=a==='gm'?+b.dataset.n:TOKENS_PACK;
       b.dataset.requestId=b.dataset.requestId||crypto.randomUUID();
@@ -15695,11 +15714,12 @@ if(window.DeutschbekAutoUpdate){
   window.dbAutoUpdate.start();
 }else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
-<link rel="stylesheet" href="./course/tasks.css?v=300">
-<script src="./course/task-core.js?v=300"></script>
-<script src="./course/task-import.js?v=300"></script>
-<script src="./course/task-notifications.js?v=300"></script>
-<script src="./course/tasks.js?v=301"></script>
+<link rel="stylesheet" href="./course/tasks.css?v=303">
+<script src="./course/task-core.js?v=303"></script>
+<script src="./course/task-import.js?v=303"></script>
+<script src="./course/task-notifications.js?v=303"></script>
+<script src="./course/tasks.js?v=303"></script>
+<script src="./course/ustoz.js?v=303"></script>
 <script>document.getElementById("t6").onclick=function(){window.DBTasks.student();};</script>
 </body>
 </html>
