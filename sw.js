@@ -1,6 +1,6 @@
 // Deutschbek service worker.
 // Har yangi versiyada VERSION raqamini o'zgartiring (masalan "214").
-const VERSION = "307";
+const VERSION = "308";
 const CACHE = "deutschbek-" + VERSION;
 const OFFLINE_AUDIO = "deutschbek-offline-audio";
 const SHELL = ["./course/Akkusativ-v299.docx", "./course/task-notifications.js?v=307", "./course/task-core.js?v=307", "./course/task-import.js?v=307", "./course/tasks.js?v=307", "./course/ustoz.js?v=307", "./course/ustoz305-core.js?v=307", "./course/ustoz305-content.js?v=307", "./course/ustoz305.js?v=307", "./course/tasks.css?v=307", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
