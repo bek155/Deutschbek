@@ -2,9 +2,9 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 test('release, scoped task editor, no coin rewards on USTOZ and offline shell',()=>{
  const html=read('index.html'),sw=read('sw.js'),sql=read('supabase_ustoz_v303.sql'),ui=read('course/tasks.js');
- assert.match(html,/var APP_VERSION = 303;/);assert.match(sw,/const VERSION = "303"/);
+ const version=Number(/var APP_VERSION = (\d+);/.exec(html)[1]);assert.ok(version>=303);assert.ok(sw.includes('const VERSION = "'+version+'"'));
  assert.match(html,/ustoz_admin_set/);assert.match(html,/id="ustozOpen"/);
- assert.ok(html.includes('ustoz.js?v=303')&&sw.includes('ustoz.js?v=303'));
+ assert.ok(html.includes('ustoz.js?v='+version)&&sw.includes('ustoz.js?v='+version));
  assert.match(ui,/scope\?'ustoz_task_send':'db_task_send'/);assert.match(ui,/ustoz_group=eq\./);
  assert.match(ui,/Ustoz vazifasi · tokenlar o‘zgarmaydi/);
  assert.match(sql,/ustoz_private.manage_group/);assert.match(sql,/ustoz_can_manage_task/);

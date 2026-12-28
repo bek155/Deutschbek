@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 303;
+var APP_VERSION = 304;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -28,6 +28,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":304,"notes":["Admin panel: istalgan butun miqdorda tanga berish, olish va barcha ijobiy tangalarni nollash. Tasdiqlash, xavfsiz server tekshiruvi va amallar tarixi.","USTOZ, Pro, Plus va avvalgi barcha imkoniyatlar saqlandi."]},
   {"version":303,"notes":["USTOZ: bitta tarif, o‘quv markazi, logotip, ustozlar va guruhlar, taklif orqali o‘quvchilar, davomat va guruh reytingi.","Guruh va individual vazifalar: DOCX, XLSX, matnli PDF, barcha mashqlar, Schreiben, natijalar; faqat ruxsat berilgan guruhlar."]},
   {"version":301,"notes":["Ilovaning barcha bo‘limlari, nemischa matnlar, testlar va yozma javoblar brauzer avtomatik tarjimasidan himoyalandi.","Oflayn yangilanish va 300-versiyadagi mashqlar, Schreiben hamda natijalar saqlandi."]},
   {"version":300,"notes":["Vazifalar: 7 bosqich saqlandi. Samarali mashqlar: gap tuzish, xatolarni tuzatish, gapni o‘zgartirish va Schreiben.","Muqobil javoblar, yordam, xatolarni takrorlash, o‘qituvchi bahosi va qayta ishlash bildirishnomalari."]},
@@ -271,6 +272,12 @@ nav.tabs button{font-size:13px;padding:12px 2px}
 .ad-row:last-child{border-bottom:0}
 .ad-row .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
 .ad-row .s{color:var(--mute);font-size:13px;margin:2px 0 6px}
+.ad-tokens{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.ad-tokens label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.ad-tokens input{width:100%;box-sizing:border-box;margin:0 0 7px}
+.ad-tokens-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ad-tokens-actions .mini{margin:0;width:100%;white-space:normal;min-height:38px}
+.ad-tokens-actions .all{grid-column:1/-1}
 .pb.plan-ustoz{background:#7457c9;color:#fff;border-color:#9a82e3}
 .ustoz-logo{width:48px;height:48px;object-fit:contain;border-radius:10px}
 .db-task-page label>select,.db-task-page label>input{display:block;width:100%;margin:6px 0;box-sizing:border-box}
@@ -14978,10 +14985,17 @@ function admUsersDraw(){
       '<button class="mini g" data-a="ustoz_grant" data-i="'+i+'">+1 oy Ustoz</button>'+
       (ADM_USTOZ[u.id]&&Date.parse(ADM_USTOZ[u.id])>Date.now()?'<button class="mini r" data-a="ustoz_revoke" data-i="'+i+'">Ustozni olish</button><small class="m">USTOZ · '+esc(dt(ADM_USTOZ[u.id]).split(' ')[0])+' gacha</small>':'')+
       '<button class="mini" data-a="tk" data-i="'+i+'">+'+TOKENS_PACK+' 🪙</button>'+
-      GEM_PACKS.map(function(g){ return '<button class="mini" data-a="gm" data-n="'+g.n+'" data-i="'+i+'">+'+g.n+' 💎</button>'; }).join('')+'</div>';
+      GEM_PACKS.map(function(g){ return '<button class="mini" data-a="gm" data-n="'+g.n+'" data-i="'+i+'">+'+g.n+' 💎</button>'; }).join('')+
+      '<div class="ad-tokens"><label for="admTokenAmount'+i+'">Tangalarni boshqarish</label>'+
+      '<input type="number" inputmode="numeric" min="1" max="2000000000" step="1" id="admTokenAmount'+i+'" class="ad-token-amount" placeholder="Tanga miqdori" autocomplete="off">'+
+      '<div class="ad-tokens-actions"><button type="button" class="mini g" data-a="add_custom" data-i="'+i+'">+ Tanga berish</button>'+
+      '<button type="button" class="mini r" data-a="take_custom" data-i="'+i+'">− Tanga olish</button>'+
+      '<button type="button" class="mini r all" data-a="take_all" data-i="'+i+'"'+(Number(u.tokens||0)<=0?' disabled':'')+'>Barcha tangalarni olish</button></div></div></div>';
   }).join('');
   el.querySelectorAll('button[data-a]').forEach(function(b){ b.onclick=function(){
-    var u=list[+b.dataset.i], a=b.dataset.a; b.disabled=true;
+    var u=list[+b.dataset.i], a=b.dataset.a;
+    if(a==='add_custom'||a==='take_custom'||a==='take_all'){admAdjustTokens(u,a,b);return;}
+    b.disabled=true;
     var p;
     if(a==='ustoz_grant'||a==='ustoz_revoke'){
       var grant=a==='ustoz_grant';
@@ -15005,6 +15019,42 @@ function admUsersDraw(){
     }
     p.then(function(){ if(a==='grant'||a==='revoke')toast('Tarif yangilandi ✓'); admUsers(); }).catch(function(x){ b.disabled=false; admErr(x); });
   }; });
+}
+var ADM_TOKEN_PENDING=new Map();
+function admAdjustTokens(u,a,b){
+  if(!isAdmin()||!u||!navigator.onLine){toast('Admin huquqi va internet kerak.');return;}
+  var row=b.closest('.ad-row'),input=row.querySelector('.ad-token-amount');
+  var operation=a==='add_custom'?'add':a==='take_custom'?'take':'take_all';
+  var amount=operation==='take_all'?0:Number(input.value),balance=Number(u.tokens||0);
+  if(operation!=='take_all'&&(!Number.isSafeInteger(amount)||amount<=0||amount>2000000000)){
+    toast('1 dan 2 milliardgacha butun tanga miqdorini kiriting.');input.focus();return;
+  }
+  if((operation==='take'&&amount>balance)||(operation==='take_all'&&balance<=0)){
+    toast('Yetarli tanga yo‘q.');return;
+  }
+  var name=String(u.username||'Foydalanuvchi');
+  var message=operation==='add'?name+' hisobiga '+amount+' ta tanga berilsinmi?':
+    operation==='take'?name+' hisobidan '+amount+' ta tanga olinsinmi?':
+    name+' hisobidagi barcha mavjud ijobiy tangalar olinsinmi? (Ko‘rsatilgan balans: '+balance+' 🪙)';
+  if(!window.confirm(message))return;
+  var key=u.id+':'+operation+':'+amount;
+  if(!ADM_TOKEN_PENDING.has(key))ADM_TOKEN_PENDING.set(key,crypto.randomUUID());
+  var requestId=ADM_TOKEN_PENDING.get(key);
+  var controls=Array.from(row.querySelectorAll('button,input')).map(function(x){return [x,x.disabled]});
+  controls.forEach(function(x){x[0].disabled=true;});
+  api('/rest/v1/rpc/admin_adjust_tokens','POST',{
+    p_user_id:u.id,p_action:operation,p_amount:amount,p_request_id:requestId
+  }).then(function(result){
+    if(!result||!Number.isInteger(result.tokens)||!Number.isInteger(result.delta))throw Error('Server javobi tasdiqlanmadi.');
+    ADM_TOKEN_PENDING.delete(key);
+    u.tokens=result.tokens;
+    toast(result.duplicate?'Avvalgi amal tasdiqlandi ✓':result.delta>0?'+'+result.delta+' 🪙 berildi ✓':result.delta<0?Math.abs(result.delta)+' 🪙 olindi ✓':'Balans o‘zgarmadi.');
+    admUsers();
+  }).catch(function(error){
+    controls.forEach(function(x){x[0].disabled=x[1];});
+    if(error&&error.code==='PGRST202'){toast('302-versiya server sozlamasi hali tayyor emas.');return;}
+    admErr(error);
+  });
 }
 function anyDone(id,i){return ['v0','v1','v2','x'].some(function(k){return store.get('done:'+id+':'+i+k)!=null})}
 function menuV(id,i,t){
@@ -15714,12 +15764,12 @@ if(window.DeutschbekAutoUpdate){
   window.dbAutoUpdate.start();
 }else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
-<link rel="stylesheet" href="./course/tasks.css?v=303">
-<script src="./course/task-core.js?v=303"></script>
-<script src="./course/task-import.js?v=303"></script>
-<script src="./course/task-notifications.js?v=303"></script>
-<script src="./course/tasks.js?v=303"></script>
-<script src="./course/ustoz.js?v=303"></script>
+<link rel="stylesheet" href="./course/tasks.css?v=304">
+<script src="./course/task-core.js?v=304"></script>
+<script src="./course/task-import.js?v=304"></script>
+<script src="./course/task-notifications.js?v=304"></script>
+<script src="./course/tasks.js?v=304"></script>
+<script src="./course/ustoz.js?v=304"></script>
 <script>document.getElementById("t6").onclick=function(){window.DBTasks.student();};</script>
 </body>
 </html>
