@@ -1,0 +1,65 @@
+-- Rollback-only integration fixture. Substitute __PACK__ with D.wfragen() JSON.
+begin;
+do $$
+declare admin_id uuid; candidate uuid; learner uuid; teacher uuid; g uuid; g2 uuid; pid uuid; tid uuid; group_task uuid;
+ p jsonb=$pack$__PACK__$pack$::jsonb; args jsonb; r jsonb; answers jsonb; marks jsonb; d date=(now() at time zone 'Asia/Tashkent')::date;
+begin
+ for candidate in select id from auth.users where email_confirmed_at is not null loop
+  perform set_config('request.jwt.claim.sub',candidate::text,true);
+  if public.chat_is_admin() then admin_id=candidate;exit;end if;
+ end loop;
+ select pr.id into learner from public.profiles pr join auth.users au on au.id=pr.id where pr.id<>admin_id order by pr.id limit 1;
+ select pr.id into teacher from public.profiles pr join auth.users au on au.id=pr.id where pr.id not in (admin_id,learner) order by pr.id limit 1;
+ if admin_id is null or learner is null or teacher is null then raise exception 'Missing fixtures';end if;
+ perform set_config('request.jwt.claim.sub',admin_id::text,true);
+ args=jsonb_build_object('title','[ROLLBACK] W-Fragen','level','A1','lesson_no',999,'due_on',d+2,'form',jsonb_build_object('words','draft'),'users',jsonb_build_array(learner),'pack',p);
+ r=public.db_course312('draft_save',args);pid=(r->>'id')::uuid;
+ r=public.db_course312('draft_save',args||jsonb_build_object('id',pid,'title','[ROLLBACK] Edit'));if (public.db_course312('plan_get',jsonb_build_object('id',pid))->>'title')<>'[ROLLBACK] Edit' then raise exception 'Draft update failed';end if;
+ r=public.db_course312('schedule',args||jsonb_build_object('id',pid,'release_at',now()+interval '1 hour'));
+ if (r->>'state')<>'scheduled' then raise exception 'Schedule failed';end if;
+ if (select task_id from ustoz_private.course312_plans where id=pid) is not null then raise exception 'Sent before planned time';end if;
+ update ustoz_private.course312_plans set release_at=now()-interval '1 minute' where id=pid;
+ r=ustoz_private.course312_tick();if (r->>'sent')::int<>1 then raise exception 'Tick failed: %',r;end if;
+ select task_id into tid from ustoz_private.course312_plans where id=pid;
+ if tid is null then raise exception 'Task missing';end if;
+ r=ustoz_private.course312_tick();if (r->>'sent')::int<>0 then raise exception 'Duplicate send';end if;
+ if (select count(*) from public.db_task_notices where course_task_id=tid and kind='assigned')<>1 then raise exception 'Assignment notice missing';end if;
+ update ustoz_private.course305 set due_on=d+1 where id=tid;perform ustoz_private.course312_tick();perform ustoz_private.course312_tick();
+ if (select count(*) from public.db_task_notices where course_task_id=tid and kind='due_soon')<>1 then raise exception 'Reminder duplicate/missing';end if;
+ update ustoz_private.course305 set due_on=d-1 where id=tid;perform ustoz_private.course312_tick();perform ustoz_private.course312_tick();
+ if (select count(*) from public.db_task_notices where course_task_id=tid and kind='overdue')<>1 then raise exception 'Overdue notice duplicate/missing';end if;
+ perform set_config('request.jwt.claim.sub',learner::text,true);
+ begin perform public.db_course312('summary','{}');raise exception 'Learner manager leak';exception when insufficient_privilege then null;end;
+ begin perform public.db_course312('library_item',jsonb_build_object('task',tid));raise exception 'Learner answer leak';exception when insufficient_privilege then null;end;
+ select jsonb_agg(case when ord=1 then 'wrong-answer' else q.value->>'answer' end order by ord) into answers from jsonb_array_elements(p->'grammar') with ordinality q(value,ord);
+ perform public.ustoz_course305('submit',jsonb_build_object('task',tid,'section','grammar','answers',answers));
+ perform public.ustoz_course305('request_review',jsonb_build_object('task',tid,'section','writing','answers',jsonb_build_array('Wie heißt du?','Wo wohnst du?')));
+ perform set_config('request.jwt.claim.sub',admin_id::text,true);
+ r=public.db_course312('summary','{}');
+ if not exists(select 1 from jsonb_array_elements(r->'queue') q where q.value->>'task_id'=tid::text and q.value->>'section'='writing') then raise exception 'Review queue missing';end if;
+ r=public.db_course312('errors',jsonb_build_object('task',tid,'student',learner));if jsonb_array_length(r)<>1 or r->0->>'answer'<>'wrong-answer' then raise exception 'Error notebook missing: %',r;end if;
+ r=public.db_course312('learner_detail',jsonb_build_object('student',learner));if not exists(select 1 from jsonb_array_elements(r) j where j.value->>'id'=tid::text and (j.value->'status'->>'count')::int>=0 and j.value->'reviews'->'writing'->>'status'='pending') then raise exception 'Learner detail missing';end if;
+ r=public.db_course312('weekly','{}');if not exists(select 1 from jsonb_array_elements(r) j where j.value->>'user_id'=learner::text and (j.value->>'active_days')::int>=1) then raise exception 'Weekly report missing';end if;
+ select jsonb_agg(true) into marks from generate_series(1,2);perform public.ustoz_course305('review',jsonb_build_object('task',tid,'student',learner,'section','writing','marks',marks));
+ perform set_config('request.jwt.claim.sub',learner::text,true);
+ select jsonb_agg(q.value->>'answer' order by ord) into answers from jsonb_array_elements(p->'grammar') with ordinality q(value,ord);
+ perform public.ustoz_course305('submit',jsonb_build_object('task',tid,'section','grammar','answers',answers));
+ perform set_config('request.jwt.claim.sub',admin_id::text,true);
+ r=public.db_course312('errors',jsonb_build_object('task',tid,'student',learner));if r->0->>'resolved_at' is null then raise exception 'Correction not preserved';end if;
+ r=public.db_course312('library_item',jsonb_build_object('task',tid));if not ustoz_private.course305_valid(r->'pack') then raise exception 'Reusable pack invalid';end if;
+ -- An actual teacher may reuse a library item between their own groups; no outsider scope.
+ insert into ustoz_private.entitlements(user_id,valid_until) values(teacher,now()+interval '7 days') on conflict(user_id) do update set valid_until=excluded.valid_until;
+ insert into ustoz_private.centers(id,name) values(teacher,'[ROLLBACK] Centre') on conflict(id) do nothing;
+ insert into ustoz_private.groups(center_id,teacher_id,name) values(teacher,teacher,'[ROLLBACK] Group 1') returning id into g;
+ insert into ustoz_private.groups(center_id,teacher_id,name) values(teacher,teacher,'[ROLLBACK] Group 2') returning id into g2;
+ insert into ustoz_private.members(group_id,user_id) values(g,learner),(g2,learner);
+ perform set_config('request.jwt.claim.sub',teacher::text,true);
+ r=public.ustoz_course305('send',args||jsonb_build_object('group',g));group_task=(r->>'id')::uuid;
+ r=public.db_course312('library_item',jsonb_build_object('group',g2,'task',group_task));if not ustoz_private.course305_valid(r->'pack') then raise exception 'Cross-group library failed';end if;
+ begin perform public.db_course312('library_item',jsonb_build_object('group',g2,'task',tid));raise exception 'Teacher acquired admin task';exception when insufficient_privilege then null;end;
+ perform set_config('request.jwt.claim.sub',learner::text,true);
+ begin perform public.db_course312('summary',jsonb_build_object('group',g));raise exception 'Student acquired teacher scope';exception when insufficient_privilege then null;end;
+ if has_function_privilege('authenticated','ustoz_private.course312_tick()','EXECUTE') then raise exception 'Public scheduler access';end if;
+end $$;
+rollback;
+select 'PASS: drafts, scheduled dispatch, reminders without duplication, review queue, error history and correction, weekly data, library reuse, admin and teacher isolation' as result;

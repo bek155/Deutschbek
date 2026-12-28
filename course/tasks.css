@@ -50,3 +50,18 @@ nav.tabs #t6 span:last-child{font-size:10px}
 .c305-fields{display:grid;gap:8px}.c305-fields summary{cursor:pointer}.c305-fields summary small{float:right;color:var(--mute)}.c305-review-row{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.c305-review-row textarea{margin-top:8px!important}.c305-translation{display:block;color:var(--mute);padding-top:4px}.c305-translation[hidden]{display:none}
 .c305-mark{display:grid;grid-template-columns:1fr 1fr;gap:8px}.c305-mark label{padding:9px;border-radius:10px;border:1px solid var(--line);margin:8px 0 0!important}.c305-mark input[type=radio]{width:auto!important;accent-color:#37af87}
 .c305-jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px}.c305-jump button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 3px;font:inherit;font-size:12px}.c305-jump .answered{border-color:#379b7b}.c305-jump .current{background:#247e68;color:white;font-weight:bold}.c305-reading{white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere}
+
+/* 312 — assignment dashboard only. */
+.db-course312 .c312-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.db-course312 .c312-stats>div{padding:14px 10px;background:var(--glass-soft);border:1px solid var(--line);border-radius:14px;min-width:0}
+.db-course312 .c312-stats strong{display:block;font-size:26px;line-height:1.2}
+.db-course312 .c312-stats small{display:block;color:var(--mute);font-size:12px;margin-top:5px}
+.db-course312 .c312-stats [data-tone=purple]{border-top:3px solid #9685ff}
+.db-course312 .c312-stats [data-tone=amber]{border-top:3px solid #e6b85a}
+.db-course312 .c312-stats [data-tone=green]{border-top:3px solid #36ae87}
+.db-course312 .c312-stats [data-tone=red]{border-top:3px solid #e77d83}
+.db-course312 .c312-link{width:100%;text-align:left;margin:2px 0}
+.db-course312 .c312-link span{min-width:0;overflow-wrap:anywhere}
+.db-course312 .c312-link small{display:block;color:var(--mute);margin-top:4px}
+.db-course312 .c312-link:disabled{opacity:.55}
+.db-course312 .mc{overflow-wrap:anywhere}

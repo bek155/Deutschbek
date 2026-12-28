@@ -37,6 +37,7 @@ async function admin(back){
  }catch(err){note(r,err.message);content(r).textContent='';}
 }
 async function teacher(group,back,members){
+ if(w.DBCourse312)return w.DBCourse312.open(group,back,members);
  const r=page(group.admin?'Admin · 8 bo‘limli vazifalar':group.name+' · Kurs boshqaruvi',back);if(!ready(r))return;
  try{
  const tasks=await rpc('teacher_list',{group:group.id});if(!live(r))return;
@@ -61,10 +62,10 @@ const fields=[
 function catalog(level){
  try{const id={A1:'a1Course',A2:'a2Course',B1:'b1Course'}[level];return id?JSON.parse(document.getElementById(id).textContent):level==='B2'&&typeof B2_COURSE!=='undefined'?B2_COURSE:level==='C1'?Array.from({length:10},(_,i)=>w['C1Kapitel'+(i+1)+'Content']?C.chapterRaw(w['C1Kapitel'+(i+1)+'Content'],i+1):null).filter(Boolean):[];}catch(_){return [];}
 }
-function editor(group,back,members,next){
+function editor(group,back,members,next,seed=null){
  const r=page('Yangi dars vazifasi',back);if(!ready(r))return;const canImport=group.admin||group.taskHub;
- content(r).innerHTML=''+(canImport?'<div class="mc"><label>8 bo‘limli Word/TXT fayl<input type="file" id="c305File" accept=".docx,.txt"></label><p class="m">To‘liq 8 bo‘limli shablon. Yuklangan matnni yuborishdan oldin tekshiring.</p>'+btn('c305Download','8 bo‘limli TXT shablon')+'</div>':'')+'<div class="mc"><label>Daraja<select id="c305Level">'+['A1','A2','B1','B2','C1'].map(l=>'<option>'+l+'</option>').join('')+'</select></label><label>Dars tanlang<select id="c305Catalog"></select></label>'+btn('c305Load','Dars ma’lumotidan qoralama yaratish')+btn('c305Sample','Tayyor Akkusativ namunasi')+btn('c305WFragen','Tayyor W-Fragen · So‘roq so‘zlar')+'<p class="m">Tayyor namunalar to‘liq. Mavjud kursdan yaratilgan qoralamani yuborishdan oldin soni, javoblari va matnini tekshiring. C1 darslari boblar bo‘yicha qoralamaga olinadi.</p><label>Dars raqami<input id="c305No" type="number" min="1" max="999" value="'+next+'"></label><label>Mavzu<input id="c305Title" maxlength="150" placeholder="Mavzu nomi"></label><label>Topshirish muddati<input id="c305Due" type="date" min="'+today()+'"></label></div><div class="mc"><h3>Kimga yuboriladi?</h3><label class="db-task-check"><input type="checkbox" id="c305All" '+(!group.admin?'checked':'')+'> '+(group.admin?'Barcha foydalanuvchilar':'Butun guruh')+'</label>'+(group.admin?'<input id="c305Search" placeholder="Ism bo‘yicha qidirish"><p class="m" id="c305Selected"></p>':'')+'<div class="db-task-users">'+members.map((u,i)=>'<label class="db-task-check"><input type="checkbox" data-user="'+i+'" '+(!group.admin?'checked':'')+'> '+e(u.username||'O‘quvchi')+'</label>').join('')+'</div></div><h3>8 ta topshiriq mazmuni</h3><div class="c305-fields">'+fields.map(([k,n,help])=>'<details class="mc"><summary><b>'+e(n)+'</b> <small data-count="'+k+'"></small></summary><p class="m">'+e(help)+'</p><textarea spellcheck="false" id="c305F'+k+'" rows="6"></textarea></details>').join('')+'</div><div class="mc"><div id="c305Errors" role="status"></div>'+btn('c305Check','Tarkibni tekshirish')+btn('c305Send','Vazifani yuborish',true)+'</div>';
- let fileBusy=false,sendBusy=false;const el=k=>by(r,'c305F'+k),level=by(r,'c305Level'),cat=by(r,'c305Catalog'),send=by(r,'c305Send');
+ content(r).innerHTML=''+(canImport?'<div class="mc"><label>8 bo‘limli Word/TXT fayl<input type="file" id="c305File" accept=".docx,.txt"></label><p class="m">To‘liq 8 bo‘limli shablon. Yuklangan matnni yuborishdan oldin tekshiring.</p>'+btn('c305Download','8 bo‘limli TXT shablon')+'</div>':'')+'<div class="mc"><label>Daraja<select id="c305Level">'+['A1','A2','B1','B2','C1'].map(l=>'<option>'+l+'</option>').join('')+'</select></label><label>Dars tanlang<select id="c305Catalog"></select></label>'+btn('c305Load','Dars ma’lumotidan qoralama yaratish')+btn('c305Sample','Tayyor Akkusativ namunasi')+btn('c305WFragen','Tayyor W-Fragen · So‘roq so‘zlar')+'<p class="m">Tayyor namunalar to‘liq. Mavjud kursdan yaratilgan qoralamani yuborishdan oldin soni, javoblari va matnini tekshiring. C1 darslari boblar bo‘yicha qoralamaga olinadi.</p><label>Dars raqami<input id="c305No" type="number" min="1" max="999" value="'+next+'"></label><label>Mavzu<input id="c305Title" maxlength="150" placeholder="Mavzu nomi"></label><label>Topshirish muddati<input id="c305Due" type="date" min="'+today()+'"></label></div><div class="mc"><h3>Kimga yuboriladi?</h3><label class="db-task-check"><input type="checkbox" id="c305All" '+(!group.admin?'checked':'')+'> '+(group.admin?'Barcha foydalanuvchilar':'Butun guruh')+'</label>'+(group.admin?'<input id="c305Search" placeholder="Ism bo‘yicha qidirish"><p class="m" id="c305Selected"></p>':'')+'<div class="db-task-users">'+members.map((u,i)=>'<label class="db-task-check"><input type="checkbox" data-user="'+i+'" '+(!group.admin?'checked':'')+'> '+e(u.username||'O‘quvchi')+'</label>').join('')+'</div></div><h3>8 ta topshiriq mazmuni</h3><div class="c305-fields">'+fields.map(([k,n,help])=>'<details class="mc"><summary><b>'+e(n)+'</b> <small data-count="'+k+'"></small></summary><p class="m">'+e(help)+'</p><textarea spellcheck="false" id="c305F'+k+'" rows="6"></textarea></details>').join('')+'</div><div class="mc"><div id="c305Errors" role="status"></div>'+btn('c305Check','Tarkibni tekshirish')+btn('c305Send','Vazifani yuborish',true)+(w.DBCourse312?btn('c312SaveDraft','Qoralamani saqlash')+'<label>Yuborish sanasi va vaqti (Toshkent vaqti)<input id="c312Release" type="datetime-local"></label>'+btn('c312Schedule','Rejalashtirib yuborish'):'')+'</div>';
+ let fileBusy=false,sendBusy=false,planId=seed?.plan_id||null;const el=k=>by(r,'c305F'+k),level=by(r,'c305Level'),cat=by(r,'c305Catalog'),send=by(r,'c305Send');
  function updateCat(){cat.innerHTML=catalog(level.value).map((l,i)=>'<option value="'+i+'">'+(i+1)+'. '+e(l.title)+'</option>').join('')||'<option value="">Qo‘lda kiriting</option>';by(r,'c305Load').disabled=!catalog(level.value).length;}
  function updateCounts(){fields.forEach(([k])=>{const n=el(k).value.trim()?el(k).value.trim().split(/\n/).filter(x=>x.trim()).length:0;r.querySelector('[data-count="'+k+'"]').textContent=C.counts[k]?n+'/'+C.counts[k]:n?'✓':'';});}
  function load(p,title){const f=C.format(p);fields.forEach(([k])=>el(k).value=f[k]||'');by(r,'c305Title').value=title;updateCounts();validate();}
@@ -82,8 +83,36 @@ function editor(group,back,members,next){
  by(r,'c305All').onchange=ev=>{r.querySelectorAll('[data-user]').forEach(b=>b.checked=ev.target.checked);validate();};
  r.querySelectorAll('[data-user]').forEach(b=>b.onchange=()=>{const count=r.querySelectorAll('[data-user]:checked').length;by(r,'c305All').checked=count===members.length;by(r,'c305All').indeterminate=count>0&&count<members.length;validate();});
  fields.forEach(([k])=>el(k).oninput=validate);by(r,'c305Title').oninput=validate;by(r,'c305Check').onclick=validate;
- send.onclick=async()=>{if(fileBusy||sendBusy)return;const p=validate();if(!p)return;const users=[...r.querySelectorAll('[data-user]:checked')].map(b=>members[+b.dataset.user].id),lesson_no=Number(by(r,'c305No').value);if(!Number.isInteger(lesson_no)||lesson_no<1||lesson_no>999){note(r,'Dars raqami noto‘g‘ri.');return;}if(users.length>500){note(r,'Bir vazifada 500 tagacha o‘quvchi tanlang.');return;}if(!confirm(users.length+' o‘quvchiga 8 ta topshiriq yuborilsinmi?'))return;sendBusy=true;try{await run(r,send,()=>rpc('send',{group:group.id,level:level.value,lesson_no,title:by(r,'c305Title').value.trim(),due_on:by(r,'c305Due').value,users,pack:p}),back);}finally{sendBusy=false;if(live(r))validate();}};
+ send.onclick=async()=>{if(fileBusy||sendBusy)return;const p=validate();if(!p)return;const users=[...r.querySelectorAll('[data-user]:checked')].map(b=>members[+b.dataset.user].id),lesson_no=Number(by(r,'c305No').value);if(!Number.isInteger(lesson_no)||lesson_no<1||lesson_no>999){note(r,'Dars raqami noto‘g‘ri.');return;}if(users.length>500){note(r,'Bir vazifada 500 tagacha o‘quvchi tanlang.');return;}if(!confirm(users.length+' o‘quvchiga 8 ta topshiriq yuborilsinmi?'))return;sendBusy=true;try{await run(r,send,async()=>{const v=await rpc('send',{group:group.id,level:level.value,lesson_no,title:by(r,'c305Title').value.trim(),due_on:by(r,'c305Due').value,users,pack:p});if(planId&&w.DBCourse312){try{await w.DBCourse312.rpc('plan_cancel',{group:group.id,id:planId});}catch(_){alert('Vazifa yuborildi. Qoralama avtomatik yopilmadi; uni Qoralamalar bo‘limidan bekor qiling.');}}return v;},back);}finally{sendBusy=false;if(live(r))validate();}};
+ if(w.DBCourse312){
+  const data=()=>({group:group.id,id:planId,title:by(r,'c305Title').value.trim(),level:level.value,lesson_no:Number(by(r,'c305No').value),due_on:by(r,'c305Due').value,form:Object.fromEntries(fields.map(([k])=>[k,el(k).value])),users:[...r.querySelectorAll('[data-user]:checked')].map(b=>members[+b.dataset.user].id)});
+  async function savePlan(action,button){
+   if(fileBusy||sendBusy)return;const d=data();
+   if(!Number.isInteger(d.lesson_no)||d.lesson_no<1||d.lesson_no>999||d.users.length>500){note(r,'Dars raqami yoki o‘quvchilar sonini tekshiring.');return;}
+   if(action==='schedule'){
+    const p=validate(),release=by(r,'c312Release').value;
+    if(!p||!d.title||!d.users.length||!release){note(r,'8 bo‘lim, mavzu, o‘quvchilar va yuborish vaqtini to‘ldiring.');return;}
+    d.release_at=release+':00+05:00';d.pack=p;
+    if(new Date(d.release_at)<=new Date()||(d.due_on&&d.due_on<release.slice(0,10))){note(r,'Kelajakdagi yuborish vaqtini va topshirish muddatini tanlang.');return;}
+    if(!confirm(d.users.length+' o‘quvchiga '+release.replace('T',' ')+' da (Toshkent vaqti) yuborilsinmi?'))return;
+   }
+   sendBusy=true;send.disabled=true;
+   try{await run(r,button,()=>w.DBCourse312.rpc(action,d),v=>{planId=v.id;if(action==='schedule')back();else note(r,'✓ Qoralama serverda saqlandi.');});}
+   finally{sendBusy=false;if(live(r))validate();}
+  }
+  by(r,'c312SaveDraft').onclick=()=>savePlan('draft_save',by(r,'c312SaveDraft'));
+  by(r,'c312Schedule').onclick=()=>savePlan('schedule',by(r,'c312Schedule'));
+ }
  if(group.admin){validate();}else load(D.sample(),'Akkusativ · Einkaufen');
+ if(seed){
+  if(seed.level){level.value=seed.level;updateCat();}
+  if(seed.pack)load(seed.pack,seed.title||'');
+  if(seed.form){fields.forEach(([k])=>el(k).value=seed.form[k]||'');by(r,'c305Title').value=seed.title||'';}
+  if(seed.lesson_no)by(r,'c305No').value=seed.lesson_no;
+  if(seed.due_on)by(r,'c305Due').value=seed.due_on;
+  if(Array.isArray(seed.users)||seed.pack){const chosen=new Set(seed.users||[]);r.querySelectorAll('[data-user]').forEach(b=>{b.checked=chosen.has(members[+b.dataset.user].id);});const n=r.querySelectorAll('[data-user]:checked').length;by(r,'c305All').checked=members.length>0&&n===members.length;by(r,'c305All').indeterminate=n>0&&n<members.length;}
+  validate();
+ }
 }
 async function teacherDetail(id,back){
  const r=page('Vazifa natijalari',back);if(!ready(r))return;
@@ -91,6 +120,13 @@ async function teacherDetail(id,back){
  content(r).innerHTML='<div class="mc"><h3>'+e(t.title)+'</h3><p class="m">'+e(t.level)+' · '+t.lesson_no+'-dars'+(t.due_on?' · '+e(t.due_on):'')+'</p>'+(!t.cancelled?btn('c305Cancel','Vazifani bekor qilish'):'<p class="m">Bekor qilingan</p>')+'</div>'+data.students.map((s,i)=>'<div class="mc"><div class="mh"><b>'+e(s.username||'O‘quvchi')+'</b><b>'+s.status.count+'/8</b></div>'+bar(s.status.count)+'<div class="c305-status-grid">'+Object.keys(C.names).map(k=>'<div><span>'+icons[k]+' '+e(C.names[k])+'</span><small>'+e(statusText(s,k))+'</small></div>').join('')+'</div>'+btn('c305Student'+i,'Batafsil va tekshirish')+'</div>').join('');
  if(by(r,'c305Cancel'))by(r,'c305Cancel').onclick=()=>{if(confirm('Vazifa o‘quvchilarga yopilsinmi? Natijalar saqlanadi.'))run(r,by(r,'c305Cancel'),()=>rpc('cancel',{task:id}),back);};
  data.students.forEach((s,i)=>by(r,'c305Student'+i).onclick=()=>teacherStudent(data,s,()=>teacherDetail(id,back)));
+ }catch(err){note(r,err.message);content(r).textContent='';}
+}
+async function openReview(id,studentId,k,back){
+ const r=page('Tekshiruv',back);if(!ready(r))return;
+ try{const data=await rpc('teacher_detail',{task:id});if(!live(r))return;const s=data.students.find(x=>x.id===studentId);
+  if(!s||data.task.cancelled||!['words','writing','speaking'].includes(k)||s.state.reviews?.[k]?.status!=='pending'){note(r,'Bu tekshiruv endi navbatda emas.');content(r).textContent='';return;}
+  review(data,s,{...data.task.pack,words:data.task.pack.words.concat(s.extra_words||[])},k,back);
  }catch(err){note(r,err.message);content(r).textContent='';}
 }
 function teacherStudent(data,s,back){
@@ -177,5 +213,5 @@ function renderQuestions(d,k,qs,title,back,readonly){
  }
  draw();
 }
-w.DBUstoz305={admin,teacher,studentList,mountStudent,rpc};
+w.DBUstoz305={admin,teacher,studentList,mountStudent,rpc,editor,teacherDetail,openReview};
 })(window);

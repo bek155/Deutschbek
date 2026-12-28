@@ -390,10 +390,10 @@
    try{roster=(scope?(await w.DBUstoz.rpc('group_detail',{group:scope.group})).members:await paged('/rest/v1/profiles?select=id,username&order=id.asc',200)).filter(u=>validId(u.id));if(!live(root,id))return;drawUsers();history();}
    catch(err){status(errorText(err));if(live(root,id))$id('dbTaskSelected').textContent='Ro‘yxatni yuklab bo‘lmadi.';}
  }
- async function adminWriting(t,studentId,name,scope,returnTo){
+ async function adminWriting(t,studentId,name,scope,returnTo,reviewBack){
    const id=uid();if(!id||(!scope&&!isAdmin()))return;
    const root=page('Schreiben — '+e(name),'<div class="db-task-actions">'+button('dbWritingAdminBack','‹ Vazifalar')+button('dbWritingAdminRefresh','↻ Yangilash')+'</div><p class="db-task-meta">'+e(t.title)+'</p><div id="dbWritingAdminList"></div>');
-   $id('dbWritingAdminBack').onclick=()=>admin(scope,returnTo);
+   $id('dbWritingAdminBack').onclick=reviewBack||(()=>admin(scope,returnTo));
    async function draw(){
      if(!live(root,id)||(!scope&&!isAdmin()))return;const list=$id('dbWritingAdminList');list.textContent='Yuklanmoqda…';
      try{const rows=await paged('/rest/v1/db_task_writing?select=*&task_id=eq.'+t.id+'&user_id=eq.'+studentId+'&order=item_index.asc',20,100);
@@ -413,12 +413,20 @@
    }
    $id('dbWritingAdminRefresh').onclick=draw;await draw();
  }
+ async function openWritingReview(taskId,studentId,name,group,back){
+   const id=uid();if(!id||!validId(taskId)||!validId(studentId)||group.admin&&!isAdmin())return;
+   try{const rows=await api('/rest/v1/db_tasks?select=id,title,payload,ustoz_group,cancelled&id=eq.'+taskId);
+    if(uid()!==id)return;
+    const t=rows?.[0];if(!t||t.cancelled||(t.ustoz_group||null)!==(group.id||null)){toast('Vazifa endi tekshiruvda emas.');return;}
+    await adminWriting(t,studentId,name,group.admin?null:{group:group.id,name:group.name,back},back,back);
+   }catch(err){if(uid()===id)toast(errorText(err));}
+ }
  async function accountChanged(){
    ++opening;if(w.DBTaskNotices)w.DBTaskNotices.accountChanged();const id=uid(),el=$id('taskNavCount');if(el){el.hidden=true;el.textContent='';}
    if(!id)return;const ctx=await getContext(id);if(uid()!==id)return;count(ctx);if(navigator.onLine)syncContext(ctx);const url=new URL(location.href);if(url.searchParams.get('tasks')==='1'){url.searchParams.delete('tasks');history.replaceState(history.state,'',url.href);setTimeout(()=>{if(uid()===id)w.DBTaskNotices.open(student);},300);}
  }
  async function background(){if(w.DBTaskNotices)w.DBTaskNotices.refresh();const id=uid();if(!id)return;const ctx=await getContext(id);if(uid()===id&&navigator.onLine)await syncContext(ctx);}
- w.DBTasks={student,admin,accountChanged,background,mountManagement};
+ w.DBTasks={student,admin,accountChanged,background,mountManagement,openWritingReview};
  w.addEventListener('online',()=>{background();});
  // New assignments appear in the navigation badge even when another study screen is open.
  setInterval(background,60000);
