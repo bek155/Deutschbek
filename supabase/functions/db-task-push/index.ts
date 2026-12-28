@@ -15,7 +15,7 @@ function same(a:string,b:string){const x=new TextEncoder().encode(a),y=new TextE
 function allowed(endpoint:string){
  try{const u=new URL(endpoint);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&/^(fcm\.googleapis\.com|([a-z0-9-]+\.)?push\.services\.mozilla\.com|([a-z0-9-]+\.)?push\.apple\.com|([a-z0-9-]+\.)?notify\.windows\.com)$/.test(u.hostname);}catch{return false;}
 }
-const titles:Record<string,string>={assigned:"Yangi vazifa berildi",due_soon:"Vazifa muddati yaqinlashdi",overdue:"Vazifa muddati tugadi",completed:"O‘quvchi vazifani tugatdi"};
+const titles:Record<string,string>={assigned:"Yangi vazifa berildi",due_soon:"Vazifa muddati yaqinlashdi",overdue:"Vazifa muddati tugadi",completed:"O‘quvchi vazifani tugatdi",writing_submitted:"Yangi Schreiben yuborildi",writing_reviewed:"Schreiben tekshirildi"};
 Deno.serve(async req=>{
  if(req.method!=="POST")return new Response("Method not allowed",{status:405});
  const supplied=req.headers.get("x-db-task-dispatch")||"";

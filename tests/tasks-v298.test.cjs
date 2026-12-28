@@ -21,8 +21,8 @@ test('questions, malformed input and CSV',()=>{
 test('progress and scoring, merged across sessions',()=>{
  const d=C.parse(C.template).data;
  const a=C.merge({}, {words:[0,1],cards:[0],read:{theory:true}});
- const b=C.merge(a,{words:[2],cards:[1,2],match:[0,1,2],grammar_tests:{0:'stehe'},exercises:{0:' STEHE '},tests:{0:'o‘rnidan turmoq'},note:'Izoh'});
- assert.equal(C.summarize(d,b).percent,100);assert.equal(C.summarize(d,b).done,true);
+ const b=C.merge(a,{words:[2],cards:[1,2],match:[0,1,2],grammar_tests:{0:'stehe'},exercises:Object.fromEntries(d.exercises.map((q,i)=>[i,q.answer])),tests:{0:'o‘rnidan turmoq'},note:'Izoh'});
+ b.writingApproved=d.writing.map((_,i)=>i);assert.equal(C.summarize(d,b).percent,100);assert.equal(C.summarize(d,b).done,true);
  assert.equal(C.summarize(d,C.merge(b,{tests:{0:'uxlash'}})).done,false);
  assert.equal(C.summarize(d,{words:[0,0,99]}).parts.words.done,1);
 });

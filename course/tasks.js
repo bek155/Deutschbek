@@ -1,4 +1,4 @@
-/* Deutschbek v299 — administrator assignments and student workspace. */
+/* Deutschbek v300 — administrator assignments and student workspace. */
 (function(w){
  'use strict';
  const C=w.DBTaskCore, I=w.DBTaskImport;
@@ -26,12 +26,12 @@
    const db=await openDB();return new Promise((ok,no)=>{const r=db.transaction('account','readonly').objectStore('account').get(id);r.onsuccess=()=>ok(r.result||{});r.onerror=()=>no(r.error);});
  }
  async function dbWrite(ctx){
-   const db=await openDB();return new Promise((ok,no)=>{const tx=db.transaction('account','readwrite');tx.objectStore('account').put({rows:ctx.rows,pending:ctx.pending,attempts:ctx.attempts},ctx.id);tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error||Error('Saqlash bekor qilindi.'));});
+   const db=await openDB();return new Promise((ok,no)=>{const tx=db.transaction('account','readwrite');tx.objectStore('account').put({rows:ctx.rows,pending:ctx.pending,attempts:ctx.attempts,writings:ctx.writings,drafts:ctx.drafts},ctx.id);tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error||Error('Saqlash bekor qilindi.'));});
  }
  async function getContext(id){
    if(!contextMap.has(id)){
-     const ctx={id,rows:[],pending:{},attempts:[],loading:true,storageError:false,syncError:'',sync:null};
-     ctx.ready=dbRead(id).then(v=>{ctx.rows=Array.isArray(v.rows)?v.rows:[];ctx.pending=v.pending||{};ctx.attempts=Array.isArray(v.attempts)?v.attempts:[];}).catch(()=>{ctx.storageError=true;}).finally(()=>{ctx.loading=false;});
+     const ctx={id,rows:[],pending:{},attempts:[],writings:{},drafts:{},loading:true,storageError:false,syncError:'',sync:null};
+     ctx.ready=dbRead(id).then(v=>{ctx.rows=Array.isArray(v.rows)?v.rows:[];ctx.pending=v.pending||{};ctx.attempts=Array.isArray(v.attempts)?v.attempts:[];ctx.writings=v.writings||{};ctx.drafts=v.drafts||{};}).catch(()=>{ctx.storageError=true;}).finally(()=>{ctx.loading=false;});
      contextMap.set(id,ctx);
    }
    const c=contextMap.get(id);await c.ready;return c;
@@ -50,9 +50,9 @@
    if(more?.length)throw Error('Ro‘yxat '+max+' tadan katta. Admin bilan bog‘laning.');
    return all;
  }
- function rowsFor(id){return '/rest/v1/db_task_recipients?select=task_id,user_id,progress,updated_at,reward_plus,reward_minus,db_tasks(id,title,payload,due_on,cancelled,created_at)&user_id=eq.'+encodeURIComponent(id)+'&order=task_id.asc';}
+ function rowsFor(id){return '/rest/v1/db_task_recipients?select=task_id,user_id,progress,updated_at,reward_plus,reward_minus,writing_approved,db_tasks(id,title,payload,due_on,cancelled,created_at)&user_id=eq.'+encodeURIComponent(id)+'&order=task_id.asc';}
  function activeRows(ctx){return ctx.rows.filter(r=>r.db_tasks&&!r.db_tasks.cancelled).sort((a,b)=>String(b.db_tasks.created_at).localeCompare(String(a.db_tasks.created_at)));}
- function pFor(ctx,row){const latest=ctx.rows.find(r=>r.task_id===row.task_id)||row;return C.merge(latest.progress,ctx.pending[row.task_id]);}
+ function pFor(ctx,row){const latest=ctx.rows.find(r=>r.task_id===row.task_id)||row;return {...C.merge(latest.progress,ctx.pending[row.task_id]),writingApproved:latest.writing_approved||[]};}
  function count(ctx){const n=activeRows(ctx).filter(r=>!C.summarize(r.db_tasks.payload,pFor(ctx,r)).done).length;const el=$id('taskNavCount');if(el&&uid()===ctx.id){el.textContent=n?String(n):'';el.hidden=!n;}}
  function status(ctx){if(ctx.storageError)return 'Qurilmada saqlash imkoni bo‘lmadi. Internetda sinxronlang.';if(!navigator.onLine)return 'Oflayn · natijalar internetga ulanganda yuboriladi.';if(ctx.syncError)return 'Sinxronlashda muammo: '+ctx.syncError;if(Object.keys(ctx.pending).length||ctx.attempts.length)return 'Natijalar va tokenlar serverga yuborilmoqda…';return 'Natijalar saqlandi.';}
  function statusDraw(ctx){if(uid()!==ctx.id)return;const el=$id('dbTaskSyncStatus');if(el)el.textContent=status(ctx);count(ctx);const reward=$id('dbTaskReward');if(reward){const r=ctx.rows.find(x=>x.task_id===reward.dataset.task);if(r)reward.textContent='Tokenlar: +'+(r.reward_plus||0)+' / −'+(r.reward_minus||0)+(ctx.attempts.some(a=>a.task===r.task_id)?' · sinxronlanmoqda':'');}}
@@ -74,7 +74,7 @@
          const updated=await api('/rest/v1/db_task_recipients?task_id=eq.'+id+'&user_id=eq.'+ctx.id,'PATCH',{progress:next},'return=representation');
          if(uid()!==ctx.id)return;
          if(!Array.isArray(updated)||updated.length!==1)throw Error('Vazifa natijasini saqlab bo‘lmadi.');
-         row.progress=updated[0].progress;row.updated_at=updated[0].updated_at;row.reward_plus=updated[0].reward_plus||0;row.reward_minus=updated[0].reward_minus||0;
+         row.progress=updated[0].progress;row.updated_at=updated[0].updated_at;row.reward_plus=updated[0].reward_plus||0;row.reward_minus=updated[0].reward_minus||0;row.writing_approved=updated[0].writing_approved||[];
          if(ctx.pending[id]===delta)delete ctx.pending[id];
        }
        let walletChanged=false;
@@ -92,7 +92,7 @@
        if(walletChanged&&uid()===ctx.id&&typeof sync==='function')await sync();
        await persist(ctx);
      }catch(err){ctx.syncError=errorText(err);await persist(ctx);}
-     finally{ctx.sync=null;statusDraw(ctx);if(ctx.drawList)ctx.drawList();}
+     finally{ctx.sync=null;statusDraw(ctx);if(ctx.drawList)ctx.drawList();if(ctx.drawDetail)ctx.drawDetail();}
    })();
    await ctx.sync;
  }
@@ -135,12 +135,15 @@
    const row=ctx.rows.find(r=>r.task_id===id);if(!row||row.db_tasks.cancelled){student();return;}
    const t=row.db_tasks,d=t.payload,previous=pFor(ctx,row).current;
    let tab=C.available(d).includes(previous?.section)?previous.section:C.available(d)[0],card=0,flip=false,cardResult=null,qi={tests:0,grammar_tests:0,exercises:0},mgroup=0,mselected=-1,mwrong=false;
-   const groups=C.matchGroups(d.words||[]);
+   const groups=C.matchGroups(d.words||[]),pg=C.practiceGroups(d);
+   const practice={group:null,index:0,review:false,list:[],revealed:false,hint:false,attempted:false};
+   if(tab==='exercises'&&previous?.group&&pg[previous.group]?.includes(previous.index)){practice.group=previous.group;practice.index=previous.index;}
+   const current=()=>({section:tab,index:position(),...(tab==='exercises'&&practice.group?{group:practice.group}:{})});
    if(previous?.section==='cards')card=Math.min(Math.max(0,Number(previous.index)||0),Math.max(0,d.words.length-1));
-   if(Object.hasOwn(qi,tab))qi[tab]=Math.min(Math.max(0,Number(previous?.index)||0),Math.max(0,d[tab].length-1));
+   if(Object.hasOwn(qi,tab))qi[tab]=Math.min(Math.max(0,Number(previous?.index)||0),Math.max(0,(d[tab]?.length||0)-1));
    if(tab==='match')mgroup=Math.max(0,groups.findIndex(g=>g.includes(previous?.index)));
-   function position(){return tab==='cards'?card:tab==='match'?(mselected>=0?mselected:groups[mgroup]?.[0]||0):Object.hasOwn(qi,tab)?qi[tab]:0;}
-   function markPosition(){if(tab)save(ctx,row,{current:{section:tab,index:position()}});}
+   function position(){return tab==='exercises'?practice.index:tab==='cards'?card:tab==='match'?(mselected>=0?mselected:groups[mgroup]?.[0]||0):Object.hasOwn(qi,tab)?qi[tab]:0;}
+   function markPosition(){if(tab)save(ctx,row,{current:current()});}
 
    const root=page(e(t.title),'<div class="db-task-actions">'+button('dbTaskBack','‹ Vazifalar')+'</div><div class="mc"><div class="db-task-meta">'+e(t.due_on?'Muddat: '+t.due_on:'Muddatsiz')+'</div><div id="dbTaskSummary"></div><div id="dbTaskReward" class="db-task-meta" data-task="'+e(id)+'"></div><div id="dbTaskSyncStatus" role="status" class="db-task-meta"></div></div><div class="db-task-nav" id="dbTaskSections"></div><div class="mc" id="dbTaskBody"></div><div class="mc"><label for="dbTaskNote">Adminga izoh</label><textarea id="dbTaskNote" maxlength="2000" placeholder="Izoh (ixtiyoriy)"></textarea>'+button('dbTaskNoteSave','Izohni saqlash')+'</div>');
    $id('dbTaskBack').onclick=student;
@@ -150,9 +153,78 @@
      const s=C.summarize(d,pFor(ctx,row));
      $id('dbTaskSummary').innerHTML='<b>'+s.percent+'% · '+(s.done?'Bajarildi ✓':'Davom etmoqda')+'</b>'+progressBar(s.percent)+(s.grammarScore!==null?'<small>Grammatik test: '+s.grammarScore+'% · talab: 80%</small><br>':'')+(s.testScore!==null?'<small>Yakuniy test: '+s.testScore+'% · talab: 80%</small>':'');
      $id('dbTaskSections').innerHTML=C.available(d).map(k=>'<button type="button" data-section="'+k+'" aria-pressed="'+(tab===k)+'">'+sectionIcons[k]+' '+C.titles[k]+'<small>'+s.parts[k].done+'/'+s.parts[k].total+'</small></button>').join('');
-     $id('dbTaskSections').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.section;flip=false;cardResult=null;mselected=-1;markPosition();draw();});
+     $id('dbTaskSections').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.section;flip=false;cardResult=null;mselected=-1;if(tab==='exercises'){practice.group=null;practice.review=false;practice.index=0;}markPosition();draw();});
      statusDraw(ctx);
    }
+   const writingKey=i=>id+'|'+i;let writingReadEpoch=0;
+   async function refreshWriting(){
+     if(!navigator.onLine||uid()!==ctx.id)return;const epoch=++writingReadEpoch;
+     try{const rows=await paged('/rest/v1/db_task_writing?select=*&task_id=eq.'+id+'&user_id=eq.'+ctx.id+'&order=item_index.asc',20,100);
+       if(uid()!==ctx.id||epoch!==writingReadEpoch)return;
+       for(const key of Object.keys(ctx.writings))if(key.startsWith(id+'|'))delete ctx.writings[key];
+       rows.forEach(r=>ctx.writings[writingKey(r.item_index)]=r);
+       await persist(ctx);await syncContext(ctx);if(live(root,ctx.id)&&tab==='exercises'&&practice.group==='writing')draw();
+     }catch(err){if(live(root,ctx.id))toast(errorText(err));}
+   }
+   function resetPractice(){practice.revealed=false;practice.hint=false;practice.attempted=false;}
+   function practiceNav(body,list){
+     const i=list.indexOf(practice.index);
+     body.querySelector('#dbPracticeBack').onclick=()=>{practice.group=null;practice.review=false;resetPractice();markPosition();draw();};
+     const prev=body.querySelector('#dbPracticePrev'),next=body.querySelector('#dbPracticeNext');
+     prev.disabled=i<=0;next.disabled=i>=list.length-1;
+     const go=j=>{practice.index=list[j];if(practice.review)practice.group=d.exercises[practice.index].kind||'build';resetPractice();markPosition();draw();};
+     prev.onclick=()=>go(i-1);next.onclick=()=>go(i+1);
+   }
+   const practiceButtons=()=>'<div class="db-task-actions">'+button('dbPracticeBack','‹ Mashqlar')+button('dbPracticePrev','‹ Oldingi')+button('dbPracticeNext','Keyingi ›')+'</div>';
+   function drawPractice(body,p){
+     const group=practice.group,due=C.reviewDue(d,p);
+     if(!group){
+       body.innerHTML='<h3>Samarali mashqlar</h3>'+(due.length?'<button type="button" class="btn alt" id="dbPracticeReview">↻ Takrorlash · '+due.length+' ta</button>':'')+'<div class="db-practice-grid">'+Object.keys(C.practiceTitles).map(g=>{
+         const list=pg[g],done=list.filter(i=>g==='writing'?p.writingApproved.includes(i):C.correct(d.exercises[i],p.exercises[i])).length;
+         const descr={build:'Satzbau · jumla, bo‘sh joy, tarjima',correct:'Fehlerkorrektur',transform:'Satzumformung',writing:'O‘qituvchi tekshiradi'}[g];
+         return '<button type="button" class="db-practice-tile" data-practice="'+g+'" '+(list.length?'':'disabled')+'><b>'+e(C.practiceTitles[g])+'</b><small>'+e(descr)+'</small><span>'+done+' / '+list.length+'</span>'+progressBar(list.length?Math.round(100*done/list.length):0)+'</button>';
+       }).join('')+'</div>';
+       body.querySelectorAll('[data-practice]').forEach(b=>b.onclick=()=>{practice.group=b.dataset.practice;practice.review=false;practice.index=pg[practice.group].find(i=>practice.group==='writing'?!p.writingApproved.includes(i):!C.correct(d.exercises[i],p.exercises[i]))??pg[practice.group][0];resetPractice();markPosition();draw();if(practice.group==='writing')refreshWriting();});
+       const review=body.querySelector('#dbPracticeReview');if(review)review.onclick=()=>{practice.list=due;practice.review=true;practice.index=due[0];practice.group=d.exercises[due[0]].kind||'build';resetPractice();markPosition();draw();};return;
+     }
+     const list=practice.review?practice.list:pg[group];if(!list?.includes(practice.index)){practice.group=null;drawPractice(body,p);return;}
+     const i=practice.index,position=list.indexOf(i)+1;
+     if(group==='writing'){
+       const q=d.writing[i],key=writingKey(i),r=ctx.writings[key],draft=ctx.drafts[key],editable=!r||r.status==='revise';
+       const val=draft?.body??(r?.status==='revise'?r.body:'');
+       const label=(!r?'Yuborilmagan':r.status==='pending'?'Tekshirilmoqda':r.status==='approved'?'✓ Tasdiqlandi':'Qayta ishlash kerak');
+       body.innerHTML='<h3>Schreiben</h3><p class="db-task-meta">'+position+' / '+list.length+' · '+label+'</p><p class="db-task-question"><b>'+e(q.q)+'</b></p>'+(q.criteria?'<p class="db-task-meta">Mezon: '+e(q.criteria)+'</p>':'')+
+         (r?'<div class="db-practice-feedback"><b>Yuborilgan matn</b><p class="db-writing-text">'+e(r.body)+'</p>'+(r.scores?.length===4?'<b>Baholash: '+r.scores.reduce((a,b)=>a+b,0)+'/20</b><p class="db-task-meta">Grammatika '+r.scores[0]+'/5 · Imlo '+r.scores[1]+'/5 · Lug‘at '+r.scores[2]+'/5 · Mazmun '+r.scores[3]+'/5</p>':'')+(r.corrected?'<b>Tuzatilgan matn</b><p class="db-writing-text">'+e(r.corrected)+'</p>':'')+(r.feedback?'<b>O‘qituvchi izohi</b><p class="db-writing-text">'+e(r.feedback)+'</p>':'')+'</div>':'')+
+         (editable?'<label for="dbWritingBody">Nemischa matningiz</label><textarea id="dbWritingBody" maxlength="5000" rows="7" placeholder="Matn yozing…">'+e(val)+'</textarea><small id="dbWritingCount" class="db-task-meta"></small><div class="db-task-actions">'+button('dbWritingSave','Qoralamani saqlash')+button('dbWritingSend','Adminga yuborish','btn')+'</div>':'')+'<p id="dbWritingStatus" class="db-task-meta" role="status"></p>'+button('dbWritingRefresh','↻ Bahoni yangilash')+practiceButtons();
+       body.querySelector('#dbWritingRefresh').onclick=refreshWriting;
+       if(editable){const input=$id('dbWritingBody'),status=$id('dbWritingStatus');let timer;
+         function track(){let old=ctx.drafts[key];if(!old||old.body!==input.value)ctx.drafts[key]={body:input.value,request:crypto.randomUUID()};$id('dbWritingCount').textContent=input.value.trim().split(/\s+/).filter(Boolean).length+' so‘z · '+input.value.length+'/5000';return ctx.drafts[key];}
+         $id('dbWritingCount').textContent=input.value.trim().split(/\s+/).filter(Boolean).length+' so‘z · '+input.value.length+'/5000';
+         input.oninput=()=>{track();clearTimeout(timer);timer=setTimeout(()=>persist(ctx),400);};
+         $id('dbWritingSave').onclick=async()=>{track();await persist(ctx);status.textContent=ctx.storageError?'Qoralama saqlanmadi.':'Qoralama saqlandi.';};
+         $id('dbWritingSend').onclick=async()=>{const item=track();if(!item.body.trim()){status.textContent='Avval matn yozing.';return;}await persist(ctx);if(!navigator.onLine){status.textContent='Qoralama saqlandi; yuborish uchun internetga ulaning.';return;}if(!confirm('Schreiben tekshirish uchun yuborilsinmi?'))return;
+           const b=$id('dbWritingSend');b.disabled=true;status.textContent='Yuborilmoqda…';
+           try{const result=await rpc('db_task_submit_writing',{p_task:id,p_index:i,p_request:item.request,p_body:item.body});if(uid()!==ctx.id)return;if(!result||result.item_index!==i)throw Error('Server tasdiqlamadi.');writingReadEpoch++;ctx.writings[key]=result;delete ctx.drafts[key];await persist(ctx);toast('Schreiben yuborildi.');if(live(root,ctx.id)){draw();w.DBTaskNotices.refresh();}await syncContext(ctx);}
+           catch(err){if(status.isConnected){status.textContent=errorText(err);b.disabled=false;}}
+         };
+       }
+       practiceNav(body,list);return;
+     }
+     const q=d.exercises[i],old=practice.review&&!practice.attempted?undefined:p.exercises?.[i],opts=C.options(q,i),ok=old!==undefined&&C.correct(q,old),wrong=old!==undefined&&!ok;
+     const tokens=q.kind==='build'&&q.q.includes(' / ')?q.q.split(' / ').map(v=>v.trim()):null;
+     body.innerHTML='<h3>'+e(C.practiceTitles[group])+'</h3><p class="db-task-meta">'+position+' / '+list.length+(practice.review?' · Takrorlash':'')+(q.topic?' · '+e(q.topic):'')+'</p>'+
+       (tokens?'<p>Berilgan so‘zlardan to‘g‘ri gap tuzing. Kerakli grammatik shakllarni o‘zgartiring.</p><div class="db-practice-tokens">'+tokens.map(v=>'<span>'+e(v)+'</span>').join('')+'</div>':'<p class="db-task-question"><b>'+e(q.q)+'</b></p>')+
+       (opts.length?opts.map((o,n)=>'<button type="button" class="db-task-choice" data-choice="'+n+'">'+e(o)+'</button>').join(''):'<label for="dbTaskAnswer">Javob</label><textarea id="dbTaskAnswer" maxlength="2000" rows="3" autocomplete="off" placeholder="Nemischa yozing…">'+e(old||'')+'</textarea>'+button('dbTaskCheck','Tekshirish','btn'))+
+       (ok?'<p class="db-task-good">✓ To‘g‘ri.</p>':wrong?'<p class="db-task-wrong">Javob mos kelmadi. Qayta urinib ko‘ring.</p>':'')+
+       (q.hint?button('dbPracticeHint',practice.hint?'Yordamni yashirish':'Yordam'):'')+(practice.hint&&q.hint?'<p class="db-task-meta">'+e(q.hint)+'</p>':'')+
+       (wrong?button('dbPracticeReveal',practice.revealed?'Javobni yashirish':'Namunaviy javob'):'')+(practice.revealed&&wrong?'<div class="db-practice-feedback"><b>'+e(q.answer)+'</b>'+(q.alternatives?.length?'<p>'+e(q.alternatives.join(' / '))+'</p>':'')+'</div>':'')+
+       ((ok||practice.revealed)&&q.explanation?'<p class="db-task-meta">'+e(q.explanation)+'</p>':'')+practiceButtons();
+     function answer(value){if(!String(value).trim())return;const good=C.correct(q,value),r=C.recordPractice(p.review?.[i],good);practice.attempted=true;practice.revealed=false;save(ctx,row,{exercises:{[i]:value},...(r?{review:{[i]:r}}:{}),current:current()});draw();}
+     body.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>answer(opts[+b.dataset.choice]));if($id('dbTaskCheck'))$id('dbTaskCheck').onclick=()=>answer($id('dbTaskAnswer').value);
+     if($id('dbPracticeHint'))$id('dbPracticeHint').onclick=()=>{const input=$id('dbTaskAnswer'),v=input?.value;practice.hint=!practice.hint;draw();if(input&&$id('dbTaskAnswer'))$id('dbTaskAnswer').value=v;};
+     if($id('dbPracticeReveal'))$id('dbPracticeReveal').onclick=()=>{practice.revealed=!practice.revealed;draw();};practiceNav(body,list);
+   }
+   ctx.drawDetail=()=>{if(live(root,ctx.id))drawSummary();};
    function draw(){
      if(!live(root,ctx.id))return;
      drawSummary();const body=$id('dbTaskBody'),p=pFor(ctx,row);
@@ -162,6 +234,7 @@
        body.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(d[tab][+b.dataset.say].de,false,true));
        $id('dbTaskRead').onclick=()=>{save(ctx,row,{read:{[tab]:true}});draw();};return;
      }
+     if(tab==='exercises'){drawPractice(body,p);return;}
      if(tab==='words'){
        body.innerHTML='<h3>So‘zlar ro‘yxati</h3>'+d.words.map((x,i)=>'<div class="db-task-word"><div><b>'+e(x.de)+'</b><p>'+e(x.uz)+(x.plural?' · '+e(x.plural):'')+'</p>'+(x.example?'<p>'+e(x.example)+(x.translation?' — '+e(x.translation):'')+'</p>':'')+'<button type="button" class="mini" data-say="'+i+'">🔊</button></div><button type="button" class="mini" data-learn="'+i+'" '+(p.words.includes(i)?'disabled':'')+'>'+(p.words.includes(i)?'✓':'Yodladim')+'</button></div>').join('');
        body.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(d.words[+b.dataset.say].de,false,true));
@@ -209,19 +282,19 @@
      $id('dbTaskPrevQ').disabled=i===0;$id('dbTaskNextQ').disabled=i===d[tab].length-1;
      $id('dbTaskPrevQ').onclick=()=>{qi[tab]--;markPosition();draw();};$id('dbTaskNextQ').onclick=()=>{qi[tab]++;markPosition();draw();};
    }
-   markPosition();draw();
+   markPosition();draw();if(tab==='exercises'&&practice.group==='writing')refreshWriting();
  }
  async function admin(){
    if(!isAdmin()||!uid()){profil();return;}
    VK='ui';const id=uid();
-   const root=page('Vazifalarni boshqarish','<div class="db-task-actions">'+button('dbTaskAdminBack','‹ Admin panel')+'<button type="button" class="btn alt" data-task-inbox>🔔 Bildirishnomalar</button></div><div class="mc"><h3>Yangi vazifa</h3><label for="dbTaskFile">Bitta fayl yuklang</label><input id="dbTaskFile" type="file" accept=".docx,.xlsx,.pdf,.txt,.csv"><p class="db-task-meta">DOCX, XLSX, matnli PDF, TXT yoki CSV · 8 MB gacha. Bo‘lim sarlavhalari bilan ajrating.</p><div class="db-task-actions">'+button('dbTaskTemplate','Shablonni yuklash')+button('dbTaskExample','Namunani ko‘rish')+'<a class="btn alt" href="./course/Akkusativ-v299.docx" download>📄 Akkusativ Word namuna</a>'+'</div><label for="dbTaskSource">Fayl matni (tahrirlash mumkin)</label><textarea id="dbTaskSource" rows="7" placeholder="Fayl yuklang yoki matnni kiriting"></textarea><label for="dbTaskTitle">Vazifa nomi</label><input id="dbTaskTitle" maxlength="200" placeholder="Vazifa nomi"><label for="dbTaskDue">Bajarish muddati (ixtiyoriy)</label><input type="date" id="dbTaskDue"><div id="dbTaskPreview"></div>'+button('dbTaskParse','Materialni tekshirish','btn')+'</div><div class="mc"><h3>Foydalanuvchilar</h3><label for="dbTaskSearch">Ism bo‘yicha qidirish</label><input id="dbTaskSearch" placeholder="Qidirish…" autocomplete="off"><label class="db-task-check"><input id="dbTaskAll" type="checkbox"> Hamma foydalanuvchilar</label><p id="dbTaskSelected" class="db-task-meta">Yuklanmoqda…</p><div class="db-task-users" id="dbTaskUsers"></div></div><div class="mc"><p id="dbTaskAdminStatus" role="status" class="db-task-meta"></p>'+button('dbTaskSend','📤 Tanlanganlarga yuborish','btn')+'</div><div class="mc"><div class="mh"><b>Yuborilgan vazifalar</b>'+button('dbTaskHistoryRefresh','↻','mini')+'</div><div id="dbTaskHistory"></div></div>');
+   const root=page('Vazifalarni boshqarish','<div class="db-task-actions">'+button('dbTaskAdminBack','‹ Admin panel')+'<button type="button" class="btn alt" data-task-inbox>🔔 Bildirishnomalar</button></div><div class="mc"><h3>Yangi vazifa</h3><label for="dbTaskFile">Bitta fayl yuklang</label><input id="dbTaskFile" type="file" accept=".docx,.xlsx,.pdf,.txt,.csv"><p class="db-task-meta">DOCX, XLSX, matnli PDF, TXT yoki CSV · 8 MB gacha. Bo‘lim sarlavhalari bilan ajrating.</p><div class="db-task-actions">'+button('dbTaskTemplate','Shablonni yuklash')+button('dbTaskExample','Namunani ko‘rish')+'<a class="btn alt" href="./course/Akkusativ-v299.docx" download>📄 Akkusativ Word (299)</a>'+'</div><label for="dbTaskSource">Fayl matni (tahrirlash mumkin)</label><textarea id="dbTaskSource" rows="7" placeholder="Fayl yuklang yoki matnni kiriting"></textarea><label for="dbTaskTitle">Vazifa nomi</label><input id="dbTaskTitle" maxlength="200" placeholder="Vazifa nomi"><label for="dbTaskDue">Bajarish muddati (ixtiyoriy)</label><input type="date" id="dbTaskDue"><div id="dbTaskPreview"></div>'+button('dbTaskParse','Materialni tekshirish','btn')+'</div><div class="mc"><h3>Foydalanuvchilar</h3><label for="dbTaskSearch">Ism bo‘yicha qidirish</label><input id="dbTaskSearch" placeholder="Qidirish…" autocomplete="off"><label class="db-task-check"><input id="dbTaskAll" type="checkbox"> Hamma foydalanuvchilar</label><p id="dbTaskSelected" class="db-task-meta">Yuklanmoqda…</p><div class="db-task-users" id="dbTaskUsers"></div></div><div class="mc"><p id="dbTaskAdminStatus" role="status" class="db-task-meta"></p>'+button('dbTaskSend','📤 Tanlanganlarga yuborish','btn')+'</div><div class="mc"><div class="mh"><b>Yuborilgan vazifalar</b>'+button('dbTaskHistoryRefresh','↻','mini')+'</div><div id="dbTaskHistory"></div></div>');
    adminRoot=root;let roster=[],selected=new Set(),parsed=null,requestId=null,requestFingerprint='',busy=false;const reportRefresh=new Map();
    const status=s=>{if(live(root,id))$id('dbTaskAdminStatus').textContent=s;};
    function preview(){
      parsed=C.parse($id('dbTaskSource').value,$id('dbTaskTitle').value);
      if(!$id('dbTaskTitle').value.trim()&&parsed.title)$id('dbTaskTitle').value=parsed.title;
      const d=parsed.data;
-     $id('dbTaskPreview').innerHTML='<div class="db-task-list">'+parsed.errors.map(x=>'<p class="db-task-wrong">'+e(x)+'</p>').join('')+parsed.warnings.map(x=>'<p class="db-task-meta">'+e(x)+'</p>').join('')+C.available(d).map(k=>'<details><summary>'+sectionIcons[k]+' '+C.titles[k]+' · '+(['cards','match'].includes(k)?d.words.length:d[k].length)+'</summary><div class="db-task-preview">'+e((['cards','match'].includes(k)?d.words:d[k]).map(x=>typeof x==='string'?x:x.de?x.de+' — '+x.uz+(x.plural?' · '+x.plural:'')+(x.example?'\n'+x.example+' — '+x.translation:''):x.q+'\nJavob: '+x.answer+(x.options?.length?'\nVariantlar: '+x.options.join(' / '):'')).join('\n\n'))+'</div></details>').join('')+'</div>';
+     $id('dbTaskPreview').innerHTML='<div class="db-task-list">'+parsed.errors.map(x=>'<p class="db-task-wrong">'+e(x)+'</p>').join('')+parsed.warnings.map(x=>'<p class="db-task-meta">'+e(x)+'</p>').join('')+C.available(d).map(k=>{if(k==='exercises'){const g=C.practiceGroups(d);return '<details><summary>✍️ Samarali mashqlar · '+((d.exercises||[]).length+(d.writing||[]).length)+'</summary>'+Object.keys(C.practiceTitles).map(key=>'<details><summary>'+e(C.practiceTitles[key])+' · '+g[key].length+'</summary><div class="db-task-preview">'+e(g[key].map(i=>{const x=key==='writing'?d.writing[i]:d.exercises[i];return x.q+(key==='writing'?'\nMezon: '+x.criteria:'\nJavob: '+x.answer+(x.alternatives?.length?'\nMuqobil: '+x.alternatives.join(' / '):'')+(x.hint?'\nYordam: '+x.hint:'')+(x.explanation?'\nIzoh: '+x.explanation:''));}).join('\n\n'))+'</div></details>').join('')+'</details>';}return '<details><summary>'+sectionIcons[k]+' '+C.titles[k]+' · '+(['cards','match'].includes(k)?d.words.length:d[k].length)+'</summary><div class="db-task-preview">'+e((['cards','match'].includes(k)?d.words:d[k]).map(x=>typeof x==='string'?x:x.de?x.de+' — '+x.uz+(x.plural?' · '+x.plural:'')+(x.example?'\n'+x.example+' — '+x.translation:''):x.q+'\nJavob: '+x.answer+(x.options?.length?'\nVariantlar: '+x.options.join(' / '):'')).join('\n\n'))+'</div></details>';}).join('')+'</div>';
      setSend();return parsed;
    }
    function setSend(){if(live(root,id))$id('dbTaskSend').disabled=busy||!parsed||parsed.errors.length>0||!selected.size||!$id('dbTaskTitle').value.trim();}
@@ -235,8 +308,8 @@
    }
    function selection(){const all=$id('dbTaskAll');all.checked=roster.length>0&&selected.size===roster.length;all.indeterminate=selected.size>0&&!all.checked;$id('dbTaskSelected').textContent=selected.size+' / '+roster.length+' tanlandi';setSend();}
    $id('dbTaskAdminBack').onclick=adminPanel;root.querySelector('[data-task-inbox]').onclick=()=>w.DBTaskNotices.open(admin);w.DBTaskNotices.updateLabels(id);w.DBTaskNotices.refresh();
-   $id('dbTaskTemplate').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([C.template],{type:'text/plain;charset=utf-8'}));a.download='Deutschbek-vazifa-shablon.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
-   $id('dbTaskExample').onclick=()=>{$id('dbTaskSource').value=C.template;$id('dbTaskTitle').value='Alltag – Kundalik hayot';preview();};
+   $id('dbTaskTemplate').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([C.template],{type:'text/plain;charset=utf-8'}));a.download='Deutschbek-vazifa-shablon-300.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+   $id('dbTaskExample').onclick=()=>{$id('dbTaskSource').value=C.template;$id('dbTaskTitle').value=C.parse(C.template).title;preview();};
    $id('dbTaskSource').oninput=invalidate;$id('dbTaskTitle').oninput=setSend;$id('dbTaskParse').onclick=preview;
    $id('dbTaskFile').onchange=async ev=>{
      const f=ev.target.files?.[0];if(!f)return;invalidate();busy=true;setSend();status('Fayl o‘qilmoqda…');
@@ -266,8 +339,9 @@
          const i=+b.dataset.report,t=tasks[i],el=$id('dbTaskReport'+i);if(el.dataset.open){el.textContent='';delete el.dataset.open;reportRefresh.delete(t.id);return;}
          el.dataset.open='1';el.textContent='Yuklanmoqda…';
          async function refreshResult(){if(!el.isConnected||!el.dataset.open)return;
-         try{const rec=await paged('/rest/v1/db_task_recipients?select=user_id,progress,updated_at,reward_plus,reward_minus&task_id=eq.'+t.id+'&order=user_id.asc',100);if(!el.isConnected||!el.dataset.open)return;
-           el.innerHTML='<p class="db-task-meta">'+rec.filter(r=>C.summarize(t.payload,r.progress).done).length+' / '+rec.length+' bajarildi</p>'+rec.map(r=>{const s=C.summarize(t.payload,r.progress),u=roster.find(x=>x.id===r.user_id);return '<div class="ad-row"><b>'+e(u?.username||'Foydalanuvchi')+'</b> · '+s.percent+'%'+(s.testScore!==null?' · Test '+s.testScore+'%':'')+(s.done?' ✓':'')+'<p class="db-task-meta">'+e(C.currentLabel(t.payload,r.progress))+' · +'+(r.reward_plus||0)+' / −'+(r.reward_minus||0)+' 🪙</p><small class="db-task-meta">Oxirgi sinxronlash: '+e(new Date(r.updated_at).toLocaleString('uz-UZ'))+'</small>'+(r.progress?.note?'<p class="db-task-question">'+e(r.progress.note)+'</p>':'')+'</div>';}).join('');
+         try{const rec=await paged('/rest/v1/db_task_recipients?select=user_id,progress,updated_at,reward_plus,reward_minus,writing_approved&task_id=eq.'+t.id+'&order=user_id.asc',100);let pendingWriting=[];if(t.payload.writing?.length)try{pendingWriting=await paged('/rest/v1/db_task_writing?select=user_id,item_index,status&task_id=eq.'+t.id+'&status=eq.pending&order=user_id.asc,item_index.asc',100);}catch{}if(!el.isConnected||!el.dataset.open)return;
+           el.innerHTML='<p class="db-task-meta">'+rec.filter(r=>C.summarize(t.payload,{...r.progress,writingApproved:r.writing_approved||[]}).done).length+' / '+rec.length+' bajarildi</p>'+rec.map(r=>{const s=C.summarize(t.payload,{...r.progress,writingApproved:r.writing_approved||[]}),u=roster.find(x=>x.id===r.user_id);return '<div class="ad-row"><b>'+e(u?.username||'Foydalanuvchi')+'</b> · '+s.percent+'%'+(s.testScore!==null?' · Test '+s.testScore+'%':'')+(s.done?' ✓':'')+'<p class="db-task-meta">'+e(C.currentLabel(t.payload,{...r.progress,writingApproved:r.writing_approved||[]}))+' · +'+(r.reward_plus||0)+' / −'+(r.reward_minus||0)+' 🪙</p><small class="db-task-meta">Oxirgi sinxronlash: '+e(new Date(r.updated_at).toLocaleString('uz-UZ'))+'</small>'+(r.progress?.note?'<p class="db-task-question">'+e(r.progress.note)+'</p>':'')+(C.wrongTopics(t.payload,r.progress).length?'<p class="db-task-meta">Mashqdagi xatolar: '+e(C.wrongTopics(t.payload,r.progress).map(([k,n])=>k+' ('+n+')').join(', '))+'</p>':'')+(t.payload.writing?.length?'<button type="button" class="mini" data-writing-user="'+e(r.user_id)+'">Schreiben · '+(r.writing_approved||[]).length+'/'+t.payload.writing.length+(pendingWriting.some(w=>w.user_id===r.user_id)?' · '+pendingWriting.filter(w=>w.user_id===r.user_id).length+' tekshirilmagan':'')+'</button>':'')+'</div>';}).join('');
+           el.querySelectorAll('[data-writing-user]').forEach(b=>b.onclick=()=>adminWriting(t,b.dataset.writingUser,roster.find(u=>u.id===b.dataset.writingUser)?.username||'O‘quvchi'));
          }catch(err){if(el.isConnected&&el.dataset.open)el.textContent=errorText(err);}}
          reportRefresh.set(t.id,refreshResult);await refreshResult();
        });
@@ -278,6 +352,29 @@
    $id('dbTaskHistoryRefresh').onclick=history;setSend();const reportTimer=setInterval(()=>{if(!live(root,id)){clearInterval(reportTimer);return;}if(navigator.onLine)reportRefresh.forEach(fn=>fn());},30000);
    try{roster=(await paged('/rest/v1/profiles?select=id,username&order=id.asc',200)).filter(u=>validId(u.id));if(!live(root,id))return;drawUsers();history();}
    catch(err){status(errorText(err));if(live(root,id))$id('dbTaskSelected').textContent='Ro‘yxatni yuklab bo‘lmadi.';}
+ }
+ async function adminWriting(t,studentId,name){
+   const id=uid();if(!id||!isAdmin())return;
+   const root=page('Schreiben — '+e(name),'<div class="db-task-actions">'+button('dbWritingAdminBack','‹ Vazifalar')+button('dbWritingAdminRefresh','↻ Yangilash')+'</div><p class="db-task-meta">'+e(t.title)+'</p><div id="dbWritingAdminList"></div>');
+   $id('dbWritingAdminBack').onclick=admin;
+   async function draw(){
+     if(!live(root,id)||!isAdmin())return;const list=$id('dbWritingAdminList');list.textContent='Yuklanmoqda…';
+     try{const rows=await paged('/rest/v1/db_task_writing?select=*&task_id=eq.'+t.id+'&user_id=eq.'+studentId+'&order=item_index.asc',20,100);
+       if(!live(root,id))return;
+       list.innerHTML=(t.payload.writing||[]).map((q,i)=>{const r=rows.find(v=>v.item_index===i),pending=r?.status==='pending'&&!t.cancelled;
+         return '<div class="mc db-writing-review" data-writing-index="'+i+'"><h3>Schreiben '+(i+1)+'</h3><p class="db-task-question">'+e(q.q)+'</p>'+(q.criteria?'<p class="db-task-meta">'+e(q.criteria)+'</p>':'')+(r?'<p class="db-task-meta">'+(r.status==='pending'?'Tekshirilmagan':r.status==='approved'?'Tasdiqlangan':'Qayta ishlashga qaytarilgan')+' · urinish '+r.revision+'</p><b>O‘quvchining matni</b><p class="db-writing-text">'+e(r.body)+'</p>':'<p class="db-task-meta">Hali yuborilmagan.</p>')+
+         (pending?'<div class="db-score-grid">'+['Grammatika','Imlo','Lug‘at','Topshiriq'].map((k,j)=>'<label>'+k+' (0–5)<select data-score="'+j+'"><option value="" selected>Tanlang</option>'+Array.from({length:6},(_,v)=>'<option value="'+v+'">'+v+'</option>').join('')+'</select></label>').join('')+'</div><p class="db-task-meta" data-score-total>— / 20</p><label>Tuzatilgan matn (ixtiyoriy)<textarea maxlength="5000" data-corrected rows="5">'+e(r.body)+'</textarea></label><label>O‘qituvchi izohi<textarea maxlength="4000" data-feedback rows="4" placeholder="Xatolar va maslahatlar…"></textarea></label><div class="db-task-actions"><button class="btn" type="button" data-approve>Tasdiqlash</button><button class="btn alt" type="button" data-revise>Qayta ishlashga yuborish</button></div><p class="db-task-meta" data-review-status role="status"></p>':r?'<p>Bahosi: '+(r.scores?.length===4?r.scores.reduce((a,b)=>a+b,0)+'/20':'—')+'</p>'+(r.corrected?'<b>Tuzatilgan matn</b><p class="db-writing-text">'+e(r.corrected)+'</p>':'')+(r.feedback?'<b>O‘qituvchi izohi</b><p class="db-writing-text">'+e(r.feedback)+'</p>':''):'')+'</div>';
+       }).join('');
+       list.querySelectorAll('[data-writing-index]').forEach(card=>{const i=+card.dataset.writingIndex,r=rows.find(v=>v.item_index===i),yes=card.querySelector('[data-approve]'),no=card.querySelector('[data-revise]');if(!yes||!no)return;
+         const scores=()=>[...card.querySelectorAll('[data-score]')].map(v=>v.value===''||v.value==null?null:Number(v.value));card.querySelectorAll('[data-score]').forEach(v=>v.onchange=()=>card.querySelector('[data-score-total]').textContent=(scores().some(v=>v===null)?'—':scores().reduce((a,b)=>a+b,0))+' / 20');
+         async function submit(approve){if(!isAdmin())return;const status=card.querySelector('[data-review-status]'),feedback=card.querySelector('[data-feedback]').value.trim(),corrected=card.querySelector('[data-corrected]').value.trim();if(scores().some(v=>v===null||!Number.isInteger(v)||v<0||v>5)){status.textContent='To‘rtta mezon uchun ham ball tanlang.';return;}if(!approve&&!feedback){status.textContent='Qayta ishlash sababini yozing.';return;}if(!confirm(approve?'Bahoni tasdiqlaysizmi?':'Qayta ishlashga yuborilsinmi?'))return;yes.disabled=no.disabled=true;status.textContent='Saqlanmoqda…';
+           try{await rpc('db_task_review_writing',{p_task:t.id,p_user:studentId,p_index:i,p_revision:r.revision,p_scores:scores(),p_corrected:corrected,p_feedback:feedback,p_approve:approve});if(live(root,id)){toast('Baholash saqlandi.');draw();}}
+           catch(err){if(status.isConnected){status.textContent=errorText(err);yes.disabled=no.disabled=false;}}
+         } yes.onclick=()=>submit(true);no.onclick=()=>submit(false);
+       });
+     }catch(err){if(live(root,id))list.textContent=errorText(err);}
+   }
+   $id('dbWritingAdminRefresh').onclick=draw;await draw();
  }
  async function accountChanged(){
    ++opening;if(w.DBTaskNotices)w.DBTaskNotices.accountChanged();const id=uid(),el=$id('taskNavCount');if(el){el.hidden=true;el.textContent='';}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 299;
+var APP_VERSION = 300;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -26,6 +26,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":300,"notes":["Vazifalar: 7 bosqich saqlandi. Samarali mashqlar: gap tuzish, xatolarni tuzatish, gapni o‘zgartirish va Schreiben.","Muqobil javoblar, yordam, xatolarni takrorlash, o‘qituvchi bahosi va qayta ishlash bildirishnomalari."]},
   {"version":299,"notes":["Vazifalar: grammatik test, sherigini top, kartochka +3/−1, test +5/−1 server mukofotlari.","Admin bosqich va savol nazorati, foydalanuvchi bildirishnomalari, PWA Web Push va Akkusativ Word namunasi."]},
   {"version":298,"notes":["Vazifalar: admin bitta DOCX, XLSX, matnli PDF, CSV yoki TXT faylidan tanlangan foydalanuvchilarga interaktiv material yuboradi.","Lug‘at, kartochkalar, grammatika, mashqlar, testlar, bajarilish nazorati va yuklangan vazifalar uchun oflayn saqlash."]},
   {"version":297,"notes":["A1: 50 ta darsda 7 bo‘limli yangi amaliy tizim, lug‘at, zarur gaplar, Hören, Sprechen, Lesen, Schreiben va uy vazifalari.","Har darsda 30 savolli yakuniy test. Oflayn dars mazmuni va eski natijalar saqlandi."]},
@@ -15691,11 +15692,11 @@ if(window.DeutschbekAutoUpdate){
   window.dbAutoUpdate.start();
 }else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
-<link rel="stylesheet" href="./course/tasks.css?v=299">
-<script src="./course/task-core.js?v=299"></script>
-<script src="./course/task-import.js?v=299"></script>
-<script src="./course/task-notifications.js?v=299"></script>
-<script src="./course/tasks.js?v=299"></script>
+<link rel="stylesheet" href="./course/tasks.css?v=300">
+<script src="./course/task-core.js?v=300"></script>
+<script src="./course/task-import.js?v=300"></script>
+<script src="./course/task-notifications.js?v=300"></script>
+<script src="./course/tasks.js?v=300"></script>
 <script>document.getElementById("t6").onclick=function(){window.DBTasks.student();};</script>
 </body>
 </html>
