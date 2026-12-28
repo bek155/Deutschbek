@@ -12,7 +12,7 @@ function fixture(){
  vm.runInNewContext(src,ctx);
  return {api:window.DBUstozRing313,classes,badge,get ornament(){return ornament},get requests(){return requests},mount:()=>{mounted=true;return window.DBUstozRing313.mount()},unmount:()=>mounted=false,change:v=>account=v,answer:v=>reply=v,tick:async(ms=30000)=>{now+=ms;interval();await new Promise(r=>setImmediate(r));},online:async b=>{navigator.onLine=b;events[b?'online':'offline']();await new Promise(r=>setImmediate(r));}};
 }
-test('active server tariff shows 12 blue rotating ornaments and badge; original Plus classes are retained',async()=>{
+test('active server tariff shows 12 rotating ornaments and badge; original Plus classes are retained',async()=>{
  const f=fixture();await f.mount();assert.equal(f.requests,1);assert.equal(f.badge.hidden,false);assert.ok(f.classes.has('ustoz-ring-active'));assert.ok(f.classes.has('plan-plus'));assert.ok(f.classes.has('glow'));assert.equal((f.ornament.innerHTML.match(/<g transform=/g)||[]).length,12);
  const prev=f.ornament;await f.tick();assert.equal(f.ornament,prev);assert.equal(f.requests,2);
 });
@@ -34,6 +34,6 @@ test('late previous-account response cannot give the ring to another account',as
 test('no entitlement fetch outside profile; new release has isolated CSS and precached assets',async()=>{
  const f=fixture();await f.tick();assert.equal(f.requests,0);await f.mount();f.unmount();await f.tick();assert.equal(f.requests,1);
  const html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),css=fs.readFileSync('course/ustoz-ring313.css','utf8');
- assert.match(html,/APP_VERSION = 313/);assert.match(sw,/VERSION = "313"/);for(const ext of ['css','js']){assert.ok(html.includes('course/ustoz-ring313.'+ext+'?v=313'));assert.ok(sw.includes('course/ustoz-ring313.'+ext+'?v=313'));}
+ const v=Number(/APP_VERSION = (\d+)/.exec(html)[1]);assert.ok(v>=313);assert.ok(sw.includes('VERSION = "'+v+'"'));for(const ext of ['css','js']){assert.ok(html.includes('course/ustoz-ring313.'+ext+'?v='+v));assert.ok(sw.includes('course/ustoz-ring313.'+ext+'?v='+v));}
  assert.match(css,/ustozRing313Rotate 6s linear infinite/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/pointer-events:none/);assert.match(html,/id="ustozProfileBadge" hidden/);
 });

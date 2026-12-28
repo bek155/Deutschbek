@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 313;
+var APP_VERSION = 314;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -28,6 +28,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":314,"notes":["USTOZ: qizg‘ish naqshli halqa profil va Marra reytingining podiumi hamda ro‘yxatida aylanadi. Ism yonida kichik USTOZ nishoni. Tarif server orqali tekshiriladi."]},
   {"version":313,"notes":["USTOZ: profil rasmi atrofida zangori naqshli aylanadigan halqa va USTOZ nishoni; server tasdiqlagan faol tarif uchun. Boshqa tariflar va bo‘limlar saqlandi.","USTOZ: o‘quvchini username orqali o‘z guruhiga bevosita qo‘shish; chiqish huquqi va ustoz takliflari saqlandi."]},
   {"version":312,"notes":["Admin va USTOZ: vazifalar boshqaruvi, yagona tekshiruv navbati, o‘quvchilar tahlili, kalendar, qoralamalar, rejali yuborish, eslatmalar, kutubxona, xatolar daftari va haftalik hisobot."]},
   {"version":311,"notes":["Pastki menyu: Darajalar, Arena, Marra, Vazifalar, Profil. Lug‘at tugmasi olib tashlangan; o‘quvchi vazifalari hamda admin va USTOZ boshqaruvi saqlandi."]},
@@ -13725,8 +13726,13 @@ function loadLb(sortBy){
   var el=$("#lb"); if(!el)return;
   if(!(sbOn()&&user&&user.type=='cloud')){el.innerHTML='<p class="m">Reytingda qatnashish uchun email bilan ro‘yxatdan o‘ting (Profil → Chiqish → Ro‘yxatdan o‘tish). Mehmon rejimida natijalar faqat shu telefonda qoladi.</p>'; if($("#podium"))$("#podium").innerHTML=''; return}
   if(!navigator.onLine){el.innerHTML='<p class="m">Reyting uchun internet kerak.</p>'; if($("#podium"))$("#podium").innerHTML=''; return}
+  var account=user.uid,request=(el._lbRequest||0)+1;el._lbRequest=request;
+  function current(){return $("#lb")===el&&user&&user.uid===account&&el._lbRequest===request;}
+  function decorate(rows){return window.DBUstozRing313?window.DBUstozRing313.leaderboard(rows):rows;}
+  function redBadge(r){return window.DBUstozRing313?window.DBUstozRing313.lbBadge(r.ustoz314===true):'';}
+  function redAvatar(markup,r,podium){return window.DBUstozRing313?window.DBUstozRing313.lbAvatar(markup,r.ustoz314===true,podium):markup;}
   function draw(rows){
-    if(!$("#lb"))return;
+    if(!current())return;
     if(!rows) rows=[];
     // Saralash
     rows = rows.slice().sort(function(a,b){
@@ -13756,7 +13762,8 @@ function loadLb(sortBy){
         var initial=(r.username||'?').charAt(0).toUpperCase();
         var av=rowAvatar(r);
         var sub = sortBy==='streak' ? ('🔥 '+ (r.streak||0) +' kun') : (sortBy==='minutes' ? (Math.round(r.minutes||0)+' daq') : ((r.total!=null?r.total:(r.tokens||0))+' 🪙'));
-        html+='<div class="pod '+cls+'"><div class="avp'+planClass(plan)+'" translate="no">'+(av?'<img alt="" src="'+esc(av)+'">':esc(initial))+'</div><div class="pn" translate="no">'+esc(r.username)+lbBadge(plan)+'</div><div class="ps">'+sub+'</div><div class="pl">'+place+'</div></div>';
+        var avatarMarkup='<div class="avp'+planClass(plan)+'" translate="no">'+(av?'<img alt="" src="'+esc(av)+'">':esc(initial))+'</div>';
+        html+='<div class="pod '+cls+'">'+redAvatar(avatarMarkup,r,true)+'<div class="pn" translate="no">'+esc(r.username)+lbBadge(plan)+'</div>'+redBadge(r)+'<div class="ps">'+sub+'</div><div class="pl">'+place+'</div></div>';
       }
       pod.innerHTML=html;
     } else if(pod) pod.innerHTML='';
@@ -13765,7 +13772,8 @@ function loadLb(sortBy){
     $("#lb").innerHTML=rows.map(function(r,i){
       var sub = sortBy==='streak' ? ('🔥'+(r.streak||0)) : (sortBy==='minutes' ? (Math.round(r.minutes||0)+' daq') : ((r.total!=null?r.total:(r.tokens||0))+' 🪙'));
       var isMe = rowIsMe(r), plan=lbPlan(r), initial=(r.username||'?').charAt(0).toUpperCase(), av=rowAvatar(r);
-      return '<div class="lr'+(isMe?' me':'')+'"><span class="rk">'+(i+1)+'</span><span class="lrav'+planClass(plan)+'" translate="no">'+(av?'<img alt="" src="'+esc(av)+'">':esc(initial))+'</span><span class="nm" translate="no">'+esc(r.username||'?')+lbBadge(plan)+'</span><span class="sk">🔥'+(r.streak||0)+'</span><b>'+sub+'</b></div>';
+      var avatarMarkup='<span class="lrav'+planClass(plan)+'" translate="no">'+(av?'<img alt="" src="'+esc(av)+'">':esc(initial))+'</span>',nameMarkup=esc(r.username||'?')+lbBadge(plan),badgeMarkup=redBadge(r);
+      return '<div class="lr'+(isMe?' me':'')+'"><span class="rk">'+(i+1)+'</span>'+redAvatar(avatarMarkup,r,false)+'<span class="nm'+(badgeMarkup?' ustoz-lb-name':'')+'" translate="no">'+(badgeMarkup?'<span class="ustoz-lb-username">'+nameMarkup+'</span>'+badgeMarkup:nameMarkup)+'</span><span class="sk">🔥'+(r.streak||0)+'</span><b>'+sub+'</b></div>';
     }).join('')||'<p class="m">Hozircha hech kim yo‘q.</p>';
   }
   sync().then(function(){
@@ -13779,7 +13787,8 @@ function loadLb(sortBy){
       rows.forEach(function(r){ if(r&&r.username&&!r.avatar&&mp[r.username]) r.avatar=mp[r.username]; });
       return rows;
     }).catch(function(){ return rows; });
-  }).then(draw).catch(function(){
+  }).then(decorate).then(draw).catch(function(){
+    if(!current())return;
     // Fallback: profiles jadvalidan to‘g‘ridan-to‘g‘ri
     api('/rest/v1/profiles?select=id,username,tokens,streak,minutes,plan,avatar&order=tokens.desc','GET')
       .catch(function(){
@@ -13787,9 +13796,9 @@ function loadLb(sortBy){
       })
       .then(function(rows){
         if(rows && user) rows.forEach(function(r){ if((r.id&&user.uid&&r.id===user.uid)||r.username===user.name) r.me=true; });
-        draw(rows||[]);
+        return decorate(rows||[]);
       })
-      .catch(function(){ if($("#lb"))$("#lb").innerHTML='<p class="m">Reytingni yuklab bo‘lmadi. Internet yoki RLS tekshiring.</p>'; if($("#podium"))$("#podium").innerHTML=''; });
+      .then(draw).catch(function(){ if(!current())return;if($("#lb"))$("#lb").innerHTML='<p class="m">Reytingni yuklab bo‘lmadi. Internet yoki RLS tekshiring.</p>'; if($("#podium"))$("#podium").innerHTML=''; });
   });
 }
 function ring(p){var c=2*Math.PI*54; return '<svg viewBox="0 0 140 140" width="150" height="150"><circle cx="70" cy="70" r="54" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="70" cy="70" r="54" fill="none" stroke="var(--ac)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 70 70)"/></svg>'}
@@ -15793,18 +15802,18 @@ if(window.DeutschbekAutoUpdate){
   window.dbAutoUpdate.start();
 }else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
-<link rel="stylesheet" href="./course/tasks.css?v=313">
-<script src="./course/task-core.js?v=313"></script>
-<script src="./course/task-import.js?v=313"></script>
-<script src="./course/task-notifications.js?v=313"></script>
-<script src="./course/tasks.js?v=313"></script>
-<script src="./course/ustoz305-core.js?v=313"></script>
-<script src="./course/ustoz305-content.js?v=313"></script>
-<script src="./course/ustoz305.js?v=313"></script>
-<script src="./course/course312.js?v=313"></script>
-<script src="./course/ustoz.js?v=313"></script>
-<link rel="stylesheet" href="./course/ustoz-ring313.css?v=313">
-<script src="./course/ustoz-ring313.js?v=313"></script>
+<link rel="stylesheet" href="./course/tasks.css?v=314">
+<script src="./course/task-core.js?v=314"></script>
+<script src="./course/task-import.js?v=314"></script>
+<script src="./course/task-notifications.js?v=314"></script>
+<script src="./course/tasks.js?v=314"></script>
+<script src="./course/ustoz305-core.js?v=314"></script>
+<script src="./course/ustoz305-content.js?v=314"></script>
+<script src="./course/ustoz305.js?v=314"></script>
+<script src="./course/course312.js?v=314"></script>
+<script src="./course/ustoz.js?v=314"></script>
+<link rel="stylesheet" href="./course/ustoz-ring313.css?v=314">
+<script src="./course/ustoz-ring313.js?v=314"></script>
 <script>document.getElementById("t6").onclick=function(){window.DBTasks.student();};</script>
 </body>
 </html>
