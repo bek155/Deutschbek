@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 305;
+var APP_VERSION = 306;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -28,6 +28,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":306,"notes":["A1: barcha 50 ta darsning eski 7 bo‘limli menyusi A2 kabi tiklandi. Mavjud natijalar, so‘zlar va audiolar saqlandi.","A1 qo‘shimcha mashqlari mavzuni o‘qish ichida; USTOZ va Vazifalar o‘zgarmadi."]},
   {"version":305,"notes":["USTOZ 2.0: guruh yoki individual 8 bo‘limli kurs vazifalari, lug‘atning 7 mashqi va ustoz nazorati, Schreiben/Sprechen baholash.","20 savolli yakuniy test (14/20), muddatlar, natijalar va takroriy lug‘at. Eski vazifalar va tangalar boshqaruvi saqlandi."]},
   {"version":304,"notes":["Admin panel: istalgan butun miqdorda tanga berish, olish va barcha ijobiy tangalarni nollash. Tasdiqlash, xavfsiz server tekshiruvi va amallar tarixi.","USTOZ, Pro, Plus va avvalgi barcha imkoniyatlar saqlandi."]},
   {"version":303,"notes":["USTOZ: bitta tarif, o‘quv markazi, logotip, ustozlar va guruhlar, taklif orqali o‘quvchilar, davomat va guruh reytingi.","Guruh va individual vazifalar: DOCX, XLSX, matnli PDF, barcha mashqlar, Schreiben, natijalar; faqat ruxsat berilgan guruhlar."]},
@@ -11622,7 +11623,7 @@ progress { accent-color:var(--ac); }
 <script src="./course/password-recovery.js?v=286"></script>
 <script src="./course/auto-update.js?v=288"></script>
 <script src="./course/a1-v297-data.js?v=297"></script>
-<script src="./course/a1-v297.js?v=297"></script>
+<script src="./course/a1-v297.js?v=306"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
 // Yangilanish manzili: GitHub Pages’dagi content.json. Hozircha bo‘sh.
@@ -15102,6 +15103,11 @@ function doc(id,i,t,automatic){
   $("#view").innerHTML=h+(nz(t.ex)?'<button class="btn" id="go">'+(t.v7?'Mavzu testiga o‘tish':'Mashqlarga o‘tish')+'</button>':'');
   $("#bk").onclick=function(){back2(id,i,t)};
   var g=$("#go"); if(g)g.onclick=function(){markRead();quiz(id,i,{quiz:t.ex,parent:t,key:'x',title:t.title})};
+  // A1 v297 material remains available inside the original reading section, not as a different main menu.
+  if(id==="A1"&&t.a1v297&&window.A1V297){
+    var extra=document.createElement("button");extra.type="button";extra.className="btn alt";extra.id="a1Extra";extra.textContent="📚 Qo‘shimcha A1 mashqlari";
+    extra.onclick=function(){A1V297.menu(id,i,t)};$("#view").appendChild(extra);
+  }
   window.scrollTo(0,0);
 }
 // ===== 7 bo‘limli dars tuzilmasi (A1 va admin yuklagan darslar) =====
@@ -15121,7 +15127,6 @@ function finalPool(t,id){
   return shuf(out);
 }
 function menu7(id,i,t){
-  if(id==="A1"&&t.a1v297&&window.A1V297){A1V297.menu(id,i,t);return;}
   function dn(k){ return store.get(lessonProgressKey('done',id,i,k))!=null?' ✓':'' }
   var W=nz(t.words), M=nz(t.must), E=nz(t.ex);
   var T=nz(t.final)?Math.min(30,nz(t.final)):Math.min(30,E+Math.min(W,30)+Math.min(M,30));
@@ -15765,15 +15770,15 @@ if(window.DeutschbekAutoUpdate){
   window.dbAutoUpdate.start();
 }else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
-<link rel="stylesheet" href="./course/tasks.css?v=305">
-<script src="./course/task-core.js?v=305"></script>
-<script src="./course/task-import.js?v=305"></script>
-<script src="./course/task-notifications.js?v=305"></script>
-<script src="./course/tasks.js?v=305"></script>
-<script src="./course/ustoz305-core.js?v=305"></script>
-<script src="./course/ustoz305-content.js?v=305"></script>
-<script src="./course/ustoz305.js?v=305"></script>
-<script src="./course/ustoz.js?v=305"></script>
+<link rel="stylesheet" href="./course/tasks.css?v=306">
+<script src="./course/task-core.js?v=306"></script>
+<script src="./course/task-import.js?v=306"></script>
+<script src="./course/task-notifications.js?v=306"></script>
+<script src="./course/tasks.js?v=306"></script>
+<script src="./course/ustoz305-core.js?v=306"></script>
+<script src="./course/ustoz305-content.js?v=306"></script>
+<script src="./course/ustoz305.js?v=306"></script>
+<script src="./course/ustoz.js?v=306"></script>
 <script>document.getElementById("t6").onclick=function(){window.DBTasks.student();};</script>
 </body>
 </html>

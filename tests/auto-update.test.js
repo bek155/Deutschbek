@@ -133,7 +133,7 @@ test('all A1 v297 lessons and practice modules are installed atomically and serv
   }
   const f=workerFixture(current);await f.install();f.setOffline();const network=f.network;
   for(const file of ['a1-v297-data.js','a1-v297.js']){
-    const response=await f.fetchAsset('https://bek155.github.io/Deutschbek/course/'+file+'?v=297');
+    const response=await f.fetchAsset('https://bek155.github.io/Deutschbek/course/'+file+'?v='+(file==='a1-v297.js'?current:297));
     assert.equal(await response.text(),'asset');
   }
   assert.equal(f.network,network);

@@ -70,20 +70,16 @@
     if(isLocked(id,i)){level(id);return;}
     const d=t.a1v297;
     const sections=[
-      ['📖 1. Nazariya va grammatika','r',()=>doc(id,i,t)],
-      ['🔤 2. Lug‘at · '+d.vocab.length+' ta asosiy birlik','w',()=>vocab(id,i,t)],
-      ['💬 3. Zarur gaplar · '+d.phrases.length+' ta','z',()=>phrases(id,i,t)],
-      ['🎧 4. Hören · tinglab tushunish','h',()=>listening(id,i,t)],
-      ['🗣️ 5. Sprechen · gapirish','s',()=>speaking(id,i,t)],
-      ['✍️ 6. Lesen, Schreiben va uy vazifasi','rw',()=>reading(id,i,t)],
-      ['🏆 7. Umumiy test · 30 savol','f',()=>finalIntro(id,i,t)]
+      ['🔤 Qo‘shimcha lug‘at · '+d.vocab.length+' ta asosiy birlik','w',()=>vocab(id,i,t)],
+      ['💬 Zarur gaplar · '+d.phrases.length+' ta','z',()=>phrases(id,i,t)],
+      ['🎧 Hören · tinglab tushunish','h',()=>listening(id,i,t)],
+      ['🗣️ Sprechen · gapirish','s',()=>speaking(id,i,t)],
+      ['✍️ Lesen, Schreiben va uy vazifasi','rw',()=>reading(id,i,t)]
     ];
-    const count=sections.filter(a=>done(id,i,a[1])).length;
-    view().innerHTML='<button class="back" id="a1back">‹ A1 mavzulari</button><h2>'+(i+1)+'-dars: '+e(t.title)+'</h2><p class="m">'+e(t.lesson)+'</p><div class="card"><b>'+count+' / 7 bo‘lim bajarilgan</b><progress max="7" value="'+count+'" style="display:block;width:100%;margin-top:10px"></progress><p class="m">Matn va mashqlar oflayn. Ovoz uchun qurilmadagi nemischa TTS kerak.</p></div>'+
+    view().innerHTML='<button class="back" id="a1back">‹ Mavzuni o‘qish</button><h2>Qo‘shimcha A1 mashqlari</h2><p class="m">'+e(t.title)+'</p><p class="m">Matn va mashqlar oflayn. Ovoz uchun qurilmadagi nemischa TTS kerak.</p>'+
       sections.map((a,k)=>btn('a1section'+k,a[0]+(done(id,i,a[1])?' ✓':''),k!==0)).join('');
-    by('a1back').onclick=()=>level(id);
+    by('a1back').onclick=()=>doc(id,i,t);
     sections.forEach((a,k)=>by('a1section'+k).onclick=a[2]);
-    mountOfflinePronunciation(view(),[t]);
     window.scrollTo(0,0);
   }
   function vocab(id,i,t) {
