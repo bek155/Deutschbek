@@ -25,7 +25,7 @@ test('coral ornament has 12 petals and no duplicate SVG IDs; both portrait sizes
 test('existing Marra loader decorates podium and list, including fallback; shell upgrade and syntax are valid',()=>{
  const start=html.indexOf('function loadLb(sortBy){'),end=html.indexOf('function ring(p){',start),code=html.slice(start,end);
  new vm.Script(code);assert.match(code,/redAvatar\(avatarMarkup,r,true\)/);assert.match(code,/redAvatar\(avatarMarkup,r,false\)/);assert.match(code,/redBadge\(r\)/);assert.match(code,/then\(decorate\)\.then\(draw\)/);assert.match(code,/return decorate\(rows\|\|\[\]\)/);assert.match(code,/el\._lbRequest===request/);
- assert.match(html,/APP_VERSION = 314/);assert.match(sw,/VERSION = "314"/);for(const ext of ['css','js'])assert.ok(sw.includes('ustoz-ring313.'+ext+'?v=314'));
+ const version=Number(/APP_VERSION = (\d+)/.exec(html)[1]);assert.ok(version>=314);assert.ok(sw.includes('VERSION = "'+version+'"'));for(const ext of ['css','js'])assert.ok(sw.includes('ustoz-ring313.'+ext+'?v='+version));
 });
 test('Marra renderer draws a different ranked teacher in both podium and full ranking',async()=>{
  const nodes={'#lb':{innerHTML:''},'#lbme':{textContent:''},'#podium':{innerHTML:''}},f=fixture(()=>[id(2)]);
