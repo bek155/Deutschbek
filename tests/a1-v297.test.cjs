@@ -48,8 +48,8 @@ test('A1 integrations do not change older keys, access rules, or wallet rewards'
   assert.match(html,/A1V297\.finalPool\(t\)/);
   assert.match(html,/reading:t\.a1v297\?\[t\.a1v297\.reading\]/);
   assert.match(html,/var draft=store.get\(quizDraftKey\(id,i,"f"\)\)/);
-  assert.match(html,/var APP_VERSION = 297;/);
-  assert.match(sw,/const VERSION = "297";/);
+  const version=Number(/var APP_VERSION = (\d+);/.exec(html)[1]);assert.ok(version>=297);
+  assert.ok(sw.includes('const VERSION = "'+version+'";'));
   for(const path of ['a1-v297-data.js','a1-v297.js']){
     const asset='./course/'+path+'?v=297';
     assert.ok(html.includes('src="'+asset+'"'));

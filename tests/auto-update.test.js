@@ -127,10 +127,11 @@ test('all 70 C1 history texts are required offline assets, even before first vis
 });
 
 test('all A1 v297 lessons and practice modules are installed atomically and served without network',async()=>{
+  const current=Number(/const VERSION = "(\d+)";/.exec(require('node:fs').readFileSync('sw.js','utf8'))[1]);
   for(const file of ['a1-v297-data.js','a1-v297.js']){
-    const missing=workerFixture(297,file);await assert.rejects(missing.install(),/Essential shell/);assert.equal(missing.skipped,0);
+    const missing=workerFixture(current,file);await assert.rejects(missing.install(),/Essential shell/);assert.equal(missing.skipped,0);
   }
-  const f=workerFixture(297);await f.install();f.setOffline();const network=f.network;
+  const f=workerFixture(current);await f.install();f.setOffline();const network=f.network;
   for(const file of ['a1-v297-data.js','a1-v297.js']){
     const response=await f.fetchAsset('https://bek155.github.io/Deutschbek/course/'+file+'?v=297');
     assert.equal(await response.text(),'asset');
