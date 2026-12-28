@@ -12,7 +12,7 @@
  const button=(id,label,cls='btn alt')=>'<button type="button" class="'+cls+'" id="'+id+'">'+label+'</button>';
  const progressBar=n=>'<div class="bar" aria-label="'+n+'%"><i style="width:'+n+'%"></i></div>';
  const sectionIcons={theory:'📖',words:'📚',cards:'🗂️',match:'🧩',grammar:'🧩',grammar_tests:'📝',phrases:'💬',exercises:'✍️',tests:'✅'};
- const contextMap=new Map();let opening=0,adminRoot=null,dbPromise;
+ const contextMap=new Map(),managementEpoch=new WeakMap();let opening=0,adminRoot=null,dbPromise;
  function openDB(){
    if(!dbPromise)dbPromise=new Promise((ok,no)=>{
      if(!w.indexedDB){no(Error('Oflayn saqlash mavjud emas.'));return;}
@@ -112,10 +112,45 @@
    $id('view').replaceChildren(el);w.scrollTo(0,0);return el;
  }
  function live(el,id){return el.isConnected&&uid()===id;}
+ // The bottom Vazifalar tab is shared: learner work remains visible, management
+ // appears only for an admin or groups the server says this account may manage.
+ async function mountManagement(host,id,back){
+   if(!host||!live(host,id))return;
+   const epoch=(managementEpoch.get(host)||0)+1;managementEpoch.set(host,epoch);const current=()=>live(host,id)&&managementEpoch.get(host)===epoch;
+   const isBoss=typeof isAdmin==='function'&&isAdmin();
+   let groups=[],teacher=false;
+   function draw(){
+     if(!current())return;
+     host.hidden=!isBoss&&!teacher&&!groups.length;
+     if(host.hidden){host.replaceChildren();return;}
+     host.innerHTML=(isBoss?'<div class="mc"><h3>Admin · Vazifa berish</h3>'+button('dbTaskDirectCourse','+ 8 bo‘limli vazifa','btn')+button('dbTaskDirectLegacy','Oddiy vazifalar va natijalar')+'</div>':'')+
+       (teacher||groups.length?'<div class="mc"><h3>Ustoz · Guruh vazifalari</h3>'+(groups.length?groups.map((g,i)=>'<button type="button" class="navbtn" data-managed-group="'+i+'"><i>📋</i><span>'+e(g.name)+'<small>'+e(g.centerName||'')+' · '+Number(g.count||0)+' o‘quvchi</small></span><b>›</b></button>').join(''):'<p class="m">Vazifa berish uchun boshqariladigan guruh kerak.</p>'+button('dbTaskManageGroups','Guruhlarim'))+'</div>':'');
+     if(isBoss){
+       host.querySelector('#dbTaskDirectCourse').onclick=()=>{if(current()&&isAdmin())w.DBUstoz305.admin(back);};
+       host.querySelector('#dbTaskDirectLegacy').onclick=()=>{if(current()&&isAdmin())admin(null,back);};
+     }
+     const groupBtn=host.querySelector('#dbTaskManageGroups');if(groupBtn)groupBtn.onclick=()=>{if(current())w.DBUstoz.open();};
+     host.querySelectorAll('[data-managed-group]').forEach(b=>b.onclick=async()=>{
+       if(!current())return;const g=groups[+b.dataset.managedGroup];if(!g)return;
+       b.disabled=true;
+       try{const data=await w.DBUstoz.rpc('group_detail',{group:g.id});if(current())w.DBUstoz305.teacher({...g,taskHub:true},back,data.members||[]);}
+       catch(err){if(current())toast(errorText(err));}finally{if(b.isConnected)b.disabled=false;}
+     });
+   }
+   draw();
+   if(!navigator.onLine||!w.DBUstoz)return;
+   try{const info=await w.DBUstoz.rpc('overview');if(!current())return;
+     const centers=Array.isArray(info?.centers)?info.centers:[];
+     teacher=!!info?.entitled||centers.length>0;
+     groups=(Array.isArray(info?.groups)?info.groups:[]).filter(g=>validId(g.id)).map(g=>({...g,centerName:centers.find(c=>c.id===g.center)?.name||''}));
+     draw();
+   }catch(err){if(current()&&isBoss)draw();}
+ }
  async function student(){
    const op=++opening,id=uid();VK='ui';setTab(6);
    if(!id){page('Vazifalar','<div class="mc db-task-empty">Admin vazifalarini ko‘rish uchun email bilan kiring.</div>');return;}
-   const root=page('Mening vazifalarim','<div class="db-task-actions">'+button('dbTaskRefresh','↻ Yangilash')+'<button class="btn alt" type="button" data-task-inbox>🔔 Bildirishnomalar</button></div><div id="dbTaskSyncStatus" role="status" class="db-task-meta">Yuklanmoqda…</div><div id="dbCourse305List"></div><div class="db-task-list" id="dbTaskList"></div>');
+   const root=page('Mening vazifalarim','<div class="db-task-actions">'+button('dbTaskRefresh','↻ Yangilash')+'<button class="btn alt" type="button" data-task-inbox>🔔 Bildirishnomalar</button></div><div id="dbTaskManagement" hidden></div><div id="dbTaskSyncStatus" role="status" class="db-task-meta">Yuklanmoqda…</div><div id="dbCourse305List"></div><div class="db-task-list" id="dbTaskList"></div>');
+   mountManagement(root.querySelector('#dbTaskManagement'),id,student);
    const ctx=await getContext(id);if(!live(root,id)||op!==opening)return;
    function draw(){
      if(!live(root,id)||op!==opening)return;
@@ -128,7 +163,7 @@
      list.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>detail(ctx,rows[+b.dataset.task].task_id));statusDraw(ctx);
    }
    ctx.drawList=draw;draw();w.DBUstoz305?.mountStudent($id('dbCourse305List'),student);const inbox=root.querySelector('[data-task-inbox]');inbox.onclick=()=>w.DBTaskNotices.open(student);w.DBTaskNotices.updateLabels(id);w.DBTaskNotices.refresh();
-   $id('dbTaskRefresh').onclick=async()=>{await syncContext(ctx);draw();w.DBUstoz305?.mountStudent($id('dbCourse305List'),student);};
+   $id('dbTaskRefresh').onclick=async()=>{mountManagement(root.querySelector('#dbTaskManagement'),id,student);await syncContext(ctx);if(!live(root,id))return;draw();w.DBUstoz305?.mountStudent($id('dbCourse305List'),student);};
    if(navigator.onLine){await syncContext(ctx);draw();}
  }
  function detail(ctx,id){
@@ -284,11 +319,11 @@
    }
    markPosition();draw();if(tab==='exercises'&&practice.group==='writing')refreshWriting();
  }
- async function admin(scope){
+ async function admin(scope,returnTo){
    scope=scope&&validId(scope.group)?scope:null;
    if((!scope&&!isAdmin())||!uid()){profil();return;}
    VK='ui';const id=uid();
-   const root=page(scope?'Ustoz · '+e(scope.name):'Vazifalarni boshqarish','<div class="db-task-actions">'+button('dbTaskAdminBack',scope?'‹ Guruh':'‹ Admin panel')+'<button type="button" class="btn alt" data-task-inbox>🔔 Bildirishnomalar</button></div>'+(!scope?'<div class="mc"><h3>8 bo‘limli kurs vazifalari</h3><p class="db-task-meta">Lug‘at nazorati, Hören, Schreiben, Sprechen va 20 savolli yakuniy test.</p>'+button('dbTaskAdminCourse305','8 bo‘limli vazifa berish','btn')+'</div>':'')+'<div class="mc"><h3>'+ (scope?'Yangi vazifa':'Oddiy vazifa (fayl)') +'</h3><label for="dbTaskFile">Bitta fayl yuklang</label><input id="dbTaskFile" type="file" accept=".docx,.xlsx,.pdf,.txt,.csv"><p class="db-task-meta">DOCX, XLSX, matnli PDF, TXT yoki CSV · 8 MB gacha. Bo‘lim sarlavhalari bilan ajrating.</p><div class="db-task-actions">'+button('dbTaskTemplate','Shablonni yuklash')+button('dbTaskExample','Namunani ko‘rish')+'<a class="btn alt" href="./course/Akkusativ-v299.docx" download>📄 Akkusativ Word (299)</a>'+'</div><label for="dbTaskSource">Fayl matni (tahrirlash mumkin)</label><textarea id="dbTaskSource" rows="7" placeholder="Fayl yuklang yoki matnni kiriting"></textarea><label for="dbTaskTitle">Vazifa nomi</label><input id="dbTaskTitle" maxlength="200" placeholder="Vazifa nomi"><label for="dbTaskDue">Bajarish muddati (ixtiyoriy)</label><input type="date" id="dbTaskDue"><div id="dbTaskPreview"></div>'+button('dbTaskParse','Materialni tekshirish','btn')+'</div><div class="mc"><h3>Foydalanuvchilar</h3><label for="dbTaskSearch">Ism bo‘yicha qidirish</label><input id="dbTaskSearch" placeholder="Qidirish…" autocomplete="off"><label class="db-task-check"><input id="dbTaskAll" type="checkbox"> '+(scope?'Guruhdagi barcha o‘quvchilar':'Hamma foydalanuvchilar')+'</label><p id="dbTaskSelected" class="db-task-meta">Yuklanmoqda…</p><div class="db-task-users" id="dbTaskUsers"></div></div><div class="mc"><p id="dbTaskAdminStatus" role="status" class="db-task-meta"></p>'+button('dbTaskSend','📤 Tanlanganlarga yuborish','btn')+'</div><div class="mc"><div class="mh"><b>Yuborilgan vazifalar</b>'+button('dbTaskHistoryRefresh','↻','mini')+'</div><div id="dbTaskHistory"></div></div>');
+   const root=page(scope?'Ustoz · '+e(scope.name):'Vazifalarni boshqarish','<div class="db-task-actions">'+button('dbTaskAdminBack',scope?'‹ Guruh':returnTo?'‹ Vazifalar':'‹ Admin panel')+'<button type="button" class="btn alt" data-task-inbox>🔔 Bildirishnomalar</button></div>'+(!scope?'<div class="mc"><h3>8 bo‘limli kurs vazifalari</h3><p class="db-task-meta">Lug‘at nazorati, Hören, Schreiben, Sprechen va 20 savolli yakuniy test.</p>'+button('dbTaskAdminCourse305','8 bo‘limli vazifa berish','btn')+'</div>':'')+'<div class="mc"><h3>'+ (scope?'Yangi vazifa':'Oddiy vazifa (fayl)') +'</h3><label for="dbTaskFile">Bitta fayl yuklang</label><input id="dbTaskFile" type="file" accept=".docx,.xlsx,.pdf,.txt,.csv"><p class="db-task-meta">DOCX, XLSX, matnli PDF, TXT yoki CSV · 8 MB gacha. Bo‘lim sarlavhalari bilan ajrating.</p><div class="db-task-actions">'+button('dbTaskTemplate','Shablonni yuklash')+button('dbTaskExample','Namunani ko‘rish')+'<a class="btn alt" href="./course/Akkusativ-v299.docx" download>📄 Akkusativ Word (299)</a>'+'</div><label for="dbTaskSource">Fayl matni (tahrirlash mumkin)</label><textarea id="dbTaskSource" rows="7" placeholder="Fayl yuklang yoki matnni kiriting"></textarea><label for="dbTaskTitle">Vazifa nomi</label><input id="dbTaskTitle" maxlength="200" placeholder="Vazifa nomi"><label for="dbTaskDue">Bajarish muddati (ixtiyoriy)</label><input type="date" id="dbTaskDue"><div id="dbTaskPreview"></div>'+button('dbTaskParse','Materialni tekshirish','btn')+'</div><div class="mc"><h3>Foydalanuvchilar</h3><label for="dbTaskSearch">Ism bo‘yicha qidirish</label><input id="dbTaskSearch" placeholder="Qidirish…" autocomplete="off"><label class="db-task-check"><input id="dbTaskAll" type="checkbox"> '+(scope?'Guruhdagi barcha o‘quvchilar':'Hamma foydalanuvchilar')+'</label><p id="dbTaskSelected" class="db-task-meta">Yuklanmoqda…</p><div class="db-task-users" id="dbTaskUsers"></div></div><div class="mc"><p id="dbTaskAdminStatus" role="status" class="db-task-meta"></p>'+button('dbTaskSend','📤 Tanlanganlarga yuborish','btn')+'</div><div class="mc"><div class="mh"><b>Yuborilgan vazifalar</b>'+button('dbTaskHistoryRefresh','↻','mini')+'</div><div id="dbTaskHistory"></div></div>');
    adminRoot=root;let roster=[],selected=new Set(),parsed=null,requestId=null,requestFingerprint='',busy=false;const reportRefresh=new Map();
    const status=s=>{if(live(root,id))$id('dbTaskAdminStatus').textContent=s;};
    function preview(){
@@ -308,8 +343,8 @@
      selection();
    }
    function selection(){const all=$id('dbTaskAll');all.checked=roster.length>0&&selected.size===roster.length;all.indeterminate=selected.size>0&&!all.checked;$id('dbTaskSelected').textContent=selected.size+' / '+roster.length+' tanlandi';setSend();}
-   $id('dbTaskAdminBack').onclick=scope?(scope.back||w.DBUstoz.open):adminPanel;root.querySelector('[data-task-inbox]').onclick=()=>w.DBTaskNotices.open(()=>admin(scope));w.DBTaskNotices.updateLabels(id);w.DBTaskNotices.refresh();
-   if(!scope)$id('dbTaskAdminCourse305').onclick=()=>w.DBUstoz305.admin(()=>admin());
+   $id('dbTaskAdminBack').onclick=scope?(scope.back||w.DBUstoz.open):(returnTo||adminPanel);root.querySelector('[data-task-inbox]').onclick=()=>w.DBTaskNotices.open(()=>admin(scope,returnTo));w.DBTaskNotices.updateLabels(id);w.DBTaskNotices.refresh();
+   if(!scope)$id('dbTaskAdminCourse305').onclick=()=>w.DBUstoz305.admin(()=>admin(null,returnTo));
    $id('dbTaskTemplate').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([C.template],{type:'text/plain;charset=utf-8'}));a.download='Deutschbek-vazifa-shablon-300.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
    $id('dbTaskExample').onclick=()=>{$id('dbTaskSource').value=C.template;$id('dbTaskTitle').value=C.parse(C.template).title;preview();};
    $id('dbTaskSource').oninput=invalidate;$id('dbTaskTitle').oninput=setSend;$id('dbTaskParse').onclick=preview;
@@ -343,7 +378,7 @@
          async function refreshResult(){if(!el.isConnected||!el.dataset.open)return;
          try{const rec=await paged('/rest/v1/db_task_recipients?select=user_id,progress,updated_at,reward_plus,reward_minus,writing_approved&task_id=eq.'+t.id+'&order=user_id.asc',100);let pendingWriting=[];if(t.payload.writing?.length)try{pendingWriting=await paged('/rest/v1/db_task_writing?select=user_id,item_index,status&task_id=eq.'+t.id+'&status=eq.pending&order=user_id.asc,item_index.asc',100);}catch{}if(!el.isConnected||!el.dataset.open)return;
            el.innerHTML='<p class="db-task-meta">'+rec.filter(r=>C.summarize(t.payload,{...r.progress,writingApproved:r.writing_approved||[]}).done).length+' / '+rec.length+' bajarildi</p>'+rec.map(r=>{const s=C.summarize(t.payload,{...r.progress,writingApproved:r.writing_approved||[]}),u=roster.find(x=>x.id===r.user_id);return '<div class="ad-row"><b>'+e(u?.username||'Foydalanuvchi')+'</b> · '+s.percent+'%'+(s.testScore!==null?' · Test '+s.testScore+'%':'')+(s.done?' ✓':'')+'<p class="db-task-meta">'+e(C.currentLabel(t.payload,{...r.progress,writingApproved:r.writing_approved||[]}))+' · +'+(r.reward_plus||0)+' / −'+(r.reward_minus||0)+' 🪙</p><small class="db-task-meta">Oxirgi sinxronlash: '+e(new Date(r.updated_at).toLocaleString('uz-UZ'))+'</small>'+(r.progress?.note?'<p class="db-task-question">'+e(r.progress.note)+'</p>':'')+(C.wrongTopics(t.payload,r.progress).length?'<p class="db-task-meta">Mashqdagi xatolar: '+e(C.wrongTopics(t.payload,r.progress).map(([k,n])=>k+' ('+n+')').join(', '))+'</p>':'')+(t.payload.writing?.length?'<button type="button" class="mini" data-writing-user="'+e(r.user_id)+'">Schreiben · '+(r.writing_approved||[]).length+'/'+t.payload.writing.length+(pendingWriting.some(w=>w.user_id===r.user_id)?' · '+pendingWriting.filter(w=>w.user_id===r.user_id).length+' tekshirilmagan':'')+'</button>':'')+'</div>';}).join('');
-           el.querySelectorAll('[data-writing-user]').forEach(b=>b.onclick=()=>adminWriting(t,b.dataset.writingUser,roster.find(u=>u.id===b.dataset.writingUser)?.username||'O‘quvchi',scope));
+           el.querySelectorAll('[data-writing-user]').forEach(b=>b.onclick=()=>adminWriting(t,b.dataset.writingUser,roster.find(u=>u.id===b.dataset.writingUser)?.username||'O‘quvchi',scope,returnTo));
          }catch(err){if(el.isConnected&&el.dataset.open)el.textContent=errorText(err);}}
          reportRefresh.set(t.id,refreshResult);await refreshResult();
        });
@@ -355,10 +390,10 @@
    try{roster=(scope?(await w.DBUstoz.rpc('group_detail',{group:scope.group})).members:await paged('/rest/v1/profiles?select=id,username&order=id.asc',200)).filter(u=>validId(u.id));if(!live(root,id))return;drawUsers();history();}
    catch(err){status(errorText(err));if(live(root,id))$id('dbTaskSelected').textContent='Ro‘yxatni yuklab bo‘lmadi.';}
  }
- async function adminWriting(t,studentId,name,scope){
+ async function adminWriting(t,studentId,name,scope,returnTo){
    const id=uid();if(!id||(!scope&&!isAdmin()))return;
    const root=page('Schreiben — '+e(name),'<div class="db-task-actions">'+button('dbWritingAdminBack','‹ Vazifalar')+button('dbWritingAdminRefresh','↻ Yangilash')+'</div><p class="db-task-meta">'+e(t.title)+'</p><div id="dbWritingAdminList"></div>');
-   $id('dbWritingAdminBack').onclick=()=>admin(scope);
+   $id('dbWritingAdminBack').onclick=()=>admin(scope,returnTo);
    async function draw(){
      if(!live(root,id)||(!scope&&!isAdmin()))return;const list=$id('dbWritingAdminList');list.textContent='Yuklanmoqda…';
      try{const rows=await paged('/rest/v1/db_task_writing?select=*&task_id=eq.'+t.id+'&user_id=eq.'+studentId+'&order=item_index.asc',20,100);
@@ -383,7 +418,7 @@
    if(!id)return;const ctx=await getContext(id);if(uid()!==id)return;count(ctx);if(navigator.onLine)syncContext(ctx);const url=new URL(location.href);if(url.searchParams.get('tasks')==='1'){url.searchParams.delete('tasks');history.replaceState(history.state,'',url.href);setTimeout(()=>{if(uid()===id)w.DBTaskNotices.open(student);},300);}
  }
  async function background(){if(w.DBTaskNotices)w.DBTaskNotices.refresh();const id=uid();if(!id)return;const ctx=await getContext(id);if(uid()===id&&navigator.onLine)await syncContext(ctx);}
- w.DBTasks={student,admin,accountChanged,background};
+ w.DBTasks={student,admin,accountChanged,background,mountManagement};
  w.addEventListener('online',()=>{background();});
  // New assignments appear in the navigation badge even when another study screen is open.
  setInterval(background,60000);

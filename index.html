@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 309;
+var APP_VERSION = 310;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -28,6 +28,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":310,"notes":["Pastki Vazifalar bo‘limida admin va ustoz uchun vazifa berish, guruh tanlash va natijalarni tekshirish. O‘quvchilarda faqat o‘z vazifalari ko‘rinadi."]},
   {"version":309,"notes":["Token: dars kartochkasidagi har bir nemischa so‘z uchun faqat bir marta mukofot, server tekshiruvi va takroriy da’volarni bloklash.","Test va moslashtirish mukofotlari serverda hisoblanadi; avvalgi balans va darslar saqlandi.","Admin → Vazifalar: 8 bo‘limli yangi vazifa, Word/TXT importi, o‘quvchini tanlash va ustoz tekshiruvi; eski vazifalar saqlandi."]},
   {"version":308,"notes":["Pastki menyudan Lug‘at tugmasi olib tashlandi."]},
   {"version":307,"notes":["USTOZ: A1 W-Fragen (so‘roq so‘zlar) bo‘yicha tayyor 8 bo‘limli vazifa; 30 so‘z, misol va tarjimalar, talaffuz hamda gapda ishlatish mashqlari, 20 savolli yakuniy test.","Darslar bo‘limi o‘zgartirilmadi; ustoz vazifani tanlab guruhiga yuboradi."]},
@@ -14450,7 +14451,7 @@ function adminPanel(){
     '</div>';
   $("#view").innerHTML=h;
   $("#bk").onclick=profil;
-  $("#dbTaskAdminOpen").onclick=function(){window.DBTasks.admin();};
+  $("#dbTaskAdminOpen").onclick=function(){window.DBTasks.student();};
   $("#oRef").onclick=admOrders;
   $("#uq").oninput=admUsersDraw;
   if($("#sqlCopy")) $("#sqlCopy").onclick=function(){
@@ -15787,15 +15788,15 @@ if(window.DeutschbekAutoUpdate){
   window.dbAutoUpdate.start();
 }else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
-<link rel="stylesheet" href="./course/tasks.css?v=309">
-<script src="./course/task-core.js?v=309"></script>
-<script src="./course/task-import.js?v=309"></script>
-<script src="./course/task-notifications.js?v=309"></script>
-<script src="./course/tasks.js?v=309"></script>
-<script src="./course/ustoz305-core.js?v=309"></script>
-<script src="./course/ustoz305-content.js?v=309"></script>
-<script src="./course/ustoz305.js?v=309"></script>
-<script src="./course/ustoz.js?v=309"></script>
+<link rel="stylesheet" href="./course/tasks.css?v=310">
+<script src="./course/task-core.js?v=310"></script>
+<script src="./course/task-import.js?v=310"></script>
+<script src="./course/task-notifications.js?v=310"></script>
+<script src="./course/tasks.js?v=310"></script>
+<script src="./course/ustoz305-core.js?v=310"></script>
+<script src="./course/ustoz305-content.js?v=310"></script>
+<script src="./course/ustoz305.js?v=310"></script>
+<script src="./course/ustoz.js?v=310"></script>
 <script>document.getElementById("t6").onclick=function(){window.DBTasks.student();};</script>
 </body>
 </html>
