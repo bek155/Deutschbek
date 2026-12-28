@@ -1,0 +1,165 @@
+/* Deutschbek 305: teacher and learner screens for the eight-part course. */
+(function(w){
+'use strict';
+const C=w.DBUstoz305Core,D=w.DBUstoz305Content;
+const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>typeof isCloud==='function'&&isCloud()?user.uid:null;
+const rpc=(action,data={})=>api('/rest/v1/rpc/ustoz_course305','POST',{p_action:action,p_data:data});
+const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tashkent'});
+const by=(r,id)=>r.querySelector('#'+id);
+const btn=(id,label,primary=false)=>'<button type="button" class="btn'+(primary?'':' alt')+'" id="'+id+'">'+e(label)+'</button>';
+const escText=t=>e(t).replace(/\n/g,'<br>');
+const icons={words:'📚',grammar:'🧩',exercises:'✏️',reading:'📖',listening:'🎧',writing:'📝',speaking:'🗣️',final:'🏆'};
+const statusText=(s,k)=>s?.status?.complete?.[k]?'✓ Tasdiqlangan':s?.state?.reviews?.[k]?.status==='pending'?'⏳ Ustoz tekshiradi':s?.state?.reviews?.[k]?.status==='returned'?'↻ Qayta ishlash kerak':'Bajarilishi kerak';
+function stop(){try{w.speechSynthesis?.cancel();if(typeof stopPronunciation==='function')stopPronunciation();}catch(_){}}
+function play(s){if(typeof speak==='function')speak(s,false,true);else if(w.speechSynthesis&&w.SpeechSynthesisUtterance){const u=new SpeechSynthesisUtterance(s);u.lang='de-DE';u.rate=.9;w.speechSynthesis.cancel();w.speechSynthesis.speak(u);}else throw Error('Nemischa TTS ovozini o‘rnating.');}
+function page(title,back){
+ stop();VK='ui';const r=document.createElement('section');r.className='db-task-page db-course305 notranslate';r.translate=false;
+ r.innerHTML=btn('c305Back','‹ Orqaga')+'<h2>'+e(title)+'</h2><div class="db-task-meta" data-status role="status"></div><div data-content><p class="m">Yuklanmoqda…</p></div>';
+ document.getElementById('view').replaceChildren(r);by(r,'c305Back').onclick=()=>{stop();back();};w.scrollTo(0,0);r.account=uid();return r;
+}
+const live=r=>r.isConnected&&uid()===r.account;
+const content=r=>r.querySelector('[data-content]');
+const note=(r,t)=>{if(live(r))r.querySelector('[data-status]').textContent=t;};
+function ready(r){if(!r.account){note(r,'Email hisobiga kiring.');content(r).textContent='';return false;}if(!navigator.onLine){note(r,'Kurs vazifalarini sinxronlash uchun internet kerak. Qoralamalar qurilmada saqlanadi.');content(r).textContent='';return false;}return true;}
+async function run(r,b,work,after){if(b)b.disabled=true;note(r,'Saqlanmoqda…');try{const v=await work();if(live(r)){note(r,'✓ Saqlandi');await after?.(v);}}catch(err){note(r,err?.message||'Serverga ulanib bo‘lmadi.');}finally{if(b?.isConnected)b.disabled=false;}}
+const bar=n=>'<progress max="8" value="'+n+'" aria-label="'+n+' / 8"></progress>';
+const key=(id,k)=>'ustoz305:'+uid()+':'+id+':'+k;
+function draft(id,k,n,fallback=[]){try{const a=JSON.parse(localStorage.getItem(key(id,k))||'null');if(Array.isArray(a)&&a.length===n)return a;}catch(_){}return Array.from({length:n},(_,i)=>String(fallback[i]??''));}
+function saveDraft(id,k,a){try{localStorage.setItem(key(id,k),JSON.stringify(a));return true;}catch(_){return false;}}
+function dropDraft(id,k){try{localStorage.removeItem(key(id,k));}catch(_){}}
+async function teacher(group,back,members){
+ const r=page(group.name+' · Kurs boshqaruvi',back);if(!ready(r))return;
+ try{
+ const tasks=await rpc('teacher_list',{group:group.id});if(!live(r))return;
+ const active=tasks.filter(t=>!t.cancelled),pending=active.reduce((n,t)=>n+t.pending,0);
+ content(r).innerHTML='<div class="mc c305-hero"><div class="mh"><b>USTOZ 2.0</b><span class="pb plan-ustoz">305</span></div><div class="c305-stats"><div><strong>'+members.length+'</strong><small>O‘quvchi</small></div><div><strong>'+active.length+'</strong><small>Dars vazifasi</small></div><div><strong>'+pending+'</strong><small>Tekshiruv</small></div></div>'+btn('c305New','+ Yangi 8 bo‘limli vazifa',true)+'</div><h3>Darslar rejasi</h3>'+
+ (tasks.length?tasks.map((t,i)=>'<button type="button" class="navbtn c305-list" data-t="'+i+'"><i>📋</i><span>'+e(t.lesson_no+'. '+t.title)+'<small>'+e(t.level)+' · '+t.completed+'/'+t.total+' o‘quvchi · '+(t.cancelled?'Bekor qilingan':t.pending+' tekshiruv')+(t.due_on?' · '+e(t.due_on):'')+'</small></span><b>›</b></button>').join(''):'<div class="mc m">Hali dars vazifasi yo‘q.</div>');
+ by(r,'c305New').onclick=()=>editor(group,()=>teacher(group,back,members),members,Math.min(999,Math.max(0,...active.map(x=>x.lesson_no))+1));
+ r.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>teacherDetail(tasks[+b.dataset.t].id,()=>teacher(group,back,members)));
+ }catch(err){note(r,err.message);content(r).textContent='';}
+}
+const fields=[
+ ['words','Lug‘at — 30 ta','Nemischa | O‘zbekcha | Ko‘plik (ixtiyoriy) | Misol gap | Gap tarjimasi | Bo‘sh joyli gap (ixtiyoriy) | Gap javobi'],
+ ['grammar','Grammatik — 20 ta','Savol | Javob | Noto‘g‘ri variantlar (ixtiyoriy)'],
+ ['exercises','Übungen — 20 ta','Mashq | Javob | Noto‘g‘ri variantlar (ixtiyoriy)'],
+ ['readingText','Lesen matni','Nemischa matn'],['reading','Lesen — 10 ta','Savol | Javob | Noto‘g‘ri variantlar (ixtiyoriy)'],
+ ['audio1','Hören — 1-audio','Nemischa tinglash matni'],['audio2','Hören — 2-audio','Nemischa tinglash matni'],
+ ['listening','Hören — 10 ta','Audio raqami (1 yoki 2) | Savol | Javob | Noto‘g‘ri variantlar (ixtiyoriy)'],
+ ['writing','Schreiben — 2 ta','Har qatorda bitta yozma topshiriq'],['speaking','Sprechen — 5 ta','Har qatorda bitta og‘zaki savol'],
+ ['final','Abschlusstest — 20 ta','Toifa (wort / grammatik / satzbau / korrektur / lesen) | Savol | To‘g‘ri javob | Noto‘g‘ri variantlar']
+];
+function catalog(level){
+ try{const id={A1:'a1Course',A2:'a2Course',B1:'b1Course'}[level];return id?JSON.parse(document.getElementById(id).textContent):level==='B2'&&typeof B2_COURSE!=='undefined'?B2_COURSE:level==='C1'?Array.from({length:10},(_,i)=>w['C1Kapitel'+(i+1)+'Content']?C.chapterRaw(w['C1Kapitel'+(i+1)+'Content'],i+1):null).filter(Boolean):[];}catch(_){return [];}
+}
+function editor(group,back,members,next){
+ const r=page('Yangi dars vazifasi',back);if(!ready(r))return;
+ content(r).innerHTML='<div class="mc"><label>Daraja<select id="c305Level">'+['A1','A2','B1','B2','C1'].map(l=>'<option>'+l+'</option>').join('')+'</select></label><label>Dars tanlang<select id="c305Catalog"></select></label>'+btn('c305Load','Dars ma’lumotidan qoralama yaratish')+btn('c305Sample','Tayyor Akkusativ namunasi')+'<p class="m">Tayyor namuna to‘liq. Mavjud kursdan yaratilgan qoralamani yuborishdan oldin soni, javoblari va matnini tekshiring. C1 darslari boblar bo‘yicha qoralamaga olinadi.</p><label>Dars raqami<input id="c305No" type="number" min="1" max="999" value="'+next+'"></label><label>Mavzu<input id="c305Title" maxlength="150" placeholder="Mavzu nomi"></label><label>Topshirish muddati<input id="c305Due" type="date" min="'+today()+'"></label></div><div class="mc"><h3>Kimga yuboriladi?</h3><label class="db-task-check"><input type="checkbox" id="c305All" checked> Butun guruh</label><div class="db-task-users">'+members.map((u,i)=>'<label class="db-task-check"><input type="checkbox" data-user="'+i+'" checked> '+e(u.username||'O‘quvchi')+'</label>').join('')+'</div></div><h3>8 ta topshiriq mazmuni</h3><div class="c305-fields">'+fields.map(([k,n,help])=>'<details class="mc"><summary><b>'+e(n)+'</b> <small data-count="'+k+'"></small></summary><p class="m">'+e(help)+'</p><textarea spellcheck="false" id="c305F'+k+'" rows="6"></textarea></details>').join('')+'</div><div class="mc"><div id="c305Errors" role="status"></div>'+btn('c305Check','Tarkibni tekshirish')+btn('c305Send','Vazifani yuborish',true)+'</div>';
+ const el=k=>by(r,'c305F'+k),level=by(r,'c305Level'),cat=by(r,'c305Catalog'),send=by(r,'c305Send');
+ function updateCat(){cat.innerHTML=catalog(level.value).map((l,i)=>'<option value="'+i+'">'+(i+1)+'. '+e(l.title)+'</option>').join('')||'<option value="">Qo‘lda kiriting</option>';by(r,'c305Load').disabled=!catalog(level.value).length;}
+ function updateCounts(){fields.forEach(([k])=>{const n=el(k).value.trim()?el(k).value.trim().split(/\n/).filter(x=>x.trim()).length:0;r.querySelector('[data-count="'+k+'"]').textContent=C.counts[k]?n+'/'+C.counts[k]:n?'✓':'';});}
+ function load(p,title){const f=C.format(p);fields.forEach(([k])=>el(k).value=f[k]||'');by(r,'c305Title').value=title;updateCounts();validate();}
+ function validate(){updateCounts();let p;try{p=C.parse(Object.fromEntries(fields.map(([k])=>[k,el(k).value])));const errors=C.validate(p);by(r,'c305Errors').innerHTML=errors.length?'<ul>'+errors.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>':'<p class="db-task-good">✓ 8 ta bo‘lim va 20 ta yakuniy savol to‘liq.</p>';send.disabled=!!errors.length||!by(r,'c305Title').value.trim()||!r.querySelector('[data-user]:checked');return errors.length?null:p;}catch(err){note(r,err.message);send.disabled=true;return null;}}
+ level.onchange=updateCat;updateCat();
+ by(r,'c305Sample').onclick=()=>{level.value='A1';updateCat();load(D.sample(),'Akkusativ · Einkaufen');};
+ by(r,'c305Load').onclick=async()=>{const raw=catalog(level.value)[+cat.value];if(!raw)return;const selectedLevel=level.value,selectedIndex=+cat.value;await run(r,by(r,'c305Load'),async()=>{if(w.DBCards)await w.DBCards.ensure(selectedLevel).catch(()=>{});return C.makeDraft(raw,selectedLevel==='A1'?w.A1_V297_DATA?.[selectedIndex]:raw.extra||null,row=>w.DBCards?.lookup(selectedLevel,row),selectedLevel);},p=>load(p,raw.title));};
+ by(r,'c305All').onchange=ev=>{r.querySelectorAll('[data-user]').forEach(b=>b.checked=ev.target.checked);validate();};
+ r.querySelectorAll('[data-user]').forEach(b=>b.onchange=()=>{const count=r.querySelectorAll('[data-user]:checked').length;by(r,'c305All').checked=count===members.length;by(r,'c305All').indeterminate=count>0&&count<members.length;validate();});
+ fields.forEach(([k])=>el(k).oninput=validate);by(r,'c305Title').oninput=validate;by(r,'c305Check').onclick=validate;
+ send.onclick=()=>{const p=validate();if(!p)return;const users=[...r.querySelectorAll('[data-user]:checked')].map(b=>members[+b.dataset.user].id),lesson_no=Number(by(r,'c305No').value);if(!Number.isInteger(lesson_no)||lesson_no<1||lesson_no>999){note(r,'Dars raqami noto‘g‘ri.');return;}if(!confirm(users.length+' o‘quvchiga 8 ta topshiriq yuborilsinmi?'))return;run(r,send,()=>rpc('send',{group:group.id,level:level.value,lesson_no,title:by(r,'c305Title').value.trim(),due_on:by(r,'c305Due').value,users,pack:p}),back);};
+ load(D.sample(),'Akkusativ · Einkaufen');
+}
+async function teacherDetail(id,back){
+ const r=page('Vazifa natijalari',back);if(!ready(r))return;
+ try{const data=await rpc('teacher_detail',{task:id});if(!live(r))return;const t=data.task;
+ content(r).innerHTML='<div class="mc"><h3>'+e(t.title)+'</h3><p class="m">'+e(t.level)+' · '+t.lesson_no+'-dars'+(t.due_on?' · '+e(t.due_on):'')+'</p>'+(!t.cancelled?btn('c305Cancel','Vazifani bekor qilish'):'<p class="m">Bekor qilingan</p>')+'</div>'+data.students.map((s,i)=>'<div class="mc"><div class="mh"><b>'+e(s.username||'O‘quvchi')+'</b><b>'+s.status.count+'/8</b></div>'+bar(s.status.count)+'<div class="c305-status-grid">'+Object.keys(C.names).map(k=>'<div><span>'+icons[k]+' '+e(C.names[k])+'</span><small>'+e(statusText(s,k))+'</small></div>').join('')+'</div>'+btn('c305Student'+i,'Batafsil va tekshirish')+'</div>').join('');
+ if(by(r,'c305Cancel'))by(r,'c305Cancel').onclick=()=>{if(confirm('Vazifa o‘quvchilarga yopilsinmi? Natijalar saqlanadi.'))run(r,by(r,'c305Cancel'),()=>rpc('cancel',{task:id}),back);};
+ data.students.forEach((s,i)=>by(r,'c305Student'+i).onclick=()=>teacherStudent(data,s,()=>teacherDetail(id,back)));
+ }catch(err){note(r,err.message);content(r).textContent='';}
+}
+function teacherStudent(data,s,back){
+ const t=data.task,p={...t.pack,words:t.pack.words.concat(s.extra_words||[])},r=page(s.username||'O‘quvchi',back);
+ content(r).innerHTML='<div class="mc"><h3>'+e(t.title)+'</h3>'+bar(s.status.count)+'<b>'+s.status.count+' / 8 tasdiqlangan</b></div>'+Object.keys(C.names).map(k=>{
+ const rev=s.state.reviews?.[k],res=s.state.results?.[k];
+ return '<div class="mc"><div class="mh"><b>'+icons[k]+' '+e(C.names[k])+'</b><small>'+e(statusText(s,k))+'</small></div>'+(res?'<p>'+res.score+'/'+res.total+' · '+res.attempts+' urinish</p>':'')+(rev?.feedback?'<p class="m">'+escText(rev.feedback)+'</p>':'')+(k==='words'?'<p class="m">'+p.words.length+' so‘z · '+(s.extra_words||[]).length+' takror</p>':'')+(rev?.status==='pending'&&!t.cancelled?btn('c305Review'+k,'Tekshirish',true):'')+(res&&s.state.responses?.[k]?'<details><summary>Javoblar</summary>'+p[k].map((q,i)=>'<p>'+e(q.q)+'<br><b>'+e(s.state.responses[k][i])+'</b> · '+(res.correct[i]?'✓':'✗')+'</p>').join('')+'</details>':'')+'</div>';
+ }).join('');
+ ['words','writing','speaking'].forEach(k=>{const b=by(r,'c305Review'+k);if(b)b.onclick=()=>review(data,s,p,k,back);});
+}
+function review(data,s,p,k,back){
+ const r=page(C.names[k]+' · '+s.username,back);
+ content(r).innerHTML='<div class="mc"><p class="m">'+(k==='words'?'Tarjimalarni yashirib og‘zaki so‘rang. Har bir so‘zni belgilang.':k==='speaking'?'O‘quvchi bilan yuzma-yuz savol-javob qiling. Har bir savolni baholang.':'O‘quvchining yozgan matnini o‘qing va har bir topshiriqni baholang.')+'</p>'+(k==='words'?'<label class="db-task-check"><input type="checkbox" id="c305Reveal"> Tarjimalarni ko‘rsatish</label>':'')+p[k].map((v,i)=>'<div class="c305-review-row"><b>'+(i+1)+'. '+e(k==='words'?v.de:v)+'</b>'+(k==='words'?'<small class="c305-translation" hidden>'+e(v.uz)+' · '+e(v.plural)+'</small>':k==='writing'?'<div class="db-writing-text">'+escText(s.state.responses?.writing?.[i])+'</div>':'')+'<div class="c305-mark"><label><input type="radio" name="mark'+i+'" value="yes"> ✓ '+(k==='words'?'Yodlagan':'Qabul')+'</label><label><input type="radio" name="mark'+i+'" value="no"> ✗ '+(k==='words'?'Yodlamagan':'Qayta')+'</label></div></div>').join('')+'<label>Izoh va tuzatishlar<textarea id="c305Feedback" maxlength="10000"></textarea></label>'+btn('c305ReviewSave','Natijani saqlash',true)+'</div>';
+ if(by(r,'c305Reveal'))by(r,'c305Reveal').onchange=ev=>r.querySelectorAll('.c305-translation').forEach(el=>el.hidden=!ev.target.checked);
+ by(r,'c305ReviewSave').onclick=()=>{const marks=p[k].map((_,i)=>r.querySelector('input[name="mark'+i+'"]:checked')?.value);if(marks.some(x=>!x)){note(r,'Barcha bandlarni belgilang.');return;}run(r,by(r,'c305ReviewSave'),()=>rpc('review',{task:data.task.id,student:s.id,section:k,marks:marks.map(x=>x==='yes'),feedback:by(r,'c305Feedback').value}),back);};
+}
+function listHTML(tasks){return tasks.length?tasks.map((t,i)=>'<button class="navbtn c305-list" type="button" data-course305-task="'+i+'"><i>🎓</i><span>'+e(t.lesson_no+'. '+t.title)+'<small>'+e(t.group_name)+' · '+t.status.count+'/8'+(t.due_on?' · '+(t.due_on<today()&&!t.status.done?'Muddati o‘tgan: ':'Muddat: ')+e(t.due_on):'')+'</small>'+bar(t.status.count)+'</span><b>›</b></button>').join(''):'<p class="m">Hozircha ustoz kurs vazifasi yo‘q.</p>';}
+async function mountStudent(host,back){
+ const id=uid();if(!host||!id||!navigator.onLine)return;
+ try{const tasks=await rpc('student_list');if(!host.isConnected||uid()!==id)return;host.innerHTML=tasks.length?'<div class="mc"><h3>Ustoz kurs vazifalari</h3>'+listHTML(tasks)+'</div>':'';host.querySelectorAll('[data-course305-task]').forEach(b=>b.onclick=()=>studentDetail(tasks[+b.dataset.course305Task].id,back));}catch(err){if(host.isConnected&&uid()===id)host.textContent='Kurs vazifalarini yuklab bo‘lmadi. Yangilashni bosing.';}
+}
+async function studentList(back){
+ const r=page('Ustoz kurs vazifalari',back);if(!ready(r))return;
+ try{const tasks=await rpc('student_list');if(!live(r))return;content(r).innerHTML=listHTML(tasks);r.querySelectorAll('[data-course305-task]').forEach(b=>b.onclick=()=>studentDetail(tasks[+b.dataset.course305Task].id,()=>studentList(back)));}catch(err){note(r,err.message);content(r).textContent='';}
+}
+async function studentDetail(id,back){
+ const r=page('Kurs vazifasi',back);if(!ready(r))return;
+ try{const d=await rpc('student_detail',{task:id});if(!live(r))return;const t=d.task;
+ content(r).innerHTML='<div class="mc c305-hero"><h3>'+e(t.title)+'</h3><p class="m">'+e(t.level)+' · '+t.lesson_no+'-dars'+(t.due_on?' · Muddat: '+e(t.due_on):'')+'</p><b>'+d.status.count+' / 8 topshiriq tasdiqlangan</b>'+bar(d.status.count)+(d.status.done?'<p class="db-task-good">✓ Dars yakunlandi!</p>':'')+'</div>'+Object.keys(C.names).map((k,i)=>'<button class="navbtn c305-list" type="button" data-part="'+k+'" '+(k==='final'&&!d.status.ready?'disabled':'')+'><i>'+icons[k]+'</i><span>'+(i+1)+'. '+e(C.names[k])+'<small>'+e(k==='final'&&!d.status.ready?'Avval 7 bo‘limni yakunlang':statusText(d,k))+' · '+(k==='words'?d.pack.words.length:C.counts[k])+' ta</small></span><b>'+(k==='final'&&!d.status.ready?'🔒':'›')+'</b></button>').join('');
+ const again=()=>studentDetail(id,back);r.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{const k=b.dataset.part;if(k==='words')wordMenu(d,again);else if(k==='writing'||k==='speaking')manual(d,k,again);else quiz(d,k,again);});
+ }catch(err){note(r,err.message);content(r).textContent='';}
+}
+function manual(d,k,back){
+ const r=page(C.names[k],back),rev=d.state.reviews?.[k],readonly=['pending','approved'].includes(rev?.status),id=d.task.id;
+ const a=k==='writing'?draft(id,k,2,d.state.responses?.writing):[];
+ content(r).innerHTML='<div class="mc">'+(rev?'<p><b>'+e(statusText(d,k))+'</b></p>':'')+(rev?.feedback?'<p class="m">'+escText(rev.feedback)+'</p>':'')+d.pack[k].map((q,i)=>'<div class="c305-review-row"><b>'+(i+1)+'. '+e(q)+'</b>'+(k==='writing'?'<textarea data-answer="'+i+'" maxlength="10000" '+(readonly?'readonly':'')+'>'+e(readonly?d.state.responses?.writing?.[i]:a[i])+'</textarea>':'<p class="m">Ustozga og‘zaki javob bering.</p>')+(rev?.marks?'<p>'+ (rev.marks[i]?'✓ Qabul qilingan':'↻ Qayta ishlang')+'</p>':'')+'</div>').join('')+(!readonly?btn('c305Submit',k==='writing'?'Tekshiruvga yuborish':'Ustoz bilan gaplashishga tayyorman',true):'')+'</div>';
+ r.querySelectorAll('[data-answer]').forEach(el=>el.oninput=()=>{a[+el.dataset.answer]=el.value;saveDraft(id,k,a);});
+ const b=by(r,'c305Submit');if(b)b.onclick=()=>{if(k==='writing'&&a.some(x=>!x.trim())){note(r,'Ikkala topshiriqni yozing.');return;}run(r,b,()=>rpc('request_review',{task:id,section:k,answers:a}),()=>{dropDraft(id,k);back();});};
+}
+function wordMenu(d,back){
+ const r=page('Wortschatz · '+d.pack.words.length+' ta',back),rev=d.state.reviews?.words,passed=d.state.passes||{},readOnly=['pending','approved'].includes(rev?.status),id=d.task.id;
+ content(r).innerHTML='<div class="mc"><p>'+d.pack.words.length+' ta so‘z'+(d.extra_count?' · '+d.extra_count+' ta takroriy so‘z kiritildi':'')+'</p><p class="m">7 mashqdan keyin ustozga og‘zaki topshiring.</p>'+(rev?.feedback?'<p>'+escText(rev.feedback)+'</p>':'')+(rev?.marks?'<details><summary>Ustoz belgilagan so‘zlar</summary>'+d.pack.words.map((w,i)=>'<p>'+e(w.de)+' · '+(rev.marks[i]?'✓':'↻ Takrorlang')+'</p>').join('')+'</details>':'')+'</div>'+C.stages.map((name,i)=>'<button class="navbtn c305-list" data-stage="'+i+'" type="button" '+(i>0&&!passed['v'+(i-1)]&&!passed['v'+i]?'disabled':'')+'><i>'+(passed['v'+i]?'✓':'📘')+'</i><span>'+e(name)+'<small>'+e(passed['v'+i]?'Bajarilgan':'Mashq')+'</small></span><b>›</b></button>').join('')+'<div class="mc"><b>8. Ustoz nazorati</b><p>'+e(statusText(d,'words'))+'</p>'+(!readOnly&&C.stages.every((_,i)=>passed['v'+i])?btn('c305WordReview','Ustozga topshirish',true):'')+'</div>';
+ r.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>vocab(d,+b.dataset.stage,back));
+ if(by(r,'c305WordReview'))by(r,'c305WordReview').onclick=()=>run(r,by(r,'c305WordReview'),()=>rpc('request_review',{task:id,section:'words'}),back);
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function vocab(d,stage,back){
+ const k='v'+stage,words=d.pack.words,readonly=d.state.passes?.[k]||['pending','approved'].includes(d.state.reviews?.words?.status);
+ const qs=words.map((v,i)=>{
+ const other=words.filter(x=>C.norm(x.uz)!==C.norm(v.uz)),opts=[v.uz,...shuffle([...new Set(other.map(x=>x.uz))]).slice(0,3)];
+ if(stage===0)return {q:v.de,card:v};
+ if(stage===1)return {q:'Mosini tanlang: '+v.de,options:opts};
+ if(stage===2)return {q:v.de+' — o‘zbekcha tarjimasini yozing.'};
+ if(stage===3)return {q:v.uz+' — nemischasini artikli bilan yozing (agar ot bo‘lsa).'};
+ if(stage===4)return C.article(v)?{q:v.de.replace(/^(der|die|das) /i,'___ ')+' — artikl'+(v.plural?' va ko‘plik (masalan: der / die Tische)':'')+' yozing.'}:{q:v.de+' — bu so‘zga ot artikli talab qilinmaydi.',skip:true};
+ if(stage===5)return {q:'Tinglang va so‘zni yozing (artikli bilan, agar ot bo‘lsa).',audio:v.de};
+ return {q:v.gap||('Nemischaga tarjima: '+v.translation),hint:v.gap?'Bo‘sh joyga mos shaklni yozing.':'Misol gapni to‘liq yozing.'};
+ });
+ renderQuestions(d,k,qs,C.stages[stage],back,readonly);
+}
+function quiz(d,k,back){const qs=d.pack[k];if(!qs)return;renderQuestions(d,k,qs,C.names[k],back,!!d.state.passes?.[k]);}
+function renderQuestions(d,k,qs,title,back,readonly){
+ const r=page(title,back),id=d.task.id,oldResult=d.state.results?.[k],a=draft(id,k,qs.length,d.state.responses?.[k]),opts=qs.map(q=>shuffle(q.options||[]));let i=0,flip=false;
+ function persist(){if(!saveDraft(id,k,a))note(r,'Qoralama ushbu qurilmada saqlanmadi.');}
+ function draw(){
+ if(!live(r))return;const q=qs[i],res=oldResult,answered=a.filter((x,j)=>!!x.trim()||qs[j].skip).length;
+ content(r).innerHTML='<div class="mc"><div class="mh"><b>'+(i+1)+' / '+qs.length+'</b><small>'+answered+' javob</small></div><progress max="'+qs.length+'" value="'+answered+'"></progress>'+(res?'<p class="m">Oxirgi urinish: '+res.score+'/'+res.total+(res.correct[i]?' · ✓':' · ↻')+'</p>':'')+
+ (k==='reading'||(k==='final'&&q.category==='lesen')?'<details open><summary>Lesen matni</summary><p class="c305-reading">'+escText(d.pack.readingText)+'</p></details>':'')+
+ (k==='listening'?btn('c305Audio','🔊 '+q.source+'-audioni tinglash'):q.audio?btn('c305Audio','🔊 So‘zni tinglash'):'')+
+ (q.card?'<button class="db-task-flip" type="button" id="c305Flip"><strong>'+e(flip?q.card.uz:q.card.de)+'</strong><small>'+e(flip?q.card.translation:[q.card.plural,q.card.example].filter(Boolean).join(' · '))+'</small><small>O‘girish uchun bosing</small></button>'+btn('c305CardAudio','🔊 Talaffuz')+(!readonly?btn('c305Seen',a[i]==='seen'?'✓ Ko‘rilgan':'Kartochkani o‘rgandim',true):''):'<p class="db-task-question">'+e(q.q)+'</p>'+(q.hint?'<p class="m">'+e(q.hint)+'</p>':'')+
+ (q.skip?'<p class="m">Ushbu band avtomatik o‘tkaziladi.</p>':opts[i].length?opts[i].map((o,j)=>'<button type="button" class="db-task-choice" data-choice="'+j+'" aria-pressed="'+(a[i]===o)+'" '+(readonly?'disabled':'')+'>'+e(o)+'</button>').join(''):'<textarea id="c305Answer" rows="3" maxlength="10000" '+(readonly?'readonly':'')+'>'+e(a[i])+'</textarea>'))+
+ '<div class="db-task-actions">'+btn('c305Prev','‹ Oldingi')+btn('c305Next','Keyingi ›',true)+'</div></div><div class="mc"><div class="c305-jump">'+qs.map((_,j)=>'<button type="button" data-jump="'+j+'" class="'+(j===i?'current':a[j]||qs[j].skip?'answered':'')+'">'+(j+1)+'</button>').join('')+'</div>'+(!readonly?btn('c305Grade','Tekshirishga yuborish',true):'<p class="db-task-good">✓ Bo‘lim yakunlangan</p>')+'</div>';
+ const move=j=>{i=Math.max(0,Math.min(qs.length-1,j));flip=false;draw();};
+ by(r,'c305Prev').disabled=i===0;by(r,'c305Next').disabled=i===qs.length-1;
+ by(r,'c305Prev').onclick=()=>move(i-1);by(r,'c305Next').onclick=()=>move(i+1);
+ r.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>move(+b.dataset.jump));
+ r.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{a[i]=opts[i][+b.dataset.choice];persist();draw();});
+ const field=by(r,'c305Answer');if(field)field.oninput=()=>{a[i]=field.value;persist();};
+ if(by(r,'c305Flip'))by(r,'c305Flip').onclick=()=>{flip=!flip;draw();};
+ if(by(r,'c305CardAudio'))by(r,'c305CardAudio').onclick=()=>{try{play(q.card.de);}catch(err){note(r,err.message);}};
+ if(by(r,'c305Seen'))by(r,'c305Seen').onclick=()=>{if(!flip&&a[i]!=='seen'){note(r,'Avval kartochkaning tarjima tomonini ko‘ring.');return;}a[i]='seen';persist();move(i+1);};
+ if(by(r,'c305Audio'))by(r,'c305Audio').onclick=()=>{try{play(q.audio||d.pack.audio[q.source-1]);}catch(err){note(r,err.message);}};
+ const b=by(r,'c305Grade');if(b)b.onclick=()=>{const missing=a.findIndex((x,j)=>!x.trim()&&!qs[j].skip);if(missing>=0){note(r,'Barcha savollarga javob bering.');move(missing);return;}run(r,b,()=>rpc('submit',{task:id,section:k,answers:a}),v=>{const result=v.state.results[k];dropDraft(id,k);const resultPage=page(title+' · Natija',back);content(resultPage).innerHTML='<div class="mc"><h3>'+result.score+' / '+result.total+'</h3><p>'+e(v.state.passes[k]?'✓ Qabul qilindi': 'Qayta ishlash kerak')+'</p>'+(k==='final'?'<p class="m">O‘tish chegarasi: 14/20 (70%). Baho: '+(result.score>=18?'A’lo':result.score>=16?'Yaxshi':result.score>=14?'Qoniqarli':'Qayta tayyorlanish kerak')+'</p>':'')+(!v.state.passes[k]?'<p>Qayta ishlanadigan savollar: '+result.correct.map((ok,j)=>ok?null:j+1).filter(Boolean).join(', ')+'</p>':'')+btn('c305ResultBack','Davom etish',true)+'</div>';by(resultPage,'c305ResultBack').onclick=back;});};
+ }
+ draw();
+}
+w.DBUstoz305={teacher,studentList,mountStudent,rpc};
+})(window);

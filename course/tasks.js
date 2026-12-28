@@ -115,7 +115,7 @@
  async function student(){
    const op=++opening,id=uid();VK='ui';setTab(6);
    if(!id){page('Vazifalar','<div class="mc db-task-empty">Admin vazifalarini ko‘rish uchun email bilan kiring.</div>');return;}
-   const root=page('Mening vazifalarim','<div class="db-task-actions">'+button('dbTaskRefresh','↻ Yangilash')+'<button class="btn alt" type="button" data-task-inbox>🔔 Bildirishnomalar</button></div><div id="dbTaskSyncStatus" role="status" class="db-task-meta">Yuklanmoqda…</div><div class="db-task-list" id="dbTaskList"></div>');
+   const root=page('Mening vazifalarim','<div class="db-task-actions">'+button('dbTaskRefresh','↻ Yangilash')+'<button class="btn alt" type="button" data-task-inbox>🔔 Bildirishnomalar</button></div><div id="dbTaskSyncStatus" role="status" class="db-task-meta">Yuklanmoqda…</div><div id="dbCourse305List"></div><div class="db-task-list" id="dbTaskList"></div>');
    const ctx=await getContext(id);if(!live(root,id)||op!==opening)return;
    function draw(){
      if(!live(root,id)||op!==opening)return;
@@ -124,11 +124,11 @@
      list.innerHTML=rows.length?rows.map((r,i)=>{
        const t=r.db_tasks,s=C.summarize(t.payload,pFor(ctx,r)),late=t.due_on&&t.due_on<today()&&!s.done;
        return '<button type="button" class="lv" data-task="'+i+'"><i>📋</i><div><span>'+e(t.title)+'</span><small>'+e(t.due_on?'Muddat: '+t.due_on:'Muddatsiz')+' · '+(s.done?'Bajarildi':late?'Muddati o‘tdi':'Bajarilishi '+s.percent+'%')+'</small>'+progressBar(s.percent)+'</div></button>';
-     }).join(''):'<div class="mc db-task-empty">Hozircha vazifa yo‘q.</div>';
+     }).join(''):'<div class="mc db-task-empty">Avvalgi vazifalar yo‘q.</div>';
      list.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>detail(ctx,rows[+b.dataset.task].task_id));statusDraw(ctx);
    }
-   ctx.drawList=draw;draw();const inbox=root.querySelector('[data-task-inbox]');inbox.onclick=()=>w.DBTaskNotices.open(student);w.DBTaskNotices.updateLabels(id);w.DBTaskNotices.refresh();
-   $id('dbTaskRefresh').onclick=async()=>{await syncContext(ctx);draw();};
+   ctx.drawList=draw;draw();w.DBUstoz305?.mountStudent($id('dbCourse305List'),student);const inbox=root.querySelector('[data-task-inbox]');inbox.onclick=()=>w.DBTaskNotices.open(student);w.DBTaskNotices.updateLabels(id);w.DBTaskNotices.refresh();
+   $id('dbTaskRefresh').onclick=async()=>{await syncContext(ctx);draw();w.DBUstoz305?.mountStudent($id('dbCourse305List'),student);};
    if(navigator.onLine){await syncContext(ctx);draw();}
  }
  function detail(ctx,id){

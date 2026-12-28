@@ -83,10 +83,11 @@
      const [data,staffList]=await Promise.all([rpc('group_detail',{group:g.id,day}),c.owner?rpc('staff_list',{center:c.id}):Promise.resolve([])]);
      if(!live(root,id))return;const members=data.members||[];
      body(root).innerHTML='<div class="mc"><div class="mh"><b>'+e(c.name)+'</b><span class="m">'+e(g.teacher||'Ustoz')+'</span></div><div class="sg"><div class="sc"><b>'+members.length+'</b><small>O‘quvchilar</small></div><div class="sc"><b>'+members.reduce((n,x)=>n+Number(x.completed||0),0)+'</b><small>Bajarilgan vazifalar</small></div></div>'+
-       btn('ustozAssign','📋 Vazifalar va Schreiben','btn')+btn('ustozInvite','+ O‘quvchi taklif qilish')+btn('ustozRename','Guruh nomini tahrirlash')+
+       btn('ustozCourse305','🎓 8 bo‘limli kurs vazifalari','btn')+btn('ustozAssign','📋 Avvalgi vazifalar va Schreiben')+btn('ustozInvite','+ O‘quvchi taklif qilish')+btn('ustozRename','Guruh nomini tahrirlash')+
        (c.owner?'<label>Guruh ustozi<select id="ustozTeacher">'+staffList.map(u=>'<option value="'+e(u.id)+'" '+(u.id===g.teacher_id?'selected':'')+'>'+e(u.username||'Ustoz')+'</option>').join('')+'</select></label>'+btn('ustozTeacherSave','Ustozni biriktirish'):'')+'</div>'+
        '<div class="mc"><h3>Davomat va guruh reytingi</h3><label>Sana<input id="ustozDay" type="date" value="'+e(data.day)+'" max="'+today()+'"></label>'+
        (members.length?members.map((u,i)=>'<div class="ad-row"><div class="t"><b>'+ (i+1)+'. '+e(u.username||'O‘quvchi')+'</b><span>'+Number(u.completed)+' / '+Number(u.total)+' ✓</span></div><p class="m">Davomat: '+u.present+' / '+u.attendance_total+'</p><select data-attendance="'+i+'"><option value="">Belgilanmagan</option>'+[['present','Keldi'],['late','Kechikdi'],['absent','Kelmadi']].map(([k,v])=>'<option value="'+k+'" '+(u.attendance===k?'selected':'')+'>'+v+'</option>').join('')+'</select><button type="button" class="mini r" data-remove="'+i+'">Guruhdan chiqarish</button></div>').join(''):'<p class="m">O‘quvchilar hali qo‘shilmagan.</p>')+'</div>';
+     by(root,'ustozCourse305').onclick=()=>w.DBUstoz305.teacher(g,()=>group(g,c,day),members);
      by(root,'ustozAssign').onclick=()=>w.DBTasks.admin({group:g.id,name:g.name,back:()=>group(g,c,day)});
      by(root,'ustozInvite').onclick=()=>search(c,g,'student',()=>group(g,c,day));
      by(root,'ustozRename').onclick=()=>{const name=prompt('Guruh nomi',g.name);if(name?.trim())act(root,by(root,'ustozRename'),()=>rpc('group_rename',{group:g.id,name:name.trim()}),open);};

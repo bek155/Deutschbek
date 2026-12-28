@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 304;
+var APP_VERSION = 305;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -28,6 +28,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":305,"notes":["USTOZ 2.0: guruh yoki individual 8 bo‘limli kurs vazifalari, lug‘atning 7 mashqi va ustoz nazorati, Schreiben/Sprechen baholash.","20 savolli yakuniy test (14/20), muddatlar, natijalar va takroriy lug‘at. Eski vazifalar va tangalar boshqaruvi saqlandi."]},
   {"version":304,"notes":["Admin panel: istalgan butun miqdorda tanga berish, olish va barcha ijobiy tangalarni nollash. Tasdiqlash, xavfsiz server tekshiruvi va amallar tarixi.","USTOZ, Pro, Plus va avvalgi barcha imkoniyatlar saqlandi."]},
   {"version":303,"notes":["USTOZ: bitta tarif, o‘quv markazi, logotip, ustozlar va guruhlar, taklif orqali o‘quvchilar, davomat va guruh reytingi.","Guruh va individual vazifalar: DOCX, XLSX, matnli PDF, barcha mashqlar, Schreiben, natijalar; faqat ruxsat berilgan guruhlar."]},
   {"version":301,"notes":["Ilovaning barcha bo‘limlari, nemischa matnlar, testlar va yozma javoblar brauzer avtomatik tarjimasidan himoyalandi.","Oflayn yangilanish va 300-versiyadagi mashqlar, Schreiben hamda natijalar saqlandi."]},
@@ -15764,12 +15765,15 @@ if(window.DeutschbekAutoUpdate){
   window.dbAutoUpdate.start();
 }else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
-<link rel="stylesheet" href="./course/tasks.css?v=304">
-<script src="./course/task-core.js?v=304"></script>
-<script src="./course/task-import.js?v=304"></script>
-<script src="./course/task-notifications.js?v=304"></script>
-<script src="./course/tasks.js?v=304"></script>
-<script src="./course/ustoz.js?v=304"></script>
+<link rel="stylesheet" href="./course/tasks.css?v=305">
+<script src="./course/task-core.js?v=305"></script>
+<script src="./course/task-import.js?v=305"></script>
+<script src="./course/task-notifications.js?v=305"></script>
+<script src="./course/tasks.js?v=305"></script>
+<script src="./course/ustoz305-core.js?v=305"></script>
+<script src="./course/ustoz305-content.js?v=305"></script>
+<script src="./course/ustoz305.js?v=305"></script>
+<script src="./course/ustoz.js?v=305"></script>
 <script>document.getElementById("t6").onclick=function(){window.DBTasks.student();};</script>
 </body>
 </html>
