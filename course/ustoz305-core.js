@@ -15,6 +15,25 @@ function parse(form){
  for(const k of ['grammar','exercises','reading','listening','final'])p[k]=lines(form[k]).map(l=>{let a=parts(l),category='',source=0;if(k==='final')category=a.shift();if(k==='listening')source=Number(a.shift());return Q(a[0]||'',a[1]||'',a.slice(2),category,source);});
  return p;
 }
+// The complete eight-section Word/TXT template is distinct from legacy task imports.
+function importText(text){
+ const sections={"so'zlar":"words","sozlar":"words","wortschatz":"words","grammatik test":"grammar","grammatik":"grammar","mashqlar":"exercises","übungen":"exercises","lesen matni":"readingText","lesen savollari":"reading","hören 1":"audio1","hören 2":"audio2","hören savollari":"listening","schreiben":"writing","sprechen":"speaking","yakuniy test":"final","abschlusstest":"final"};
+ const all=[...new Set(Object.values(sections))],out=Object.fromEntries(all.map(k=>[k,[]]));let current='',title='',level='';
+ const keys=new Set();
+ for(const raw of String(text||'').split(/\r?\n/)){
+  const l=raw.trim();if(!l)continue;
+  const t=/^MAVZU\s*:\s*(.+)$/i.exec(l);
+  if(t&&!current){title=t[1].trim();level=/\b(A1|A2|B1|B2|C1)\b/i.exec(title)?.[1]?.toUpperCase()||'';continue;}
+  const h=/^\[([^\]]+)\]$/.exec(l);
+  if(h){current=sections[norm(h[1])];if(!current)throw Error('Noma’lum bo‘lim: '+h[1]);if(keys.has(current))throw Error('Bo‘lim takrorlangan: '+h[1]);keys.add(current);continue;}
+  if(!current)continue;
+  const [a,b]=parts(l).map(norm);
+  if((current==='words'&&a==='nemischa'&&(b==='tarjima'||b==="o'zbekcha"))||(['grammar','exercises','reading'].includes(current)&&a==='savol'&&b==="to'g'ri javob")||(current==='listening'&&a==='audio'&&b==='savol')||(current==='final'&&a==='tur'&&b==='savol'))continue;
+  out[current].push(l);
+ }
+ if(keys.size!==all.length)throw Error('8 bo‘limli faylning sarlavhalari to‘liq emas: '+all.filter(k=>!keys.has(k)).join(', '));
+ return {form:Object.fromEntries(all.map(k=>[k,out[k].join('\n')])),title,level};
+}
 function format(p){
  const f={words:p.words.map(w=>[w.de,w.uz,w.plural,w.example,w.translation,w.gap,w.gapAnswer].join(' | ')).join('\n'),readingText:p.readingText,audio1:p.audio[0],audio2:p.audio[1],writing:p.writing.join('\n'),speaking:p.speaking.join('\n')};
  for(const k of ['grammar','exercises','reading','listening','final'])f[k]=p[k].map(q=>[...(k==='final'?[q.category]:k==='listening'?[q.source]:[]),q.q,q.answer,...q.options.filter(v=>norm(v)!==norm(q.answer))].join(' | ')).join('\n');return f;
@@ -77,5 +96,5 @@ function chapterRaw(content,n){
  return {title:'Kapitel '+n+' · '+first.title,goal:first.uz||first.title,words:all,must:[],questions,examples:[],passages,
  extra:{reading:first.text,listening:ls[1]?.text||first.text,listening2:ls[2]?.text||first.text,writing:content.essays?.[0]?.[2]||'Verfassen Sie eine begründete Stellungnahme zum Thema (150–200 Wörter).',speaking:['Fassen Sie den zentralen Gedanken zusammen.','Nehmen Sie begründet Stellung.','Formulieren Sie ein Gegenargument.','Nennen Sie ein konkretes Beispiel.','Ziehen Sie ein differenziertes Fazit.']}};
 }
-return {names,stages,counts,norm,parse,format,validate,expected,article,status,gradeSection,makeDraft,chapterRaw,Q};
+return {names,stages,counts,norm,parse,importText,format,validate,expected,article,status,gradeSection,makeDraft,chapterRaw,Q};
 });

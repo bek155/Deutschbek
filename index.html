@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 308;
+var APP_VERSION = 309;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -28,6 +28,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":309,"notes":["Token: dars kartochkasidagi har bir nemischa so‘z uchun faqat bir marta mukofot, server tekshiruvi va takroriy da’volarni bloklash.","Test va moslashtirish mukofotlari serverda hisoblanadi; avvalgi balans va darslar saqlandi.","Admin → Vazifalar: 8 bo‘limli yangi vazifa, Word/TXT importi, o‘quvchini tanlash va ustoz tekshiruvi; eski vazifalar saqlandi."]},
   {"version":308,"notes":["Pastki menyudan Lug‘at tugmasi olib tashlandi."]},
   {"version":307,"notes":["USTOZ: A1 W-Fragen (so‘roq so‘zlar) bo‘yicha tayyor 8 bo‘limli vazifa; 30 so‘z, misol va tarjimalar, talaffuz hamda gapda ishlatish mashqlari, 20 savolli yakuniy test.","Darslar bo‘limi o‘zgartirilmadi; ustoz vazifani tanlab guruhiga yuboradi."]},
   {"version":306,"notes":["A1: barcha 50 ta darsning eski 7 bo‘limli menyusi A2 kabi tiklandi. Mavjud natijalar, so‘zlar va audiolar saqlandi.","A1 qo‘shimcha mashqlari mavzuni o‘qish ichida; USTOZ va Vazifalar o‘zgarmadi."]},
@@ -11626,6 +11627,7 @@ progress { accent-color:var(--ac); }
 <script src="./course/auto-update.js?v=288"></script>
 <script src="./course/a1-v297-data.js?v=297"></script>
 <script src="./course/a1-v297.js?v=306"></script>
+<script src="./course/reward308.js?v=308"></script>
 <script>
 // ===== SOZLAMALAR (keyin tahrirlang) =====
 // Yangilanish manzili: GitHub Pages’dagi content.json. Hozircha bo‘sh.
@@ -11926,7 +11928,7 @@ function accountSnapshot(batch){
     if(isProgressKey(key))results[key]=readLocal(k);
   });
   return {p_device:device,p_day:dstr(),p_days:actLoad().d,p_results:results,
-    p_batch:batch?batch.id:null,p_batch_days:batch?batch.days:{},p_plus:batch?batch.p:0,p_minus:batch?batch.m:0};
+    p_batch:batch?batch.id:null,p_batch_days:batch?batch.days:{},p_plus:0,p_minus:0};
 }
 var content = store.get("content"); // yangilanishdan keladigan darslar
 var customLessons = store.get("custom_lessons") || {}; // admindan qo'shilgan darslar (eski, shu qurilmada)
@@ -12529,7 +12531,7 @@ function asakaAward(){
   if(half===1){store.set(asakaKey('half'),0);actAdd(0,0,1);sync();}
   else store.set(asakaKey('half'),1);
 }
-function asakaHalfText(){return asakaHalf()?'0,5 tanga keyingi to‘g‘ri javob bilan balansga o‘tadi.':'Yarim tanga qoldig‘i: 0.'}
+function asakaHalfText(){if(isCloud())return 'Serverdagi yarim tanga qoldig‘i: '+((store.get('srv')||{}).reward308_half? '0,5':'0')+'.';return asakaHalf()?'0,5 tanga keyingi to‘g‘ri javob bilan balansga o‘tadi.':'Yarim tanga qoldig‘i: 0.'}
 function asakaGroups(chapter){
   return chapter>=4?(typeof ASAKA_REST==='undefined'?[]:(ASAKA_REST[chapter]||[])):chapter===3?(typeof ASAKA_KAPITEL3==='undefined'?[]:ASAKA_KAPITEL3):chapter===2?(typeof ASAKA_KAPITEL2==='undefined'?[]:ASAKA_KAPITEL2):(typeof ASAKA_KAPITEL1==='undefined'?[]:ASAKA_KAPITEL1);
 }
@@ -12622,7 +12624,7 @@ function asakaTestBank(){
 }
 function asakaQuizIntro(){
   $('#view').innerHTML='<button class="back" id="asakaBack">‹ Mashq</button><h2>So‘z yodlash testi</h2>'+
-   '<div class="card"><p>Har bir to‘g‘ri javob uchun <b>+0,5 tanga</b>. Xato javob uchun tanga ayirilmaydi.</p><p class="m">Bir xil nemischa so‘zlarning turli ma’nolari bitta savolda jamlanadi. '+esc(asakaHalfText())+'</p>'+
+   '<div class="card"><p>Har bir yangi to‘g‘ri javob uchun <b>+0,5 tanga</b>. Takroriy javoblar mukofotsiz; xato javob uchun tanga ayirilmaydi.</p><p class="m">Bir xil nemischa so‘zlarning turli ma’nolari bitta savolda jamlanadi. '+esc(asakaHalfText())+'</p>'+
    (asakaTestBank().length>30?'<button class="btn" id="asaka30">30 ta savol</button>':'')+'<button class="btn alt" id="asakaAll">Barcha '+asakaTestBank().length+' ta savol</button></div>';
   asakaBack(asakaTopic);function start(n){asakaQuiz({bank:asakaShuffle(asakaTestBank()).slice(0,n),index:0,correct:0})}
   if($('#asaka30'))$('#asaka30').onclick=function(){start(30)};$('#asakaAll').onclick=function(){start(ASAKA_WORDS.length)};window.scrollTo(0,0);
@@ -12631,23 +12633,23 @@ function asakaQuiz(run){
   stopPronunciation();
   if(run.index>=run.bank.length){
     actAdd(1,0,0);sync();
-    $('#view').innerHTML='<button class="back" id="asakaBack">‹ Mashq</button><h2>Test natijasi</h2><div class="card"><h2>'+run.correct+' / '+run.bank.length+'</h2><p>Topilgan tangalar: <b>+'+(run.correct/2).toLocaleString('uz-UZ')+'</b> 🪙</p><p class="m">'+esc(asakaHalfText())+'</p></div>'+
+    $('#view').innerHTML='<button class="back" id="asakaBack">‹ Mashq</button><h2>Test natijasi</h2><div class="card"><h2>'+run.correct+' / '+run.bank.length+'</h2><p>'+(isCloud()?'Mukofot serverda hisoblanadi.':'Topilgan tangalar: +'+(run.correct/2).toLocaleString('uz-UZ')+' 🪙')+'</p><p class="m">'+esc(asakaHalfText())+'</p></div>'+
       '<button class="btn" id="asakaRetry">Qayta test ishlash</button>';
     asakaBack(asakaTopic);$('#asakaRetry').onclick=asakaQuizIntro;return;
   }
   var q=run.bank[run.index],wrong=Array.from(new Set(asakaTestBank().filter(function(x){return x.de!==q.de}).map(function(x){return x.uz}).filter(function(x){return x!==q.uz})));
   if(wrong.length<3){var extra=Array.from(asakaAllWords().values()).filter(function(w){return w[0]!==q.de&&w[1]!==q.uz}).map(function(w){return w[1]});wrong=Array.from(new Set(wrong.concat(asakaShuffle(extra))));}
   var options=asakaShuffle([q.uz].concat(asakaShuffle(wrong).slice(0,3))), answered=false;
-  $('#view').innerHTML='<button class="back" id="asakaBack">‹ Mashq</button><p class="m">Savol '+(run.index+1)+' / '+run.bank.length+' · '+(run.correct/2).toLocaleString('uz-UZ')+' 🪙</p>'+
+  $('#view').innerHTML='<button class="back" id="asakaBack">‹ Mashq</button><p class="m">Savol '+(run.index+1)+' / '+run.bank.length+' · '+(isCloud()?run.correct+' to‘g‘ri':(run.correct/2).toLocaleString('uz-UZ')+' 🪙')+'</p>'+
     '<h2 lang="de">'+esc(q.de)+'</h2><button type="button" class="btn alt" id="asakaQuizSpeak">🔊 Eshitish</button><p>O‘zbekcha tarjimasini toping.</p>'+
     options.map(function(x,i){return '<button type="button" class="btn alt op asaka-answer" data-answer="'+i+'">'+esc(x)+'</button>'}).join('')+'<div id="asakaFeedback" aria-live="polite"></div>';
   asakaBack(asakaTopic);$('#asakaQuizSpeak').onclick=function(){asakaSpeak(q.de)};
   document.querySelectorAll('.asaka-answer').forEach(function(b){b.onclick=function(){
     if(answered)return;answered=true;var good=options[+b.dataset.answer]===q.uz;
-    if(good){run.correct++;asakaAward();}
+    if(good){run.correct++;if(isCloud())studyReward308('asaka',q.de,q.uz,options[+b.dataset.answer],0);else asakaAward();}
     document.querySelectorAll('.asaka-answer').forEach(function(x){x.disabled=true;if(options[+x.dataset.answer]===q.uz)x.classList.add('ok')});
     if(!good)b.classList.add('no');
-    $('#asakaFeedback').innerHTML='<p class="msg"><b>'+(good?'✓ To‘g‘ri! +0,5 tanga':'✗ Noto‘g‘ri. To‘g‘ri javob: '+esc(q.uz))+'</b></p><button type="button" class="btn" id="asakaQuizNext">Keyingi</button>';
+    $('#asakaFeedback').innerHTML='<p class="msg"><b>'+(good?(isCloud()?'✓ To‘g‘ri! Mukofot serverda tekshiriladi.':'✓ To‘g‘ri! +0,5 tanga'):'✗ Noto‘g‘ri. To‘g‘ri javob: '+esc(q.uz))+'</b></p><button type="button" class="btn" id="asakaQuizNext">Keyingi</button>';
     $('#asakaQuizNext').onclick=function(){run.index++;asakaQuiz(run)};sfx(good);
   }});
   window.scrollTo(0,0);
@@ -13145,7 +13147,7 @@ function quiz(id,i,t,run){
     if(best==null||s>best) store.set(kk,s);
     sync();
     var message=s===N?"Zo‘r! Hammasi to‘g‘ri.":s>=N-2?"Yaxshi natija.":staged?"Har bosqichdagi natijangizni tekshiring.":"So‘zlarni yana bir bor ko‘rib chiqing.";
-    $("#view").innerHTML='<h2>Natija: '+s+' / '+N+'</h2><p class="m">'+message+'</p>'+(t.final?'<p class="m">Shu urinishda: <b>'+((run.earned>0?'+':'')+run.earned)+' token</b></p>':'')+'<button class="btn" id="r1">Qayta urinish</button><button class="btn alt" id="r2">'+(t.onBack?'Darsga qaytish':t.parent?'Dars menyusi':'Mavzular ro‘yxati')+'</button>';
+    $("#view").innerHTML='<h2>Natija: '+s+' / '+N+'</h2><p class="m">'+message+'</p>'+(t.final?(isCloud()?'<p class="m">Mukofot va jarimalar serverda hisoblanadi.</p>':'<p class="m">Shu urinishda: <b>'+((run.earned>0?'+':'')+run.earned)+' token</b></p>'):'')+'<button class="btn" id="r1">Qayta urinish</button><button class="btn alt" id="r2">'+(t.onBack?'Darsga qaytish':t.parent?'Dars menyusi':'Mavzular ro‘yxati')+'</button>';
     if(staged){
       var stageScores=new Map();
       run.questions.forEach(function(question,index){
@@ -13192,10 +13194,10 @@ function quiz(id,i,t,run){
     delete run.inMemory;
     store.set(draftKey,run);
     if(!store.get(draftKey))run.inMemory=true;
-    actAdd(0,0,earned);
+    studyReward308(t.final?'final':'quiz',q.q,right,opts[+b.dataset.j],earned);
     document.querySelectorAll(".op").forEach(function(x){x.disabled=true; if(opts[+x.dataset.j]===right) x.classList.add("ok");});
     if(!good) b.classList.add("no");
-    $("#nx").innerHTML='<p class="msg"><b>'+(good?'✓ To‘g‘ri! +'+earned+' token':'✗ Noto‘g‘ri. −1 token')+'</b>'+(q.e?'<br><span style="color:var(--mute)">'+esc(q.e)+'</span>':'')+'</p><button class="btn" style="margin-top:14px" id="nb">'+(k+1<N?'Keyingi savol':'Natijani ko‘rish')+'</button>';
+    $("#nx").innerHTML='<p class="msg"><b>'+(good?(isCloud()?'✓ To‘g‘ri. Mukofotni server tekshiradi.':'✓ To‘g‘ri! +'+earned+' token'):'✗ Noto‘g‘ri. −1 token')+'</b>'+(q.e?'<br><span style="color:var(--mute)">'+esc(q.e)+'</span>':'')+'</p><button class="btn" style="margin-top:14px" id="nb">'+(k+1<N?'Keyingi savol':'Natijani ko‘rish')+'</button>';
     if(good&&q.example)$("#nb").insertAdjacentHTML("beforebegin",'<div class="card"><small class="m">Matndagi misol</small><p lang="de">'+esc(q.example)+'</p></div>');
     sfx(good); if(q.sa)setTimeout(function(){speak(q.sa)},good?550:450); $("#nb").onclick=function(){quiz(id,i,t,run)};
   }});
@@ -13240,7 +13242,7 @@ function cards(id,i,t,k,flip){
   $("#pv").onclick=function(){cards(id,i,t,(k+n-1)%n,false)};
   $("#nx2").onclick=function(){cards(id,i,t,(k+1)%n,false)};
   $("#still").onclick=function(){cards(id,i,t,(k+1)%n,false)};
-  $("#know").onclick=function(){actAdd(0,0,1);cards(id,i,t,(k+1)%n,false)};
+  $("#know").onclick=function(){studyReward308('card',w[0],w[1],w[1],1);cards(id,i,t,(k+1)%n,false)};
   DBCards.attach({host:'dbCardFace',wordButton:'spw',sentenceButton:'spSentence',level:id,row:w,flipped:flip,play:speak});
   if(!flip)speak(w[0]);
 }
@@ -13255,9 +13257,9 @@ function matchGame(id,i,t,mode){
 
   function renderRound(){
     if(remaining.length === 0){
-      actAdd(1,0,Math.min(5, total));
+      actAdd(1,0,0);studyReward308('match',DBReward308.deck(words),'','',Math.min(5,total));
       store.set(lessonProgressKey('done',id,i,(t.key||'')+'m'), matched);
-      $("#view").innerHTML = '<button class="back" id="bk">‹ Menyu</button><h2>Moslashtirish tugadi!</h2><p class="m">'+matched+' / '+total+' juft to‘g‘ri. +tokenlar qo‘shildi.</p><button class="btn" id="again">Qayta o‘ynash</button><button class="btn alt" id="backm">Menyu</button>';
+      $("#view").innerHTML = '<button class="back" id="bk">‹ Menyu</button><h2>Moslashtirish tugadi!</h2><p class="m">'+matched+' / '+total+' juft to‘g‘ri. '+(isCloud()?'Mukofot serverda tekshiriladi.':'Tokenlar hisoblandi.')+'</p><button class="btn" id="again">Qayta o‘ynash</button><button class="btn alt" id="backm">Menyu</button>';
       $("#bk").onclick = $("#backm").onclick = function(){ t.parent ? back2(id,i,t.parent) : menu(id,i,t); };
       $("#again").onclick = function(){ matchGame(id,i,t,mode); };
       return;
@@ -13349,7 +13351,28 @@ function sharedActivity(){
   (state.frozen||[]).forEach(function(day){(a.d[day]||(a.d[day]={q:0,c:0,t:0})).fz=1});
   return a;
 }
-function actAdd(q,c,x){var a=actLoad(),t=dstr(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0}); r.q+=q; r.c+=c; var before=a.xp; a.xp=Math.max(isCloud()?-100:0,a.xp+x); store.set('act',a); tokUpd(); var change=a.xp-before; if(change>0)pendAdd('p',change); else if(change<0)pendAdd('m',-change)}
+function actAdd(q,c,x){var a=actLoad(),t=dstr(),r=a.d[t]||(a.d[t]={q:0,c:0,t:0});r.q+=q;r.c+=c;if(!isCloud())a.xp=Math.max(0,a.xp+x);store.set('act',a);tokUpd()}
+var REWARD308_TIMER=null;
+function studyReward308(kind,q,correct,answer,guestDelta){
+  if(!isCloud()){
+    if(kind==='card'){var key='reward308:guest:'+encodeURIComponent(user&&user.name||'guest'),seen=store.get(key)||[];var word=DBReward308.word(q);if(seen.includes(word))return;seen.push(word);store.set(key,seen);}
+    actAdd(0,0,guestDelta);return;
+  }
+  var account=user.uid,event=DBReward308.event(kind,q,correct,answer,crypto.randomUUID(),Date.now());
+  return pendingFor(account,function(p){return DBReward308.queue(p,event)}).then(function(queued){
+    if(queued&&sameCloudAccount(account)&&navigator.onLine){clearTimeout(REWARD308_TIMER);REWARD308_TIMER=setTimeout(sync,650);}
+  });
+}
+function reward308Flush(account,result,connected){
+  if(!connected())return Promise.resolve(result);
+  return pendingFor(account,function(p){return DBReward308.take(p)}).then(function(events){
+    if(!events.length||!connected())return result;
+    return api('/rest/v1/rpc/claim_study_rewards_308','POST',{p_events:events}).then(function(r){
+      if(!r||typeof r.tokens!=='number')throw Error('Token server javobi noto‘g‘ri.');
+      return pendingFor(account,function(p){DBReward308.acknowledge(p,events);}).then(function(){return Object.assign({},result,{tokens:r.tokens,reward308_half:r.half});});
+    }).catch(function(){return result;}); // Retry identical event IDs on the next sync.
+  });
+}
 function tokUpd(){
   var tokens=actLoad().xp, header=$("#tk"), marketBalance=$("#marketTokens"), iceBalance=$("#marketIceTokens");
   if(header)header.textContent='🪙 '+tokens;
@@ -13479,22 +13502,14 @@ function doSync(account){
     return pending.batch;
   }).then(function(batch){
     if(!connected())return;
-    return api('/rest/v1/rpc/sync_account_progress','POST',accountSnapshot(batch)).catch(function(error){
-      if(error.code!=='PGRST202'||!connected())throw error;
-      if(!batch)return api('/rest/v1/rpc/sync_state','POST',{p_secs:0,p_plus:0,p_minus:0});
-      return api('/rest/v1/rpc/sync_marra_batch','POST',{
-        p_batch_id:batch.id,p_days:batch.days,p_legacy_secs:batch.s,p_plus:batch.p,p_minus:batch.m
-      }).catch(function(error){
-        if(error.code!=='PGRST202'||!connected())throw error;
-        var seconds=Object.values(batch.days).reduce(function(total,n){return total+n},batch.s);
-        return api('/rest/v1/rpc/sync_state','POST',{p_secs:seconds,p_plus:batch.p,p_minus:batch.m});
-      });
+    return api('/rest/v1/rpc/sync_account_progress','POST',accountSnapshot(batch)).then(function(result){
+      return reward308Flush(account,result,connected);
     }).then(function(result){
       return pendingFor(account,function(pending){
         if(batch&&pending.batch&&pending.batch.id===batch.id)delete pending.batch;
         // Do not replay old offline tokens after the server reset.
         if(result&&result.wealth_stale_batch){pending.p=0;pending.m=0;}
-        if(connected())return applySrv(result,(pending.p||0)-(pending.m||0));
+        pending.p=0;pending.m=0;if(connected())return applySrv(result);
       });
     });
   }).catch(function(){ /* Tasdiqlanmagan vaqt keyingi ulanishda qayta yuboriladi. */ });
@@ -15176,7 +15191,7 @@ function wtest(id,i,t,f,key){
   if(w.length<2){ toast('Test uchun kamida 2 ta so‘z kerak.'); return; }
   quiz(id,i,{quiz:VQ(w),parent:t,key:key,title:t.title,again:function(){wtest(id,i,t,f,key)}});
 }
-// Umumiy test: barcha urinishlarda +3/−1
+// Umumiy test: first verified correct answer +3; wrong attempt −1.
 function finalIntro(id,i,t){
   var draft=store.get(quizDraftKey(id,i,"f"));
   var qs=draft?draft.questions:finalPool(t,id);
@@ -15184,8 +15199,8 @@ function finalIntro(id,i,t){
   var attemptKey=lessonProgressKey('att',id,i);
   var att=(store.get(attemptKey)||0)+(draft?0:1);
   var h='<button class="back" id="bk">‹ '+(i+1)+'-mavzu</button><h2>🏆 Umumiy test</h2>'+
-    '<p class="m">'+qs.length+' ta savol. Bu sizning <b>'+att+'-urinishingiz</b>: to‘g‘ri javob <b>+'+quizReward({final:true})+'</b> token, xato javob <b>−1</b> token.</p>'+
-    '<div class="card"><dl><dt>Barcha urinishlar</dt><dd>+'+quizReward({final:true})+' / −1</dd></dl></div>'+
+    '<p class="m">'+qs.length+' ta savol. Bu sizning <b>'+att+'-urinishingiz</b>: yangi to‘g‘ri javob <b>+'+quizReward({final:true})+'</b> token, xato javob <b>−1</b> token.</p>'+
+    '<div class="card"><dl><dt>Birinchi to‘g‘ri javob</dt><dd>+'+quizReward({final:true})+' / xato −1</dd></dl></div>'+
     (draft?'<p class="m">'+draft.answers.length+' / '+qs.length+' savolga javob saqlandi.</p>':'')+
     '<button class="btn" id="go">'+(draft?(draft.answers.length===qs.length?'Natijani ko‘rish':'Davom ettirish'):'Boshlash')+'</button>';
   $("#view").innerHTML=h;
@@ -15772,15 +15787,15 @@ if(window.DeutschbekAutoUpdate){
   window.dbAutoUpdate.start();
 }else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
-<link rel="stylesheet" href="./course/tasks.css?v=307">
-<script src="./course/task-core.js?v=307"></script>
-<script src="./course/task-import.js?v=307"></script>
-<script src="./course/task-notifications.js?v=307"></script>
-<script src="./course/tasks.js?v=307"></script>
-<script src="./course/ustoz305-core.js?v=307"></script>
-<script src="./course/ustoz305-content.js?v=307"></script>
-<script src="./course/ustoz305.js?v=307"></script>
-<script src="./course/ustoz.js?v=307"></script>
+<link rel="stylesheet" href="./course/tasks.css?v=309">
+<script src="./course/task-core.js?v=309"></script>
+<script src="./course/task-import.js?v=309"></script>
+<script src="./course/task-notifications.js?v=309"></script>
+<script src="./course/tasks.js?v=309"></script>
+<script src="./course/ustoz305-core.js?v=309"></script>
+<script src="./course/ustoz305-content.js?v=309"></script>
+<script src="./course/ustoz305.js?v=309"></script>
+<script src="./course/ustoz.js?v=309"></script>
 <script>document.getElementById("t6").onclick=function(){window.DBTasks.student();};</script>
 </body>
 </html>
