@@ -35,3 +35,7 @@
 nav.tabs #t6{min-width:0}
 nav.tabs #t6 span:last-child{font-size:10px}
 @media(max-width:340px){nav.tabs button span:last-child{font-size:9px!important}.db-task-page .db-task-nav{grid-template-columns:1fr}}
+.db-task-match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.db-task-match .db-task-choice:disabled{opacity:.65;border-color:#299563}
+.db-task-match .db-task-choice[aria-pressed=true]{background:var(--glass-soft)}
+.db-task-page a.btn{text-decoration:none;text-align:center}

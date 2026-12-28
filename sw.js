@@ -1,9 +1,9 @@
 // Deutschbek service worker.
 // Har yangi versiyada VERSION raqamini o'zgartiring (masalan "214").
-const VERSION = "298";
+const VERSION = "299";
 const CACHE = "deutschbek-" + VERSION;
 const OFFLINE_AUDIO = "deutschbek-offline-audio";
-const SHELL = ["./course/task-core.js?v=298", "./course/task-import.js?v=298", "./course/tasks.js?v=298", "./course/tasks.css?v=298", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
+const SHELL = ["./course/Akkusativ-v299.docx", "./course/task-notifications.js?v=299", "./course/task-core.js?v=299", "./course/task-import.js?v=299", "./course/tasks.js?v=299", "./course/tasks.css?v=299", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./course/b2.js", "./course/pronunciation-data.js?v=1", "./course/asaka-kapitel1.js?v=264", "./course/asaka-kapitel2.js?v=265", "./course/asaka-kapitel3.js?v=266", "./course/asaka-kapitel4-8.js?v=267", "./course/pronunciation-offline.js?v=257", "./course/c1-kapitel2.js?v=285", "./course/c1-kapitel3.js?v=287", "./course/c1-kapitel4.js?v=287", "./course/c1-kapitel5.js?v=287", "./course/c1-kapitel6.js?v=287", "./course/c1-kapitel7.js?v=287", "./course/c1-kapitel8.js?v=287", "./course/c1-kapitel9.js?v=287", "./course/c1-kapitel10.js?v=287", "./course/c1-kapitel1.js?v=292", "./course/c1-run.js?v=292", "./course/c1-history.css?v=1", "./course/c1-history.js?v=296", "./course/c1-history/index.json?v=1", ...Array.from({length:7},(_,i)=>"./course/c1-history/group-"+(i+1)+".json?v=1"), "./course/c1-lesen.json?v=253", "./course/c1-hoeren.css", "./course/c1-hoeren-data.js",
   "./course/c1-hoeren.js", "./course/audio/c1-hoeren-01.mp3", "./exam/goethe-b1-1.js", "./exam/goethe-a2-1.js", "./exam/goethe-run.js", "./course/dictionary-pictures.js?v=270", "./course/dictionary-lexical.js?v=272", "./course/card-metadata.js?v=292",
   ...["A1","A2","B1","B2","C1","Asaka"].map(l => "./course/cards-v292/" + l + ".json?v=292"), "./course/password-recovery.js?v=286", "./course/auto-update.js?v=288", "./course/a1-v297-data.js?v=297", "./course/a1-v297.js?v=297", "./course/arena.js?v=276",
@@ -139,3 +139,24 @@ self.addEventListener("fetch", e => {
   }).catch(() => r)));
 });
 
+
+// v299 permission-based Web Push; notification payload contains no student data.
+self.addEventListener("push", event => {
+  let data={};try{data=event.data?event.data.json():{};}catch{}
+  if(typeof data.tag!=="string"||!data.tag.startsWith("deutschbek-task-"))return;
+  event.waitUntil(self.registration.showNotification(String(data.title||"Deutschbek").slice(0,100),{
+    body:"Vazifalar bo‘limini oching.",icon:"./icon-192.png",badge:"./icon-192.png",
+    tag:data.tag.slice(0,100),data:{taskNotice:true}
+  }));
+});
+self.addEventListener("notificationclick",event=>{
+  if(!event.notification.data?.taskNotice)return;
+  event.notification.close();
+  event.waitUntil((async()=>{
+    const root=new URL("./",self.location).href;
+    const clients=await self.clients.matchAll({type:"window",includeUncontrolled:true});
+    const client=clients.find(c=>c.url.startsWith(root));
+    if(client){await client.focus();client.postMessage({type:"DEUTSCHBEK_TASK_OPEN"});return;}
+    await self.clients.openWindow(new URL("./?tasks=1",self.location).href);
+  })());
+});
