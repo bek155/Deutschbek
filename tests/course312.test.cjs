@@ -22,5 +22,5 @@ test('dashboard exposes real server actions and shared manager routes',()=>{
 });
 test('312 release caches the dashboard and retains student task navigation',()=>{
  const html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
- assert.match(html,/APP_VERSION = 312/);assert.match(sw,/VERSION = "312"/);assert.match(html,/course\/course312\.js\?v=312/);assert.match(sw,/course\/course312\.js\?v=312/);assert.match(html,/id="t6"/);assert.doesNotMatch(html,/<button[^>]+id="t2"/);
+ const v=Number(/APP_VERSION = (\d+)/.exec(html)[1]);assert.ok(v>=312);assert.ok(sw.includes('VERSION = "'+v+'"'));assert.ok(html.includes("course/course312.js?v="+v));assert.ok(sw.includes("course/course312.js?v="+v));assert.match(html,/id="t6"/);assert.doesNotMatch(html,/<button[^>]+id="t2"/);
 });

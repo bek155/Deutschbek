@@ -35,7 +35,7 @@
        '<p class="m">'+(data.entitled?'Amal qilish muddati: '+e(new Date(data.valid_until).toLocaleDateString('uz-UZ')):'Markaz yaratish uchun bosh admin tarifni faollashtiradi. Biriktirilgan ustozlar markaz egasining tarifidan foydalanadi.')+'</p>'+
        (data.entitled?btn('ustozCenter',own?'Markazni tahrirlash':'+ Markaz yaratish','btn'):'')+'</div>'+
        (invitations.length?'<div class="mc"><h3>Takliflar</h3>'+invitations.map((v,k)=>'<div class="ad-row"><b>'+e(v.center_name)+'</b><p class="m">'+(v.kind==='staff'?'Ustoz sifatida biriktirish':e(v.group_name)+' guruhiga taklif')+'</p><div class="db-task-actions"><button type="button" class="mini g" data-accept="'+k+'">Qabul qilish</button><button type="button" class="mini r" data-decline="'+k+'">Rad etish</button></div></div>').join('')+'</div>':'')+
-       (memberships.length?'<div class="mc"><div class="mh"><b>O‘quvchi sifatida guruhlarim</b></div>'+memberships.map((v,k)=>'<div class="ad-row"><b>'+e(v.name)+'</b><p class="m">'+e(v.center_name)+'</p><button type="button" class="mini r" data-leave="'+k+'">Guruhdan chiqish</button></div>').join('')+btn('ustozStudentTasks','Mening vazifalarim')+'</div>':'')+
+       (memberships.length?'<div class="mc"><div class="mh"><b>O‘quvchi sifatida guruhlarim</b></div><p class="m">Ustoz sizni guruhga bevosita qo‘shishi mumkin. Xohlagan vaqtda guruhdan chiqishingiz mumkin.</p>'+memberships.map((v,k)=>'<div class="ad-row"><b>'+e(v.name)+'</b><p class="m">'+e(v.center_name)+'</p><button type="button" class="mini r" data-leave="'+k+'">Guruhdan chiqish</button></div>').join('')+btn('ustozStudentTasks','Mening vazifalarim')+'</div>':'')+
        centers.map((c,k)=>'<div class="mc"><div class="mh">'+image(c.logo)+'<b>'+e(c.name)+'</b><span class="m">'+(c.owner?'Rahbar':'Ustoz')+'</span></div><div class="db-task-actions"><button type="button" class="mini g" data-new-group="'+k+'">+ Guruh</button>'+(c.owner?'<button type="button" class="mini" data-staff="'+k+'">Ustozlar</button>':'')+'</div>'+
        groups.filter(g=>g.center===c.id).map(g=>'<button type="button" class="navbtn" data-group="'+e(g.id)+'"><i>👥</i><span>'+e(g.name)+'<small>'+g.count+' o‘quvchi · '+e(g.teacher||'Ustoz')+'</small></span><b>›</b></button>').join('')+'</div>').join('')+
        (!centers.length&&!memberships.length&&!invitations.length?'<p class="m">Hozircha guruh yoki taklif yo‘q.</p>':'');
@@ -67,13 +67,23 @@
    }catch(err){if(live(root,id))body(root).textContent=msg(err);}
  }
  async function search(c,g,kind,back){
-   const id=uid(),root=page(kind==='staff'?'Ustozni taklif qilish':'O‘quvchini taklif qilish',back);
+   const id=uid(),root=page(kind==='staff'?'Ustozni taklif qilish':'O‘quvchini guruhga qo‘shish',back);
    body(root).innerHTML='<div class="mc"><label>Username<input id="ustozSearch" placeholder="Kamida 2 ta belgi" autocomplete="off" maxlength="80"></label>'+btn('ustozSearchBtn','Qidirish','btn')+'<div id="ustozSearchResults"></div></div>';
    const input=by(root,'ustozSearch'),b=by(root,'ustozSearchBtn');let epoch=0;
    async function run(){const query=input.value.trim(),n=++epoch;if(query.length<2){status(root,'Kamida 2 ta belgi kiriting.');return;}try{
      const list=await rpc('search',{center:c.id,group:g?.id,query});if(!live(root,id)||epoch!==n)return;
-     const el=by(root,'ustozSearchResults');el.innerHTML=list.length?list.map((u,i)=>'<div class="ad-row"><b>'+e(u.username||'Nomsiz')+'</b> <button type="button" class="mini g" data-invite="'+i+'">Taklif yuborish</button></div>').join(''):'<p class="m">Topilmadi.</p>';
-     el.querySelectorAll('[data-invite]').forEach(x=>x.onclick=()=>{const u=list[+x.dataset.invite];if(!confirm(e(u.username||'Foydalanuvchi')+' uchun taklif yuborilsinmi?'))return;act(root,x,()=>rpc('invite',{center:c.id,group:g?.id,user:u.id,kind}),async r=>{x.textContent='Taklif yuborildi';const link=new URL(location.href);link.search='';link.hash='';link.searchParams.set('ustoz',r.id);const copy=document.createElement('button');copy.type='button';copy.className='mini';copy.textContent='Taklif havolasini nusxalash';copy.onclick=async()=>{try{await navigator.clipboard.writeText(link.href);toast('Havola nusxalandi.');}catch{prompt('Taklif havolasi',link.href);}};x.parentElement.append(copy);});});
+     const el=by(root,'ustozSearchResults');el.innerHTML=list.length?list.map((u,i)=>'<div class="ad-row"><b>'+e(u.username||'Nomsiz')+'</b> <button type="button" class="mini g" data-invite="'+i+'">'+(kind==='student'?'Guruhga qo‘shish':'Taklif yuborish')+'</button></div>').join(''):'<p class="m">Topilmadi.</p>';
+     el.querySelectorAll('[data-invite]').forEach(x=>{
+       const u=list[+x.dataset.invite];
+       const invite=()=>{if(!live(root,id)||!confirm((u.username||'Foydalanuvchi')+' uchun taklif yuborilsinmi?'))return;act(root,x,()=>rpc('invite',{center:c.id,group:g?.id,user:u.id,kind}),async r=>{x.textContent='Taklif yuborildi';const link=new URL(location.href);link.search='';link.hash='';link.searchParams.set('ustoz',r.id);const copy=document.createElement('button');copy.type='button';copy.className='mini';copy.textContent='Taklif havolasini nusxalash';copy.onclick=async()=>{try{await navigator.clipboard.writeText(link.href);toast('Havola nusxalandi.');}catch{prompt('Taklif havolasi',link.href);}};x.parentElement.append(copy);});};
+       x.onclick=kind==='staff'?invite:()=>{if(!live(root,id)||!confirm((u.username||'O‘quvchi')+' '+g.name+' guruhiga qo‘shilsinmi?'))return;
+         act(root,x,()=>api('/rest/v1/rpc/ustoz_member_add313','POST',{p_group:g.id,p_user:u.id}),r=>{
+           if(!live(root,id))return;
+           if(r.requires_invitation){status(root,'O‘quvchi oldin guruhdan chiqqan yoki taklifni rad etgan. Qayta qo‘shish uchun taklif yuboring.');x.textContent='Taklif yuborish';x.onclick=invite;return;}
+           toast(r.already_member?'O‘quvchi allaqachon guruhda.':'O‘quvchi guruhga qo‘shildi.');back();
+         });
+       };
+     });
    }catch(err){status(root,msg(err));}}
    b.onclick=run;input.onkeydown=ev=>{if(ev.key==='Enter')run();};
  }
@@ -83,7 +93,7 @@
      const [data,staffList]=await Promise.all([rpc('group_detail',{group:g.id,day}),c.owner?rpc('staff_list',{center:c.id}):Promise.resolve([])]);
      if(!live(root,id))return;const members=data.members||[];
      body(root).innerHTML='<div class="mc"><div class="mh"><b>'+e(c.name)+'</b><span class="m">'+e(g.teacher||'Ustoz')+'</span></div><div class="sg"><div class="sc"><b>'+members.length+'</b><small>O‘quvchilar</small></div><div class="sc"><b>'+members.reduce((n,x)=>n+Number(x.completed||0),0)+'</b><small>Bajarilgan vazifalar</small></div></div>'+
-       btn('ustozCourse305','🎓 8 bo‘limli kurs vazifalari','btn')+btn('ustozAssign','📋 Avvalgi vazifalar va Schreiben')+btn('ustozInvite','+ O‘quvchi taklif qilish')+btn('ustozRename','Guruh nomini tahrirlash')+
+       btn('ustozCourse305','🎓 8 bo‘limli kurs vazifalari','btn')+btn('ustozAssign','📋 Avvalgi vazifalar va Schreiben')+btn('ustozInvite','+ O‘quvchi qo‘shish')+btn('ustozRename','Guruh nomini tahrirlash')+
        (c.owner?'<label>Guruh ustozi<select id="ustozTeacher">'+staffList.map(u=>'<option value="'+e(u.id)+'" '+(u.id===g.teacher_id?'selected':'')+'>'+e(u.username||'Ustoz')+'</option>').join('')+'</select></label>'+btn('ustozTeacherSave','Ustozni biriktirish'):'')+'</div>'+
        '<div class="mc"><h3>Davomat va guruh reytingi</h3><label>Sana<input id="ustozDay" type="date" value="'+e(data.day)+'" max="'+today()+'"></label>'+
        (members.length?members.map((u,i)=>'<div class="ad-row"><div class="t"><b>'+ (i+1)+'. '+e(u.username||'O‘quvchi')+'</b><span>'+Number(u.completed)+' / '+Number(u.total)+' ✓</span></div><p class="m">Davomat: '+u.present+' / '+u.attendance_total+'</p><select data-attendance="'+i+'"><option value="">Belgilanmagan</option>'+[['present','Keldi'],['late','Kechikdi'],['absent','Kelmadi']].map(([k,v])=>'<option value="'+k+'" '+(u.attendance===k?'selected':'')+'>'+v+'</option>').join('')+'</select><button type="button" class="mini r" data-remove="'+i+'">Guruhdan chiqarish</button></div>').join(''):'<p class="m">O‘quvchilar hali qo‘shilmagan.</p>')+'</div>';

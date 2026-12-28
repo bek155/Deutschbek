@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 312;
+var APP_VERSION = 313;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -28,6 +28,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":313,"notes":["USTOZ: profil rasmi atrofida zangori naqshli aylanadigan halqa va USTOZ nishoni; server tasdiqlagan faol tarif uchun. Boshqa tariflar va bo‘limlar saqlandi.","USTOZ: o‘quvchini username orqali o‘z guruhiga bevosita qo‘shish; chiqish huquqi va ustoz takliflari saqlandi."]},
   {"version":312,"notes":["Admin va USTOZ: vazifalar boshqaruvi, yagona tekshiruv navbati, o‘quvchilar tahlili, kalendar, qoralamalar, rejali yuborish, eslatmalar, kutubxona, xatolar daftari va haftalik hisobot."]},
   {"version":311,"notes":["Pastki menyu: Darajalar, Arena, Marra, Vazifalar, Profil. Lug‘at tugmasi olib tashlangan; o‘quvchi vazifalari hamda admin va USTOZ boshqaruvi saqlandi."]},
   {"version":310,"notes":["Pastki Vazifalar bo‘limida admin va ustoz uchun vazifa berish, guruh tanlash va natijalarni tekshirish. O‘quvchilarda faqat o‘z vazifalari ko‘rinadi."]},
@@ -14130,6 +14131,7 @@ function profil(){
         '<button type="button" class="pen" id="ph" aria-label="Rasmni o‘zgartirish">✏️</button></div>'+
       '<h2 style="margin:0 0 4px;font-size:22px" translate="no">'+esc(user.name)+'</h2>'+
       (bd?'<span class="pb'+planClass(plan)+'" style="margin-bottom:6px">'+bd+'</span>':'')+
+      '<span class="pb" id="ustozProfileBadge" hidden>USTOZ</span>'+
       '<div><button type="button" class="btn alt phb" id="phb2">'+(photo?'📷 Rasmni almashtirish':'📷 Galereyadan rasm tanlash')+'</button>'+(photo?'<button type="button" class="btn alt phb" id="phx">Rasmni olib tashlash</button>':'')+'</div>'+
       (!isCloud()?'<p class="m" style="font-size:12px;margin:6px 0 0">Mehmon rejimida rasm faqat shu qurilmada saqlanadi. Marra bo‘limida hammaga ko‘rinishi uchun email bilan kiring.</p>':'')+
       '<input type="file" id="pf" accept="image/*" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0">'+
@@ -14152,6 +14154,7 @@ function profil(){
     '<button type="button" class="navbtn" id="mkt"><i>🛒</i><span>Bozor<small>Tariflar, olmos va tokenlar</small></span><b>›</b></button>'+
     '<button type="button" class="navbtn" id="stg"><i>⚙️</i><span>Sozlamalar<small>Til, mavzu, hisob</small></span><b>›</b></button>';
   $("#view").innerHTML = h;
+  if(window.DBUstozRing313)window.DBUstozRing313.mount();
   renderPi();
   $("#mkt").onclick=market;
   $("#ustozOpen").onclick=function(){window.DBUstoz.open();};
@@ -15790,16 +15793,18 @@ if(window.DeutschbekAutoUpdate){
   window.dbAutoUpdate.start();
 }else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
-<link rel="stylesheet" href="./course/tasks.css?v=312">
-<script src="./course/task-core.js?v=312"></script>
-<script src="./course/task-import.js?v=312"></script>
-<script src="./course/task-notifications.js?v=312"></script>
-<script src="./course/tasks.js?v=312"></script>
-<script src="./course/ustoz305-core.js?v=312"></script>
-<script src="./course/ustoz305-content.js?v=312"></script>
-<script src="./course/ustoz305.js?v=312"></script>
-<script src="./course/course312.js?v=312"></script>
-<script src="./course/ustoz.js?v=312"></script>
+<link rel="stylesheet" href="./course/tasks.css?v=313">
+<script src="./course/task-core.js?v=313"></script>
+<script src="./course/task-import.js?v=313"></script>
+<script src="./course/task-notifications.js?v=313"></script>
+<script src="./course/tasks.js?v=313"></script>
+<script src="./course/ustoz305-core.js?v=313"></script>
+<script src="./course/ustoz305-content.js?v=313"></script>
+<script src="./course/ustoz305.js?v=313"></script>
+<script src="./course/course312.js?v=313"></script>
+<script src="./course/ustoz.js?v=313"></script>
+<link rel="stylesheet" href="./course/ustoz-ring313.css?v=313">
+<script src="./course/ustoz-ring313.js?v=313"></script>
 <script>document.getElementById("t6").onclick=function(){window.DBTasks.student();};</script>
 </body>
 </html>
