@@ -17,7 +17,7 @@ function c1Home(){
     ['Die schöne Welt der Künste','San’at olami'],
     ['Erinnerungen','Xotiralar']
   ];
-  $("#view").innerHTML='<button class="back" id="bk">‹ Darajalar</button><h2>C1 darajasi</h2><p class="m">Aspekte neu C1 mavzulari asosidagi kurs</p>'+
+  $("#view").innerHTML='<button class="back" id="bk">‹ Darslar</button><h2>C1 darajasi</h2><p class="m">Aspekte neu C1 mavzulari asosidagi kurs</p>'+
     '<section class="asaka-group"><h3>Kapitel 1–10</h3>'+chapters.map(function(ch,k){
       const content=window['C1Kapitel'+(k+1)+'Content'];const available=typeof window['c1Kapitel'+(k+1)+'Home']==='function'&&!!content, info=available?content.lessons.length+' dars · '+content.lessons.reduce((n,l)=>n+l.words.length,0)+' so‘z':'Tayyorlanmoqda';
       return '<button type="button" class="lv" data-c1-chapter="'+(k+1)+'"'+(available?'':' aria-disabled="true"')+'><i>'+(k+1)+'</i><div><span lang="de" translate="no">Kapitel '+(k+1)+' · '+esc(ch[0])+'</span><small>'+esc(ch[1])+' · '+info+'</small></div></button>';
@@ -26,7 +26,7 @@ function c1Home(){
     '<h3 class="db-home-section">Avvalgi C1 materiallari</h3>'+
     '<button class="lv" id="c1-artikel"><i>📖</i><div><span lang="de" translate="no">Artikel lesen</span><small>70 ta mavzu</small></div></button>'+
     '<button class="lv" id="c1-hoeren"><i>🎧</i><div><span lang="de" translate="no">Hören</span><small>1 / 70 ta mavzu tayyor</small></div></button>';
-  $("#bk").onclick=home;
+  $("#bk").onclick=lessonsHome;
   document.querySelectorAll('[data-c1-chapter]').forEach(function(b){
     b.onclick=function(){const n=Number(b.dataset.c1Chapter);const open=window['c1Kapitel'+n+'Home'];if(typeof open==='function')open();else toast('Kurs yuklanmadi. Ilovani yangilang.');};
   });
