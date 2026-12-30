@@ -19,5 +19,5 @@ test('correct matching survives reload, changed word ordering invalidates cached
 });
 test('completed old attempts display only dictionary pairs, never incorrect old answers',()=>{
  const s=C.matchDraft(qs,null,true);assert.equal(s.matched.every(Boolean),true);assert.deepEqual(s.first,qs.map(q=>q.translation));
- const ui=fs.readFileSync('course/ustoz305.js','utf8');assert.ok(ui.includes('v1:pair324'));assert.match(ui,/e\(qs\[j\]\.translation\)/);assert.match(ui,/if\(!correct\)/);assert.match(ui,/match\.matched\.every\(Boolean\)/);
+ const ui=fs.readFileSync('course/ustoz305.js','utf8');assert.ok(ui.includes(':attempt326:'));assert.match(ui,/e\(qs\[j\]\.translation\)/);assert.match(ui,/if\(!correct\)/);assert.match(ui,/match\.matched\.every\(Boolean\)/);
 });

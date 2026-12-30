@@ -212,91 +212,91 @@ function vocab(d,stage,back){
 }
 function quiz(d,k,back){const qs=d.pack[k];if(!qs){const r=page(C.names[k],back);note(r,'Yakuniy testni yuklash uchun internetga ulaning.');content(r).textContent='';return;}renderQuestions(d,k,qs,C.names[k],back,!!d.state.passes?.[k]);}
 function renderQuestions(d,k,qs,title,back,readonly){
- const cards=k==='v0',id=d.task.id,account=uid(),goBack=()=>k.startsWith('v')?wordMenu(d,back):back();
- const r=page(title,goBack),opts=qs.map(q=>shuffle(q.options||[]));let result=cards?null:d.state.results?.[k],a=readonly?Array.from({length:qs.length},(_,i)=>String(d.state.responses?.[k]?.[i]??'')):draft(id,k,qs.length,d.state.responses?.[k]),i=0,flip=false,busy=false;
- const matching=k==='v1',matchKey=key(id,'v1:pair324'),pendingKey=key(id,k+(matching?':pair324':'')+':pending'),resultKey=key(id,k+':result');
- const size=5,pools=matching?Array.from({length:Math.ceil(qs.length/size)},(_,g)=>shuffle(qs.slice(g*size,(g+1)*size).map(q=>q.translation))):[];let selected=-1;
- const same=()=>uid()===account;let soundSeq=0;
- function answerSound(index,value){
-  if(typeof VOICE!=='undefined'&&!VOICE)return;prepareSound();const seq=++soundSeq,q=qs[index];
-  const heard=ok=>{if(ok===true&&seq===soundSeq&&live(r)&&a[index]===value)correctSound();};
-  if(q.localAnswer!==undefined){if(C.norm(q.localAnswer)===C.norm(value))correctSound();return;}
+ const cards=k==='v0',matching=k==='v1',id=d.task.id,account=uid(),goBack=()=>k.startsWith('v')?wordMenu(d,back):back();
+ const r=page(title,goBack),opts=qs.map(q=>shuffle(q.options||[])),size=5,pools=matching?Array.from({length:Math.ceil(qs.length/size)},(_,g)=>shuffle(qs.slice(g*size,(g+1)*size).map(q=>q.translation))):[];
+ let result=cards?null:d.state.results?.[k],attempt=(result?.attempt326||0)+1,i=0,flip=false,busy=false,selected=-1,finished=false,seq=0;
+ const same=()=>uid()===account, name=()=>key(id,k+':attempt326:'+attempt),pending=()=>name()+':pending';
+ function put(n,v){try{localStorage.setItem(n,JSON.stringify(v));return true;}catch{return false;}}
+ function get(n){try{return JSON.parse(localStorage.getItem(n)||'null');}catch{return null;}}
+ function remove(n){try{localStorage.removeItem(n);}catch{}}
+ let saved=get(name()),a=Array(qs.length).fill(''),locked=Array(qs.length).fill(false),marks=Array(qs.length).fill(null),match=null;
+ function resetLocal(v){
+  a=Array(qs.length).fill('');locked=Array(qs.length).fill(false);marks=Array(qs.length).fill(null);
+  if(v&&Array.isArray(v.answers)&&v.answers.length===qs.length){a=v.answers.map(String);if(Array.isArray(v.locked)&&v.locked.length===qs.length)locked=v.locked.map(Boolean);if(Array.isArray(v.marks)&&v.marks.length===qs.length)marks=v.marks.map(x=>typeof x==='boolean'?x:null);}
+  match=matching?C.matchDraft(qs,v?.match,false,size):null;if(match)a=match.first;
+ }
+ resetLocal(saved);
+ finished=!cards&&(readonly||attempt>3||((result?.attempt326||0)>0&&!saved));
+ function persist(){if(!put(name(),{answers:a,locked,marks,match}))note(r,'Qurilmada saqlash imkoni bo‘lmadi.');}
+ function allAnswered(){return matching?match.matched.every(Boolean):locked.every(Boolean);}
+ function feedback(index,value){
+  prepareSound();const run=++seq,q=qs[index],attemptAt=attempt;
+  const heard=ok=>{if(typeof ok!=='boolean'||attemptAt!==attempt||!live(r)||a[index]!==value||finished)return;marks[index]=ok;persist();if(ok&&run===seq&&(typeof VOICE==='undefined'||VOICE))correctSound();if(!busy)draw();};
+  if(q.localAnswer!==undefined){heard(C.norm(q.localAnswer)===C.norm(value));return;}
   const remote=()=>{if(navigator.onLine)api('/rest/v1/rpc/course325_check','POST',{p_task:id,p_section:k,p_index:index,p_answer:value}).then(heard).catch(()=>{});};
   if(typeof q.feedbackHash==='string'&&/^[0-9a-f]{64}$/.test(q.feedbackHash)&&w.crypto?.subtle&&typeof w.TextEncoder==='function'){
    w.crypto.subtle.digest('SHA-256',new w.TextEncoder().encode(q.q+'\n'+C.norm(value))).then(buffer=>{
-    const hash=Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
-    if(hash===q.feedbackHash)heard(true);else remote();
+    const hash=Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');if(hash===q.feedbackHash)heard(true);else if(navigator.onLine)remote();else heard(false);
    }).catch(remote);return;
-  }
-  remote();
+  }remote();
  }
- function put(name,value){try{localStorage.setItem(name,JSON.stringify(value));return true;}catch(_){return false;}}
- function get(name){try{return JSON.parse(localStorage.getItem(name)||'null');}catch(_){return null;}}
- function remove(name){try{localStorage.removeItem(name);}catch(_){}}
- const match=matching?C.matchDraft(qs,get(matchKey),readonly,size):null;if(match)a=match.first;
- function persist(){if(!(matching?put(matchKey,match):saveDraft(id,k,a)))note(r,'Qurilmada saqlash imkoni bo‘lmadi.');}
- if(!cards&&result)put(resultKey,result);else if(!cards&&!navigator.onLine){const cached=get(resultKey);if(cached&&typeof cached.score==='number')result=cached;}
- const allAnswered=()=>matching?match.matched.every(Boolean):a.every((x,j)=>!!x.trim()||qs[j].skip);
- function waitOnline(){if(typeof w.addEventListener==='function')w.addEventListener('online',()=>{if(live(r)&&!readonly&&!busy&&get(pendingKey))submitAuto();},{once:true});}
+ function lockAnswer(value){
+  if(cards||matching||busy||finished||locked[i]||!String(value).trim())return;
+  a[i]=value;locked[i]=true;persist();feedback(i,value);draw();
+ }
+ function waitOnline(){w.addEventListener?.('online',()=>{if(live(r)&&!finished&&!busy&&get(pending()))submitAuto();},{once:true});}
  async function submitAuto(){
-  if(cards||readonly||busy||!live(r))return;
-  const missing=matching?match.matched.findIndex(x=>!x):a.findIndex((x,j)=>!x.trim()&&!qs[j].skip);
-  if(missing>=0){i=missing;draw();note(r,'Barcha savollarga javob bering.');return;}
-  persist();const submitted=a.slice(),queued={answers:submitted,attempts:result?.attempts||0};put(pendingKey,queued);
-  if(!navigator.onLine){note(r,'Javoblar telefonda saqlandi. Internetga ulanganda avtomatik hisoblanadi.');waitOnline();return;}
+  if(cards||finished||busy||!live(r))return;
+  if(!allAnswered()){note(r,'Barcha savollarga javob bering.');return;}
+  persist();const submitted=a.slice(),number=attempt;put(pending(),{answers:submitted,attempt326:number});
+  if(!navigator.onLine){note(r,'Javoblar saqlandi. Internetga ulanganda natija hisoblanadi.');waitOnline();return;}
   busy=true;draw();note(r,'Natija va tokenlar hisoblanmoqda…');
   try{
-   const v=await rpc('submit',{task:id,section:k,answers:submitted});
-   const next=v?.state?.results?.[k];if(!next||typeof next.score!=='number')throw Error('Natija serverdan olinmadi.');
-   if(!same())return;
-   d.state=v.state;d.status=v.status||C.status(v.state);result=next;readonly=v.state.passes?.[k]===true;cacheDetail(d);
-   persist();put(resultKey,result);remove(pendingKey);
-   if(typeof sync==='function')Promise.resolve(sync()).catch(()=>{});
-   if(live(r)){busy=false;if(!readonly){const wrong=result.correct?.findIndex((ok,j)=>!ok&&!qs[j].skip);if(wrong>=0)i=wrong;}draw();note(r,readonly?'✓ Natija saqlandi.':'Natija saqlandi. Kamida 70% to‘g‘ri javob kerak.');}
+   const v=await rpc('submit',{task:id,section:k,answers:submitted,attempt326:number}),next=v?.state?.results?.[k];
+   if(!next||typeof next.score!=='number')throw Error('Natija serverdan olinmadi.');if(!same())return;
+   remove(pending());remove(name());d.state=v.state;d.status=v.status||C.status(v.state);result=next;readonly=v.state.passes?.[k]===true;finished=true;cacheDetail(d);
+   if(typeof sync==='function')Promise.resolve(sync()).catch(()=>{});if(live(r)){busy=false;draw();note(r,'✓ Natija saqlandi.');}
   }catch(err){if(live(r)){busy=false;draw();note(r,(err?.message||'Serverga ulanib bo‘lmadi.')+' Javoblar telefonda saqlandi.');if(!navigator.onLine)waitOnline();}}
   finally{busy=false;}
  }
+ function drawResult(){
+  const n=result?.attempt326||0,pass=!!readonly,percent=result?.total?Math.round(100*result.score/result.total):0;
+  content(r).innerHTML='<div class="mc" style="text-align:center"><h3>Natija</h3><h2 class="'+(pass?'db-task-good':'db-task-wrong')+'">'+percent+'%</h2><p>'+Number(result?.score||0)+' / '+Number(result?.total||qs.length)+' to‘g‘ri</p><p>'+ (pass?'✓ Muvaffaqiyatli yakunlandi':n>=3?'Urinishlar tugadi':'Kamida 79% kerak')+'</p><p>Urinish: '+(n||1)+' / 3 · Tanga: '+(Number(result?.tokens||0)>=0?'+':'')+Number(result?.tokens||0)+'</p>'+(!pass&&n<3?btn('c326Retry','Boshidan qayta ishlash',true):'')+btn('c326Back','Orqaga')+'</div>';
+  by(r,'c326Back').onclick=goBack;const retry=by(r,'c326Retry');if(retry)retry.onclick=()=>{attempt=n+1;finished=false;i=0;selected=-1;resetLocal(null);persist();note(r,'Yangi urinish · +1 / −1 tanga');draw();};
+ }
  function drawMatching(){
-  const g=Math.floor(i/size),start=g*size,end=Math.min(qs.length,start+size),pool=pools[g],indices=Array.from({length:end-start},(_,n)=>start+n);
-  const used=new Set();for(const j of indices){if(!match.matched[j])continue;const n=pool.findIndex((v,x)=>!used.has(x)&&C.norm(v)===C.norm(qs[j].translation));if(n>=0)used.add(n);}
+  const g=Math.floor(i/size),start=g*size,end=Math.min(qs.length,start+size),pool=pools[g],indices=Array.from({length:end-start},(_,n)=>start+n),used=new Set();
+  for(const j of indices){if(!match.matched[j])continue;const n=pool.findIndex((v,x)=>!used.has(x)&&C.norm(v)===C.norm(qs[j].translation));if(n>=0)used.add(n);}
   const answered=match.matched.filter(Boolean).length;
-  content(r).innerHTML='<div class="mc"><div class="mh"><b>'+answered+' / '+qs.length+'</b><small>Guruh '+(g+1)+' / '+pools.length+'</small></div><progress max="'+qs.length+'" value="'+answered+'"></progress><p class="m">Nemischa so‘zni, keyin mos tarjimani bosing. Ball birinchi urinish bo‘yicha hisoblanadi.</p><p id="c324MatchFeedback" role="status" class="m" style="min-height:1.2em"></p>'+(result?'<p>Oxirgi natija: '+result.score+'/'+result.total+'</p>':'')+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div>'+indices.map(j=>'<button type="button" class="db-task-choice" style="width:100%;margin:3px 0" data-match-left="'+j+'" aria-pressed="'+(selected===j)+'" '+(readonly||busy||match.matched[j]?'disabled':'')+'>'+e(qs[j].q)+(match.matched[j]?'<small style="display:block;color:#53c99e">✓ '+e(qs[j].translation)+'</small>':'')+'</button>').join('')+'</div><div>'+pool.map((v,j)=>'<button type="button" class="db-task-choice" style="width:100%;margin:3px 0" data-match-right="'+j+'" '+(readonly||busy||used.has(j)?'disabled':'')+'>'+e(v)+'</button>').join('')+'</div></div><div class="db-task-actions">'+btn('c323Prev','‹ Oldingi')+btn('c323Next','Keyingi ›')+'</div>'+(!readonly?btn('c323Reset','Guruhni qayta ishlash')+btn('c323Submit','Yakunlash',true):'<p class="db-task-good">✓ Moslashtirish yakunlangan</p>'+btn('c323Continue','Davom etish',true))+'</div>';
-  by(r,'c323Prev').disabled=busy||g===0;by(r,'c323Next').disabled=busy||g===pools.length-1;
-  by(r,'c323Prev').onclick=()=>{i=(g-1)*size;selected=-1;draw();};by(r,'c323Next').onclick=()=>{i=(g+1)*size;selected=-1;draw();};
+  content(r).innerHTML='<div class="mc"><div class="mh"><b>'+answered+' / '+qs.length+'</b><small>'+attempt+'-urinish · Guruh '+(g+1)+' / '+pools.length+'</small></div><progress max="'+qs.length+'" value="'+answered+'"></progress><p class="m">Birinchi tanlov baholanadi; noto‘g‘ri tanlovni hisobda o‘zgartirib bo‘lmaydi.</p><p id="c326MatchFeedback" role="status" class="m"></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div>'+indices.map(j=>{const wrong=match.first[j]&&C.norm(match.first[j])!==C.norm(qs[j].translation);return '<button type="button" class="db-task-choice" style="width:100%;margin:3px 0;'+(wrong?'border:2px solid #ef4444':match.matched[j]?'border:2px solid #22c55e':'')+'" data-match-left="'+j+'" aria-pressed="'+(selected===j)+'" '+(busy||match.matched[j]?'disabled':'')+'>'+e(qs[j].q)+(match.matched[j]?'<small style="display:block">✓ '+e(qs[j].translation)+'</small>':'')+(wrong?'<small style="display:block;color:#ef4444">✗ Birinchi javob xato</small>':'')+'</button>';}).join('')+'</div><div>'+pool.map((v,j)=>'<button type="button" class="db-task-choice" style="width:100%;margin:3px 0" data-match-right="'+j+'" '+(busy||used.has(j)?'disabled':'')+'>'+e(v)+'</button>').join('')+'</div></div><div class="db-task-actions">'+btn('c326Prev','‹ Oldingi')+btn('c326Next','Keyingi ›')+'</div>'+btn('c326Submit','Yakunlash',true)+'</div>';
+  by(r,'c326Prev').disabled=busy||g===0;by(r,'c326Next').disabled=busy||g===pools.length-1;
+  by(r,'c326Prev').onclick=()=>{i=(g-1)*size;selected=-1;draw();};by(r,'c326Next').onclick=()=>{i=(g+1)*size;selected=-1;draw();};
   r.querySelectorAll('[data-match-left]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.matchLeft);draw();});
-  r.querySelectorAll('[data-match-right]').forEach(b=>b.onclick=()=>{if(busy||readonly)return;if(selected<start||selected>=end||match.matched[selected]){note(r,'Avval nemischa so‘zni tanlang.');return;}const correct=C.matchChoose(qs,match,selected,pool[Number(b.dataset.matchRight)],size);remove(pendingKey);persist();if(!correct){const f=by(r,'c324MatchFeedback');f.textContent='✗ Noto‘g‘ri. Boshqa tarjimani tanlang.';f.style.color='#f18a8a';b.style.borderColor='#f18a8a';note(r,f.textContent);return;}correctSound();selected=-1;if(allAnswered()){void submitAuto();return;}if(indices.every(j=>match.matched[j])){const next=match.matched.findIndex(x=>!x);if(next>=0)i=next;}draw();const f=by(r,'c324MatchFeedback');f.textContent='✓ To‘g‘ri!';f.style.color='#53c99e';note(r,f.textContent);});
-  if(by(r,'c323Reset'))by(r,'c323Reset').onclick=()=>{if(busy)return;for(const j of indices){a[j]='';match.matched[j]=false;}selected=-1;remove(pendingKey);persist();draw();};
-  if(by(r,'c323Submit')){by(r,'c323Submit').disabled=busy||!allAnswered();by(r,'c323Submit').onclick=submitAuto;}
-  if(by(r,'c323Continue'))by(r,'c323Continue').onclick=goBack;
+  r.querySelectorAll('[data-match-right]').forEach(b=>b.onclick=()=>{if(busy||selected<start||selected>=end||match.matched[selected])return;const correct=C.matchChoose(qs,match,selected,pool[Number(b.dataset.matchRight)],size);persist();draw();if(!correct){by(r,'c326MatchFeedback').textContent='✗ Xato. Birinchi javob saqlandi, endi to‘g‘ri juftlikni toping.';return;}correctSound();selected=-1;if(!allAnswered()&&indices.every(j=>match.matched[j])){i=match.matched.findIndex(x=>!x);}draw();});
+  by(r,'c326Submit').disabled=busy||!allAnswered();by(r,'c326Submit').onclick=submitAuto;
  }
  function draw(){
-  if(!live(r))return;if(matching){drawMatching();return;}const q=qs[i],answered=a.filter((x,j)=>!!x.trim()||qs[j].skip).length,res=result;
-  content(r).innerHTML='<div class="mc"><div class="mh"><b>'+(i+1)+' / '+qs.length+'</b><small>'+(cards?'Erkin o‘rganish':answered+' javob')+'</small></div><progress max="'+qs.length+'" value="'+(cards?i+1:answered)+'"></progress>'+
-  (!cards?'<p class="m">Har to‘g‘ri javob: +2 🪙 · O‘tish: 70%</p>':'')+
-  (res?'<p class="'+(readonly?'db-task-good':'m')+'">Oxirgi natija: '+res.score+'/'+res.total+(typeof res.tokens==='number'?' · +'+res.tokens+' 🪙':'')+(res.correct?.[i]?' · ✓':' · ↻')+'</p>':'')+
+  if(!live(r))return;if(finished){drawResult();return;}if(matching){drawMatching();return;}
+  const q=qs[i],answered=locked.filter(Boolean).length;
+  content(r).innerHTML='<div class="mc"><div class="mh"><b>'+(i+1)+' / '+qs.length+'</b><small>'+(cards?'Erkin o‘rganish':attempt+'-urinish · '+answered+' javob')+'</small></div><progress max="'+qs.length+'" value="'+(cards?i+1:answered)+'"></progress>'+
+  (!cards?'<p class="m">'+(attempt===1?'To‘g‘ri +2 · Xato 0':'To‘g‘ri +1 · Xato −1')+' 🪙 · O‘tish: 79%</p>':'')+
   (k==='reading'||(k==='final'&&q.category==='lesen')?'<details open><summary>Lesen matni</summary><p class="c305-reading">'+escText(d.pack.readingText)+'</p></details>':'')+
-  
-  (q.card?'<button class="db-task-flip" type="button" id="c305Flip"><strong>'+e(flip?q.card.uz:q.card.de)+'</strong><small>'+e(flip?q.card.translation:[q.card.plural,q.card.example].filter(Boolean).join(' · '))+'</small><small>O‘girish uchun bosing</small></button>'+btn('c305CardAudio','🔊 Talaffuz'):'<p class="db-task-question">'+e(q.q)+'</p>'+(q.hint?'<p class="m">'+e(q.hint)+'</p>':'')+
-  (q.skip?'<p class="m">Ushbu band avtomatik o‘tkaziladi.</p>':opts[i].length?opts[i].map((o,j)=>'<button type="button" class="db-task-choice" data-choice="'+j+'" aria-pressed="'+(a[i]===o)+'" '+(readonly||busy?'disabled':'')+'>'+e(o)+'</button>').join(''):'<textarea id="c305Answer" rows="3" maxlength="10000" '+(readonly||busy?'readonly':'')+'>'+e(a[i])+'</textarea>'))+
-  '<div class="db-task-actions">'+btn('c305Prev','‹ Oldingi')+btn('c305Next',!cards&&!readonly&&i===qs.length-1?'Yakunlash':'Keyingi ›',true)+'</div></div><div class="mc"><div class="c305-jump">'+qs.map((_,j)=>'<button type="button" data-jump="'+j+'" class="'+(j===i?'current':!cards&&(a[j]||qs[j].skip)?'answered':'')+'">'+(j+1)+'</button>').join('')+'</div>'+
-  (cards&&!readonly?btn('c305Grade','Hammasini o‘rgandim',true):readonly?(cards?'<p class="db-task-good">✓ Kartochkalar o‘rganilgan</p>':'<p class="db-task-good">✓ Bo‘lim yakunlangan</p>')+(!cards?btn('c305Continue','Davom etish',true):''):'')+'</div>';
-  const move=j=>{if(busy)return;i=Math.max(0,Math.min(qs.length-1,j));flip=false;draw();};
-  by(r,'c305Prev').disabled=busy||i===0;by(r,'c305Next').disabled=busy||(i===qs.length-1&&(cards||readonly));
-  by(r,'c305Prev').onclick=()=>move(i-1);by(r,'c305Next').onclick=()=>{if(!cards&&!readonly&&!opts[i].length&&a[i].trim()&&!qs[i].skip)answerSound(i,a[i]);if(!cards&&!readonly&&i===qs.length-1)submitAuto();else move(i+1);};
-  r.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>move(+b.dataset.jump));
-  r.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{if(busy||readonly)return;const value=opts[i][+b.dataset.choice],changed=a[i]!==value;a[i]=value;if(changed)answerSound(i,value);remove(pendingKey);persist();draw();if(!cards&&!result&&allAnswered())submitAuto();});
-  const field=by(r,'c305Answer');if(field)field.oninput=()=>{if(busy||readonly)return;a[i]=field.value;remove(pendingKey);persist();};
-  if(by(r,'c305Flip'))by(r,'c305Flip').onclick=()=>{if(busy)return;flip=!flip;draw();};
+  (q.card?'<button class="db-task-flip" type="button" id="c305Flip"><strong>'+e(flip?q.card.uz:q.card.de)+'</strong><small>'+e(flip?q.card.translation:[q.card.plural,q.card.example].filter(Boolean).join(' · '))+'</small><small>O‘girish uchun bosing</small></button>'+btn('c305CardAudio','🔊 Talaffuz'):'<p class="db-task-question">'+e(q.q)+'</p>')+
+  (q.card?'':opts[i].length?opts[i].map((o,j)=>{const chosen=a[i]===o&&locked[i],color=chosen?(marks[i]===true?'#22c55e':marks[i]===false?'#ef4444':'#8b5cf6'):'';return '<button type="button" class="db-task-choice" data-choice="'+j+'" aria-pressed="'+chosen+'" '+(locked[i]||busy?'disabled':'')+(color?' style="border:2px solid '+color+';opacity:1"':'')+'>'+e(o)+(chosen&&marks[i]!==null?(marks[i]?' ✓':' ✗'):'')+'</button>';}).join(''):'<textarea id="c305Answer" rows="3" maxlength="10000" '+(locked[i]||busy?'readonly':'')+'>'+e(a[i])+'</textarea>'+(!locked[i]?btn('c326Confirm','Javobni tasdiqlash',true):''))+
+  (!cards&&locked[i]?'<p class="'+(marks[i]===false?'db-task-wrong':marks[i]===true?'db-task-good':'m')+'">'+(marks[i]===true?'✓ To‘g‘ri':marks[i]===false?'✗ Xato javob. O‘zgartirib bo‘lmaydi.':'Javob saqlandi; o‘zgartirib bo‘lmaydi.')+'</p>':'')+
+  '<div class="db-task-actions">'+btn('c305Prev','‹ Oldingi')+btn('c305Next',!cards&&i===qs.length-1?'Yakunlash':'Keyingi ›',true)+'</div></div>'+(cards&&!readonly?btn('c305Grade','Hammasini o‘rgandim',true):cards?btn('c326CardBack','Davom etish',true):'');
+  by(r,'c305Prev').disabled=busy||i===0;by(r,'c305Next').disabled=busy||(cards?i===qs.length-1:!locked[i]);
+  by(r,'c305Prev').onclick=()=>{if(i>0){i--;flip=false;draw();}};
+  by(r,'c305Next').onclick=()=>{if(!cards&&i===qs.length-1)submitAuto();else{i++;flip=false;draw();}};
+  r.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>lockAnswer(opts[i][+b.dataset.choice]));
+  const field=by(r,'c305Answer');if(field)field.oninput=()=>{if(!locked[i]){a[i]=field.value;persist();}};
+  if(by(r,'c326Confirm'))by(r,'c326Confirm').onclick=()=>lockAnswer(a[i]);
+  if(by(r,'c305Flip'))by(r,'c305Flip').onclick=()=>{flip=!flip;draw();};
   if(by(r,'c305CardAudio'))by(r,'c305CardAudio').onclick=()=>{try{play(q.card.de);}catch(err){note(r,err.message);}};
-  if(by(r,'c305Continue'))by(r,'c305Continue').onclick=goBack;
-  const b=by(r,'c305Grade');if(b)b.onclick=()=>{if(b.disabled||busy)return;busy=true;run(r,b,()=>rpc('submit',{task:id,section:'v0',answers:qs.map(()=> 'seen')}),v=>{if(v?.state?.passes?.v0!==true)throw Error('Kartochkalar hali saqlanmadi. Qayta urinib ko‘ring.');dropDraft(id,k);const updated={...d,state:v.state,status:v.status||C.status(v.state)};cacheDetail(updated);wordMenu(updated,back);}).finally(()=>{busy=false;});};
+  if(by(r,'c326CardBack'))by(r,'c326CardBack').onclick=goBack;
+  const b=by(r,'c305Grade');if(b)b.onclick=()=>{if(busy)return;busy=true;run(r,b,()=>rpc('submit',{task:id,section:'v0',answers:qs.map(()=> 'seen')}),v=>{if(v?.state?.passes?.v0!==true)throw Error('Kartochkalar hali saqlanmadi.');const updated={...d,state:v.state,status:v.status||C.status(v.state)};cacheDetail(updated);wordMenu(updated,back);}).finally(()=>{busy=false;});};
  }
- draw();
- // Resume only an explicit prior completion, not an untouched old set of answers.
- if(!cards){const queued=get(pendingKey);if(readonly)remove(pendingKey);else if(queued&&Array.isArray(queued.answers)&&queued.answers.length===qs.length){
-  if((result?.attempts||0)>queued.attempts&&JSON.stringify(d.state.responses?.[k])===JSON.stringify(queued.answers))remove(pendingKey);
-  else if(!matching||allAnswered()&&JSON.stringify(a)===JSON.stringify(queued.answers)){if(!matching)a=queued.answers.map(String);if(navigator.onLine)Promise.resolve().then(()=>submitAuto());else waitOnline();}
- }}
+ draw();if(!cards&&!finished&&get(pending())&&allAnswered()){if(navigator.onLine)Promise.resolve().then(submitAuto);else waitOnline();}
 }
 
 w.DBUstoz305={admin,teacher,studentList,mountStudent,rpc,editor,teacherDetail,teacherStudentDetail,openReview};
