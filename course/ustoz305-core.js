@@ -95,5 +95,21 @@ function chapterRaw(content,n){
  return {title:'Kapitel '+n+' · '+first.title,goal:first.uz||first.title,words:all,must:[],questions,examples:[],passages,
  extra:{reading:first.text,listening:ls[1]?.text||first.text,listening2:ls[2]?.text||first.text,writing:content.essays?.[0]?.[2]||'Verfassen Sie eine begründete Stellungnahme zum Thema (150–200 Wörter).',speaking:['Fassen Sie den zentralen Gedanken zusammen.','Nehmen Sie begründet Stellung.','Formulieren Sie ein Gegenargument.','Nennen Sie ein konkretes Beispiel.','Ziehen Sie ein differenziertes Fazit.']}};
 }
-return {names,stages,counts,norm,parse,importText,format,validate,expected,article,status,gradeSection,makeDraft,chapterRaw,Q};
+// Matching is visualized from the dictionary, never from a previously submitted wrong answer.
+function matchDraft(qs,saved,readonly=false,size=5){
+ const signature=JSON.stringify(qs.map(q=>[q.q,q.translation]));
+ const valid=saved?.signature===signature&&Array.isArray(saved.first)&&Array.isArray(saved.matched)&&saved.first.length===qs.length&&saved.matched.length===qs.length;
+ const first=qs.map((q,i)=>{if(readonly)return q.translation;if(!valid)return '';const value=saved.first[i];const start=Math.floor(i/size)*size;return typeof value==='string'&&qs.slice(start,start+size).some(x=>norm(x.translation)===norm(value))?value:'';});
+ const matched=qs.map((q,i)=>readonly||!!(valid&&saved.matched[i]===true&&first[i]));
+ return {signature,first,matched};
+}
+function matchChoose(qs,state,index,value,size=5){
+ if(!Number.isInteger(index)||index<0||index>=qs.length||state.matched[index])return false;
+ const start=Math.floor(index/size)*size;
+ if(!qs.slice(start,start+size).some(q=>norm(q.translation)===norm(value)))return false;
+ if(!state.first[index])state.first[index]=value;
+ if(norm(qs[index].translation)!==norm(value))return false;
+ state.matched[index]=true;return true;
+}
+return {matchDraft,matchChoose,names,stages,counts,norm,parse,importText,format,validate,expected,article,status,gradeSection,makeDraft,chapterRaw,Q};
 });

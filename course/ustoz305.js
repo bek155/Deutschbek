@@ -212,19 +212,20 @@ function quiz(d,k,back){const qs=d.pack[k];if(!qs){const r=page(C.names[k],back)
 function renderQuestions(d,k,qs,title,back,readonly){
  const cards=k==='v0',id=d.task.id,account=uid(),goBack=()=>k.startsWith('v')?wordMenu(d,back):back();
  const r=page(title,goBack),opts=qs.map(q=>shuffle(q.options||[]));let result=cards?null:d.state.results?.[k],a=readonly?Array.from({length:qs.length},(_,i)=>String(d.state.responses?.[k]?.[i]??'')):draft(id,k,qs.length,d.state.responses?.[k]),i=0,flip=false,busy=false;
- const pendingKey=key(id,k+':pending'),resultKey=key(id,k+':result');
- const matching=k==='v1',size=5,pools=matching?Array.from({length:Math.ceil(qs.length/size)},(_,g)=>shuffle(qs.slice(g*size,(g+1)*size).map(q=>q.translation))):[];let selected=-1;
+ const matching=k==='v1',matchKey=key(id,'v1:pair324'),pendingKey=key(id,k+(matching?':pair324':'')+':pending'),resultKey=key(id,k+':result');
+ const size=5,pools=matching?Array.from({length:Math.ceil(qs.length/size)},(_,g)=>shuffle(qs.slice(g*size,(g+1)*size).map(q=>q.translation))):[];let selected=-1;
  const same=()=>uid()===account;
  function put(name,value){try{localStorage.setItem(name,JSON.stringify(value));return true;}catch(_){return false;}}
  function get(name){try{return JSON.parse(localStorage.getItem(name)||'null');}catch(_){return null;}}
  function remove(name){try{localStorage.removeItem(name);}catch(_){}}
- function persist(){if(!saveDraft(id,k,a))note(r,'Qurilmada saqlash imkoni bo‘lmadi.');}
+ const match=matching?C.matchDraft(qs,get(matchKey),readonly,size):null;if(match)a=match.first;
+ function persist(){if(!(matching?put(matchKey,match):saveDraft(id,k,a)))note(r,'Qurilmada saqlash imkoni bo‘lmadi.');}
  if(!cards&&result)put(resultKey,result);else if(!cards&&!navigator.onLine){const cached=get(resultKey);if(cached&&typeof cached.score==='number')result=cached;}
- const allAnswered=()=>a.every((x,j)=>!!x.trim()||qs[j].skip);
+ const allAnswered=()=>matching?match.matched.every(Boolean):a.every((x,j)=>!!x.trim()||qs[j].skip);
  function waitOnline(){if(typeof w.addEventListener==='function')w.addEventListener('online',()=>{if(live(r)&&!readonly&&!busy&&get(pendingKey))submitAuto();},{once:true});}
  async function submitAuto(){
   if(cards||readonly||busy||!live(r))return;
-  const missing=a.findIndex((x,j)=>!x.trim()&&!qs[j].skip);
+  const missing=matching?match.matched.findIndex(x=>!x):a.findIndex((x,j)=>!x.trim()&&!qs[j].skip);
   if(missing>=0){i=missing;draw();note(r,'Barcha savollarga javob bering.');return;}
   persist();const submitted=a.slice(),queued={answers:submitted,attempts:result?.attempts||0};put(pendingKey,queued);
   if(!navigator.onLine){note(r,'Javoblar telefonda saqlandi. Internetga ulanganda avtomatik hisoblanadi.');waitOnline();return;}
@@ -234,7 +235,7 @@ function renderQuestions(d,k,qs,title,back,readonly){
    const next=v?.state?.results?.[k];if(!next||typeof next.score!=='number')throw Error('Natija serverdan olinmadi.');
    if(!same())return;
    d.state=v.state;d.status=v.status||C.status(v.state);result=next;readonly=v.state.passes?.[k]===true;cacheDetail(d);
-   saveDraft(id,k,submitted);put(resultKey,result);remove(pendingKey);
+   persist();put(resultKey,result);remove(pendingKey);
    if(typeof sync==='function')Promise.resolve(sync()).catch(()=>{});
    if(live(r)){busy=false;if(!readonly){const wrong=result.correct?.findIndex((ok,j)=>!ok&&!qs[j].skip);if(wrong>=0)i=wrong;}draw();note(r,readonly?'✓ Natija saqlandi.':'Natija saqlandi. Kamida 70% to‘g‘ri javob kerak.');}
   }catch(err){if(live(r)){busy=false;draw();note(r,(err?.message||'Serverga ulanib bo‘lmadi.')+' Javoblar telefonda saqlandi.');if(!navigator.onLine)waitOnline();}}
@@ -242,14 +243,14 @@ function renderQuestions(d,k,qs,title,back,readonly){
  }
  function drawMatching(){
   const g=Math.floor(i/size),start=g*size,end=Math.min(qs.length,start+size),pool=pools[g],indices=Array.from({length:end-start},(_,n)=>start+n);
-  const used=new Set();for(const j of indices){if(!a[j])continue;const n=pool.findIndex((v,x)=>!used.has(x)&&C.norm(v)===C.norm(a[j]));if(n>=0)used.add(n);}
-  const answered=a.filter(x=>x.trim()).length;
-  content(r).innerHTML='<div class="mc"><div class="mh"><b>'+answered+' / '+qs.length+'</b><small>Guruh '+(g+1)+' / '+pools.length+'</small></div><progress max="'+qs.length+'" value="'+answered+'"></progress><p class="m">Nemischa so‘zni, keyin mos tarjimani bosing.</p>'+(result?'<p>Oxirgi natija: '+result.score+'/'+result.total+'</p>':'')+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div>'+indices.map(j=>'<button type="button" class="db-task-choice" style="width:100%;margin:3px 0" data-match-left="'+j+'" aria-pressed="'+(selected===j)+'" '+(readonly||busy||a[j]?'disabled':'')+'>'+e(qs[j].q)+(a[j]?'<small style="display:block">'+e(a[j])+'</small>':'')+'</button>').join('')+'</div><div>'+pool.map((v,j)=>'<button type="button" class="db-task-choice" style="width:100%;margin:3px 0" data-match-right="'+j+'" '+(readonly||busy||used.has(j)?'disabled':'')+'>'+e(v)+'</button>').join('')+'</div></div><div class="db-task-actions">'+btn('c323Prev','‹ Oldingi')+btn('c323Next','Keyingi ›')+'</div>'+(!readonly?btn('c323Reset','Guruhni qayta ishlash')+btn('c323Submit','Yakunlash',true):'<p class="db-task-good">✓ Moslashtirish yakunlangan</p>'+btn('c323Continue','Davom etish',true))+'</div>';
+  const used=new Set();for(const j of indices){if(!match.matched[j])continue;const n=pool.findIndex((v,x)=>!used.has(x)&&C.norm(v)===C.norm(qs[j].translation));if(n>=0)used.add(n);}
+  const answered=match.matched.filter(Boolean).length;
+  content(r).innerHTML='<div class="mc"><div class="mh"><b>'+answered+' / '+qs.length+'</b><small>Guruh '+(g+1)+' / '+pools.length+'</small></div><progress max="'+qs.length+'" value="'+answered+'"></progress><p class="m">Nemischa so‘zni, keyin mos tarjimani bosing. Ball birinchi urinish bo‘yicha hisoblanadi.</p><p id="c324MatchFeedback" role="status" class="m" style="min-height:1.2em"></p>'+(result?'<p>Oxirgi natija: '+result.score+'/'+result.total+'</p>':'')+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div>'+indices.map(j=>'<button type="button" class="db-task-choice" style="width:100%;margin:3px 0" data-match-left="'+j+'" aria-pressed="'+(selected===j)+'" '+(readonly||busy||match.matched[j]?'disabled':'')+'>'+e(qs[j].q)+(match.matched[j]?'<small style="display:block;color:#53c99e">✓ '+e(qs[j].translation)+'</small>':'')+'</button>').join('')+'</div><div>'+pool.map((v,j)=>'<button type="button" class="db-task-choice" style="width:100%;margin:3px 0" data-match-right="'+j+'" '+(readonly||busy||used.has(j)?'disabled':'')+'>'+e(v)+'</button>').join('')+'</div></div><div class="db-task-actions">'+btn('c323Prev','‹ Oldingi')+btn('c323Next','Keyingi ›')+'</div>'+(!readonly?btn('c323Reset','Guruhni qayta ishlash')+btn('c323Submit','Yakunlash',true):'<p class="db-task-good">✓ Moslashtirish yakunlangan</p>'+btn('c323Continue','Davom etish',true))+'</div>';
   by(r,'c323Prev').disabled=busy||g===0;by(r,'c323Next').disabled=busy||g===pools.length-1;
   by(r,'c323Prev').onclick=()=>{i=(g-1)*size;selected=-1;draw();};by(r,'c323Next').onclick=()=>{i=(g+1)*size;selected=-1;draw();};
   r.querySelectorAll('[data-match-left]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.matchLeft);draw();});
-  r.querySelectorAll('[data-match-right]').forEach(b=>b.onclick=()=>{if(selected<start||selected>=end||a[selected]){note(r,'Avval nemischa so‘zni tanlang.');return;}a[selected]=pool[Number(b.dataset.matchRight)];selected=-1;remove(pendingKey);persist();if(allAnswered()){void submitAuto();return;}if(indices.every(j=>a[j])){const next=a.findIndex(x=>!x.trim());if(next>=0)i=next;}draw();});
-  if(by(r,'c323Reset'))by(r,'c323Reset').onclick=()=>{if(busy)return;for(const j of indices)a[j]='';selected=-1;remove(pendingKey);persist();draw();};
+  r.querySelectorAll('[data-match-right]').forEach(b=>b.onclick=()=>{if(busy||readonly)return;if(selected<start||selected>=end||match.matched[selected]){note(r,'Avval nemischa so‘zni tanlang.');return;}const correct=C.matchChoose(qs,match,selected,pool[Number(b.dataset.matchRight)],size);remove(pendingKey);persist();if(!correct){const f=by(r,'c324MatchFeedback');f.textContent='✗ Noto‘g‘ri. Boshqa tarjimani tanlang.';f.style.color='#f18a8a';b.style.borderColor='#f18a8a';note(r,f.textContent);return;}selected=-1;if(allAnswered()){void submitAuto();return;}if(indices.every(j=>match.matched[j])){const next=match.matched.findIndex(x=>!x);if(next>=0)i=next;}draw();const f=by(r,'c324MatchFeedback');f.textContent='✓ To‘g‘ri!';f.style.color='#53c99e';note(r,f.textContent);});
+  if(by(r,'c323Reset'))by(r,'c323Reset').onclick=()=>{if(busy)return;for(const j of indices){a[j]='';match.matched[j]=false;}selected=-1;remove(pendingKey);persist();draw();};
   if(by(r,'c323Submit')){by(r,'c323Submit').disabled=busy||!allAnswered();by(r,'c323Submit').onclick=submitAuto;}
   if(by(r,'c323Continue'))by(r,'c323Continue').onclick=goBack;
  }
@@ -279,7 +280,7 @@ function renderQuestions(d,k,qs,title,back,readonly){
  // Resume only an explicit prior completion, not an untouched old set of answers.
  if(!cards){const queued=get(pendingKey);if(readonly)remove(pendingKey);else if(queued&&Array.isArray(queued.answers)&&queued.answers.length===qs.length){
   if((result?.attempts||0)>queued.attempts&&JSON.stringify(d.state.responses?.[k])===JSON.stringify(queued.answers))remove(pendingKey);
-  else{a=queued.answers.map(String);if(navigator.onLine)Promise.resolve().then(()=>submitAuto());else waitOnline();}
+  else if(!matching||allAnswered()&&JSON.stringify(a)===JSON.stringify(queued.answers)){if(!matching)a=queued.answers.map(String);if(navigator.onLine)Promise.resolve().then(()=>submitAuto());else waitOnline();}
  }}
 }
 
