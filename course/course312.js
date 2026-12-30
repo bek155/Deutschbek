@@ -9,12 +9,12 @@ const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tashkent'}
 const dateText=s=>s?String(s).slice(0,10):'Muddatsiz';
 const timeText=s=>s?new Date(s).toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent',dateStyle:'medium',timeStyle:'short'}):'';
 const btn=(id,t,primary=false)=>'<button id="'+id+'" type="button" class="btn'+(primary?'':' alt')+'">'+e(t)+'</button>';
-const names={...C.names,v2:'Nemischadan o‘zbekchaga',v3:'O‘zbekchadan nemischaga',v4:'Artikl / ko‘plik',v5:'Imlo mashqi',v6:'Gapda qo‘llash'};
+const names={...C.names,v1:'Moslashtirish',v2:'Test'};
 const planState={draft:'Qoralama',scheduled:'Rejalangan',sent:'Yuborilgan',failed:'Yuborilmadi',cancelled:'Bekor qilingan'};
 const statusText=(v,k)=>v?.status?.complete?.[k]?'✓ Bajarilgan':v?.reviews?.[k]?.status==='pending'?'Tekshiriladi':v?.reviews?.[k]?.status==='returned'?'Qayta bajariladi':v?.results?.[k]?v.results[k].score+'/'+v.results[k].total:'Bajarilmagan';
 function priorPack(pack,errors){
  const p=JSON.parse(JSON.stringify(pack)),bad=new Map();
- for(const x of errors||[]){if(x.resolved_at)continue;const k=x.section==='words'||/^v[2-6]$/.test(x.section)?'words':x.section;if(!Array.isArray(p[k]))continue;if(!bad.has(k))bad.set(k,new Set());bad.get(k).add(Number(x.item_no));}
+ for(const x of errors||[]){if(x.resolved_at)continue;const k=x.section==='words'||/^v[1-6]$/.test(x.section)?'words':x.section;if(!Array.isArray(p[k]))continue;if(!bad.has(k))bad.set(k,new Set());bad.get(k).add(Number(x.item_no));}
  for(const [k,indices] of bad){p[k]=p[k].map((v,i)=>({v,i})).sort((a,b)=>Number(indices.has(b.i))-Number(indices.has(a.i))||a.i-b.i).map(x=>x.v);}
  return p;
 }

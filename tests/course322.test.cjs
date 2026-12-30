@@ -17,7 +17,7 @@ test('new assignment can be created without audio, old formats import and preser
 });
 test('no audio-only vocabulary stage, no Hören in task editor, server scales percentages by seven',()=>{
  const ui=fs.readFileSync('course/ustoz305.js','utf8'),sql=fs.readFileSync('supabase_course322.sql','utf8');
- assert.equal(C.stages[5],'Imlo mashqi');assert.match(ui,/if\(stage===5\)return \{q:v.uz/);assert.ok(!ui.includes('Hören —'));
+ assert.ok(!C.stages.includes('Eshitib yozish'));assert.ok(!ui.includes('if(stage===5)'));assert.ok(!ui.includes('Hören —'));
  assert.match(sql,/ready and n=7/);assert.match(sql,/\*100\/7/);assert.ok(!sql.includes("('listening',10)"));
- assert.match(fs.readFileSync('index.html','utf8'),/APP_VERSION = 322/);
+ assert.ok(Number(/APP_VERSION = (\d+)/.exec(fs.readFileSync('index.html','utf8'))[1])>=322);
 });

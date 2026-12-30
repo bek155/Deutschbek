@@ -6,11 +6,11 @@ test('eight-part sample has all counts and exactly 20 balanced final questions',
  for(const [cat,n] of Object.entries({wort:5,grammatik:5,satzbau:4,korrektur:3,lesen:3}))assert.equal(p.final.filter(q=>q.category===cat).length,n);
  assert.deepEqual(C.validate({...p,final:p.final.slice(0,19)}).length>0,true);
 });
-test('student cannot open final before manual approvals and all seven steps',()=>{
+test('student cannot open final before manual approvals and all required steps',()=>{
  const passes={grammar:true,exercises:true,reading:true,listening:true,final:true};for(let i=0;i<7;i++)passes['v'+i]=true;
  const s={passes,reviews:{words:{status:'approved'},writing:{status:'approved'},speaking:{status:'pending'}}};
  assert.equal(C.status(s).ready,false);s.reviews.speaking.status='approved';assert.equal(C.status(s).ready,true);assert.equal(C.status(s).done,true);
- s.passes.v5=false;assert.equal(C.status(s).done,false);
+ s.passes.v2=false;assert.equal(C.status(s).done,false);
 });
 test('14/20 passes, 13/20 fails and fully completed practice is required',()=>{
  const questions=sample().final;const a=questions.map((q,i)=>i<14?q.answer:'incorrect');assert.equal(C.gradeSection(questions,a,.7).passed,true);a[13]='wrong';assert.equal(C.gradeSection(questions,a,.7).passed,false);assert.equal(C.gradeSection(questions,a).passed,false);

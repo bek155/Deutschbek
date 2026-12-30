@@ -2,7 +2,7 @@
 (function(root,factory){const c=factory();if(typeof module==='object'&&module.exports)module.exports=c;else root.DBUstoz305Core=c;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 const names={words:'Wortschatz',grammar:'Grammatik',exercises:'Übungen',reading:'Lesen',writing:'Schreiben',speaking:'Sprechen',final:'Abschlusstest'};
-const stages=['Kartochkalar','Moslashtirish','Nemischadan o‘zbekchaga','O‘zbekchadan nemischaga','Artikl va ko‘plik','Imlo mashqi','Gapda qo‘llash'];
+const stages=['Kartochka','Moslashtirish','Test'];
 const counts={words:30,grammar:20,exercises:20,reading:10,writing:2,speaking:5,final:20};
 const norm=s=>String(s??'').normalize('NFC').toLowerCase().replace(/[‘’ʻʼ`]/g,"'").trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'').trim();
 const unique=(a,key)=>a.filter((x,i)=>a.findIndex(y=>key(y)===key(x))===i);

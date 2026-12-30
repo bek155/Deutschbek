@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 322;
+var APP_VERSION = 323;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -28,6 +28,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":323,"notes":["Vazifalardagi lug‘at soddalashtirildi: so‘zlar ro‘yxati, kartochka, moslashtirish va test. Oldingi natijalar saqlandi."]},
   {"version":322,"notes":["Vazifalar 7 bo‘limli: Hören majburiy emas va menyudan olib tashlandi. Lug‘atdagi eshitib yozish o‘rniga imlo mashqi. Boshqa audio darslar saqlandi."]},
   {"version":321,"notes":["Hören: USTOZ MP3 audio yuklashi, o‘quvchi bir marta yuklab oflayn tinglashi mumkin. AI ishlatilmaydi."]},
   {"version":320,"notes":["Hören: matn telefonning nemischa ovozida o‘qiladi. Ovoz va tezlikni sozlash, to‘xtatish va qayta tinglash. AI ishlatilmaydi."]},
@@ -11644,7 +11645,7 @@ progress { accent-color:var(--ac); }
 <script src="./course/c1-kapitel1.js?v=292"></script>
 <link rel="stylesheet" href="./course/c1-history.css?v=1">
 <script src="./course/c1-history.js?v=296"></script>
-<script src="./course/c1-run.js?v=322"></script>
+<script src="./course/c1-run.js?v=323"></script>
 <script src="./exam/goethe-run.js"></script>
 <script src="./course/dictionary-pictures.js?v=270"></script>
 <script src="./course/dictionary-lexical.js?v=272"></script>
@@ -15862,19 +15863,19 @@ if(window.DeutschbekAutoUpdate){
   window.dbAutoUpdate.start();
 }else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
-<link rel="stylesheet" href="./course/tasks.css?v=322">
-<script src="./course/task-core.js?v=322"></script>
-<script src="./course/task-import.js?v=322"></script>
-<script src="./course/task-notifications.js?v=322"></script>
-<script src="./course/tasks.js?v=322"></script>
-<script src="./course/ustoz305-core.js?v=322"></script>
-<script src="./course/ustoz305-content.js?v=322"></script>
-<script src="./course/course319.js?v=322"></script>
-<script src="./course/ustoz305.js?v=322"></script>
-<script src="./course/course312.js?v=322"></script>
-<script src="./course/ustoz.js?v=322"></script>
-<link rel="stylesheet" href="./course/ustoz-ring313.css?v=322">
-<script src="./course/ustoz-ring313.js?v=322"></script>
+<link rel="stylesheet" href="./course/tasks.css?v=323">
+<script src="./course/task-core.js?v=323"></script>
+<script src="./course/task-import.js?v=323"></script>
+<script src="./course/task-notifications.js?v=323"></script>
+<script src="./course/tasks.js?v=323"></script>
+<script src="./course/ustoz305-core.js?v=323"></script>
+<script src="./course/ustoz305-content.js?v=323"></script>
+<script src="./course/course319.js?v=323"></script>
+<script src="./course/ustoz305.js?v=323"></script>
+<script src="./course/course312.js?v=323"></script>
+<script src="./course/ustoz.js?v=323"></script>
+<link rel="stylesheet" href="./course/ustoz-ring313.css?v=323">
+<script src="./course/ustoz-ring313.js?v=323"></script>
 <script>document.getElementById("t6").onclick=function(){window.DBTasks.student();};</script>
 </body>
 </html>

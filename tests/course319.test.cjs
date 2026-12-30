@@ -4,7 +4,7 @@ const C=require('../course/ustoz305-core.js');
 test('v319 vocabulary automatically completes, final still requires writing and speaking',()=>{
  const passes=Object.fromEntries(Array.from({length:7},(_,i)=>['v'+i,true]));Object.assign(passes,{grammar:true,exercises:true,reading:true,listening:true});
  const s={passes,reviews:{writing:{status:'approved'},speaking:{status:'pending'}}};assert.equal(C.status(s).complete.words,true);assert.equal(C.status(s).ready,false);s.reviews.speaking.status='approved';assert.equal(C.status(s).ready,true);
- passes.v3=false;assert.equal(C.status(s).ready,false);
+ passes.v2=false;assert.equal(C.status(s).ready,false);
 });
 test('version and offline module use 319, no AI endpoint',()=>{
  const version=Number(/APP_VERSION = (\d+)/.exec(read('index.html'))[1]);assert.ok(version>=319);assert.ok(read('sw.js').includes('VERSION = "'+version+'"'));
