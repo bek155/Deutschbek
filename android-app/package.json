@@ -1,0 +1,19 @@
+{
+  "name": "deutschbek-android",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prepareWeb": "node prepare-web.cjs",
+    "test": "node --test notifications.test.cjs",
+    "build": "npm run prepareWeb && npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/core": "7.0.0",
+    "@capacitor/android": "7.0.0",
+    "@capacitor/local-notifications": "7.0.0",
+    "@capacitor/push-notifications": "7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.0.0"
+  }
+}

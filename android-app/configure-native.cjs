@@ -1,0 +1,16 @@
+const fs=require('node:fs'),path=require('node:path');
+const app=path.join(__dirname,'android/app');
+const config=path.join(__dirname,'google-services.json');
+if(fs.existsSync(config))fs.copyFileSync(config,path.join(app,'google-services.json'));
+const res=path.join(app,'src/main/res/drawable');
+fs.mkdirSync(res,{recursive:true});
+fs.copyFileSync(path.resolve(__dirname,'../icon-192.png'),path.join(res,'deutschbek_icon.png'));
+const manifest=path.join(app,'src/main/AndroidManifest.xml');
+let xml=fs.readFileSync(manifest,'utf8');
+xml=xml.replace(/android:icon="[^"]+"/,'android:icon="@drawable/deutschbek_icon"').replace(/android:roundIcon="[^"]+"/,'android:roundIcon="@drawable/deutschbek_icon"');
+fs.writeFileSync(manifest,xml);
+const gradle=path.join(app,'build.gradle');
+let g=fs.readFileSync(gradle,'utf8');
+const version=Number(fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8').match(/var APP_VERSION = (\d+);/)[1]);
+g=g.replace(/versionCode\s+\d+/,'versionCode '+version).replace(/versionName\s+"[^"]+"/,'versionName "'+version+'.0"');
+fs.writeFileSync(gradle,g);
