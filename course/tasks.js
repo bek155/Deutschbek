@@ -114,15 +114,17 @@
  function live(el,id){return el.isConnected&&uid()===id;}
  // The bottom Vazifalar tab is shared: learner work remains visible, management
  // appears only for an admin or groups the server says this account may manage.
- async function mountManagement(host,id,back){
+ async function mountManagement(host,id,back,onChange=null){
    if(!host||!live(host,id))return;
    const epoch=(managementEpoch.get(host)||0)+1;managementEpoch.set(host,epoch);const current=()=>live(host,id)&&managementEpoch.get(host)===epoch;
    const isBoss=typeof isAdmin==='function'&&isAdmin();
    let groups=[],teacher=false;
    function draw(){
      if(!current())return;
-     host.hidden=!isBoss&&!teacher&&!groups.length;
-     if(host.hidden){host.replaceChildren();return;}
+     const available=isBoss||teacher||groups.length>0;
+     if(host.dataset)host.dataset.available=String(available);
+     if(!available){host.hidden=true;host.replaceChildren();onChange?.(false);return;}
+     host.hidden=!!onChange;
      host.innerHTML=(isBoss?'<div class="mc"><h3>Admin · Vazifa berish</h3>'+button('dbTaskDirectCourse','+ 8 bo‘limli vazifa','btn')+button('dbTaskDirectLegacy','Oddiy vazifalar va natijalar')+'</div>':'')+
        (teacher||groups.length?'<div class="mc"><h3>Ustoz · Guruh vazifalari</h3>'+(groups.length?groups.map((g,i)=>'<button type="button" class="navbtn" data-managed-group="'+i+'"><i>📋</i><span>'+e(g.name)+'<small>'+e(g.centerName||'')+' · '+Number(g.count||0)+' o‘quvchi</small></span><b>›</b></button>').join(''):'<p class="m">Vazifa berish uchun boshqariladigan guruh kerak.</p>'+button('dbTaskManageGroups','Guruhlarim'))+'</div>':'');
      if(isBoss){
@@ -136,6 +138,7 @@
        try{if(current())await w.DBUstoz.openGroup(g.id,back);}
        catch(err){if(current())toast(errorText(err));}finally{if(b.isConnected)b.disabled=false;}
      });
+     onChange?.(true);
    }
    draw();
    if(!navigator.onLine||!w.DBUstoz)return;
@@ -146,11 +149,16 @@
      draw();
    }catch(err){if(current()&&isBoss)draw();}
  }
- async function student(){
+ async function student(initialSide='student'){
    const op=++opening,id=uid();VK='ui';setTab(6);
    if(!id){page('Vazifalar','<div class="mc db-task-empty">Admin vazifalarini ko‘rish uchun email bilan kiring.</div>');return;}
-   const root=page('Mening vazifalarim','<div class="db-task-actions">'+button('dbTaskRefresh','↻ Yangilash')+'<button class="btn alt" type="button" data-task-inbox>🔔 Bildirishnomalar</button></div><div id="dbTaskManagement" hidden></div><div id="dbTaskSyncStatus" role="status" class="db-task-meta">Yuklanmoqda…</div><div id="dbCourse305List"></div><div class="db-task-list" id="dbTaskList"></div>');
-   mountManagement(root.querySelector('#dbTaskManagement'),id,student);
+   const root=page('Vazifalar','<div class="db-task-actions">'+button('dbTaskRefresh','↻ Yangilash')+'<button class="btn alt" type="button" data-task-inbox>🔔 Bildirishnomalar</button></div><div class="db-task-actions" id="dbTaskRoleTabs" hidden>'+button('dbTaskStudentSide','O‘quvchi','btn')+button('dbTaskTeacherSide','USTOZ / Admin')+'</div><div id="dbTaskManagement" hidden></div><div id="dbTaskStudentPane"><div id="dbTaskSyncStatus" role="status" class="db-task-meta">Yuklanmoqda…</div><div id="dbCourse305List"></div><div class="db-task-list" id="dbTaskList"></div></div>');
+   let side=initialSide==='teacher'?'teacher':'student';const manager=root.querySelector('#dbTaskManagement'),tabs=root.querySelector('#dbTaskRoleTabs'),pane=root.querySelector('#dbTaskStudentPane');
+   function showSide(){if(!live(root,id))return;const allowed=manager.dataset.available==='true';tabs.hidden=!allowed;manager.hidden=!allowed||side!=='teacher';pane.hidden=!allowed?false:side!=='student';root.querySelector('#dbTaskStudentSide').className=side==='student'?'btn':'btn alt';root.querySelector('#dbTaskTeacherSide').className=side==='teacher'?'btn':'btn alt';}
+   root.querySelector('#dbTaskStudentSide').onclick=()=>{side='student';showSide()};
+   root.querySelector('#dbTaskTeacherSide').onclick=()=>{side='teacher';showSide()};
+   const loadManagement=()=>mountManagement(manager,id,()=>student('teacher'),showSide).then(showSide);
+   loadManagement();
    const ctx=await getContext(id);if(!live(root,id)||op!==opening)return;
    function draw(){
      if(!live(root,id)||op!==opening)return;
@@ -163,7 +171,7 @@
      list.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>detail(ctx,rows[+b.dataset.task].task_id));statusDraw(ctx);
    }
    ctx.drawList=draw;draw();w.DBUstoz305?.mountStudent($id('dbCourse305List'),student);const inbox=root.querySelector('[data-task-inbox]');inbox.onclick=()=>w.DBTaskNotices.open(student);w.DBTaskNotices.updateLabels(id);w.DBTaskNotices.refresh();
-   $id('dbTaskRefresh').onclick=async()=>{mountManagement(root.querySelector('#dbTaskManagement'),id,student);await syncContext(ctx);if(!live(root,id))return;draw();w.DBUstoz305?.mountStudent($id('dbCourse305List'),student);};
+   $id('dbTaskRefresh').onclick=async()=>{loadManagement();await syncContext(ctx);if(!live(root,id))return;draw();w.DBUstoz305?.mountStudent($id('dbCourse305List'),student);};
    if(navigator.onLine){await syncContext(ctx);draw();}
  }
  function detail(ctx,id){

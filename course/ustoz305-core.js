@@ -59,7 +59,7 @@ function gradeSection(qs,answers,threshold=1){
 }
 function status(state={}){
  const pass=state.passes||{},reviews=state.reviews||{};
- const complete=Object.fromEntries(Object.keys(names).map(k=>[k,k==='words'?stages.every((_,i)=>pass['v'+i]===true)&&reviews.words?.status==='approved':k==='writing'||k==='speaking'?reviews[k]?.status==='approved':pass[k]===true]));
+ const complete=Object.fromEntries(Object.keys(names).map(k=>[k,k==='words'?stages.every((_,i)=>pass['v'+i]===true):k==='writing'||k==='speaking'?reviews[k]?.status==='approved':pass[k]===true]));
  const ready=Object.keys(names).slice(0,7).every(k=>complete[k]);return {complete,ready,done:ready&&complete.final,count:Object.values(complete).filter(Boolean).length};
 }
 function makeDraft(raw,extra,meta,level='A1'){

@@ -118,8 +118,8 @@ function sectionScore(t,k){
  const result=t.results?.[k],review=t.reviews?.[k];
  const valid=(score,total)=>Number.isFinite(score)&&Number.isFinite(total)&&total>0&&score>=0&&score<=total;
  if(valid(result?.score,result?.total))return {score:result.score,total:result.total};
- if(Array.isArray(review?.marks)&&review.marks.length&&review.marks.every(x=>typeof x==='boolean'))return {score:review.marks.filter(Boolean).length,total:review.marks.length};
  if(valid(review?.score,review?.total))return {score:review.score,total:review.total};
+ if(Array.isArray(review?.marks)&&review.marks.length&&review.marks.every(x=>typeof x==='boolean'))return {score:review.marks.filter(Boolean).length,total:review.marks.length};
  if(k==='words'){
   if(valid(review?.score,t.word_count))return {score:review.score,total:t.word_count};
   const stages=['v1','v2','v3','v4','v5','v6'].map(v=>t.results?.[v]).filter(v=>valid(v?.score,v?.total));
