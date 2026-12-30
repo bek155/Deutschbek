@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 326;
+var APP_VERSION = 327;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -28,6 +28,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":327,"notes":["Marra: −100 chegarasi olib tashlandi. Manfiy balans kamayishda davom etadi; 72 soatlik musbat balans nollanishi saqlandi."]},
   {"version":326,"notes":["Vazifa testlari: tanlangan javob o‘zgarmaydi, xato qizil, o‘tish 79%, jami 3 urinish. Qayta urinish +1 / −1 tanga."]},
   {"version":325,"notes":["Vazifalar: test va moslashtirishdagi to‘g‘ri javob uchun yoqimli qisqa oflayn ovoz. Ovoz sozlamasi saqlanadi."]},
   {"version":324,"notes":["Moslashtirish: faqat to‘g‘ri tarjima juftlanadi. Noto‘g‘ri javob qayta tanlanadi, eski xato qoralama yangi mashqqa o‘tmaydi."]},
@@ -11648,7 +11649,7 @@ progress { accent-color:var(--ac); }
 <script src="./course/c1-kapitel1.js?v=292"></script>
 <link rel="stylesheet" href="./course/c1-history.css?v=1">
 <script src="./course/c1-history.js?v=296"></script>
-<script src="./course/c1-run.js?v=326"></script>
+<script src="./course/c1-run.js?v=327"></script>
 <script src="./exam/goethe-run.js"></script>
 <script src="./course/dictionary-pictures.js?v=270"></script>
 <script src="./course/dictionary-lexical.js?v=272"></script>
@@ -13613,11 +13614,10 @@ function wealthStatusText(){
   if(state.wealth_policy!=='hourly_v289'||typeof idle!=='number'||typeof usage!=='number')return 'Yangi hisobni serverdan olish uchun internetga ulaning.';
   var expiry=state.wealth_expiry_remaining_seconds;
   var resetHint=typeof expiry==='number'?' 72 soatlik nollanishgacha: '+Math.ceil(expiry/3600)+' soat.':expiry===null?' 72 soatlik nollanish bajarilgan; o‘qish bilan yangi muddat boshlanadi.':'';
-  if(Number(state.tokens)<=-100)return '−100 tanga chegarasiga yetdingiz. Faollikni davom ettirib, tangalar ishlab toping.'+resetHint;
   return 'Keyingi foydalanish to‘lovi: '+Math.ceil(usage/60)+' daqiqa. Keyingi faolsizlik jarimasi: '+Math.ceil(idle/60)+' daqiqa (faollik bo‘lmasa).'+resetHint;
 }
 function wealthCard(){
-  return '<div class="mc" style="margin-bottom:12px"><div class="mh"><b>🪙 Har soat −1 tanga</b></div><p class="m" style="margin:4px 0"><b>Foydalanish to‘lovi:</b> har soat 1 tanga (24 soatda 24 tanga), ilova yopiq bo‘lsa ham. <b>Faolsizlik jarimasi:</b> har to‘liq faol bo‘lmagan soat uchun qo‘shimcha 1 tanga. 72 soat uzluksiz o‘qish faolligi bo‘lmasa, token balansi bir marta 0 bo‘ladi; keyin soatbay yechilish davom etadi. Balans −100 dan pastga tushmaydi. Olmoslar, muzlar, ochilgan darslar va natijalar saqlanadi.</p><small id="wealthStatus" role="status">'+esc(wealthStatusText())+'</small></div>';
+  return '<div class="mc" style="margin-bottom:12px"><div class="mh"><b>🪙 Har soat −1 tanga</b></div><p class="m" style="margin:4px 0"><b>Foydalanish to‘lovi:</b> har soat 1 tanga (24 soatda 24 tanga), ilova yopiq bo‘lsa ham. <b>Faolsizlik jarimasi:</b> har to‘liq faol bo‘lmagan soat uchun qo‘shimcha 1 tanga. 72 soat uzluksiz o‘qish faolligi bo‘lmasa, musbat token balansi bir marta 0 bo‘ladi. Manfiy balans nollanmaydi; soatbay yechilish davom etadi. Olmoslar, muzlar, ochilgan darslar va natijalar saqlanadi.</p><small id="wealthStatus" role="status">'+esc(wealthStatusText())+'</small></div>';
 }
 function wealthRefresh(r){
   var el=$("#wealthStatus");if(el)el.textContent=wealthStatusText();
@@ -13628,7 +13628,7 @@ function retainedXp(){
 }
 function applySrv(r,pendingTokens){
   if(!r||typeof r.tokens!=='number') return r;
-  var a=actLoad(); a.xp=Math.max(-100,r.tokens+(pendingTokens||0));
+  var a=actLoad(); a.xp=r.tokens+(pendingTokens||0);
   store.set('act',a); store.set(gmK('gb'),r.gems||0);
   if(typeof r.unlocked==='string')store.set(gmK('ul'),r.unlocked.split(',').filter(Boolean));
   store.set('srv',Object.assign({},store.get('srv'),r)); tokUpd(); gmUpd(); iceUpd(); refreshMarra(); refreshGoalToday(); wealthRefresh(r);
@@ -14429,7 +14429,7 @@ function refreshRewardBalances(account){
         if(!sameCloudAccount(account))return;
         var batch=pending.batch||{};
         var a=actLoad();
-        if(typeof profile.tokens==='number')a.xp=Math.max(-100,profile.tokens+(pending.p||0)-(pending.m||0)+(batch.p||0)-(batch.m||0));
+        if(typeof profile.tokens==='number')a.xp=profile.tokens+(pending.p||0)-(pending.m||0)+(batch.p||0)-(batch.m||0);
         store.set('act',a);
         gmMerge(profile);
         tokUpd();
@@ -15866,19 +15866,19 @@ if(window.DeutschbekAutoUpdate){
   window.dbAutoUpdate.start();
 }else if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
-<link rel="stylesheet" href="./course/tasks.css?v=326">
-<script src="./course/task-core.js?v=326"></script>
-<script src="./course/task-import.js?v=326"></script>
-<script src="./course/task-notifications.js?v=326"></script>
-<script src="./course/tasks.js?v=326"></script>
-<script src="./course/ustoz305-core.js?v=326"></script>
-<script src="./course/ustoz305-content.js?v=326"></script>
-<script src="./course/course319.js?v=326"></script>
-<script src="./course/ustoz305.js?v=326"></script>
-<script src="./course/course312.js?v=326"></script>
-<script src="./course/ustoz.js?v=326"></script>
-<link rel="stylesheet" href="./course/ustoz-ring313.css?v=326">
-<script src="./course/ustoz-ring313.js?v=326"></script>
+<link rel="stylesheet" href="./course/tasks.css?v=327">
+<script src="./course/task-core.js?v=327"></script>
+<script src="./course/task-import.js?v=327"></script>
+<script src="./course/task-notifications.js?v=327"></script>
+<script src="./course/tasks.js?v=327"></script>
+<script src="./course/ustoz305-core.js?v=327"></script>
+<script src="./course/ustoz305-content.js?v=327"></script>
+<script src="./course/course319.js?v=327"></script>
+<script src="./course/ustoz305.js?v=327"></script>
+<script src="./course/course312.js?v=327"></script>
+<script src="./course/ustoz.js?v=327"></script>
+<link rel="stylesheet" href="./course/ustoz-ring313.css?v=327">
+<script src="./course/ustoz-ring313.js?v=327"></script>
 <script>document.getElementById("t6").onclick=function(){window.DBTasks.student();};</script>
 </body>
 </html>
