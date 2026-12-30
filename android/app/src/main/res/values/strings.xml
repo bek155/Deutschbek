@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Deutschbek</string>
+    <string name="title_activity_main">Deutschbek</string>
+    <string name="package_name">uz.deutschbek.app</string>
+    <string name="custom_url_scheme">uz.deutschbek.app</string>
+</resources>

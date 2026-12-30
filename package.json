@@ -1,0 +1,26 @@
+{
+  "name": "deutschbek",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/*.test.js tests/*.cjs",
+    "build:web": "python3 tools/prepare_play_web.py",
+    "android:sync": "npm run build:web && cap sync android",
+    "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "android:bundle": "npm run android:sync && cd android && ./gradlew bundleRelease"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/core": "8.7.2",
+    "dompurify": "3.5.2",
+    "mammoth": "1.13.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

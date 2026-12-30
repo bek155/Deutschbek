@@ -1,0 +1,95 @@
+name: Android Play AAB
+on:
+  workflow_dispatch:
+    inputs:
+      signed:
+        description: Build using configured upload-key secrets
+        required: true
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'capacitor.config.json'
+      - 'package*.json'
+      - 'tools/prepare_play_web.py'
+      - 'index.html'
+      - 'course/**'
+      - 'exam/**'
+      - 'privacy.html'
+      - 'delete-account.html'
+      - 'tests/**'
+      - '.github/workflows/android-play.yml'
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify or install Android SDK 36
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [[ ! -f "$SDK_ROOT/platforms/android-36/android.jar" || ! -d "$SDK_ROOT/build-tools/36.0.0" ]]; then
+            SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+            test -x "$SDKMANAGER"
+            "$SDKMANAGER" --sdk_root="$SDK_ROOT" 'platforms;android-36' 'build-tools;36.0.0'
+          fi
+          test -f "$SDK_ROOT/platforms/android-36/android.jar"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm test
+      - run: npm run android:sync
+      - run: python3 tests/play-package-check.py
+      - name: Build unsigned verification bundle
+        if: ${{ !inputs.signed }}
+        working-directory: android
+        run: ./gradlew assembleDebug bundleRelease --no-daemon
+      - name: Build signed upload bundle
+        if: ${{ inputs.signed && github.event_name == 'workflow_dispatch' }}
+        working-directory: android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${KEYSTORE_B64:?Missing upload keystore secret}"
+          : "${ANDROID_KEYSTORE_PASSWORD:?Missing store password}"
+          : "${ANDROID_KEY_ALIAS:?Missing alias}"
+          : "${ANDROID_KEY_PASSWORD:?Missing key password}"
+          umask 077
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/deutschbek-upload.jks"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          ./gradlew bundleRelease --no-daemon
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab
+      - name: Check bundle output
+        run: |
+          ls -lh android/app/build/outputs/bundle/release/*.aab
+          unzip -tq android/app/build/outputs/bundle/release/*.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deutschbek-${{ inputs.signed && 'signed' || 'unsigned' }}-aab
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.signed }}
+        with:
+          name: deutschbek-test-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
