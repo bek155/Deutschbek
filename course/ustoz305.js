@@ -11,6 +11,8 @@ const btn=(id,label,primary=false)=>'<button type="button" class="btn'+(primary?
 const escText=t=>e(t).replace(/\n/g,'<br>');
 const icons={words:'📚',grammar:'🧩',exercises:'✏️',reading:'📖',writing:'📝',speaking:'🗣️',final:'🏆'};
 const statusText=(s,k)=>s?.status?.complete?.[k]?'✓ Tasdiqlangan':s?.state?.reviews?.[k]?.status==='pending'?'⏳ Ustoz tekshiradi':s?.state?.reviews?.[k]?.status==='returned'?'↻ Qayta ishlash kerak':'Bajarilishi kerak';
+function correctSound(){try{if(typeof sfx==='function')sfx(true);}catch(_){}}
+function prepareSound(){try{if(typeof VOICE!=='undefined'&&VOICE&&typeof AC!=='undefined'){AC=AC||new (w.AudioContext||w.webkitAudioContext)();if(AC.state==='suspended')Promise.resolve(AC.resume()).catch(()=>{});}}catch(_){}}
 function stop(){try{w.speechSynthesis?.cancel();if(typeof stopPronunciation==='function')stopPronunciation();}catch(_){}}
 function play(s){if(typeof speak==='function')speak(s,false,true);else if(w.speechSynthesis&&w.SpeechSynthesisUtterance){const u=new SpeechSynthesisUtterance(s);u.lang='de-DE';u.rate=.9;w.speechSynthesis.cancel();w.speechSynthesis.speak(u);}else throw Error('Nemischa TTS ovozini o‘rnating.');}
 function page(title,back){
@@ -204,7 +206,7 @@ function vocab(d,stage,back){
   if(stage===0)return {q:v.de,card:v};
   if(stage===1)return {q:v.de,translation:v.uz};
   const other=words.filter(x=>C.norm(x.uz)!==C.norm(v.uz)),opts=[v.uz,...shuffle([...new Set(other.map(x=>x.uz))]).slice(0,3)];
-  return {q:v.de+' — tarjimasini tanlang.',options:opts};
+  return {q:v.de+' — tarjimasini tanlang.',options:opts,localAnswer:v.uz};
  });
  renderQuestions(d,k,qs,C.stages[stage],back,readonly);
 }
@@ -214,7 +216,20 @@ function renderQuestions(d,k,qs,title,back,readonly){
  const r=page(title,goBack),opts=qs.map(q=>shuffle(q.options||[]));let result=cards?null:d.state.results?.[k],a=readonly?Array.from({length:qs.length},(_,i)=>String(d.state.responses?.[k]?.[i]??'')):draft(id,k,qs.length,d.state.responses?.[k]),i=0,flip=false,busy=false;
  const matching=k==='v1',matchKey=key(id,'v1:pair324'),pendingKey=key(id,k+(matching?':pair324':'')+':pending'),resultKey=key(id,k+':result');
  const size=5,pools=matching?Array.from({length:Math.ceil(qs.length/size)},(_,g)=>shuffle(qs.slice(g*size,(g+1)*size).map(q=>q.translation))):[];let selected=-1;
- const same=()=>uid()===account;
+ const same=()=>uid()===account;let soundSeq=0;
+ function answerSound(index,value){
+  if(typeof VOICE!=='undefined'&&!VOICE)return;prepareSound();const seq=++soundSeq,q=qs[index];
+  const heard=ok=>{if(ok===true&&seq===soundSeq&&live(r)&&a[index]===value)correctSound();};
+  if(q.localAnswer!==undefined){if(C.norm(q.localAnswer)===C.norm(value))correctSound();return;}
+  const remote=()=>{if(navigator.onLine)api('/rest/v1/rpc/course325_check','POST',{p_task:id,p_section:k,p_index:index,p_answer:value}).then(heard).catch(()=>{});};
+  if(typeof q.feedbackHash==='string'&&/^[0-9a-f]{64}$/.test(q.feedbackHash)&&w.crypto?.subtle&&typeof w.TextEncoder==='function'){
+   w.crypto.subtle.digest('SHA-256',new w.TextEncoder().encode(q.q+'\n'+C.norm(value))).then(buffer=>{
+    const hash=Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
+    if(hash===q.feedbackHash)heard(true);else remote();
+   }).catch(remote);return;
+  }
+  remote();
+ }
  function put(name,value){try{localStorage.setItem(name,JSON.stringify(value));return true;}catch(_){return false;}}
  function get(name){try{return JSON.parse(localStorage.getItem(name)||'null');}catch(_){return null;}}
  function remove(name){try{localStorage.removeItem(name);}catch(_){}}
@@ -249,7 +264,7 @@ function renderQuestions(d,k,qs,title,back,readonly){
   by(r,'c323Prev').disabled=busy||g===0;by(r,'c323Next').disabled=busy||g===pools.length-1;
   by(r,'c323Prev').onclick=()=>{i=(g-1)*size;selected=-1;draw();};by(r,'c323Next').onclick=()=>{i=(g+1)*size;selected=-1;draw();};
   r.querySelectorAll('[data-match-left]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.matchLeft);draw();});
-  r.querySelectorAll('[data-match-right]').forEach(b=>b.onclick=()=>{if(busy||readonly)return;if(selected<start||selected>=end||match.matched[selected]){note(r,'Avval nemischa so‘zni tanlang.');return;}const correct=C.matchChoose(qs,match,selected,pool[Number(b.dataset.matchRight)],size);remove(pendingKey);persist();if(!correct){const f=by(r,'c324MatchFeedback');f.textContent='✗ Noto‘g‘ri. Boshqa tarjimani tanlang.';f.style.color='#f18a8a';b.style.borderColor='#f18a8a';note(r,f.textContent);return;}selected=-1;if(allAnswered()){void submitAuto();return;}if(indices.every(j=>match.matched[j])){const next=match.matched.findIndex(x=>!x);if(next>=0)i=next;}draw();const f=by(r,'c324MatchFeedback');f.textContent='✓ To‘g‘ri!';f.style.color='#53c99e';note(r,f.textContent);});
+  r.querySelectorAll('[data-match-right]').forEach(b=>b.onclick=()=>{if(busy||readonly)return;if(selected<start||selected>=end||match.matched[selected]){note(r,'Avval nemischa so‘zni tanlang.');return;}const correct=C.matchChoose(qs,match,selected,pool[Number(b.dataset.matchRight)],size);remove(pendingKey);persist();if(!correct){const f=by(r,'c324MatchFeedback');f.textContent='✗ Noto‘g‘ri. Boshqa tarjimani tanlang.';f.style.color='#f18a8a';b.style.borderColor='#f18a8a';note(r,f.textContent);return;}correctSound();selected=-1;if(allAnswered()){void submitAuto();return;}if(indices.every(j=>match.matched[j])){const next=match.matched.findIndex(x=>!x);if(next>=0)i=next;}draw();const f=by(r,'c324MatchFeedback');f.textContent='✓ To‘g‘ri!';f.style.color='#53c99e';note(r,f.textContent);});
   if(by(r,'c323Reset'))by(r,'c323Reset').onclick=()=>{if(busy)return;for(const j of indices){a[j]='';match.matched[j]=false;}selected=-1;remove(pendingKey);persist();draw();};
   if(by(r,'c323Submit')){by(r,'c323Submit').disabled=busy||!allAnswered();by(r,'c323Submit').onclick=submitAuto;}
   if(by(r,'c323Continue'))by(r,'c323Continue').onclick=goBack;
@@ -267,9 +282,9 @@ function renderQuestions(d,k,qs,title,back,readonly){
   (cards&&!readonly?btn('c305Grade','Hammasini o‘rgandim',true):readonly?(cards?'<p class="db-task-good">✓ Kartochkalar o‘rganilgan</p>':'<p class="db-task-good">✓ Bo‘lim yakunlangan</p>')+(!cards?btn('c305Continue','Davom etish',true):''):'')+'</div>';
   const move=j=>{if(busy)return;i=Math.max(0,Math.min(qs.length-1,j));flip=false;draw();};
   by(r,'c305Prev').disabled=busy||i===0;by(r,'c305Next').disabled=busy||(i===qs.length-1&&(cards||readonly));
-  by(r,'c305Prev').onclick=()=>move(i-1);by(r,'c305Next').onclick=()=>!cards&&!readonly&&i===qs.length-1?submitAuto():move(i+1);
+  by(r,'c305Prev').onclick=()=>move(i-1);by(r,'c305Next').onclick=()=>{if(!cards&&!readonly&&!opts[i].length&&a[i].trim()&&!qs[i].skip)answerSound(i,a[i]);if(!cards&&!readonly&&i===qs.length-1)submitAuto();else move(i+1);};
   r.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>move(+b.dataset.jump));
-  r.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{if(busy||readonly)return;a[i]=opts[i][+b.dataset.choice];remove(pendingKey);persist();draw();if(!cards&&!result&&allAnswered())submitAuto();});
+  r.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{if(busy||readonly)return;const value=opts[i][+b.dataset.choice],changed=a[i]!==value;a[i]=value;if(changed)answerSound(i,value);remove(pendingKey);persist();draw();if(!cards&&!result&&allAnswered())submitAuto();});
   const field=by(r,'c305Answer');if(field)field.oninput=()=>{if(busy||readonly)return;a[i]=field.value;remove(pendingKey);persist();};
   if(by(r,'c305Flip'))by(r,'c305Flip').onclick=()=>{if(busy)return;flip=!flip;draw();};
   if(by(r,'c305CardAudio'))by(r,'c305CardAudio').onclick=()=>{try{play(q.card.de);}catch(err){note(r,err.message);}};

@@ -308,7 +308,7 @@
          (mwrong?'<p class="db-task-wrong">Mos kelmadi. Yana urinib ko‘ring.</p>':'')+'<div class="db-task-actions">'+button('dbTaskMatchPrev','‹ Oldingi')+button('dbTaskMatchNext','Keyingi ›')+'</div>';
        body.querySelectorAll('[data-match-left]').forEach(b=>b.onclick=()=>{mselected=+b.dataset.matchLeft;mwrong=false;markPosition();draw();});
        body.querySelectorAll('[data-match-right]').forEach(b=>b.onclick=()=>{if(mselected<0)return;const i=mselected,answer=d.words[+b.dataset.matchRight].uz,ok=C.correct({answer:d.words[i].uz},answer);
-         save(ctx,row,ok?{match:[i],current:{section:tab,index:i}}:{current:{section:tab,index:i}},{section:'match',index:i,answer,correct:ok});mwrong=!ok;if(ok)mselected=-1;draw();});
+         save(ctx,row,ok?{match:[i],current:{section:tab,index:i}}:{current:{section:tab,index:i}},{section:'match',index:i,answer,correct:ok});mwrong=!ok;if(ok){if(typeof sfx==='function')sfx(true);mselected=-1;}draw();});
        $id('dbTaskMatchPrev').disabled=mgroup===0;$id('dbTaskMatchNext').disabled=mgroup===groups.length-1;
        $id('dbTaskMatchPrev').onclick=()=>{mgroup--;mselected=-1;mwrong=false;markPosition();draw();};
        $id('dbTaskMatchNext').onclick=()=>{mgroup++;mselected=-1;mwrong=false;markPosition();draw();};
@@ -319,7 +319,7 @@
        (opts.length?opts.map((o,n)=>'<button type="button" class="db-task-choice notranslate" translate="no" data-choice="'+n+'" aria-pressed="'+(old===o)+'">'+e(o)+'</button>').join(''):'<label for="dbTaskAnswer">Javob</label><input id="dbTaskAnswer" translate="no" maxlength="2000" autocomplete="off" value="'+e(old||'')+'">'+button('dbTaskCheck','Tekshirish','btn'))+
        (old!==undefined?'<p class="'+(C.correct(q,old)?'db-task-good':'db-task-wrong')+'">'+(C.correct(q,old)?'✓ To‘g‘ri':'Xato. To‘g‘ri javob: '+e(q.answer))+'</p>':'')+(old!==undefined&&q.explanation?'<p class="db-task-meta">'+e(q.explanation)+'</p>':'')+
        '<div class="db-task-actions">'+button('dbTaskPrevQ','‹ Oldingi')+button('dbTaskNextQ','Keyingi ›')+'</div>';
-     function answer(value){if(!String(value).trim())return;const ok=C.correct(q,value);save(ctx,row,{[tab]:{[i]:value},current:{section:tab,index:i}},tab==='exercises'?null:{section:tab,index:i,answer:value,correct:ok});draw();}
+     function answer(value){if(!String(value).trim())return;const ok=C.correct(q,value);if(ok&&typeof sfx==='function')sfx(true);save(ctx,row,{[tab]:{[i]:value},current:{section:tab,index:i}},tab==='exercises'?null:{section:tab,index:i,answer:value,correct:ok});draw();}
      body.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>answer(opts[+b.dataset.choice]));
      if($id('dbTaskCheck')){$id('dbTaskCheck').onclick=()=>answer($id('dbTaskAnswer').value);$id('dbTaskAnswer').onkeydown=ev=>{if(ev.key==='Enter')answer(ev.currentTarget.value);};}
      $id('dbTaskPrevQ').disabled=i===0;$id('dbTaskNextQ').disabled=i===d[tab].length-1;
