@@ -17,7 +17,7 @@ test('calendar respects Uzbekistan dates, intervals and cancelled tasks',()=>{
 test('dashboard exposes real server actions and shared manager routes',()=>{
  const editor=fs.readFileSync('course/ustoz305.js','utf8'),legacy=fs.readFileSync('course/tasks.js','utf8'),sql=fs.readFileSync('supabase_course312.sql','utf8');
  for(const a of ['summary','plans','learner_detail','library','library_item','errors','weekly','plan_get','plan_cancel'])assert.ok(code.includes("'"+a+"'"),a);
- assert.match(editor,/w\.DBCourse312\.open\(group,back,members\)/);assert.match(editor,/savePlan\('draft_save'/);assert.match(editor,/savePlan\('schedule'/);assert.match(legacy,/openWritingReview/);
+ assert.match(editor,/w\.DBCourse312\.open\(group,back,members,group\.admin\?'home':'assignments'\)/);assert.match(editor,/savePlan\('draft_save'/);assert.match(editor,/savePlan\('schedule'/);assert.match(legacy,/openWritingReview/);
  assert.match(sql,/if not ustoz_private\.course312_allowed\(a,g\) then raise insufficient_privilege/);assert.match(sql,/for update skip locked/);assert.match(sql,/revoke all on function ustoz_private\.course312_tick\(\)/);assert.match(sql,/course312_notice_unique/);
 });
 test('312 release caches the dashboard and retains student task navigation',()=>{

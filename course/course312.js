@@ -37,10 +37,12 @@ const msg=(r,s)=>{if(live(r))r.querySelector('[data-status]').textContent=s;};
 const bar=(n,max=100)=>'<progress max="'+max+'" value="'+Math.max(0,Math.min(max,Number(n)||0))+'"></progress>';
 const empty=s=>'<div class="mc m">'+e(s)+'</div>';
 const card=(id,title,desc,icon)=>'<button type="button" class="navbtn c312-link" id="'+id+'"><i>'+icon+'</i><span>'+e(title)+'<small>'+e(desc)+'</small></span><b>›</b></button>';
-const titles={home:'Vazifalar boshqaruvi',calendar:'Darslar kalendari',queue:'Tekshirish markazi',sent:'Yuborilgan vazifalar',learners:'O‘quvchilar tahlili',library:'Vazifalar kutubxonasi',errors:'Xatolar daftari',weekly:'Haftalik hisobot',drafts:'Qoralamalar va rejalar'};
+const titles={assignments:'Darslar va vazifalar',home:'Vazifalar boshqaruvi',calendar:'Darslar kalendari',queue:'Tekshirish markazi',sent:'Yuborilgan vazifalar',learners:'O‘quvchilar tahlili',library:'Vazifalar kutubxonasi',errors:'Xatolar daftari',weekly:'Haftalik hisobot',drafts:'Qoralamalar va rejalar'};
 function safeArray(v){return Array.isArray(v)?v:[];}
 async function open(group,back,members,view='home'){
- const home=()=>open(group,back,members,'home'), r=page((group.admin?'Admin':group.name)+' · '+titles[view],view==='home'?back:home);
+ const parentView=group.admin?'home':(['queue','errors','weekly'].includes(view)?'learners':'assignments');
+ const home=()=>open(group,back,members,parentView), primary=['home','assignments','learners'].includes(view);
+ const r=page((group.admin?'Admin':group.name)+' · '+(!group.admin&&view==='learners'?'Natijalar':titles[view]),(view==='home'||!group.admin&&primary)?back:home);
  if(!r.account||!navigator.onLine){body(r).innerHTML=empty('Boshqaruv uchun internet va email hisobi kerak.');return;}
  const scope={group:group.id},go=v=>open(group,back,members,v),again=()=>go(view);
  const next=tasks=>Math.min(999,Math.max(0,...tasks.map(t=>Number(t.lesson_no)||0))+1);
@@ -49,7 +51,16 @@ async function open(group,back,members,view='home'){
   const tasks=safeArray(summary.tasks),queue=safeArray(summary.queue),learners=safeArray(summary.learners),allPlans=safeArray(plans),stats=summary.stats||{};
   const edit=(seed={})=>w.DBUstoz305.editor(group,again,members,next(tasks),seed);
   const taskDetail=id=>w.DBUstoz305.teacherDetail(id,again);
-  if(view==='home'){
+  if(view==='assignments'){
+   body(r).innerHTML=btn('c312New','+ Yangi vazifa berish',true)+
+    '<h3>Yuborilgan vazifalar</h3>'+
+    (tasks.length?tasks.map((t,i)=>'<button type="button" class="navbtn c312-link" data-task="'+i+'"><i>📋</i><span>'+e(t.title)+'<small>'+e(t.level)+' · '+t.completed+'/'+t.total+' bajarilgan · '+e(dateText(t.due_on))+(t.cancelled?' · Bekor qilingan':'')+'</small>'+bar(t.total?100*t.completed/t.total:0)+'</span><b>›</b></button>').join(''):empty('Hozircha vazifalar yo‘q.'))+
+    '<details class="mc"><summary>Darslar va vazifalar vositalari</summary>'+card('c312Calendar','Darslar kalendari','Yuborish va topshirish sanalari','📅')+card('c312Library','Vazifalar kutubxonasi','Tayyor vazifani qayta ishlatish','📚')+card('c312Drafts','Qoralamalar va rejalar','Rejali yuborish','🗂️')+btn('c312Legacy','Oddiy vazifalar va Schreiben')+'</details>';
+   by(r,'c312New').onclick=()=>edit();
+   for(const [id,v] of [['Calendar','calendar'],['Library','library'],['Drafts','drafts']])by(r,'c312'+id).onclick=()=>go(v);
+   by(r,'c312Legacy').onclick=()=>w.DBTasks.admin({group:group.id,name:group.name,back:again});
+   r.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>taskDetail(tasks[+b.dataset.task].id));
+  }else if(view==='home'){
    body(r).innerHTML='<div class="mc c305-hero"><div class="mh"><b>'+e(group.admin?'Admin':'USTOZ')+'</b><button type="button" id="c312Refresh" class="mini">↻</button></div><div class="c312-stats">'+
    [['O‘quvchilar',members.length,'purple'],['Tekshiruvlar',stats.pending||0,'amber'],['Bajarilgan bo‘limlar',(stats.percent||0)+'%','green'],['Kechiktirganlar',stats.overdue||0,'red']].map(([k,v,c])=>'<div data-tone="'+c+'"><strong>'+e(v)+'</strong><small>'+e(k)+'</small></div>').join('')+'</div>'+btn('c312New','+ Yangi vazifa berish',true)+'</div>'+
    card('c312Calendar','Darslar kalendari','Yuborish va topshirish sanalari','📅')+card('c312Queue','Tekshirish markazi',(stats.pending||0)+' ta tekshiruv','✅')+
@@ -74,9 +85,10 @@ async function open(group,back,members,view='home'){
     r.querySelectorAll('[data-calendar]').forEach(b=>b.onclick=()=>{const t=rows[+b.dataset.calendar];t.kind==='release'?go('drafts'):taskDetail(t.id);});}
    by(r,'c312Start').onchange=draw;by(r,'c312Week').onclick=()=>{days=7;draw();};by(r,'c312Month').onclick=()=>{days=30;draw();};by(r,'c312PlanNew').onclick=()=>edit({due_on:by(r,'c312Start').value});draw();
   }else if(view==='learners'){
-   const rows=members.map(m=>({...m,...(learners.find(x=>x.user_id===m.id)||{})}));
-   body(r).innerHTML='<div class="mc"><input id="c312LearnerSearch" placeholder="O‘quvchini qidirish"></div><div id="c312LearnerRows"></div>';
-   function draw(){const q=by(r,'c312LearnerSearch').value.toLowerCase().trim(),list=rows.filter(x=>String(x.username||'').toLowerCase().includes(q));by(r,'c312LearnerRows').innerHTML=list.length?list.map((u,i)=>'<button type="button" class="navbtn c312-link" data-learner="'+i+'"><i>👤</i><span>'+e(u.username||'O‘quvchi')+'<small>'+(u.completed||0)+' / '+(u.total||0)+' · '+(u.overdue||0)+' kechikkan</small>'+bar(u.percent||0)+'</span><b>›</b></button>').join(''):empty('O‘quvchi topilmadi.');r.querySelectorAll('[data-learner]').forEach(b=>b.onclick=()=>learnerDetail(group,back,members,list[+b.dataset.learner]));}
+   const rows=members.map(m=>{const u=learners.find(x=>x.user_id===m.id);return {...m,total:0,completed:0,percent:0,overdue:0,...u,id:m.id};});
+   body(r).innerHTML='<div class="mc"><input id="c312LearnerSearch" placeholder="O‘quvchini qidirish"></div><div id="c312LearnerRows"></div>'+(!group.admin?'<details class="mc"><summary>Natijalar va tekshiruv vositalari</summary>'+card('c312Queue','Tekshirish markazi',(stats.pending||0)+' ta ish','✅')+card('c312Errors','Xatolar daftari','Qayta mashq','✏️')+card('c312Weekly','Haftalik hisobot','Oxirgi 7 kun','📊')+'</details>':'');
+   if(!group.admin)for(const [id,v] of [['Queue','queue'],['Errors','errors'],['Weekly','weekly']])by(r,'c312'+id).onclick=()=>go(v);
+   function draw(){const q=by(r,'c312LearnerSearch').value.toLowerCase().trim(),list=rows.filter(x=>String(x.username||'').toLowerCase().includes(q));by(r,'c312LearnerRows').innerHTML=list.length?list.map((u,i)=>'<button type="button" class="navbtn c312-link" data-learner="'+i+'"><i>👤</i><span>'+e(u.username||'O‘quvchi')+'<small>'+(u.total?e(u.percent||0)+'% bo‘lim bajarilgan · '+(u.completed||0)+' / '+u.total+' vazifa':'Vazifa berilmagan')+' · '+(u.overdue||0)+' kechikkan</small>'+(u.total?bar(u.percent||0):'')+'</span><b>›</b></button>').join(''):empty('O‘quvchi topilmadi.');r.querySelectorAll('[data-learner]').forEach(b=>b.onclick=()=>learnerDetail(group,back,members,list[+b.dataset.learner]));}
    by(r,'c312LearnerSearch').oninput=draw;draw();
   }else if(view==='library'){
    const library=safeArray(await rpc('library',scope));if(!live(r))return;
@@ -101,11 +113,34 @@ async function open(group,back,members,view='home'){
   }
  }catch(err){if(live(r)){msg(r,err?.message||'Yuklab bo‘lmadi.');body(r).innerHTML=btn('c312Retry','Qayta urinish');by(r,'c312Retry').onclick=again;}}
 }
+// Calculate only recorded scores. Completion and proficiency are deliberately separate.
+function sectionScore(t,k){
+ const result=t.results?.[k],review=t.reviews?.[k];
+ const valid=(score,total)=>Number.isFinite(score)&&Number.isFinite(total)&&total>0&&score>=0&&score<=total;
+ if(valid(result?.score,result?.total))return {score:result.score,total:result.total};
+ if(Array.isArray(review?.marks)&&review.marks.length&&review.marks.every(x=>typeof x==='boolean'))return {score:review.marks.filter(Boolean).length,total:review.marks.length};
+ if(valid(review?.score,review?.total))return {score:review.score,total:review.total};
+ if(k==='words'){
+  if(valid(review?.score,t.word_count))return {score:review.score,total:t.word_count};
+  const stages=['v1','v2','v3','v4','v5','v6'].map(v=>t.results?.[v]).filter(v=>valid(v?.score,v?.total));
+  if(stages.length)return {score:stages.reduce((n,v)=>n+v.score,0),total:stages.reduce((n,v)=>n+v.total,0)};
+ }
+ return null;
+}
+function sectionSummary(rows,k){
+ const scores=rows.filter(t=>!t.cancelled).map(t=>sectionScore(t,k)).filter(Boolean);
+ const total=scores.reduce((n,x)=>n+x.total,0),score=scores.reduce((n,x)=>n+x.score,0);
+ return total?{score,total,percent:Math.round(score*100/total)}:null;
+}
+function sectionHTML(rows){
+ const labels={words:'Lug‘at',grammar:'Grammatika',exercises:'Samarali mashqlar',reading:'Lesen',listening:'Hören',writing:'Schreiben',speaking:'Sprechen',final:'Yakuniy test'};
+ return Object.keys(C.names).map(k=>{const x=sectionSummary(rows,k);return '<div class="ad-row"><div class="mh"><b>'+e(labels[k]||C.names[k])+'</b><b>'+(x?x.percent+'%':'—')+'</b></div>'+(x?bar(x.percent)+'<small class="m">'+x.score+' / '+x.total+' to‘g‘ri</small>':'<small class="m">Hali baholanmagan</small>')+'</div>';}).join('');
+}
 async function learnerDetail(group,back,members,student){
  const go=()=>open(group,back,members,'learners'),r=page(student.username||'O‘quvchi',go),scope={group:group.id,student:student.id};
  try{const rows=safeArray(await rpc('learner_detail',scope));if(!live(r))return;
-  body(r).innerHTML=btn('c312LearnerErrors','Xatolar va qayta mashq')+(rows.length?rows.map((t,i)=>'<div class="mc"><div class="mh"><b>'+e(t.title)+'</b><b>'+t.status.count+'/8</b></div>'+bar(t.status.count,8)+'<div class="c305-status-grid">'+Object.keys(C.names).map(k=>'<div><span>'+e(C.names[k])+'</span><small>'+e(k==='words'&&t.reviews?.words?.score!=null?t.reviews.words.score+'/'+t.word_count+' · '+statusText(t,k):statusText(t,k))+'</small></div>').join('')+'</div><button type="button" class="btn alt" data-detail="'+i+'">Batafsil tekshirish</button></div>').join(''):empty('Bu o‘quvchida vazifa yo‘q.'));
-  r.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>w.DBUstoz305.teacherDetail(rows[+b.dataset.detail].id,()=>learnerDetail(group,back,members,student)));
+  body(r).innerHTML=(!group.admin?'<div class="mc"><h3>8 bo‘lim bo‘yicha o‘zlashtirish</h3><p class="m">Baholangan, bekor qilinmagan vazifalardagi to‘g‘ri javoblar ulushi. Lug‘atda ustoz bahosi bo‘lmasa, baholangan lug‘at mashqlari hisoblanadi.</p>'+sectionHTML(rows)+'</div>':'')+btn('c312LearnerErrors','Xatolar va qayta mashq')+(rows.length?rows.map((t,i)=>'<div class="mc"><div class="mh"><b>'+e(t.title)+'</b><b>'+t.status.count+'/8</b></div>'+bar(t.status.count,8)+'<div class="c305-status-grid">'+Object.keys(C.names).map(k=>'<div><span>'+e(C.names[k])+'</span><small>'+e(k==='words'&&t.reviews?.words?.score!=null?t.reviews.words.score+'/'+t.word_count+' · '+statusText(t,k):statusText(t,k))+'</small></div>').join('')+'</div><button type="button" class="btn alt" data-detail="'+i+'">Batafsil tekshirish</button></div>').join(''):empty('Bu o‘quvchida vazifa yo‘q.'));
+  r.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>w.DBUstoz305.teacherStudentDetail(rows[+b.dataset.detail].id,student.id,()=>learnerDetail(group,back,members,student)));
   by(r,'c312LearnerErrors').onclick=()=>{const rr=page(student.username+' · Xatolar',()=>learnerDetail(group,back,members,student));renderErrors(rr,group,members,scope,seed=>w.DBUstoz305.editor(group,()=>learnerDetail(group,back,members,student),members,Math.min(999,Math.max(0,...rows.map(t=>t.lesson_no))+1),seed)).catch(err=>msg(rr,err.message));};
  }catch(err){msg(r,err.message);body(r).innerHTML=empty('Natijalar yuklanmadi.');}
 }
@@ -116,5 +151,5 @@ async function renderErrors(r,group,members,scope,edit){
  body(r).innerHTML=groups.length?groups.map((items,i)=>'<div class="mc"><div class="mh"><b>'+e(items[0].username)+'</b><small>'+items.filter(x=>!x.resolved_at).length+' ochiq</small></div><p>'+e(items[0].title)+'</p><details><summary>Xatolar ('+items.length+')</summary>'+items.map(x=>'<div class="c312-error"><b>'+e(names[x.section]||x.section)+' · '+(x.item_no+1)+'</b><p>'+e(x.question)+'</p><p class="'+(x.resolved_at?'db-task-good':'db-task-wrong')+'">'+e(x.answer)+' · '+(x.resolved_at?'Tuzatilgan':'Xato')+'</p><p class="m">To‘g‘ri javob: '+e(x.expected)+' · '+x.occurrences+' marta</p></div>').join('')+'</details>'+(items.some(x=>!x.resolved_at)&&members.some(m=>m.id===items[0].user_id)?'<button type="button" class="btn alt" data-repeat="'+i+'">Qayta vazifa tayyorlash</button>':'')+'</div>').join(''):empty('Xatolar hali qayd etilmagan.');
  r.querySelectorAll('[data-repeat]').forEach(b=>b.onclick=async()=>{const items=groups[+b.dataset.repeat],x=items[0];b.disabled=true;try{const t=await rpc('library_item',{group:group.id,task:x.task_id});if(live(r))edit({title:(t.title+' · Takrorlash').slice(0,150),level:t.level,pack:priorPack(t.pack,items),users:[x.user_id]});}catch(err){msg(r,err.message);}finally{if(b.isConnected)b.disabled=false;}});
 }
-w.DBCourse312={open,rpc,priorPack,calendarItems};
+w.DBCourse312={open,rpc,priorPack,calendarItems,sectionScore,sectionSummary};
 })(window);

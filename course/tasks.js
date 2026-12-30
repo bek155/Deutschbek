@@ -133,7 +133,7 @@
      host.querySelectorAll('[data-managed-group]').forEach(b=>b.onclick=async()=>{
        if(!current())return;const g=groups[+b.dataset.managedGroup];if(!g)return;
        b.disabled=true;
-       try{const data=await w.DBUstoz.rpc('group_detail',{group:g.id});if(current())w.DBUstoz305.teacher({...g,taskHub:true},back,data.members||[]);}
+       try{if(current())await w.DBUstoz.openGroup(g.id,back);}
        catch(err){if(current())toast(errorText(err));}finally{if(b.isConnected)b.disabled=false;}
      });
    }

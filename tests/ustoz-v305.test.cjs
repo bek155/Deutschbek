@@ -27,7 +27,7 @@ test('A1 all 50 lesson drafts meet structural constraints, including format roun
 test('existing app integration and scoped server checks',()=>{
  const html=read('index.html'),sw=read('sw.js'),sql=read('supabase_ustoz_v305.sql');const version=Number(/var APP_VERSION = (\d+);/.exec(html)[1]);assert.ok(version>=305);assert.ok(sw.includes('const VERSION = "'+version+'"'));
  for(const f of ['ustoz305-core.js','ustoz305-content.js','ustoz305.js']){assert.ok(html.includes(f+'?v='+version));assert.ok(sw.includes(f+'?v='+version));}
- assert.match(read('course/tasks.js'),/DBUstoz305\?\.mountStudent/);assert.match(read('course/ustoz.js'),/DBUstoz305.teacher/);
+ assert.match(read('course/tasks.js'),/DBUstoz305\?\.mountStudent/);assert.match(read('course/ustoz.js'),/DBCourse312\.open/);assert.match(read('course/ustoz305.js'),/teacherStudentDetail/);
  assert.match(sql,/manage_group\(a,t.group_id\)/);assert.match(sql,/auth.uid\(\)/);assert.match(sql,/for update/);assert.match(sql,/when k='final' then 14/);
  assert.doesNotMatch(sql,/revoke all on all functions/);assert.match(sql,/enable row level security/);assert.match(html,/admin_adjust_tokens/);
 });

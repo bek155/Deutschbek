@@ -37,7 +37,7 @@ async function admin(back){
  }catch(err){note(r,err.message);content(r).textContent='';}
 }
 async function teacher(group,back,members){
- if(w.DBCourse312)return w.DBCourse312.open(group,back,members);
+ if(w.DBCourse312)return w.DBCourse312.open(group,back,members,group.admin?'home':'assignments');
  const r=page(group.admin?'Admin · 8 bo‘limli vazifalar':group.name+' · Kurs boshqaruvi',back);if(!ready(r))return;
  try{
  const tasks=await rpc('teacher_list',{group:group.id});if(!live(r))return;
@@ -122,6 +122,14 @@ async function teacherDetail(id,back){
  data.students.forEach((s,i)=>by(r,'c305Student'+i).onclick=()=>teacherStudent(data,s,()=>teacherDetail(id,back)));
  }catch(err){note(r,err.message);content(r).textContent='';}
 }
+async function teacherStudentDetail(id,studentId,back){
+ const r=page('O‘quvchi natijalari',back);if(!ready(r))return;
+ try{const data=await rpc('teacher_detail',{task:id});if(!live(r))return;
+  const student=data.students.find(x=>x.id===studentId);
+  if(!student)throw Error('O‘quvchining natijasi topilmadi.');
+  teacherStudent(data,student,()=>teacherStudentDetail(id,studentId,back),back);
+ }catch(err){note(r,err.message);content(r).textContent='';}
+}
 async function openReview(id,studentId,k,back){
  const r=page('Tekshiruv',back);if(!ready(r))return;
  try{const data=await rpc('teacher_detail',{task:id});if(!live(r))return;const s=data.students.find(x=>x.id===studentId);
@@ -129,8 +137,8 @@ async function openReview(id,studentId,k,back){
   review(data,s,{...data.task.pack,words:data.task.pack.words.concat(s.extra_words||[])},k,back);
  }catch(err){note(r,err.message);content(r).textContent='';}
 }
-function teacherStudent(data,s,back){
- const t=data.task,p={...t.pack,words:t.pack.words.concat(s.extra_words||[])},r=page(s.username||'O‘quvchi',back);
+function teacherStudent(data,s,back,exit=back){
+ const t=data.task,p={...t.pack,words:t.pack.words.concat(s.extra_words||[])},r=page(s.username||'O‘quvchi',exit);
  content(r).innerHTML='<div class="mc"><h3>'+e(t.title)+'</h3>'+bar(s.status.count)+'<b>'+s.status.count+' / 8 tasdiqlangan</b></div>'+Object.keys(C.names).map(k=>{
  const rev=s.state.reviews?.[k],res=s.state.results?.[k];
  return '<div class="mc"><div class="mh"><b>'+icons[k]+' '+e(C.names[k])+'</b><small>'+e(statusText(s,k))+'</small></div>'+(res?'<p>'+res.score+'/'+res.total+' · '+res.attempts+' urinish</p>':'')+(rev?.feedback?'<p class="m">'+escText(rev.feedback)+'</p>':'')+(k==='words'?'<p class="m">'+p.words.length+' so‘z · '+(s.extra_words||[]).length+' takror</p>':'')+(rev?.status==='pending'&&!t.cancelled?btn('c305Review'+k,'Tekshirish',true):'')+(res&&s.state.responses?.[k]?'<details><summary>Javoblar</summary>'+p[k].map((q,i)=>'<p>'+e(q.q)+'<br><b>'+e(s.state.responses[k][i])+'</b> · '+(res.correct[i]?'✓':'✗')+'</p>').join('')+'</details>':'')+'</div>';
@@ -260,5 +268,5 @@ function renderQuestions(d,k,qs,title,back,readonly){
  }}
 }
 
-w.DBUstoz305={admin,teacher,studentList,mountStudent,rpc,editor,teacherDetail,openReview};
+w.DBUstoz305={admin,teacher,studentList,mountStudent,rpc,editor,teacherDetail,teacherStudentDetail,openReview};
 })(window);
