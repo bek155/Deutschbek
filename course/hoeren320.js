@@ -80,7 +80,7 @@ function mount(host,getText){
  voice.onchange=()=>save(KEY,voice.value);speed.onchange=()=>save(RATE,speed.value);
  row.append(playBtn,stopBtn);options.append(summary,voice,speed);host.replaceChildren(row,message,options);
  const update=(str,playing)=>{if(!host.isConnected)return;message.textContent=str;stopBtn.disabled=!playing;playBtn.textContent=playing?'🔊 Qayta tinglash':'🔊 Matnni tinglash';};
- playBtn.onclick=()=>{refresh();play(getText(),{rate:Number(speed.value),voice:voice.value,status:update,live:()=>host.isConnected});};
+ playBtn.onclick=()=>{w.DBHoeren321?.stop();refresh();play(getText(),{rate:Number(speed.value),voice:voice.value,status:update,live:()=>host.isConnected});};
  stopBtn.onclick=()=>stop();
  if(typeof w.MutationObserver==='function'){
   w.speechSynthesis?.addEventListener?.('voiceschanged',refresh);

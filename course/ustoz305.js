@@ -11,7 +11,7 @@ const btn=(id,label,primary=false)=>'<button type="button" class="btn'+(primary?
 const escText=t=>e(t).replace(/\n/g,'<br>');
 const icons={words:'📚',grammar:'🧩',exercises:'✏️',reading:'📖',listening:'🎧',writing:'📝',speaking:'🗣️',final:'🏆'};
 const statusText=(s,k)=>s?.status?.complete?.[k]?'✓ Tasdiqlangan':s?.state?.reviews?.[k]?.status==='pending'?'⏳ Ustoz tekshiradi':s?.state?.reviews?.[k]?.status==='returned'?'↻ Qayta ishlash kerak':'Bajarilishi kerak';
-function stop(){w.DBHoeren320?.stop();try{w.speechSynthesis?.cancel();if(typeof stopPronunciation==='function')stopPronunciation();}catch(_){}}
+function stop(){w.DBHoeren321?.stop();w.DBHoeren320?.stop();try{w.speechSynthesis?.cancel();if(typeof stopPronunciation==='function')stopPronunciation();}catch(_){}}
 function play(s){if(typeof speak==='function')speak(s,false,true);else if(w.speechSynthesis&&w.SpeechSynthesisUtterance){const u=new SpeechSynthesisUtterance(s);u.lang='de-DE';u.rate=.9;w.speechSynthesis.cancel();w.speechSynthesis.speak(u);}else throw Error('Nemischa TTS ovozini o‘rnating.');}
 function page(title,back){
  stop();VK='ui';const r=document.createElement('section');r.className='db-task-page db-course305 notranslate';r.translate=false;
@@ -119,6 +119,7 @@ async function teacherDetail(id,back){
  const r=page('Vazifa natijalari',back);if(!ready(r))return;
  try{const data=await rpc('teacher_detail',{task:id});if(!live(r))return;const t=data.task;
  content(r).innerHTML='<div class="mc"><h3>'+e(t.title)+'</h3><p class="m">'+e(t.level)+' · '+t.lesson_no+'-dars'+(t.due_on?' · '+e(t.due_on):'')+'</p>'+(!t.cancelled?btn('c305Cancel','Vazifani bekor qilish'):'<p class="m">Bekor qilingan</p>')+'</div>'+data.students.map((s,i)=>'<div class="mc"><div class="mh"><b>'+e(s.username||'O‘quvchi')+'</b><b>'+s.status.count+'/8</b></div>'+bar(s.status.count)+'<div class="c305-status-grid">'+Object.keys(C.names).map(k=>'<div><span>'+icons[k]+' '+e(C.names[k])+'</span><small>'+e(statusText(s,k))+'</small></div>').join('')+'</div>'+btn('c305Student'+i,'Batafsil va tekshirish')+'</div>').join('');
+ if(!t.cancelled&&w.DBHoeren321){const box=document.createElement('div');box.className='mc';const h=document.createElement('h3');h.textContent='Hören · MP3 audio yuklash';box.append(h);for(let slot=1;slot<=2;slot++){const host=document.createElement('div');box.append(host);w.DBHoeren321.mount(host,id,slot,()=>t.pack.audio[slot-1],{teacher:true});}content(r).prepend(box);}
  if(by(r,'c305Cancel'))by(r,'c305Cancel').onclick=()=>{if(confirm('Vazifa o‘quvchilarga yopilsinmi? Natijalar saqlanadi.'))run(r,by(r,'c305Cancel'),()=>rpc('cancel',{task:id}),back);};
  data.students.forEach((s,i)=>by(r,'c305Student'+i).onclick=()=>teacherStudent(data,s,()=>teacherDetail(id,back)));
  }catch(err){note(r,err.message);content(r).textContent='';}
@@ -243,7 +244,7 @@ function renderQuestions(d,k,qs,title,back,readonly){
   finally{busy=false;}
  }
  function draw(){
-  if(!live(r))return;w.DBHoeren320?.stop();const q=qs[i],answered=a.filter((x,j)=>!!x.trim()||qs[j].skip).length,res=result;
+  if(!live(r))return;w.DBHoeren321?.stop();w.DBHoeren320?.stop();const q=qs[i],answered=a.filter((x,j)=>!!x.trim()||qs[j].skip).length,res=result;
   content(r).innerHTML='<div class="mc"><div class="mh"><b>'+(i+1)+' / '+qs.length+'</b><small>'+(cards?'Erkin o‘rganish':answered+' javob')+'</small></div><progress max="'+qs.length+'" value="'+(cards?i+1:answered)+'"></progress>'+
   (!cards?'<p class="m">Har to‘g‘ri javob: +2 🪙 · O‘tish: 70%</p>':'')+
   (res?'<p class="'+(readonly?'db-task-good':'m')+'">Oxirgi natija: '+res.score+'/'+res.total+(typeof res.tokens==='number'?' · +'+res.tokens+' 🪙':'')+(res.correct?.[i]?' · ✓':' · ↻')+'</p>':'')+
@@ -261,7 +262,7 @@ function renderQuestions(d,k,qs,title,back,readonly){
   const field=by(r,'c305Answer');if(field)field.oninput=()=>{if(busy||readonly)return;a[i]=field.value;remove(pendingKey);persist();};
   if(by(r,'c305Flip'))by(r,'c305Flip').onclick=()=>{if(busy)return;flip=!flip;draw();};
   if(by(r,'c305CardAudio'))by(r,'c305CardAudio').onclick=()=>{try{play(q.card.de);}catch(err){note(r,err.message);}};
-  if(by(r,'c320Hoeren'))w.DBHoeren320.mount(by(r,'c320Hoeren'),()=>q.audio||d.pack.audio[q.source-1]);
+  if(by(r,'c320Hoeren')){if(k==='listening'&&w.DBHoeren321)w.DBHoeren321.mount(by(r,'c320Hoeren'),id,q.source,()=>d.pack.audio[q.source-1]);else w.DBHoeren320.mount(by(r,'c320Hoeren'),()=>q.audio||d.pack.audio[q.source-1]);}
   if(by(r,'c305Audio'))by(r,'c305Audio').onclick=()=>{try{play(q.audio||d.pack.audio[q.source-1]);}catch(err){note(r,err.message);}};
   if(by(r,'c305Continue'))by(r,'c305Continue').onclick=goBack;
   const b=by(r,'c305Grade');if(b)b.onclick=()=>{if(b.disabled||busy)return;busy=true;run(r,b,()=>rpc('submit',{task:id,section:'v0',answers:qs.map(()=> 'seen')}),v=>{if(v?.state?.passes?.v0!==true)throw Error('Kartochkalar hali saqlanmadi. Qayta urinib ko‘ring.');dropDraft(id,k);const updated={...d,state:v.state,status:v.status||C.status(v.state)};cacheDetail(updated);wordMenu(updated,back);}).finally(()=>{busy=false;});};
