@@ -1,9 +1,9 @@
-/* Original course assignments: eight required parts, teacher-owned authoring. */
+/* Original course assignments: seven required parts, teacher-owned authoring. */
 (function(root,factory){const c=factory();if(typeof module==='object'&&module.exports)module.exports=c;else root.DBUstoz305Core=c;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
-const names={words:'Wortschatz',grammar:'Grammatik',exercises:'Übungen',reading:'Lesen',listening:'Hören',writing:'Schreiben',speaking:'Sprechen',final:'Abschlusstest'};
-const stages=['Kartochkalar','Moslashtirish','Nemischadan o‘zbekchaga','O‘zbekchadan nemischaga','Artikl va ko‘plik','Eshitib yozish','Gapda qo‘llash'];
-const counts={words:30,grammar:20,exercises:20,reading:10,listening:10,writing:2,speaking:5,final:20};
+const names={words:'Wortschatz',grammar:'Grammatik',exercises:'Übungen',reading:'Lesen',writing:'Schreiben',speaking:'Sprechen',final:'Abschlusstest'};
+const stages=['Kartochkalar','Moslashtirish','Nemischadan o‘zbekchaga','O‘zbekchadan nemischaga','Artikl va ko‘plik','Imlo mashqi','Gapda qo‘llash'];
+const counts={words:30,grammar:20,exercises:20,reading:10,writing:2,speaking:5,final:20};
 const norm=s=>String(s??'').normalize('NFC').toLowerCase().replace(/[‘’ʻʼ`]/g,"'").trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'').trim();
 const unique=(a,key)=>a.filter((x,i)=>a.findIndex(y=>key(y)===key(x))===i);
 const Q=(q,answer,options=[],category='',source=0)=>({q,answer,options:unique([answer,...options].filter(Boolean),norm).length>1?unique([answer,...options].filter(Boolean),norm):[],category,source});
@@ -11,8 +11,8 @@ const parts=s=>s.split('|').map(x=>x.trim());
 const lines=s=>String(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 function parse(form){
  const p={words:lines(form.words).map(l=>{const [de,uz,plural='',example='',translation='',gap='',gapAnswer='']=parts(l);return {de,uz,plural,example,translation,gap,gapAnswer};}),
- readingText:form.readingText.trim(),audio:[form.audio1.trim(),form.audio2.trim()],writing:lines(form.writing),speaking:lines(form.speaking)};
- for(const k of ['grammar','exercises','reading','listening','final'])p[k]=lines(form[k]).map(l=>{let a=parts(l),category='',source=0;if(k==='final')category=a.shift();if(k==='listening')source=Number(a.shift());return Q(a[0]||'',a[1]||'',a.slice(2),category,source);});
+ readingText:String(form.readingText||'').trim(),audio:[],listening:[],writing:lines(form.writing),speaking:lines(form.speaking)};
+ for(const k of ['grammar','exercises','reading','final'])p[k]=lines(form[k]).map(l=>{let a=parts(l),category='',source=0;if(k==='final')category=a.shift();if(k==='listening')source=Number(a.shift());return Q(a[0]||'',a[1]||'',a.slice(2),category,source);});
  return p;
 }
 // The complete eight-section Word/TXT template is distinct from legacy task imports.
@@ -31,22 +31,21 @@ function importText(text){
   if((current==='words'&&a==='nemischa'&&(b==='tarjima'||b==="o'zbekcha"))||(['grammar','exercises','reading'].includes(current)&&a==='savol'&&b==="to'g'ri javob")||(current==='listening'&&a==='audio'&&b==='savol')||(current==='final'&&a==='tur'&&b==='savol'))continue;
   out[current].push(l);
  }
- if(keys.size!==all.length)throw Error('8 bo‘limli faylning sarlavhalari to‘liq emas: '+all.filter(k=>!keys.has(k)).join(', '));
+ const required=all.filter(k=>!['audio1','audio2','listening'].includes(k));if(required.some(k=>!keys.has(k)))throw Error('7 bo‘limli faylning sarlavhalari to‘liq emas: '+required.filter(k=>!keys.has(k)).join(', '));
  return {form:Object.fromEntries(all.map(k=>[k,out[k].join('\n')])),title,level};
 }
 function format(p){
- const f={words:p.words.map(w=>[w.de,w.uz,w.plural,w.example,w.translation,w.gap,w.gapAnswer].join(' | ')).join('\n'),readingText:p.readingText,audio1:p.audio[0],audio2:p.audio[1],writing:p.writing.join('\n'),speaking:p.speaking.join('\n')};
- for(const k of ['grammar','exercises','reading','listening','final'])f[k]=p[k].map(q=>[...(k==='final'?[q.category]:k==='listening'?[q.source]:[]),q.q,q.answer,...q.options.filter(v=>norm(v)!==norm(q.answer))].join(' | ')).join('\n');return f;
+ const f={words:p.words.map(w=>[w.de,w.uz,w.plural,w.example,w.translation,w.gap,w.gapAnswer].join(' | ')).join('\n'),readingText:p.readingText,writing:p.writing.join('\n'),speaking:p.speaking.join('\n')};
+ for(const k of ['grammar','exercises','reading','final'])f[k]=p[k].map(q=>[...(k==='final'?[q.category]:k==='listening'?[q.source]:[]),q.q,q.answer,...q.options.filter(v=>norm(v)!==norm(q.answer))].join(' | ')).join('\n');return f;
 }
 function validate(p){
  const err=[];for(const [k,n] of Object.entries(counts)){if(!Array.isArray(p[k])||p[k].length!==n)err.push(names[k]+': '+n+' ta kerak ('+(p[k]?.length||0)+' ta bor).');}
  if(p.words.some(w=>!w.de||!w.uz||!w.example||!w.translation||!!w.gap!==!!w.gapAnswer))err.push('Har bir so‘z uchun tarjima, misol gap va uning tarjimasi kerak; bo‘sh joy va javob juft bo‘lsin.');
  if(unique(p.words,w=>norm(w.de)+'|'+norm(w.uz)).length!==p.words.length)err.push('Takroriy lug‘at bor.');
- if(!p.readingText||p.audio.length!==2||p.audio.some(x=>!x))err.push('Lesen matni va 2 ta Hören matni kerak.');
- for(const k of ['grammar','exercises','reading','listening','final']){
+ if(!p.readingText)err.push('Lesen matni kerak.');
+ for(const k of ['grammar','exercises','reading','final']){
   if(p[k].some(q=>!q.q||!q.answer||q.q.length>1000||q.answer.length>1000)||unique(p[k],q=>norm(q.q)+(k==='listening'?q.source:'')).length!==p[k].length)err.push(names[k]+': savollar noyob va javobli bo‘lishi kerak.');
  }
- if(p.listening.some(q=>![1,2].includes(q.source))||![1,2].every(i=>p.listening.some(q=>q.source===i)))err.push('Hören: ikkala audio uchun ham savol kerak (1 yoki 2).');
  const cat={wort:5,grammatik:5,satzbau:4,korrektur:3,lesen:3};
  if(p.final.some(q=>q.options.length<2||!Object.hasOwn(cat,q.category))||Object.entries(cat).some(([k,n])=>p.final.filter(q=>q.category===k).length!==n))err.push('Yakuniy test: 5 wort, 5 grammatik, 4 satzbau, 3 korrektur, 3 lesen; har birida kamida 2 variant.');
  return err;
@@ -60,7 +59,7 @@ function gradeSection(qs,answers,threshold=1){
 function status(state={}){
  const pass=state.passes||{},reviews=state.reviews||{};
  const complete=Object.fromEntries(Object.keys(names).map(k=>[k,k==='words'?stages.every((_,i)=>pass['v'+i]===true):k==='writing'||k==='speaking'?reviews[k]?.status==='approved':pass[k]===true]));
- const ready=Object.keys(names).slice(0,7).every(k=>complete[k]);return {complete,ready,done:ready&&complete.final,count:Object.values(complete).filter(Boolean).length};
+ const ready=Object.keys(names).filter(k=>k!=='final').every(k=>complete[k]);return {complete,ready,done:ready&&complete.final,count:Object.values(complete).filter(Boolean).length};
 }
 function makeDraft(raw,extra,meta,level='A1'){
  const rawWords=unique([...raw.words,...raw.must],w=>norm(w[0])+'|'+norm(w[1])).slice(0,30);

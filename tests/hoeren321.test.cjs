@@ -16,8 +16,8 @@ test('private storage restricts write to scoped teacher and read to actual recip
  assert.match(sql,/manage_group\(a,t.group_id\)/);assert.match(sql,/s.task_id=p_task and s.user_id=a/);assert.match(sql,/if not teacher then raise insufficient_privilege/);
  assert.match(sql,/t.cancelled/);assert.match(sql,/revision=gen_random_uuid\(\)/);
 });
-test('version integrates teacher upload, student MP3 and account offline cache',()=>{
+test('retired task MP3 module is not loaded, previous cache implementation remains archived',()=>{
  const html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),course=fs.readFileSync('course/ustoz305.js','utf8');
- for(const s of [html,sw])assert.match(s,/hoeren321\.js\?v=321/);assert.match(course,/teacher:true/);assert.match(course,/DBHoeren321\.mount\(by\(r,'c320Hoeren'\),id,q.source/);
- assert.match(src,/a\+'\|'\+id\+'\|'\+slot/);assert.match(src,/indexedDB/);assert.match(src,/cached\?\.revision!==meta.revision/);
+ for(const s of [html,sw])assert.ok(!s.includes('hoeren321.js?v='));assert.ok(!course.includes('DBHoeren321.mount'));
+ assert.match(src,/indexedDB/);assert.match(src,/cached\?\.revision!==meta.revision/);
 });

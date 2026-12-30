@@ -39,11 +39,10 @@ test('no web engine with native bridge queues chunks and supports stop',async()=
  assert.equal(chunks.length,2);assert.equal(chunks[0].queue,false);assert.equal(chunks[1].queue,true);
  api.stop();assert.equal(stopped,1);
 });
-test('Hören remains required and both teacher preview and student play integrate into version 320',()=>{
+test('retired task TTS module is not loaded by version 322',()=>{
  const html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8'),course=fs.readFileSync('course/ustoz305.js','utf8');
- const version=Number(/APP_VERSION = (\d+)/.exec(html)[1]);for(const s of [html,sw])assert.ok(s.includes('hoeren320.js?v='+version));
- assert.match(course,/DBHoeren320\.mount\(host,\(\)=>el\(k\)\.value\)/);
- assert.match(course,/DBHoeren320\.mount\(by\(r,'c320Hoeren'\),\(\)=>q\.audio\|\|d\.pack\.audio\[q\.source-1\]\)/);
- assert.equal(require('../course/ustoz305-core.js').counts.listening,10);
+ for(const s of [html,sw])assert.ok(!s.includes('hoeren320.js?v='));
+ assert.ok(!course.includes('DBHoeren320.mount'));
+ assert.equal(require('../course/ustoz305-core.js').counts.listening,undefined);
  assert.doesNotMatch(src,/fetch\(|api\.openai|SpeechRecognition/);
 });
