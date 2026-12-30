@@ -189,3 +189,19 @@
  new MutationObserver(adminControls).observe(document.body,{childList:true,subtree:true});
  adminControls();
 })(window);
+
+(function(w){
+ if(!w.DBAndroidNotifications?.native())return;
+ const plugin=()=>w.Capacitor?.Plugins?.DeutschbekUpdates;
+ async function check(){try{const result=await plugin().check();if(result.status==='ready'&&typeof toast==='function')toast(result.version+'-versiya yuklandi. Keyingi ochishda avtomatik yangilanadi.');}catch(e){console.warn('Android update:',e.message);}}
+ const old=w.DBAndroidNotifications.reminderControls;
+ w.DBAndroidNotifications.reminderControls=function(root){old(root);
+  const box=document.createElement('div');box.className='mc';
+  box.innerHTML='<h3>Avtomatik yangilanish</h3><label for="dbAndroidNetwork">Yuklash tarmog‘i</label><select class="sel" id="dbAndroidNetwork"><option value="wifi">Faqat Wi-Fi</option><option value="any">Wi-Fi va mobil internet</option></select><p role="status" class="db-task-meta">Yangi darslar keyingi ochishda qo‘llanadi.</p><button class="btn alt">Hozir tekshirish</button>';
+  root.append(box);const select=box.querySelector('select'),msg=box.querySelector('[role=status]');
+  plugin().policy().then(r=>select.value=r.value).catch(()=>{});
+  select.onchange=async()=>{try{await plugin().policy({value:select.value});msg.textContent='Sozlama saqlandi.';}catch(e){msg.textContent=e.message;}};
+  box.querySelector('button').onclick=async()=>{try{const r=await plugin().check();msg.textContent=r.status==='ready'?'Yangi versiya yuklandi. Ilovani qayta oching.':r.status==='wifi'?'Tanlangan tarmoqqa ulaning.':r.status==='waiting'?'Birozdan keyin qayta tekshiring.':'Yangilanish topilmadi.';}catch(e){msg.textContent=e.message;}};
+ };
+ if(plugin()){check();w.addEventListener('focus',check);w.setInterval(()=>{if(document.visibilityState==='visible')check();},300000);}
+})(window);

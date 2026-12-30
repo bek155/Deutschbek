@@ -14,3 +14,9 @@ let g=fs.readFileSync(gradle,'utf8');
 const version=Number(fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8').match(/var APP_VERSION = (\d+);/)[1]);
 g=g.replace(/versionCode\s+\d+/,'versionCode '+version).replace(/versionName\s+"[^"]+"/,'versionName "'+version+'.0"');
 fs.writeFileSync(gradle,g);
+
+const javaDir=path.join(app,'src/main/java/uz/deutschbek/app');
+for(const file of ['MainActivity.java','WebUpdates.java','AndroidUpdatesPlugin.java'])fs.copyFileSync(path.join(__dirname,'native',file),path.join(javaDir,file));
+let network=fs.readFileSync(manifest,'utf8');
+if(!network.includes('android.permission.ACCESS_NETWORK_STATE'))network=network.replace('</manifest>','<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n</manifest>');
+fs.writeFileSync(manifest,network);
