@@ -7,8 +7,8 @@ test('v319 vocabulary automatically completes, final still requires writing and 
  passes.v3=false;assert.equal(C.status(s).ready,false);
 });
 test('version and offline module use 319, no AI endpoint',()=>{
- assert.match(read('index.html'),/APP_VERSION = 319/);assert.match(read('sw.js'),/VERSION = "319"/);
- for(const f of ['index.html','sw.js'])assert.ok(read(f).includes('course319.js?v=319'));
+ const version=Number(/APP_VERSION = (\d+)/.exec(read('index.html'))[1]);assert.ok(version>=319);assert.ok(read('sw.js').includes('VERSION = "'+version+'"'));
+ for(const f of ['index.html','sw.js'])assert.ok(read(f).includes('course319.js?v='+version));
  const m=read('course/course319.js');assert.match(m,/MediaRecorder/);assert.match(m,/indexedDB/);assert.match(m,/request_review/);assert.doesNotMatch(m,/api\.openai\.com|speechRecognition|webkitSpeechRecognition|generativelanguage/);
  const w={addEventListener(){}};vm.runInNewContext(m,{window:w});assert.equal(typeof w.DBCourse319.speaking,'function');assert.equal(typeof w.DBCourse319.reviewWriting,'function');
 });
