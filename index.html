@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
 <script>
-var APP_VERSION = 327;
+var APP_VERSION = 328;
 // Capture recovery-only credentials before external resources or normal app initialization.
 function dbReadRecoveryIntent(){
   var url=new URL(location.href), hash=new URLSearchParams(url.hash.slice(1)), query=url.searchParams;
@@ -28,6 +28,7 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- Har yangi versiyani chiqarishda APP_VERSION, sw.js VERSION va ushbu ro‘yxatni yangilang. -->
 <script id="releaseNotes" type="application/json">
 [
+  {"version":328,"notes":["Admin panelida belgilangan miqdorni ayirganda tanga balansi manfiy bo‘lishi mumkin."]},
   {"version":327,"notes":["Marra: −100 chegarasi olib tashlandi. Manfiy balans kamayishda davom etadi; 72 soatlik musbat balans nollanishi saqlandi."]},
   {"version":326,"notes":["Vazifa testlari: tanlangan javob o‘zgarmaydi, xato qizil, o‘tish 79%, jami 3 urinish. Qayta urinish +1 / −1 tanga."]},
   {"version":325,"notes":["Vazifalar: test va moslashtirishdagi to‘g‘ri javob uchun yoqimli qisqa oflayn ovoz. Ovoz sozlamasi saqlanadi."]},
@@ -15127,12 +15128,12 @@ function admAdjustTokens(u,a,b){
   if(operation!=='take_all'&&(!Number.isSafeInteger(amount)||amount<=0||amount>2000000000)){
     toast('1 dan 2 milliardgacha butun tanga miqdorini kiriting.');input.focus();return;
   }
-  if((operation==='take'&&amount>balance)||(operation==='take_all'&&balance<=0)){
-    toast('Yetarli tanga yo‘q.');return;
+  if(operation==='take_all'&&balance<=0){
+    toast('Olish uchun musbat qoldiq yo‘q.');return;
   }
   var name=String(u.username||'Foydalanuvchi');
   var message=operation==='add'?name+' hisobiga '+amount+' ta tanga berilsinmi?':
-    operation==='take'?name+' hisobidan '+amount+' ta tanga olinsinmi?':
+    operation==='take'?name+' hisobidan '+amount+' ta tanga olinsinmi? Kutilayotgan balans: '+(balance-amount)+' 🪙':
     name+' hisobidagi barcha mavjud ijobiy tangalar olinsinmi? (Ko‘rsatilgan balans: '+balance+' 🪙)';
   if(!window.confirm(message))return;
   var key=u.id+':'+operation+':'+amount;
